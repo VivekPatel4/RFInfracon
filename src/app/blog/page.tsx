@@ -1,6 +1,6 @@
 "use client"
-import Button from '@/components/UI/Button'
-import Pagination from '@/components/UI/Pagination'
+import Button from '@/components/ui/Button'
+import Pagination from '@/components/ui/Pagination'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'

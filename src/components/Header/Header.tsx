@@ -19,7 +19,7 @@ const Header = () => {
     // Navigation Links
     const navLinks = [
         { name: 'Home', href: '/', active: pathname === '/' },
-        { name: 'About Us', href: '#', active: isActive('/about') },
+        { name: 'About Us', href: '/about-us', active: isActive('/about-us') },
         { name: 'Projects', href: '#', active: isActive('/projects') },
         { name: 'Services', href: '#', active: isActive('/services') },
         { name: 'Products', href: '#', active: isActive('/products') },
@@ -67,7 +67,7 @@ const Header = () => {
                     <div className="relative shrink-0">
                         <div className="p-2 flex items-center justify-start">
                             <Image
-                                src="/rflogo.png"
+                                src="/logo.png"
                                 alt="RF Infracon"
                                 width={320}
                                 height={320}

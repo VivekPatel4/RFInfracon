@@ -83,7 +83,7 @@ export default function WhatWeDoSection() {
                     {whatWeDoItems.map((item, index) => (
                         <div key={item.id} className="filter drop-shadow-xl group w-full max-w-sm h-[28rem]">
                             <div
-                                className="bg-white h-full relative overflow-hidden transition-transform duration-300 group-hover:-translate-y-2"
+                                className="bg-white h-full overflow-hidden transition-transform duration-300 group-hover:-translate-y-2"
                                 style={{ clipPath: "polygon(3.75rem 0, 100% 0, 100% 100%, 0 100%, 0 3.75rem)" }}
                             >
                                 {/* Image Container */}
@@ -104,19 +104,17 @@ export default function WhatWeDoSection() {
                                         </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            {/* Content */}
-                            <div className="pt-12 pb-8 px-8 space-y-3">
-                                <h3 className="text-sm lg:text-lg font-bold text-[#000000] font-play leading-tight">
-                                    {item.title}
-                                </h3>
-                                <p className="xl:text-base md:text-xs text-sm  text-[#5D5D5D] font-play font-normal leading-relaxed">
-                                    {item.description}
-                                </p>
+                                <div className="pt-12 pb-8 px-8 space-y-3">
+                                    <h3 className="text-sm lg:text-lg font-bold text-[#000000] font-play leading-tight">
+                                        {item.title}
+                                    </h3>
+                                    <p className="xl:text-base md:text-xs text-sm  text-[#5D5D5D] font-play font-normal leading-relaxed">
+                                        {item.description}
+                                    </p>
+                                </div>
                             </div>
                         </div>
-
                     ))}
                 </div>
             </div>
