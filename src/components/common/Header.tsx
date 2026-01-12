@@ -2,10 +2,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Phone, Mail, Facebook, Youtube, Linkedin, Instagram, Menu, X, MailCheck, MailIcon } from 'lucide-react';
+import { Phone, Menu, X } from 'lucide-react';
 import Image from 'next/image';
 
-import { faFacebookF, faYoutube, faLinkedinIn, faInstagram, faFacebook, faSquareLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { faYoutube, faInstagram, faFacebook, faSquareLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 const Header = () => {

@@ -1,0 +1,125 @@
+"use client";
+import Image from "next/image";
+
+interface WhatWeDoItem {
+    id: string;
+    title: string;
+    description: string;
+    image: string;
+    number: string;
+}
+
+export default function WhatWeDoSection() {
+    const whatWeDoItems: WhatWeDoItem[] = [
+        {
+            id: "1",
+            title: "PEB Plus",
+            description:
+                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspen potenti. Lorem ipsum dolor sit amet, adipiscing elit.",
+            image: "/home/What-We-Do1.jpg",
+            number: "01",
+        },
+        {
+            id: "2",
+            title: "PEB Structure",
+            description:
+                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspen potenti. Lorem ipsum dolor sit amet, adipiscing elit.",
+            image: "/home/What-We-Do2.jpg",
+            number: "02",
+        },
+        {
+            id: "3",
+            title: "Turnkey Projects",
+            description:
+                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspen potenti. Lorem ipsum dolor sit amet, adipiscing elit.",
+            image: "/home/What-We-Do3.jpg",
+            number: "03",
+        },
+    ];
+
+    return (
+        <section className="w-full relative">
+            {/* Background Image */}
+            <div
+                className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                style={{
+                    backgroundImage: "url('/home/What-We-Do-bg.png')",
+                }}
+            ></div>
+
+            {/* Decorative Graphics */}
+            <div className="absolute top-0 left-0 w-44 h-28 lg:w-[32.5rem] lg:h-96">
+                <Image
+                    src="/home/What-We-Do-bg-2.png"
+                    alt="Decorative Graphics"
+                    width={474}
+                    height={360}
+                    className="w-full h-full"
+                />
+            </div>
+
+            <div className="relative w-full max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-20 py-16 lg:py-20">
+                {/* Section Header */}
+                <div className="text-center space-y-4 lg:space-y-3 mb-12 lg:mb-16">
+                    <div className="inline-flex px-6 py-1 bg-[#3333334D] rounded-full">
+                        <span className="text-sm text-[#000000] font-play font-normal leading-sm uppercase tracking-wider">
+                            Projects
+                        </span>
+                    </div>
+
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-play leading-6xl">
+                        <span className="text-[#000000]">What We </span>
+                        <span className="text-[#BA2028]">Do</span>
+                    </h2>
+
+                    <p className="text-sm sm:text-base lg:text-lg text-[#000000] font-play font-normal leading-xl max-w-5xl mx-auto">
+                        Lorem iRpsum dolor sit amet, consectetur adipiscing elit. Lorem
+                        iRpsum dolor sit amet, consectetur adipiscing elit.
+                    </p>
+                </div>
+
+                {/* What We Do Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10 pb-8 px-2 justify-items-center lg:justify-items-start">
+                    {whatWeDoItems.map((item, index) => (
+                        <div key={item.id} className="filter drop-shadow-xl group w-full max-w-sm h-[28rem]">
+                            <div
+                                className="bg-white h-full relative overflow-hidden transition-transform duration-300 group-hover:-translate-y-2"
+                                style={{ clipPath: "polygon(3.75rem 0, 100% 0, 100% 100%, 0 100%, 0 3.75rem)" }}
+                            >
+                                {/* Image Container */}
+                                <div className="relative h-64 w-full">
+                                    <Image
+                                        src={item.image}
+                                        alt={item.title}
+                                        fill
+                                        className="object-cover rounded-xl"
+                                    />
+
+                                    {/* Number Badge */}
+                                    <div className="absolute -bottom-7 left-8 z-10">
+                                        <div className="w-12 h-12 bg-black border border-white rounded-full flex items-center justify-center">
+                                            <span className="text-lg font-bold text-white font-play leading-none">
+                                                {item.number}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Content */}
+                            <div className="pt-12 pb-8 px-8 space-y-3">
+                                <h3 className="text-sm lg:text-lg font-bold text-[#000000] font-play leading-tight">
+                                    {item.title}
+                                </h3>
+                                <p className="xl:text-base md:text-xs text-sm  text-[#5D5D5D] font-play font-normal leading-relaxed">
+                                    {item.description}
+                                </p>
+                            </div>
+                        </div>
+
+                    ))}
+                </div>
+            </div>
+        </section >
+    );
+}
