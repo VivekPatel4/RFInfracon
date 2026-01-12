@@ -21,7 +21,7 @@ const Header = () => {
         { name: 'Home', href: '/', active: pathname === '/' },
         { name: 'About Us', href: '/about-us', active: isActive('/about-us') },
         { name: 'Projects', href: '#', active: isActive('/projects') },
-        { name: 'Services', href: '#', active: isActive('/services') },
+        { name: 'Services', href: '/services', active: isActive('/services') },
         { name: 'Products', href: '#', active: isActive('/products') },
         { name: 'Industries Served', href: '#', active: isActive('/industries-served') },
         { name: 'Capabilities', href: '/capabilities', active: isActive('/capabilities') },

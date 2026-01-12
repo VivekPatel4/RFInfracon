@@ -3,6 +3,9 @@ import React from 'react';
 import CallToActionSection from "@/components/home/CallToActionSection";
 import AboutHeroSection from "@/components/about/AboutHeroSection";
 import AboutInfraconSection from '@/components/about/AboutInfraconSection';
+import MissionVisionSection from '@/components/about/MissionVisionSection';
+import ServicesSection from '@/components/about/ServicesSection';
+import TestimonialsSection from '@/components/about/TestimonialsSection';
 
 export default function AboutUsPage() {
     return (
@@ -11,6 +14,12 @@ export default function AboutUsPage() {
             <AboutHeroSection />
 
             <AboutInfraconSection />
+
+            <MissionVisionSection />
+
+            <ServicesSection />
+
+            <TestimonialsSection />
 
             {/* Add specific About Us sections here */}
 
