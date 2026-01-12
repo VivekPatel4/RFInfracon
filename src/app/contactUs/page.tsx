@@ -1,0 +1,193 @@
+import ImageBanner from '@/components/UI/ImageBanner'
+import React from 'react'
+import { Phone, Mail, MapPin, Headset } from 'lucide-react'
+import InputField from '@/components/UI/InputField'
+import SelectField from '@/components/UI/SelectField'
+import TextArea from '@/components/UI/TextArea'
+import Button from '@/components/UI/Button'
+import Image from 'next/image'
+
+const page = () => {
+    return (
+        <>
+            <ImageBanner
+                backgroundImage="/ContactUs/banner.png"
+                breadcrumbText="GET IN TOUCH"
+                children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-[var(--text-white)] mb-4 md:mb-6">
+                    <div className="text-[var(--text-white)]">Something <span className="text-[var(--text-brand)]">Great</span></div>
+                </h1>}
+                description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium."
+            />
+
+            <div className="px-6 md:px-24 lg:px-12 py-10 lg:py-16">
+                {/* Header Section */}
+                <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-8">
+                    <h2 className="text-4xl font-bold uppercase text-[var(--text-secondary)]">Contact Us</h2>
+                    <p className="md:w-1/2 text-[var(--text-muted)] text-sm md:text-lg">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna.
+                    </p>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                    {/* Left Column: Get in Touch Form */}
+                    <div className="lg:col-span-2 bg-[var(--bg-tertiary)] p-8 rounded-2xl">
+                        <h3 className="text-xl font-bold uppercase text-[var(--text-secondary)] mb-4">Get In Touch</h3>
+                        <div className="h-px bg-gray-300 w-full mb-6"></div>
+                        <p className="text-[var(--text-muted)] mb-8">
+                            Fill out the form below and our team will get back to you within 24 hours with a detailed proposal.
+                        </p>
+                        <form className="space-y-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <InputField
+                                    label="Full Name"
+                                    placeholder="your name"
+                                    required
+                                />
+                                <InputField
+                                    label="Phone Number"
+                                    placeholder="+91 88662 01010"
+                                    required
+                                />
+                            </div>
+
+                            <InputField
+                                label="Email Address"
+                                type="email"
+                                placeholder="ridhishfactory@gmail.com"
+                                required
+                            />
+
+                            <SelectField
+                                label="Select Services Required"
+                                placeholder="Select Services Required"
+                                options={['Service 1', 'Service 2']}
+                                required
+                                className="text-gray-500"
+                            />
+
+                            <TextArea
+                                label="Project Details"
+                                placeholder="Project Details..."
+                                required
+                                rows={4}
+                            />
+                            <Button variant={"primary"}>
+                                Send Message
+                            </Button>
+                        </form>
+                    </div>
+
+                    <div className="space-y-8">
+                        <div className="bg-[var(--bg-tertiary)] p-8 rounded-lg">
+                            <h3 className="text-xl font-bold uppercase text-[var(--text-secondary)] mb-4">Contact Information</h3>
+                            <div className="h-px bg-gray-300 w-full mb-6"></div>
+
+                            <div className="space-y-6">
+                                <div className="flex items-start gap-4">
+                                    <Phone className="w-5 h-5 mt-1 text-[var(--text-primary)]" />
+                                    <div>
+                                        <p className="font-bold text-[var(--text-secondary)]">Call Us</p>
+                                        <p className="text-[var(--text-muted)]">+91 88662 01010</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start gap-4">
+                                    <Mail className="w-5 h-5 mt-1 text-[var(--text-primary)]" />
+                                    <div>
+                                        <p className="font-bold text-[var(--text-secondary)]">Email</p>
+                                        <p className="text-[var(--text-muted)]">ridhishfactory@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-start gap-4">
+                                    <MapPin className="w-5 h-5 mt-1 text-[var(--text-primary)]" />
+                                    <div>
+                                        <p className="font-bold text-[var(--text-secondary)]">Address</p>
+                                        <p className="text-[var(--text-muted)] text-sm">
+                                            A-28-29, Swastik Ind Park, Village: Kuha, Kuha Dascroi Ahmedabad, Gujarat - 382433
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Quick Contact Card */}
+                        <div className="bg-[var(--bg-brand)] text-white p-8 rounded-lg flex items-center gap-6">
+                            <div className="bg-white/20 p-4 rounded-full">
+                                <Headset className="w-8 h-8 text-white" />
+                            </div>
+                            <div>
+                                <h3 className="text-xl font-bold uppercase">Quick Contact</h3>
+                                <p className="text-lg">+91 88662 01010</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div className="px-6 py-0 md:px-24">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3673.107028987452!2d72.7667953748364!3d22.983196979267954!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e63b652758879%3A0xc4a18063717208ff!2sSwastik%20industrial%20park%20kuha!5e0!3m2!1sen!2sin!4v1705045000000!5m2!1sen!2sin"
+                    width="100%"
+                    className="h-80 border-0 w-full rounded-2xl"
+                    allowFullScreen={true}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                ></iframe>
+            </div>
+
+            <section className="w-full px-4 sm:px-6 lg:px-12 py-10 lg:py-16">
+                <div className="w-full max-w-screen-2xl mx-auto relative">
+                    {/* Background Container with Images */}
+                    <div className="relative bg-[#BA2028] rounded-[2.5rem] overflow-hidden">
+                        {/* Background Images */}
+                        <div className="absolute inset-0 flex">
+                            <div className="relative w-1/2 h-full">
+                                <Image
+                                    src="/home/Ready-to-Start-bg.png"
+                                    alt="Construction Background Left"
+                                    fill
+                                    className="w-full h-full object-cover opacity-[0.17]"
+                                />
+                            </div>
+                            <div className="relative w-1/2 h-full">
+                                <Image
+                                    src="/home/Ready-to-Start-bg.png"
+                                    alt="Construction Background Right"
+                                    fill
+                                    className="w-full h-full object-cover opacity-[0.17]"
+                                />
+                            </div>
+                        </div>
+
+                        {/* Content Overlay */}
+                        <div className="relative z-10 px-4 sm:px-6 lg:px-14 py-12 lg:py-14">
+                            <div className="text-center space-y-6 lg:space-y-6">
+                                <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-white font-play leading-tight">
+                                    Ready to Start your Next Project?
+                                </h2>
+
+                                <p className="text-base sm:text-lg lg:text-2xl text-white font-play font-normal leading-relaxed max-w-5xl mx-auto">
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.
+                                </p>
+
+                                <div className="pt-4 flex justify-center">
+                                    <Button
+                                        text="Get a Free Quote →"
+                                        text_font_size="text-lg lg:text-2xl"
+                                        text_color="text-[#333333]"
+                                        fill_background_color="bg-white"
+                                        border_border_radius="rounded-md"
+                                        border_border="none"
+                                        className="px-6 py-3 lg:px-8 lg:py-3 bg-white"
+                                    // onClick={handleGetQuote}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </>
+    )
+}
+
+export default page

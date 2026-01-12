@@ -1,5 +1,6 @@
 "use client"
 import Button from '@/components/ui/Button'
+import ImageBanner from '@/components/UI/ImageBanner'
 import Pagination from '@/components/ui/Pagination'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -95,7 +96,6 @@ const page = () => {
   }
 
   const handleReadMore = (slug: string) => {
-    // Navigate to blog post detail page
     console.log('Navigate to:', slug)
   }
 
@@ -115,35 +115,15 @@ const page = () => {
 
   return (
     <div className="flex flex-col items-center justify-start w-full shadow-[25px_30px_100px_#664a3f3f] bg-[var(--bg-primary)]">
-      <section
-        className="w-full bg-cover bg-center bg-no-repeat relative bg-[url('/Blog/BlogHeroImage.png')]"
-      >
-        <div className="absolute inset-0 bg-[linear-gradient(266.21deg,rgba(0,0,0,0)_1.21%,rgba(0,0,0,0.76)_97.59%)]"></div>
-        <div className="relative h-[38rem] w-full py-16">
-          <div className="w-full max-w-screen-2xl mx-auto">
-            <div className="flex flex-col gap-4 lg:gap-6">
-              {/* Breadcrumb */}
-              <div className="flex items-center gap-2">
-                <div className="w-20 sm:w-24 md:w-40 h-px bg-[var(--primary-background)] border border-[var(--text-brand)]"></div>
-                <h2 className="text-sm sm:text-base md:text-lg font-bold leading-relaxed text-[var(--text-brand)] -ml-0.5">
-                  KNOWLEDGE HUB
-                </h2>
-              </div>
-
-              {/* Main Title */}
-              <div className="ml-20 sm:ml-24 md:ml-40">
-                <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-[var(--text-white)] mb-4 md:mb-6">
-                  <span className="text-[var(--text-white)]">Insights & Industry </span><br />
-                  <span className="text-[var(--text-brand)]">Knowledge</span>
-                </h1>
-                <p className="text-sm sm:text-base md:text-lg font-normal leading-relaxed text-[var(--bg-quaternary)] max-w-[90%] md:max-w-[50%]">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <ImageBanner
+        backgroundImage="/Blog/BlogHeroImage.png"
+        breadcrumbText="KNOWLEDGE HUB"
+        children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-[var(--text-white)] mb-4 md:mb-6">
+          <span className="text-[var(--text-white)]">Insights & Industry </span><br />
+          <span className="text-[var(--text-brand)]">Knowledge</span>
+        </h1>}
+        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+      />
 
       <section className="w-full bg-[var(--bg-primary)] relative">
         {/* Background Decoration */}
