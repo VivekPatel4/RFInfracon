@@ -68,13 +68,13 @@ export default function WhyChooseUsSection() {
                 {/* Section Header */}
                 <div className="text-center space-y-4 mb-16">
                     <div className="inline-flex px-6 py-2 bg-[#3333334D] rounded-full">
-                        <span className="text-sm text-[#333333] font-play uppercase tracking-wider font-semibold">
+                        <span className="text-sm text-[var(--text-secondary)] font-play uppercase tracking-wider font-semibold">
                             Why Choose Us
                         </span>
                     </div>
 
-                    <h2 className="text-5xl font-bold font-play text-black">
-                        Why Clients <span className="text-[#BA2028]">Trust Us</span>
+                    <h2 className="text-5xl font-bold font-play text-[var(--text-primary)]">
+                        Why Clients <span className="text-[var(--text-brand)]">Trust Us</span>
                     </h2>
                 </div>
 
@@ -86,7 +86,7 @@ export default function WhyChooseUsSection() {
                         {leftFeatures.map((feature) => (
                             <div key={feature.id} className="group">
                                 <div className="flex items-center justify-start md:justify-center xl:justify-start gap-3 mb-2">
-                                    <div className="text-[#333333] group-hover:text-[#BA2028] transition-colors">
+                                    <div className="text-[var(--text-secondary)] group-hover:text-[var(--text-brand)] transition-colors">
                                         <Image
                                             src="/home/true-icon.svg"
                                             alt="Checkmark"
@@ -94,11 +94,11 @@ export default function WhyChooseUsSection() {
                                             height={18}
                                         />
                                     </div>
-                                    <h3 className="text-lg font-bold text-[#333333] font-play">
+                                    <h3 className="text-lg font-bold text-[var(--text-secondary)] font-play">
                                         {feature.title}
                                     </h3>
                                 </div>
-                                <p className="text-[#5D5D5D] font-play text-lg leading-relaxed text-left md:text-center xl:text-left pl-10 md:pl-0 xl:pl-10">
+                                <p className="text-[var(--text-secondary)] font-play text-lg leading-relaxed text-left md:text-center xl:text-left pl-10 md:pl-0 xl:pl-10">
                                     {feature.description}
                                 </p>
                             </div>

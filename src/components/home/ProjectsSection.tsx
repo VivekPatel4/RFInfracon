@@ -97,17 +97,17 @@ export default function ProjectsSection() {
                 {/* Section Header */}
                 <div className="text-center space-y-4 lg:space-y-4">
                     <div className="inline-flex px-6 py-1 bg-[#3333334D] rounded-full">
-                        <span className="text-sm text-[#333333] font-play font-normal uppercase tracking-wider">
+                        <span className="text-sm text-[var(--text-secondary)] font-play font-normal uppercase tracking-wider">
                             Projects
                         </span>
                     </div>
 
                     <h2 className="text-5xl font-bold font-play leading-tight">
-                        <span className="text-[#333333]">Featured </span>
-                        <span className="text-[#BA2028]">Projects</span>
+                        <span className="text-[var(--text-secondary)]">Featured </span>
+                        <span className="text-[var(--primary-background)]">Projects</span>
                     </h2>
 
-                    <p className="text-sm sm:text-base lg:text-lg text-[#333333] font-play font-normal max-w-3xl mx-auto">
+                    <p className="text-sm sm:text-base lg:text-lg text-[var(--text-secondary)] font-play font-normal max-w-3xl mx-auto">
                         We offer comprehensive pre-engineered building solutions tailored to
                         your specific needs.
                     </p>

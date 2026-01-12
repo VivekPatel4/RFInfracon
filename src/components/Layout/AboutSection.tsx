@@ -19,7 +19,7 @@ const AboutSection = () => {
 
                 {/* Left Side: Title */}
                 <div className="w-full xl:w-4/11">
-                    <h2 className="text-[#333333] font-bold text-3xl md:text-4xl xl:text-5xl leading-tight tracking-wide font-play">
+                    <h2 className="text-[var(--text-secondary)] font-bold text-3xl md:text-4xl xl:text-5xl leading-tight tracking-wide font-play">
                         About Ridhish <br />
                         Factory Infracon <br />
                         Pre-Engineered <br />

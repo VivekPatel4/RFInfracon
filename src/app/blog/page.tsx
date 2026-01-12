@@ -1,10 +1,11 @@
 "use client"
-import Button from '@/components/ui/Button'
+import Button from '@/components/UI/Button'
 import ImageBanner from '@/components/UI/ImageBanner'
-import Pagination from '@/components/ui/Pagination'
+import Pagination from '@/components/UI/Pagination'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
+import { IoIosArrowRoundForward } from 'react-icons/io'
 
 interface BlogPost {
   id: number
@@ -220,7 +221,7 @@ const page = () => {
                         <Button
                           onClick={() => handleReadMore(post.slug)}
                           className="mt-4 rounded-lg px-10"
-                          endIcon={<></>}
+                          endIcon={<IoIosArrowRoundForward size={18} />}
                         />
                       </Link>
                     </div>

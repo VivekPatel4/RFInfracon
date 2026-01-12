@@ -137,9 +137,9 @@ const Button = ({
       aria-disabled={disabled}
       {...props}
     >
-      {startIcon && <span className="mr-2 inline-flex">{startIcon}</span>}
+      {startIcon && <span className="mr-1 inline-flex">{startIcon}</span>}
       {children || text}
-      {endIcon && <span className="ml-2 inline-flex">{endIcon}</span>}
+      {endIcon && <span className="ml-1 inline-flex">{endIcon}</span>}
     </button>
   )
 }

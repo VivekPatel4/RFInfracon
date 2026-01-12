@@ -19,7 +19,7 @@ const page = () => {
                 description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium."
             />
 
-            <div className="px-6 md:px-24 lg:px-12 py-10 lg:py-16">
+            <div className="px-6 md:px-24 lg:px-24 py-10 lg:py-16">
                 {/* Header Section */}
                 <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-8">
                     <h2 className="text-4xl font-bold uppercase text-[var(--text-secondary)]">Contact Us</h2>
@@ -173,7 +173,7 @@ const page = () => {
                                     <Button
                                         text="Get a Free Quote →"
                                         text_font_size="text-lg lg:text-2xl"
-                                        text_color="text-[#333333]"
+                                        text_color="text-[var(--text-secondary)]"
                                         fill_background_color="bg-white"
                                         border_border_radius="rounded-md"
                                         border_border="none"

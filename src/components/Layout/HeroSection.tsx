@@ -23,7 +23,7 @@ const HeroSection = () => {
                     className="absolute inset-0 opacity-25"
                     style={{ backgroundImage: 'url("home/hero-bg-grid.png")', backgroundRepeat: 'repeat' }}
                 ></div>
-            </div>
+            </div>1
 
             <div className="container mx-auto px-4 md:px-10 xl:pl-40 xl:pr-10 pt-20 xl:pt-28 pb-10 relative z-20 flex flex-col xl:flex-row items-start justify-between gap-10 xl:gap-0">
 

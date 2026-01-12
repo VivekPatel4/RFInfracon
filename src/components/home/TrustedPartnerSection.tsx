@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function TrustedPartnerSection() {
     return (
-        <section className="relative w-full bg-[#333333] overflow-hidden text-white">
+        <section className="relative w-full bg-[var(--secondary-background)] overflow-hidden text-white">
             {/* Background Image */}
             <div className="absolute inset-0 z-0 bg-[url('/home/trusted-partner-bg.png')] bg-cover bg-center bg-no-repeat"></div>
             <div className="absolute right-0 bottom-0 z-0 w-full h-[300px] sm:h-[400px] lg:w-[725px] lg:h-[701px] bg-[url('/home/Construction.png')] bg-contain bg-bottom-right bg-no-repeat"></div>

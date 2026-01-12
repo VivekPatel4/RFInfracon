@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import RatingBar from "../ui/RatingBar";
+import RatingBar from "../UI/RatingBar";
 
 interface Testimonial {
     id: string;

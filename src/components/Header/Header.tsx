@@ -20,9 +20,9 @@ const Header = () => {
     const navLinks = [
         { name: 'Home', href: '/', active: pathname === '/' },
         { name: 'About Us', href: '/about-us', active: isActive('/about-us') },
-        { name: 'Projects', href: '#', active: isActive('/projects') },
+        { name: 'Projects', href: '/projects', active: isActive('/projects') },
         { name: 'Services', href: '/services', active: isActive('/services') },
-        { name: 'Products', href: '#', active: isActive('/products') },
+        { name: 'Products', href: '/products', active: isActive('/products') },
         { name: 'Industries Served', href: '#', active: isActive('/industries-served') },
         { name: 'Capabilities', href: '/capabilities', active: isActive('/capabilities') },
         { name: 'Service Location', href: '#', active: isActive('/service-location') },
@@ -33,7 +33,7 @@ const Header = () => {
     return (
         <header className="w-full font-sans">
             {/* Top Bar */}
-            <div className="w-full bg-[#333333] text-white h-12 flex items-center">
+            <div className="w-full bg-[var(--secondary-background)] text-white h-12 flex items-center">
                 <div className="container mx-auto px-4 md:px-10 flex justify-between items-center h-full">
                     {/* Left Text */}
                     <div className="text-sm font-normal truncate hidden sm:block">
@@ -85,24 +85,24 @@ const Header = () => {
                         <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8">
                             {/* Phone */}
                             <div className="flex items-center gap-3">
-                                <div className="w-5 h-5 rounded-full bg-[#333333] flex items-center justify-center">
+                                <div className="w-5 h-5 rounded-full bg-[var(--secondary-background)] flex items-center justify-center">
                                     <Phone className="w-3 h-3 text-white fill-white" />
                                 </div>
-                                <span className="text-[#333333] font-medium text-sm md:text-base">+91 88662 01010</span>
+                                <span className="text-[var(--text-secondary)] font-medium text-sm md:text-base">+91 88662 01010</span>
                             </div>
                             {/* Mail */}
                             <div className="flex items-center gap-3">
-                                <div className="w-5 h-5 rounded-full bg-[#333333] flex items-center justify-center">
+                                <div className="w-5 h-5 rounded-full bg-[var(--secondary-background)] flex items-center justify-center">
                                     <Image src="/mail.svg" alt="Mail" width={12} height={10} className="w-3 h-3" />
                                 </div>
-                                <span className="text-[#333333] font-medium text-sm md:text-base">ridhishfactory@gmail.com</span>
+                                <span className="text-[var(--text-secondary)] font-medium text-sm md:text-base">ridhishfactory@gmail.com</span>
                             </div>
                         </div>
 
                         {/* Button */}
                         <div>
                             <button
-                                className="w-44 h-11 rounded-full bg-[#B5272C] text-white font-bold text-lg border border-white shadow-md hover:bg-[#a02227] transition-colors flex items-center justify-center gap-2.5"
+                                className="w-44 h-11 rounded-full bg-[var(--primary-background)] text-white font-bold text-lg border border-white shadow-md hover:bg-[#a02227] transition-colors flex items-center justify-center gap-2.5"
                             >
                                 Get Quote
                             </button>
@@ -122,7 +122,7 @@ const Header = () => {
                                 <a
                                     key={idx}
                                     href={link.href}
-                                    className={`text-sm font-medium transition-colors hover:text-[#BA2028] whitespace-nowrap px-1 flex items-center gap-1 pb-0.5 ${link.active ? 'text-[#BA2028] font-bold border-b-2 border-[#BA2028]' : 'text-[#333333]'
+                                    className={`text-sm font-medium transition-colors hover:text-[var(--primary-background)] whitespace-nowrap px-1 flex items-center gap-1 pb-0.5 ${link.active ? 'text-[var(--primary-background)] font-bold border-b-2 border-[var(--primary-background)]' : 'text-[var(--text-secondary)]'
                                         }`}
                                 >
                                     {link.active && <span className="text-lg leading-none">•</span>}
@@ -133,7 +133,7 @@ const Header = () => {
 
                         {/* Mobile Menu Button */}
                         <div className="xl:hidden w-full flex justify-start">
-                            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 text-[#333333]">
+                            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 text-[var(--text-secondary)]">
                                 {isMenuOpen ? <X size={30} /> : <Menu size={30} />}
                             </button>
                         </div>
@@ -146,7 +146,7 @@ const Header = () => {
                                 <a
                                     key={idx}
                                     href={link.href}
-                                    className={`text-lg font-medium py-2 px-4 rounded hover:bg-gray-50 text-[#333333] ${link.active ? 'text-[#B5272C]' : ''
+                                    className={`text-lg font-medium py-2 px-4 rounded hover:bg-gray-50 text-[var(--text-secondary)] ${link.active ? 'text-[var(--primary-background)]' : ''
                                         }`}
                                 >
                                     {link.name}

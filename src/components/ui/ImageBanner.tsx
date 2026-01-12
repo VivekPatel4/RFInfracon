@@ -15,7 +15,7 @@ const ImageBanner: React.FC<ImageBannerProps> = ({
   breadcrumbText,
   children,
   description,
-  gradient = "linear-gradient(266.21deg,rgba(0,0,0,0)_1.21%,rgba(0,0,0,0.76)_97.59%)",
+  gradient = "linear-gradient(266.21deg, rgba(0, 0, 0, 0) 1.21%, rgba(0, 0, 0, 0.76) 97.59%)",
 }) => {
   return (
     <section
@@ -24,7 +24,7 @@ const ImageBanner: React.FC<ImageBannerProps> = ({
     >
       {/* Gradient Overlay */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 "
         style={{ background: gradient }}
       />
 
@@ -37,7 +37,7 @@ const ImageBanner: React.FC<ImageBannerProps> = ({
 
             {/* Breadcrumb */}
             {breadcrumbText && (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1">
                 <div className="w-20 sm:w-24 md:w-40 h-px bg-[var(--primary-background)] border border-[var(--text-brand)]" />
                 <h2 className="text-sm sm:text-base md:text-lg font-bold leading-relaxed text-[var(--text-brand)] -ml-0.5">
                   {breadcrumbText}

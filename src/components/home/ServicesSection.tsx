@@ -81,14 +81,14 @@ export default function ServicesSection() {
                 {/* Header */}
                 <div className="text-center mb-16 space-y-4">
                     <div className="inline-block px-4 py-1.5 bg-[#3333334D] rounded-full">
-                        <span className="text-sm font-play text-[#333333] uppercase tracking-wider">Our Services</span>
+                        <span className="text-sm font-play text-[var(--text-secondary)] uppercase tracking-wider">Our Services</span>
                     </div>
 
-                    <h2 className="text-4xl md:text-5xl font-bold font-play text-[#000000]">
-                        Comprehensive <span className="text-[#BA2028]">Services</span>
+                    <h2 className="text-4xl md:text-5xl font-bold font-play text-[var(--text-secondary)]">
+                        Comprehensive <span className="text-[var(--primary-background)]">Services</span>
                     </h2>
 
-                    <p className="max-w-[59rem] mx-auto text-[#333333] text-lg font-play">
+                    <p className="max-w-[59rem] mx-auto text-[var(--text-secondary)] text-lg font-play">
                         Lorem iRpsum dolor sit amet, consectetur adipiscing elit. Lorem iRpsum dolor sit amet, consectetur adipiscing elit.                    </p>
                 </div>
 
@@ -131,11 +131,11 @@ export default function ServicesSection() {
                                 />
                             </div>
 
-                            <h3 className={`text-xl font-bold font-play mb-3 ${service.isActive ? 'text-[#BA2028]' : 'text-[#333333] group-hover:text-[#BA2028]'}`}>
+                            <h3 className={`text-xl font-bold font-play mb-3 ${service.isActive ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)] group-hover:text-[var(--primary-background)]'}`}>
                                 {service.title}
                             </h3>
 
-                            <p className="text-[#5D5D5D] font-play leading-relaxed text-sm">
+                            <p className="text-[#5D5D5D] leading-relaxed text-sm">
                                 {service.description}
                             </p>
                         </div>

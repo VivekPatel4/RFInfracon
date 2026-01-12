@@ -1,6 +1,6 @@
 "use client";
 import Image from 'next/image';
-import Button from '../ui/Button';
+import Button from '../UI/Button';
 
 export default function CallToActionSection() {
     const handleGetQuote = (): void => {
@@ -49,7 +49,7 @@ export default function CallToActionSection() {
                                 <Button
                                     text="Get a Free Quote →"
                                     text_font_size="text-lg lg:text-2xl"
-                                    text_color="text-[#333333]"
+                                    text_color="text-[var(--text-secondary)]"
                                     fill_background_color="bg-white"
                                     border_border_radius="rounded-md"
                                     border_border="none"
