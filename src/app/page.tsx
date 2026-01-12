@@ -1,5 +1,5 @@
-import HeroSection from "@/components/home/HeroSection";
-import AboutSection from "@/components/home/AboutSection";
+import HeroSection from "@/components/Layout/HeroSection";
+import AboutSection from "@/components/Layout/AboutSection";
 import ServicesSection from "@/components/home/ServicesSection";
 import ProjectsSection from "@/components/home/ProjectsSection";
 import WhatWeDoSection from "@/components/home/WhatWeDoSection";

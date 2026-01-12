@@ -3,3 +3,49 @@
 @theme inline {
   --font-sans: var(--font-play);
 }
+
+@layer base {
+  :root {
+    /* Primary Brand Colors */
+    --primary-background: #ba2028;
+    --primary-foreground: #ffffff;
+    --primary-dark: #b5272c;
+    --primary-light: #d2d2d2;
+
+    /* Secondary Colors */
+    --secondary-background: #333333;
+    --secondary-foreground: #ffffff;
+    --secondary-light: #5d5d5d;
+    --secondary-muted: #333333cc;
+
+    /* Text Colors */
+    --text-primary: #000000;
+    --text-secondary: #333333;
+    --text-muted: #5d5d5d;
+    --text-light: #d2d2d2;
+    --text-white: #ffffff;
+    --text-brand: #ba2028;
+
+    /* Background Colors */
+    --bg-primary: #ffffff;
+    --bg-secondary: #333333;
+    --bg-tertiary: #EEEEEE;
+    --bg-quaternary: #DBDBDB;
+    --bg-quinary: #F4F4F4;
+    --bg-brand: #ba2028;
+    --bg-brand-alt: #b5272c;
+
+    /* Border Colors */
+    --border-primary: #000000;
+    --border-secondary: #00000099;
+    --border-tertiary: #0000009b;
+    --border-brand: #ba2028;
+    --border-light: #ffffff;
+
+    --button-bg-primary: #b5272c;
+    --button-bg-secondary: #333333;
+    --button-text-primary: #ffffff;
+    --button-text-secondary: #000000;
+    --button-border: #000000;
+  }
+}

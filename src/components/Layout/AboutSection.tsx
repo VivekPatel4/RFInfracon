@@ -3,11 +3,16 @@ import React from 'react';
 const AboutSection = () => {
     return (
         <section className="relative w-full py-20 bg-white overflow-hidden">
-            {/* Background Image */}
-            <div
-                className="absolute inset-0 z-0 pointer-events-none bg-cover bg-center bg-no-repeat"
-                style={{ backgroundImage: 'url("/home/Abbout-bg.png")' }}
-            ></div>
+            {/* Background Wireframe Placeholder */}
+            {/* You can replace this with an actual image later */}
+            <div className="absolute left-10 bottom-0 opacity-10 pointer-events-none">
+                {/* This div represents the wireframe building in the background-left */}
+                <div className="w-[400px] h-[300px] border-2 border-dashed border-gray-400"></div>
+            </div>
+
+            {/* Geometric Shapes (Top-Left & Bottom-Right) */}
+            <div className="absolute -top-10 -left-10 w-40 h-24 bg-gray-300 transform -rotate-12 opacity-50 z-0"></div>
+            <div className="absolute -bottom-10 -right-10 w-60 h-32 bg-gray-300 transform -rotate-6 opacity-50 z-0"></div>
 
 
             <div className="container mx-auto px-4 md:px-10 xl:pl-36 xl:pr-22 relative z-10 flex flex-col xl:flex-row items-center gap-10 xl:gap-0">

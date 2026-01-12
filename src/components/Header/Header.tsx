@@ -2,27 +2,32 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Phone, Menu, X } from 'lucide-react';
+import { Phone, Mail, Facebook, Youtube, Linkedin, Instagram, Menu, X, MailCheck, MailIcon } from 'lucide-react';
 import Image from 'next/image';
 
-import { faYoutube, faInstagram, faFacebook, faSquareLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { faFacebookF, faYoutube, faLinkedinIn, faInstagram, faFacebook, faSquareLinkedin } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+
+import { usePathname } from 'next/navigation';
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const pathname = usePathname();
+
+    const isActive = (path: string) => pathname === path || pathname?.startsWith(`${path}/`);
 
     // Navigation Links
     const navLinks = [
-        { name: 'Home', href: '#', active: true },
-        { name: 'About Us', href: '#' },
-        { name: 'Projects', href: '#' },
-        { name: 'Services', href: '#' },
-        { name: 'Products', href: '#' },
-        { name: 'Industries Served', href: '#' },
-        { name: 'Capabilities', href: '#' },
-        { name: 'Service Location', href: '#' },
-        { name: 'Blog', href: '#' },
-        { name: 'Contact Us', href: '#' },
+        { name: 'Home', href: '/', active: pathname === '/' },
+        { name: 'About Us', href: '#', active: isActive('/about') },
+        { name: 'Projects', href: '#', active: isActive('/projects') },
+        { name: 'Services', href: '#', active: isActive('/services') },
+        { name: 'Products', href: '#', active: isActive('/products') },
+        { name: 'Industries Served', href: '#', active: isActive('/industries-served') },
+        { name: 'Capabilities', href: '/capabilities', active: isActive('/capabilities') },
+        { name: 'Service Location', href: '#', active: isActive('/service-location') },
+        { name: 'Blog', href: '/blog', active: isActive('/blog') },
+        { name: 'Contact Us', href: '#', active: isActive('/contact') },
     ];
 
     return (
@@ -62,7 +67,7 @@ const Header = () => {
                     <div className="relative shrink-0">
                         <div className="p-2 flex items-center justify-start">
                             <Image
-                                src="/logo.png"
+                                src="/rflogo.png"
                                 alt="RF Infracon"
                                 width={320}
                                 height={320}

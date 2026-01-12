@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Play } from "next/font/google";
 import "./globals.css";
 import { ReduxProvider } from "@/store/provider";
-import Header from "@/components/common/Header";
+import Header from "@/components/Header/Header";
 
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
