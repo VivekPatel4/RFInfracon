@@ -70,7 +70,7 @@ const WhyChooseIndustrySection: React.FC<WhyChooseIndustryProps> = ({ industryNa
                                     </div>
 
                                     {/* Text */}
-                                    <p className="text-sm sm:text-base text-[#000000] leading-relaxed">
+                                    <p className="text-sm sm:text-base text-(--text-primary) leading-relaxed">
                                         {benefit.text}
                                     </p>
                                 </div>

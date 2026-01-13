@@ -1,24 +1,24 @@
 import Image from 'next/image'
 import React from 'react'
-import Card from '@/components/UI/Card'
-import Badge from '@/components/UI/Badge'
+import Card from '@/components/ui/Card'
+import Badge from '@/components/ui/Badge'
 import { Users, Ruler, Factory, ClipboardCheck, Construction, PackageCheck } from 'lucide-react'
-import ImageBanner from '@/components/UI/ImageBanner'
+import ImageBanner from '@/components/ui/ImageBanner'
 
 const page = () => {
     return (
-        <div className="flex flex-col items-center justify-start w-full shadow-[25px_30px_100px_#664a3f3f] bg-[var(--bg-primary)]">
+        <div className="flex flex-col items-center justify-start w-full shadow-[25px_30px_100px_#664a3f3f] bg-(--bg-primary)">
             <ImageBanner
                 backgroundImage="/capabilities/banner.png"
                 breadcrumbText="KNOWLEDGE HUB"
-                children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-[var(--text-white)] mb-4 md:mb-6">
-                    <span className="text-[var(--text-brand)]">Engineering Excellence</span> <span className="text-[var(--text-white)]">at </span><br />
-                    <span className="text-[var(--text-white)]">Every Stage</span>
+                children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-(--text-white) mb-4 md:mb-6">
+                    <span className="text-(--text-brand)">Engineering Excellence</span> <span className="text-(--text-white)">at </span><br />
+                    <span className="text-(--text-white)">Every Stage</span>
                 </h1>}
                 description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium."
             />
-            
-            <div className="relative z-10 w-full bg-[var(--bg-quinary)] mx-auto px-4 sm:px-6 lg:px-14 py-16 md:py-20 lg:py-20">
+
+            <div className="relative z-10 w-full bg-(--bg-quinary) mx-auto px-4 sm:px-6 lg:px-14 py-16 md:py-20 lg:py-20">
                 <div className="flex flex-col gap-6 md:gap-8 lg:gap-9 items-center">
 
                     {/* Title and Category Filters */}
@@ -70,10 +70,10 @@ const page = () => {
                 {/* Header */}
                 <div className="flex flex-col items-center gap-4 text-center">
                     <Badge text="Our Process" variant="neutral" />
-                    <h2 className="text-3xl md:text-4xl font-bold text-[var(--text-secondary)]">
+                    <h2 className="text-3xl md:text-4xl font-bold text-(--text-secondary)">
                         From Concept to Completion
                     </h2>
-                    <p className="text-[var(--secondary-light)] text-lg">
+                    <p className="text-(--secondary-light) text-lg">
                         End-to-end project execution with precision
                     </p>
                 </div>
@@ -87,53 +87,53 @@ const page = () => {
                             step: '01',
                             title: 'CONSULTATION',
                             description: 'Understand requirements and site conditions',
-                            icon: <Users className="w-10 h-10 text-[var(--bg-brand-alt)]" />
+                            icon: <Users className="w-10 h-10 text-(--bg-brand-alt)" />
                         },
                         {
                             step: '02',
                             title: 'Design',
                             description: 'Create optimized structural designs',
-                            icon: <Ruler className="w-10 h-10 text-[var(--bg-brand-alt)]" />
+                            icon: <Ruler className="w-10 h-10 text-(--bg-brand-alt)" />
                         },
                         {
                             step: '03',
                             title: 'Fabrication',
                             description: 'Precision manufacturing in our facility',
-                            icon: <Factory className="w-10 h-10 text-[var(--bg-brand-alt)]" />
+                            icon: <Factory className="w-10 h-10 text-(--bg-brand-alt)" />
                         },
                         {
                             step: '04',
                             title: 'Quality Check',
                             description: 'Rigorous inspection before dispatch',
-                            icon: <ClipboardCheck className="w-10 h-10 text-[var(--bg-brand-alt)]" />
+                            icon: <ClipboardCheck className="w-10 h-10 text-(--bg-brand-alt)" />
                         },
                         {
                             step: '05',
                             title: 'Erection',
                             description: 'On-site assembly by skilled teams',
-                            icon: <Construction className="w-10 h-10 text-[var(--bg-brand-alt)]" />
+                            icon: <Construction className="w-10 h-10 text-(--bg-brand-alt)" />
                         },
                         {
                             step: '06',
                             title: 'Handover',
                             description: 'Final inspection and documentation',
-                            icon: <PackageCheck className="w-10 h-10 text-[var(--bg-brand-alt)]" />
+                            icon: <PackageCheck className="w-10 h-10 text-(--bg-brand-alt)" />
                         }
                     ].map((item, index) => (
-                        <div key={index} className="flex flex-col items-center text-center gap-4 flex-1 relative z-10 bg-[var(--bg-primary)] md:bg-transparent px-3 py-5 w-full md:w-auto">
+                        <div key={index} className="flex flex-col items-center text-center gap-4 flex-1 relative z-10 bg-(--bg-primary) md:bg-transparent px-3 py-5 w-full md:w-auto">
                             {index < 5 && (
                                 <div className={`hidden md:block absolute top-[60px] left-1/2 w-[calc(100%+1.25rem)] h-[2px] bg-red-100/50 -z-10 ${index === 2 ? 'md:hidden lg:block' : ''}`} />
                             )}
-                            <div className="w-20 h-20 bg-[var(--bg-brand-soft)] border border-[var(--bg-brand-alt)] flex items-center justify-center relative shadow-sm">
+                            <div className="w-20 h-20 bg-(--bg-brand-soft) border border-(--bg-brand-alt) flex items-center justify-center relative shadow-sm">
                                 {item.icon}
                             </div>
-                            <span className="text-lg font-medium text-[var(--text-secondary)]">
+                            <span className="text-lg font-medium text-(--text-secondary)">
                                 {item.step}
                             </span>
-                            <h3 className="text-lg font-bold text-[var(--text-secondary)] uppercase">
+                            <h3 className="text-lg font-bold text-(--text-secondary) uppercase">
                                 {item.title}
                             </h3>
-                            <p className="text-sm text-[var(--text-secondary)] max-w-[200px] md:max-w-[170px] line-clamp-3">
+                            <p className="text-sm text-(--text-secondary) max-w-[200px] md:max-w-[170px] line-clamp-3">
                                 {item.description}
                             </p>
                         </div>

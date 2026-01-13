@@ -139,7 +139,7 @@ export default function ServicesDetailSection() {
 
     return (
         <section className="w-full bg-cover bg-center bg-no-repeat py-12 sm:py-16 lg:py-20" style={{ backgroundImage: "url('/Service/Services-main-bg.png')" }}>
-            <div className="w-full max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="space-y-16 sm:space-y-20 lg:space-y-24">
                     {services.map((service, index) => {
                         const isEven = index % 2 === 0;
@@ -152,10 +152,10 @@ export default function ServicesDetailSection() {
                                 {/* Image */}
                                 <div className="w-full xl:w-1/2 relative">
                                     {/* Decorative Frame - Only visible on desktop */}
-                                    <div className="hidden xl:block absolute -bottom-5 left-5 w-[32.9375rem] h-[25.0625rem] border-2 border-[#BA2028] rounded-[0.625rem] z-0"></div>
+                                    <div className="hidden xl:block absolute -bottom-5 left-5 w-130 h-100 border-2 border-[#BA2028] rounded-[0.625rem] z-0"></div>
 
                                     {/* Main Image */}
-                                    <div className="relative w-full h-[18.75rem] sm:h-[22.5rem] lg:h-[25rem] xl:w-[32.9375rem] xl:h-[25.0625rem] rounded-[0.625rem] border-2 border-[#BA2028] overflow-hidden z-10">
+                                    <div className="relative w-full h-76 sm:h-88 lg:h-100 xl:w-130 xl:h-100 rounded-[0.625rem] border-2 border-[#BA2028] overflow-hidden z-10">
                                         <Image
                                             src={service.image}
                                             alt={service.title}
@@ -169,7 +169,7 @@ export default function ServicesDetailSection() {
                                 <div className="w-full xl:w-1/2 space-y-4 sm:space-y-4.5">
                                     {/* Icon & Title */}
                                     <div className="flex items-center gap-4">
-                                        <div className="w-12 h-12 sm:w-15 sm:h-15 bg-[#BA202826] rounded-lg flex items-center justify-center flex-shrink-0">
+                                        <div className="w-12 h-12 sm:w-15 sm:h-15 bg-[#BA202826] rounded-lg flex items-center justify-center shrink-0">
                                             <Image
                                                 src={service.icon}
                                                 alt={`${service.title} icon`}
@@ -195,7 +195,7 @@ export default function ServicesDetailSection() {
                                                 <div className="w-4 h-4 bg-[#BA2028] rounded flex items-center justify-center">
                                                     <Check className="w-3 h-3 text-white" strokeWidth={3} />
                                                 </div>
-                                                <span className="text-sm sm:text-base lg:text-lg text-[#000000]">{feature}</span>
+                                                <span className="text-sm sm:text-base lg:text-lg text-(--text-primary)">{feature}</span>
                                             </div>
                                         ))}
                                     </div>

@@ -84,11 +84,11 @@ export default function ServicesSection() {
                         <span className="text-sm font-play text-[#333333] uppercase tracking-wider">Our Services</span>
                     </div>
 
-                    <h2 className="text-4xl md:text-5xl font-bold font-play text-[#000000]">
+                    <h2 className="text-4xl md:text-5xl font-bold font-play text-(--text-primary)">
                         Comprehensive <span className="text-[#BA2028]">Services</span>
                     </h2>
 
-                    <p className="max-w-[59rem] mx-auto text-[#333333] text-lg font-play">
+                    <p className="max-w-4xl mx-auto text-[#333333] text-lg font-play">
                         Lorem iRpsum dolor sit amet, consectetur adipiscing elit. Lorem iRpsum dolor sit amet, consectetur adipiscing elit.                    </p>
                 </div>
 

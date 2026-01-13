@@ -74,7 +74,7 @@ export default function TestimonialsSection() {
                             </div>
 
                             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-play leading-tight">
-                                <span className="text-[#000000]">What Our </span>
+                                <span className="text-(--text-primary)">What Our </span>
                                 <span className="text-[#BA2028]">Clients Say</span>
                             </h2>
 
@@ -88,10 +88,10 @@ export default function TestimonialsSection() {
                         <div className="relative">
                             <div className="bg-white shadow-[0px_0px_10.3px_-1px_#00000082] p-6 lg:p-8 relative overflow-hidden w-full lg:w-[800px] h-auto lg:h-[297px] flex flex-col justify-center z-15 mx-auto">
                                 {/* Corner Borders */}
-                                <div className="absolute top-0 left-0 w-6 h-6 border-t-[2px] border-l-[2px] border-[#BA2028] z-20"></div>
-                                <div className="absolute top-0 right-0 w-6 h-6 border-t-[2px] border-r-[2px] border-[#BA2028] z-20"></div>
-                                <div className="absolute bottom-0 left-0 w-6 h-6 border-b-[2px] border-l-[2px] border-[#BA2028] z-20"></div>
-                                <div className="absolute bottom-0 right-0 w-6 h-6 border-b-[2px] border-r-[2px] border-[#BA2028] z-20"></div>
+                                <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-[#BA2028] z-20"></div>
+                                <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-[#BA2028] z-20"></div>
+                                <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-[#BA2028] z-20"></div>
+                                <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-[#BA2028] z-20"></div>
 
                                 <div className="flex justify-center mb-6 lg:mb-9 relative z-10">
                                     <RatingBar
@@ -105,7 +105,7 @@ export default function TestimonialsSection() {
                                 </p>
                                 {/* Client Name */}
                                 <div className="text-center relative z-10">
-                                    <h4 className="text-xl lg:text-2xl font-normal text-[#000000] font-play">
+                                    <h4 className="text-xl lg:text-2xl font-normal text-(--text-primary) font-play">
                                         {testimonials[currentTestimonial]?.name}
                                     </h4>
                                 </div>

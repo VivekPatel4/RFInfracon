@@ -19,13 +19,13 @@ const Achievements: React.FC<AchievementsProps> = ({
     stats
 }) => {
     return (
-        <section className="w-full py-16 bg-gradient-to-r from-[#1a1a1a] via-[#4a0e10] to-[var(--bg-brand)] overflow-hidden">
+        <section className="w-full py-16 bg-linear-to-r from-[#1a1a1a] via-[#4a0e10] to-(--bg-brand) overflow-hidden">
             <div className="w-full max-w-screen-2xl mx-auto px-4 md:px-8">
                 <div className="text-center mb-10 space-y-4">
-                    <h2 className="text-4xl md:text-5xl font-bold text-[var(--text-white)] drop-shadow-lg">
+                    <h2 className="text-4xl md:text-5xl font-bold text-(--text-white) drop-shadow-lg">
                         {title}
                     </h2>
-                    <p className="text-base md:text-lg text-[var(--text-light)] max-w-3xl mx-auto font-light opacity-90">
+                    <p className="text-base md:text-lg text-(--text-light) max-w-3xl mx-auto font-light opacity-90">
                         {subtitle}
                     </p>
                 </div>
@@ -35,12 +35,12 @@ const Achievements: React.FC<AchievementsProps> = ({
                     {stats?.map((stat, index) => (
                         <div
                             key={index}
-                            className="group relative w-[16.3125rem] h-[7.875rem] bg-[#00000052] border border-x-white/50 rounded-[0.9375rem] p-6 flex flex-col items-center justify-center text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white/10 hover:shadow-[0_8px_30px_rgb(0,0,0,0.3)]"
+                            className="group relative w-66 h-32 bg-[#00000052] border border-x-white/50 rounded-[0.9375rem] p-6 flex flex-col items-center justify-center text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white/10 hover:shadow-[0_8px_30px_rgb(0,0,0,0.3)]"
                         >
-                            <div className="text-4xl md:text-5xl font-extrabold text-[var(--text-white)] tracking-tight group-hover:scale-110 transition-transform duration-300">
+                            <div className="text-4xl md:text-5xl font-extrabold text-(--text-white) tracking-tight group-hover:scale-110 transition-transform duration-300">
                                 <CountUp end={Number(stat.value)} />+
                             </div>
-                            <span className="text-xs md:text-sm text-[var(--text-light)] font-medium uppercase tracking-wider opacity-90 group-hover:opacity-100">
+                            <span className="text-xs md:text-sm text-(--text-light) font-medium uppercase tracking-wider opacity-90 group-hover:opacity-100">
                                 {stat.label}
                             </span>
                         </div>

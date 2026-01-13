@@ -1,7 +1,7 @@
 import React from 'react';
 import IndustrialServedHeroSection from '@/components/industrial-served/IndustrialServedHeroSection';
 import IndustriesGridSection from '@/components/industrial-served/IndustriesGridSection';
-import Achievements from '@/components/UI/Achievements';
+import Achievements from '@/components/ui/Achievements';
 
 export default function IndustrialServedPage() {
     const achievementStats = [
@@ -12,13 +12,8 @@ export default function IndustrialServedPage() {
 
     return (
         <main className="flex min-h-screen flex-col items-center justify-between">
-            {/* Hero Section */}
             <IndustrialServedHeroSection />
-
-            {/* Industries Grid Section */}
             <IndustriesGridSection />
-
-            {/* Achievements Section */}
             <Achievements
                 stats={achievementStats}
             />

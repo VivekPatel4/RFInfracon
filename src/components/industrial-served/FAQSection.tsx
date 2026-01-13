@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Plus, Minus } from 'lucide-react';
+import AccordionItem from '../ui/Accordion';
 
 interface FAQ {
     question: string;
@@ -21,10 +21,10 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
 
     return (
         <section className="w-full bg-[#F5F5F5] py-12 sm:py-16 lg:py-20">
-            <div className="w-full max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Header */}
-                <div className="text-center mb-12 sm:mb-16">
-                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#000000]">
+                <div className="text-center mb-8">
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-(--text-primary)">
                         Frequently Asked Questions
                     </h2>
                 </div>
@@ -32,36 +32,13 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
                 {/* FAQ List */}
                 <div className="max-w-4xl mx-auto space-y-4">
                     {faqs.map((faq, index) => (
-                        <div
+                        <AccordionItem
                             key={index}
-                            className="bg-white border-b border-[#00000033] overflow-hidden"
-                        >
-                            {/* Question */}
-                            <button
-                                onClick={() => toggleFAQ(index)}
-                                className="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors"
-                            >
-                                <h3 className="text-base sm:text-lg font-semibold text-[#000000] pr-4">
-                                    {faq.question}
-                                </h3>
-                                <div className="flex-shrink-0">
-                                    {openIndex === index ? (
-                                        <Minus className="w-5 h-5 text-[#000000]" />
-                                    ) : (
-                                        <Plus className="w-5 h-5 text-[#000000]" />
-                                    )}
-                                </div>
-                            </button>
-
-                            {/* Answer */}
-                            {openIndex === index && (
-                                <div className="px-6 pb-6">
-                                    <p className="text-sm sm:text-base text-[#666666] leading-relaxed">
-                                        {faq.answer}
-                                    </p>
-                                </div>
-                            )}
-                        </div>
+                            question={faq.question}
+                            answer={faq.answer}
+                            isOpen={openIndex === index}
+                            onToggle={() => toggleFAQ(index)}
+                        />
                     ))}
                 </div>
             </div>

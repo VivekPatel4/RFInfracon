@@ -48,7 +48,7 @@ export default function WhatWeDoSection() {
             ></div>
 
             {/* Decorative Graphics */}
-            <div className="absolute top-0 left-0 w-44 h-28 lg:w-[32.5rem] lg:h-96">
+            <div className="absolute top-0 left-0 w-44 h-28 lg:w-130 lg:h-96">
                 <Image
                     src="/home/What-We-Do-bg-2.png"
                     alt="Decorative Graphics"
@@ -58,21 +58,21 @@ export default function WhatWeDoSection() {
                 />
             </div>
 
-            <div className="relative w-full max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-20 py-16 lg:py-20">
+            <div className="relative w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-20 py-16 lg:py-20">
                 {/* Section Header */}
                 <div className="text-center space-y-4 lg:space-y-3 mb-12 lg:mb-16">
                     <div className="inline-flex px-6 py-1 bg-[#3333334D] rounded-full">
-                        <span className="text-sm text-[#000000] font-play font-normal leading-sm uppercase tracking-wider">
+                        <span className="text-sm text-(--text-primary) font-play font-normal leading-sm uppercase tracking-wider">
                             Projects
                         </span>
                     </div>
 
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-play leading-6xl">
-                        <span className="text-[#000000]">What We </span>
+                        <span className="text-(--text-primary)">What We </span>
                         <span className="text-[#BA2028]">Do</span>
                     </h2>
 
-                    <p className="text-sm sm:text-base lg:text-lg text-[#000000] font-play font-normal leading-xl max-w-5xl mx-auto">
+                    <p className="text-sm sm:text-base lg:text-lg text-(--text-primary) font-play font-normal leading-xl max-w-5xl mx-auto">
                         Lorem iRpsum dolor sit amet, consectetur adipiscing elit. Lorem
                         iRpsum dolor sit amet, consectetur adipiscing elit.
                     </p>
@@ -81,7 +81,7 @@ export default function WhatWeDoSection() {
                 {/* What We Do Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10 pb-8 px-2 justify-items-center lg:justify-items-start">
                     {whatWeDoItems.map((item, index) => (
-                        <div key={item.id} className="filter drop-shadow-xl group w-full max-w-sm h-[28rem]">
+                        <div key={item.id} className="filter drop-shadow-xl group w-full max-w-sm h-112">
                             <div
                                 className="bg-white h-full overflow-hidden transition-transform duration-300 group-hover:-translate-y-2"
                                 style={{ clipPath: "polygon(3.75rem 0, 100% 0, 100% 100%, 0 100%, 0 3.75rem)" }}
@@ -106,7 +106,7 @@ export default function WhatWeDoSection() {
                                 </div>
 
                                 <div className="pt-12 pb-8 px-8 space-y-3">
-                                    <h3 className="text-sm lg:text-lg font-bold text-[#000000] font-play leading-tight">
+                                    <h3 className="text-sm lg:text-lg font-bold text-(--text-primary) font-play leading-tight">
                                         {item.title}
                                     </h3>
                                     <p className="xl:text-base md:text-xs text-sm  text-[#5D5D5D] font-play font-normal leading-relaxed">

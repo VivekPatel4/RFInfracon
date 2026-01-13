@@ -17,16 +17,16 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
 
     return (
         <section className="w-full bg-cover bg-center bg-no-repeat py-8 sm:py-12 md:py-16 lg:py-17.5" style={{ backgroundImage: "url('/Service/Service-details-bg.png')" }}>
-            <div className="w-full max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Image Gallery and Description */}
                 <div className="flex flex-col xl:flex-row gap-6 sm:gap-8 xl:gap-17.5 items-start mb-12 sm:mb-16">
                     {/* Image Gallery */}
                     <div className="w-full xl:w-1/2 relative">
                         {/* Decorative Frame - Desktop only */}
-                        <div className="hidden xl:block absolute right-[-8px] top-[-8px] w-[39.6875rem] h-[32.25rem] border border-[#CFCFCF] rounded-[3.125rem] z-0"></div>
+                        <div className="hidden xl:block absolute right-[-8px] top-[-8px] w-158 h-128 border border-[#CFCFCF] rounded-[3.125rem] z-0"></div>
 
                         {/* Main Image */}
-                        <div className="relative w-full h-[16rem] sm:h-[20rem] md:h-[25rem] lg:h-[28rem] xl:w-[38.6875rem] xl:h-[31.125rem] rounded-2xl sm:rounded-3xl xl:rounded-[3.125rem] overflow-hidden z-10">
+                        <div className="relative w-full h-64 sm:h-80 md:h-100 lg:h-112 xl:w-154 xl:h-124 rounded-2xl sm:rounded-3xl xl:rounded-[3.125rem] overflow-hidden z-10">
                             <Image
                                 src={images[currentImageIndex]}
                                 alt={`${serviceName} - Image ${currentImageIndex + 1}`}
@@ -69,9 +69,9 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
             <div className="w-full border-t-[0.1px] border-[#00000073] mb-6 sm:mb-8 mt-12 sm:mt-16 xl:mt-19"></div>
 
             {/* Service Title and Full Description */}
-            <div className="w-full max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center space-y-3 sm:space-y-4.5">
-                    <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-[#000000]">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-(--text-primary)">
                         {serviceName}
                     </h2>
                     <p className="text-sm sm:text-base lg:text-lg text-[#333333] leading-relaxed max-w-full sm:max-w-3xl lg:max-w-5xl mx-auto">

@@ -1,10 +1,10 @@
-import ImageBanner from '@/components/UI/ImageBanner'
+import ImageBanner from '@/components/ui/ImageBanner'
 import React from 'react'
 import { Phone, Mail, MapPin, Headset } from 'lucide-react'
-import InputField from '@/components/UI/InputField'
-import SelectField from '@/components/UI/SelectField'
-import TextArea from '@/components/UI/TextArea'
-import Button from '@/components/UI/Button'
+import InputField from '@/components/ui/InputField'
+import SelectField from '@/components/ui/SelectField'
+import TextArea from '@/components/ui/TextArea'
+import Button from '@/components/ui/Button'
 import Image from 'next/image'
 
 const page = () => {

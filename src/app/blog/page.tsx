@@ -1,7 +1,7 @@
 "use client"
-import Button from '@/components/UI/Button'
-import ImageBanner from '@/components/UI/ImageBanner'
-import Pagination from '@/components/UI/Pagination'
+import Button from '@/components/ui/Button'
+import ImageBanner from '@/components/ui/ImageBanner'
+import Pagination from '@/components/ui/Pagination'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
@@ -115,18 +115,18 @@ const page = () => {
   )
 
   return (
-    <div className="flex flex-col items-center justify-start w-full shadow-[25px_30px_100px_#664a3f3f] bg-[var(--bg-primary)]">
+    <div className="flex flex-col items-center justify-start w-full shadow-[25px_30px_100px_#664a3f3f] bg-(--bg-primary)">
       <ImageBanner
         backgroundImage="/Blog/BlogHeroImage.png"
         breadcrumbText="KNOWLEDGE HUB"
-        children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-[var(--text-white)] mb-4 md:mb-6">
-          <span className="text-[var(--text-white)]">Insights & Industry </span><br />
-          <span className="text-[var(--text-brand)]">Knowledge</span>
+        children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-(--text-white) mb-4 md:mb-6">
+          <span className="text-(--text-white)">Insights & Industry </span><br />
+          <span className="text-(--text-brand)">Knowledge</span>
         </h1>}
         description="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
       />
 
-      <section className="w-full bg-[var(--bg-primary)] relative">
+      <section className="w-full bg-(--bg-primary) relative">
         {/* Background Decoration */}
         <div className="absolute right-0 bottom-0 w-70 sm:w-100 md:w-140 h-auto z-0">
           <Image
@@ -172,10 +172,10 @@ const page = () => {
               {currentPosts.map((post) => (
                 <article
                   key={post.id}
-                  className="flex flex-col gap-5 rounded-xl items-center w-full bg-[var(--bg-primary)] border-0 border-solid border-text-primary shadow-sm hover:shadow-md transition-shadow duration-200"
+                  className="flex flex-col gap-5 rounded-xl items-center w-full bg-(--bg-primary) border-0 border-solid border-text-primary shadow-sm hover:shadow-md transition-shadow duration-200"
                 >
                   {/* Blog Post Image */}
-                  <div className="relative w-full aspect-[398/260] rounded-t-[20px] overflow-hidden">
+                  <div className="relative w-full aspect-398/260 rounded-t-[20px] overflow-hidden">
                     <Image
                       src={post.image}
                       alt={post.title}
@@ -184,7 +184,7 @@ const page = () => {
                     />
                     {/* Category Badge */}
                     <div className="absolute top-4 left-4 z-10">
-                      <span className="text-xs font-normal leading-tight text-[var(--text-white)]  bg-[var(--primary-background)] rounded-xl px-5 py-1">
+                      <span className="text-xs font-normal leading-tight text-(--text-white)  bg-(--primary-background) rounded-xl px-5 py-1">
                         PEB
                       </span>
                     </div>

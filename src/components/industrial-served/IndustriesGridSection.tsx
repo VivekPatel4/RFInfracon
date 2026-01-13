@@ -132,13 +132,13 @@ const IndustriesGridSection: React.FC = () => {
 
     return (
         <section className="w-full bg-white py-8 sm:py-12 md:py-16 lg:py-20">
-            <div className="w-full max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-10">
                     {industries.map((industry) => (
                         <div
                             key={industry.id}
-                            className="w-full h-auto min-h-[20rem] sm:min-h-[22rem] lg:h-[23.4375rem] bg-[#FBF4F4] rounded-[0.625rem] border-[0.5px] border-[#000000] flex flex-col lg:flex-row overflow-hidden"
+                            className="w-full h-auto min-h-80 sm:min-h-88 lg:h-92 bg-[#FBF4F4] rounded-lg border-[0.5px] border-(--text-primary) flex flex-col lg:flex-row overflow-hidden"
                         >
                             {/* Left Content */}
                             <div className="flex-1 p-4 sm:p-5 lg:p-3 flex flex-col justify-between gap-4 sm:gap-5 lg:gap-0">
@@ -146,8 +146,8 @@ const IndustriesGridSection: React.FC = () => {
                                 <div className="space-y-3 sm:space-y-4">
                                     {/* Icon and Count */}
                                     <div className="flex items-center gap-2 sm:gap-2.5">
-                                        <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-[3.855rem] lg:h-[3.875rem] bg-[#BA202826] rounded-[3px] p-2 sm:p-2.5 flex items-center justify-center">
-                                            <div className="w-6 h-5 sm:w-7 sm:h-6 lg:w-[2.083rem] lg:h-[1.875rem] relative">
+                                        <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-[3.855rem] lg:h-16 bg-[#BA202826] rounded-[3px] p-2 sm:p-2.5 flex items-center justify-center">
+                                            <div className="w-6 h-5 sm:w-7 sm:h-6 lg:w-[2.083rem] lg:h-16 relative">
                                                 <Image
                                                     src={industry.icon}
                                                     alt={industry.title}
@@ -158,8 +158,8 @@ const IndustriesGridSection: React.FC = () => {
                                             </div>
                                         </div>
                                         <div>
-                                            <p className="text-lg sm:text-xl lg:text-2xl font-bold text-[#000000]">{industry.projectCount}</p>
-                                            <p className="text-[0.625rem] sm:text-xs text-[#000000]">Projects Completed</p>
+                                            <p className="text-lg sm:text-xl lg:text-2xl font-bold text-(--text-primary)">{industry.projectCount}</p>
+                                            <p className="text-[0.625rem] sm:text-xs text-(--text-primary)">Projects Completed</p>
                                         </div>
                                     </div>
 
@@ -178,10 +178,10 @@ const IndustriesGridSection: React.FC = () => {
                                 <div className="space-y-1.5 sm:space-y-2">
                                     {industry.features.map((feature, idx) => (
                                         <div key={idx} className="flex items-center gap-2 sm:gap-2.5">
-                                            <div className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#BA2028] rounded flex items-center justify-center flex-shrink-0">
+                                            <div className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#BA2028] rounded flex items-center justify-center shrink-0">
                                                 <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" strokeWidth={3} />
                                             </div>
-                                            <span className="text-xs sm:text-sm md:text-base lg:text-lg text-[#000000]">{feature}</span>
+                                            <span className="text-xs sm:text-sm md:text-base lg:text-lg text-(--text-primary)">{feature}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -195,7 +195,7 @@ const IndustriesGridSection: React.FC = () => {
                             </div>
 
                             {/* Right Image */}
-                            <div className="w-full h-48 sm:h-56 md:h-64 lg:w-[17.9617rem] lg:h-full relative border-t-[0.5px] lg:border-t-0 lg:border-l-[0.5px] border-[#000000] flex-shrink-0 rounded-b-[0.625rem] lg:rounded-b-none lg:rounded-r-[0.625rem] overflow-hidden">
+                            <div className="w-full h-48 sm:h-56 md:h-64 lg:w-[17.9617rem] lg:h-full relative border-t-[0.5px] lg:border-t-0 lg:border-l-[0.5px] border-(--text-primary) shrink-0 rounded-b-[0.625rem] lg:rounded-b-none lg:rounded-r-[0.625rem] overflow-hidden">
                                 <Image
                                     src={industry.image}
                                     alt={industry.title}

@@ -1,7 +1,9 @@
 "use client";
 
+import Banner from "@/components/ui/Banner";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
+import { FiCalendar } from "react-icons/fi";
 
 const Page = () => {
   const searchParams = useSearchParams();
@@ -9,37 +11,12 @@ const Page = () => {
 
   return (
     <div>
-      <section className="bg-[var(--secondary-background)]">
-        <div className="h-92 w-full py-16">
-          <div className="w-full max-w-screen-2xl mx-auto">
-            <div className="flex flex-col gap-4 lg:gap-2">
-              {/* Breadcrumb */}
-              <div className="flex items-center gap-2">
-                <div className="w-20 sm:w-24 md:w-40 h-px bg-[var(--primary-background)] border border-[var(--text-brand)]"></div>
-                <h2 className="text-sm sm:text-base md:text-lg font-bold leading-relaxed text-[var(--text-brand)] -ml-0.5">
-                  PEB
-                </h2>
-              </div>
-
-              {/* Main Title */}
-              <div className="ml-20 sm:ml-24 md:ml-40">
-                <h1 className="text-2xl sm:text-4xl md:text-5xl max-w-[90%] md:max-w-[60%] font-bold leading-tight text-[var(--text-white)] mb-4 md:mb-5">
-                  <span className="text-[var(--text-white)] ">PEB vs Conventional Construction: Which is Right for Your Project? </span>
-                </h1>
-                <p className="text-sm sm:text-base md:text-lg font-normal leading-relaxed text-[var(--text-white)] max-w-[90%] md:max-w-[50%]">
-                  15 December 2025
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+      <Banner backgroundImage="/Blog/Banner2.svg" breadcrumb="Blog" startIcon={<FiCalendar />} children={<h1>PEB vs Conventional Construction: Which is Right for Your Project?</h1>} description="15 December 2025" />
 
       <div className="w-full max-w-screen-2xl mx-auto p-6 md:p-16">
         <div className="flex flex-col lg:flex-row gap-6 mb-8 lg:gap-10 lg:mb-20">
           {/* Main Image */}
-          <div className="flex-1 w-full h-76 sm:h-[25rem] md:h-[30rem] rounded-3xl overflow-hidden shadow-sm relative">
+          <div className="flex-1 w-full h-76 sm:h-100 md:h-120 rounded-3xl overflow-hidden shadow-sm relative">
             <Image
               src="/Blog/BlogHeroImage.png"
               alt="PEB Warehouse"
@@ -52,7 +29,7 @@ const Page = () => {
           {/* Sidebar */}
           <div className="w-full lg:w-1/3 flex flex-col gap-8">
             {/* Recent Articles */}
-            <div className="bg-[var(--bg-tertiary)] p-8 rounded-3xl flex-1">
+            <div className="bg-(--bg-tertiary) p-8 rounded-3xl flex-1">
               <h3 className="text-xl font-bold mb-6">Recent Articles</h3>
               <ul className="space-y-4">
                 {[
@@ -68,7 +45,7 @@ const Page = () => {
             </div>
 
             {/* Categories */}
-            <div className="bg-[var(--bg-tertiary)] p-8 rounded-3xl flex-1">
+            <div className="bg-(--bg-tertiary) p-8 rounded-3xl flex-1">
               <h3 className="text-xl font-bold mb-6">Categories</h3>
               <div className="flex flex-wrap gap-3">
                 {["All", "PEB", "Industrial Sheds", "Warehouse", "Turnkey EPC"].map((cat) => (
