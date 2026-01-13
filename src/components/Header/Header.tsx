@@ -23,7 +23,7 @@ const Header = () => {
         { name: 'Projects', href: '/projects', active: isActive('/projects') },
         { name: 'Services', href: '/services', active: isActive('/services') },
         { name: 'Products', href: '/products', active: isActive('/products') },
-        { name: 'Industries Served', href: '#', active: isActive('/industries-served') },
+        { name: 'Industries Served', href: '/industrial-served', active: isActive('/industrial-served') },
         { name: 'Capabilities', href: '/capabilities', active: isActive('/capabilities') },
         { name: 'Service Location', href: '#', active: isActive('/service-location') },
         { name: 'Blog', href: '/blog', active: isActive('/blog') },

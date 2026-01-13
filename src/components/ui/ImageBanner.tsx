@@ -37,7 +37,7 @@ const ImageBanner: React.FC<ImageBannerProps> = ({
 
             {/* Breadcrumb */}
             {breadcrumbText && (
-              <div className="flex items-center gap-1">
+              <div className="flex items-baseline gap-1">
                 <div className="w-20 sm:w-24 md:w-40 h-px bg-[var(--primary-background)] border border-[var(--text-brand)]" />
                 <h2 className="text-sm sm:text-base md:text-lg font-bold leading-relaxed text-[var(--text-brand)] -ml-0.5">
                   {breadcrumbText}

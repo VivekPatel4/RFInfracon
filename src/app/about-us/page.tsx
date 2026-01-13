@@ -3,7 +3,7 @@ import React from 'react';
 import CallToActionSection from "@/components/home/CallToActionSection";
 import AboutHeroSection from "@/components/about/AboutHeroSection";
 import AboutInfraconSection from '@/components/about/AboutInfraconSection';
-import Achievements from '@/components/UI/Achievements';
+import Achievements from '@/components/ui/Achievements';
 import MissionVisionSection from '@/components/about/MissionVisionSection';
 import ServicesSection from '@/components/about/ServicesSection';
 import TestimonialsSection from '@/components/about/TestimonialsSection';

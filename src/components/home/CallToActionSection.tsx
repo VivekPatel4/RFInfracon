@@ -1,6 +1,6 @@
 "use client";
 import Image from 'next/image';
-import Button from '../UI/Button';
+import Button from '../ui/Button';
 
 export default function CallToActionSection() {
     const handleGetQuote = (): void => {
