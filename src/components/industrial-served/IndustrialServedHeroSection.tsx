@@ -10,7 +10,6 @@ const IndustrialServedHeroSection: React.FC = () => {
             children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-(--text-white) mb-4 md:mb-6">
                 <span className="text-(--text-brand)">PEB <span className="text-(--text-white)">Solutions</span></span>
             </h1>}
-            gradient="linear-gradient(267.31deg, rgba(0, 0, 0, 0) -6.47%, #000000 93.35%)"
         >
         </ImageBanner>
     );

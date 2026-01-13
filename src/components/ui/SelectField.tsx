@@ -19,12 +19,12 @@ const SelectField: React.FC<SelectFieldProps> = ({
     return (
         <div className={containerClassName}>
             {label && (
-                <label className="block text-sm font-bold text-[var(--text-secondary)] mb-2">
+                <label className="block text-sm font-bold text-(--text-secondary) mb-2">
                     {label} {required && '*'}
                 </label>
             )}
             <select
-                className={`w-full p-3 rounded border border-gray-300 focus:outline-none focus:border-[var(--border-brand)] bg-white ${className}`}
+                className={`w-full p-3 rounded border border-gray-300 focus:outline-none focus:border-(--border-brand) bg-white ${className}`}
                 required={required}
                 {...props}
                 defaultValue=""

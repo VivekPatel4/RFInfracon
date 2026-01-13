@@ -31,17 +31,17 @@ const HeroSection = () => {
                 <div className="w-full xl:w-auto flex flex-col gap-6 text-left">
                     {/* Welcome Label */}
                     <div className="flex items-center relative">
-                        <div className="absolute right-full w-screen mb-1 mr-1 h-0.5 bg-[#BA2028]"></div>
-                        <span className="text-[#BA2028] font-normal text-lg sm:text-xl xl:text-2xl leading-relaxed xl:leading-9 tracking-wide font-play uppercase">
+                        <div className="absolute right-full w-screen mb-1 mr-1 h-0.5 bg-(--primary-background)"></div>
+                        <span className=" text-(--text-brand) font-normal text-lg sm:text-xl xl:text-2xl leading-relaxed xl:leading-9 tracking-wide font-play uppercase">
                             Welcome to RF Infracon
                         </span>
                     </div>
 
                     {/* Main Headline */}
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold uppercase leading-tight xl:leading-tight tracking-wide text-white font-play">
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold uppercase leading-tight xl:leading-tight tracking-wide text-(--text-white) font-play">
                         PEB STRUCTURE <br />
-                        <span className="text-[#BA2028]">Factory</span> <br />
-                        <span className="text-[#BA2028]">Infracon</span>
+                        <span className=" text-(--text-brand)">Factory</span> <br />
+                        <span className=" text-(--text-brand)">Infracon</span>
                     </h1>
 
                     {/* Description */}
@@ -53,10 +53,10 @@ const HeroSection = () => {
 
                     {/* Buttons */}
                     <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 w-full sm:w-auto">
-                        <button className="w-full sm:w-64 xl:w-64 h-14 bg-[#BA2028] hover:bg-[#901f23] text-white font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide">
+                        <button className="w-full sm:w-64 xl:w-64 h-14 bg-(--primary-background) hover:bg-[#901f23] text-(--text-white) font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide">
                             Learn More <ArrowRight className="w-5 h-5" />
                         </button>
-                        <button className="w-full sm:w-64 xl:w-64 h-14 border border-white text-white hover:bg-white/10 font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide">
+                        <button className="w-full sm:w-64 xl:w-64 h-14 border border-white text-(--text-white) hover:bg-white/10 font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide">
                             <PlayCircle className="w-5 h-5" /> Watch Video
                         </button>
                     </div>
@@ -74,7 +74,7 @@ const HeroSection = () => {
                                 borderImageSlice: 1
                             }}
                         >
-                            <h3 className="text-3xl font-bold text-white mb-1">15+</h3>
+                            <h3 className="text-3xl font-bold text-(--text-white) mb-1">15+</h3>
                             <p className="text-gray-300 text-xs uppercase tracking-wider">Year Experience</p>
                         </div>
                         {/* Stat Box 2 */}
@@ -87,7 +87,7 @@ const HeroSection = () => {
                                 borderImageSlice: 1
                             }}
                         >
-                            <h3 className="text-3xl font-bold text-white mb-1">35+</h3>
+                            <h3 className="text-3xl font-bold text-(--text-white) mb-1">35+</h3>
                             <p className="text-gray-300 text-xs uppercase tracking-wider">Work facilities</p>
                         </div>
                         {/* Stat Box 3 */}
@@ -100,7 +100,7 @@ const HeroSection = () => {
                                 borderImageSlice: 1
                             }}
                         >
-                            <h3 className="text-3xl font-bold text-white mb-1">105+</h3>
+                            <h3 className="text-3xl font-bold text-(--text-white) mb-1">105+</h3>
                             <p className="text-gray-300 text-xs uppercase tracking-wider">Project</p>
                         </div>
                         {/* Stat Box 4 */}
@@ -113,7 +113,7 @@ const HeroSection = () => {
                                 borderImageSlice: 1
                             }}
                         >
-                            <h3 className="text-3xl font-bold text-white mb-1">85+</h3>
+                            <h3 className="text-3xl font-bold text-(--text-white) mb-1">85+</h3>
                             <p className="text-gray-300 text-xs uppercase tracking-wider">Happy Client</p>
                         </div>
                     </div>

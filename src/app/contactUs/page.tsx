@@ -13,8 +13,8 @@ const page = () => {
             <ImageBanner
                 backgroundImage="/ContactUs/banner.png"
                 breadcrumbText="GET IN TOUCH"
-                children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-[var(--text-white)] mb-4 md:mb-6">
-                    <div className="text-[var(--text-white)]">Something <span className="text-[var(--text-brand)]">Great</span></div>
+                children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-(--text-white) mb-4 md:mb-6">
+                    <div className="text-(--text-white)">Something <span className="text-(--text-brand)">Great</span></div>
                 </h1>}
                 description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium."
             />
@@ -22,18 +22,18 @@ const page = () => {
             <div className="px-6 md:px-24 lg:px-24 py-10 lg:py-16">
                 {/* Header Section */}
                 <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-8">
-                    <h2 className="text-4xl font-bold uppercase text-[var(--text-secondary)]">Contact Us</h2>
-                    <p className="md:w-1/2 text-[var(--text-muted)] text-sm md:text-lg">
+                    <h2 className="text-4xl font-bold uppercase text-(--text-secondary)">Contact Us</h2>
+                    <p className="md:w-1/2 text-(--text-muted) text-sm md:text-lg">
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna.
                     </p>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                     {/* Left Column: Get in Touch Form */}
-                    <div className="lg:col-span-2 bg-[var(--bg-tertiary)] p-8 rounded-2xl">
-                        <h3 className="text-xl font-bold uppercase text-[var(--text-secondary)] mb-4">Get In Touch</h3>
+                    <div className="lg:col-span-2 bg-(--bg-tertiary) p-8 rounded-2xl">
+                        <h3 className="text-xl font-bold uppercase text-(--text-secondary) mb-4">Get In Touch</h3>
                         <div className="h-px bg-gray-300 w-full mb-6"></div>
-                        <p className="text-[var(--text-muted)] mb-8">
+                        <p className="text-(--text-muted) mb-8">
                             Fill out the form below and our team will get back to you within 24 hours with a detailed proposal.
                         </p>
                         <form className="space-y-6">
@@ -78,30 +78,30 @@ const page = () => {
                     </div>
 
                     <div className="space-y-8">
-                        <div className="bg-[var(--bg-tertiary)] p-8 rounded-lg">
-                            <h3 className="text-xl font-bold uppercase text-[var(--text-secondary)] mb-4">Contact Information</h3>
+                        <div className="bg-(--bg-tertiary) p-8 rounded-lg">
+                            <h3 className="text-xl font-bold uppercase text-(--text-secondary) mb-4">Contact Information</h3>
                             <div className="h-px bg-gray-300 w-full mb-6"></div>
 
                             <div className="space-y-6">
                                 <div className="flex items-start gap-4">
-                                    <Phone className="w-5 h-5 mt-1 text-[var(--text-primary)]" />
+                                    <Phone className="w-5 h-5 mt-1 text-(--text-primary)" />
                                     <div>
-                                        <p className="font-bold text-[var(--text-secondary)]">Call Us</p>
-                                        <p className="text-[var(--text-muted)]">+91 88662 01010</p>
+                                        <p className="font-bold text-(--text-secondary)">Call Us</p>
+                                        <p className="text-(--text-muted)">+91 88662 01010</p>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-4">
-                                    <Mail className="w-5 h-5 mt-1 text-[var(--text-primary)]" />
+                                    <Mail className="w-5 h-5 mt-1 text-(--text-primary)" />
                                     <div>
-                                        <p className="font-bold text-[var(--text-secondary)]">Email</p>
-                                        <p className="text-[var(--text-muted)]">ridhishfactory@gmail.com</p>
+                                        <p className="font-bold text-(--text-secondary)">Email</p>
+                                        <p className="text-(--text-muted)">ridhishfactory@gmail.com</p>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-4">
-                                    <MapPin className="w-5 h-5 mt-1 text-[var(--text-primary)]" />
+                                    <MapPin className="w-5 h-5 mt-1 text-(--text-primary)" />
                                     <div>
-                                        <p className="font-bold text-[var(--text-secondary)]">Address</p>
-                                        <p className="text-[var(--text-muted)] text-sm">
+                                        <p className="font-bold text-(--text-secondary)">Address</p>
+                                        <p className="text-(--text-muted) text-sm">
                                             A-28-29, Swastik Ind Park, Village: Kuha, Kuha Dascroi Ahmedabad, Gujarat - 382433
                                         </p>
                                     </div>
@@ -110,9 +110,9 @@ const page = () => {
                         </div>
 
                         {/* Quick Contact Card */}
-                        <div className="bg-[var(--bg-brand)] text-white p-8 rounded-lg flex items-center gap-6">
+                        <div className="bg-(--bg-brand) text-(--text-white) p-8 rounded-lg flex items-center gap-6">
                             <div className="bg-white/20 p-4 rounded-full">
-                                <Headset className="w-8 h-8 text-white" />
+                                <Headset className="w-8 h-8 text-(--text-white)" />
                             </div>
                             <div>
                                 <h3 className="text-xl font-bold uppercase">Quick Contact</h3>
@@ -137,7 +137,7 @@ const page = () => {
             <section className="w-full px-4 sm:px-6 lg:px-12 py-10 lg:py-16">
                 <div className="w-full max-w-screen-2xl mx-auto relative">
                     {/* Background Container with Images */}
-                    <div className="relative bg-[#BA2028] rounded-[2.5rem] overflow-hidden">
+                    <div className="relative bg-(--primary-background) rounded-[2.5rem] overflow-hidden">
                         {/* Background Images */}
                         <div className="absolute inset-0 flex">
                             <div className="relative w-1/2 h-full">
@@ -161,11 +161,11 @@ const page = () => {
                         {/* Content Overlay */}
                         <div className="relative z-10 px-4 sm:px-6 lg:px-14 py-12 lg:py-14">
                             <div className="text-center space-y-6 lg:space-y-6">
-                                <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-white font-play leading-tight">
+                                <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-(--text-white) font-play leading-tight">
                                     Ready to Start your Next Project?
                                 </h2>
 
-                                <p className="text-base sm:text-lg lg:text-2xl text-white font-play font-normal leading-relaxed max-w-5xl mx-auto">
+                                <p className="text-base sm:text-lg lg:text-2xl text-(--text-white) font-play font-normal leading-relaxed max-w-5xl mx-auto">
                                     Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.
                                 </p>
 

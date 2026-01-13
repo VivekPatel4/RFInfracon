@@ -146,8 +146,8 @@ const IndustriesGridSection: React.FC = () => {
                                 <div className="space-y-3 sm:space-y-4">
                                     {/* Icon and Count */}
                                     <div className="flex items-center gap-2 sm:gap-2.5">
-                                        <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-[3.855rem] lg:h-16 bg-[#BA202826] rounded-[3px] p-2 sm:p-2.5 flex items-center justify-center">
-                                            <div className="w-6 h-5 sm:w-7 sm:h-6 lg:w-[2.083rem] lg:h-16 relative">
+                                        <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-15 lg:h-16 bg-[#BA202826] rounded-[3px] p-2 sm:p-2.5 flex items-center justify-center">
+                                            <div className="w-6 h-5 sm:w-7 sm:h-6 lg:w-8 lg:h-16 relative">
                                                 <Image
                                                     src={industry.icon}
                                                     alt={industry.title}
@@ -159,17 +159,17 @@ const IndustriesGridSection: React.FC = () => {
                                         </div>
                                         <div>
                                             <p className="text-lg sm:text-xl lg:text-2xl font-bold text-(--text-primary)">{industry.projectCount}</p>
-                                            <p className="text-[0.625rem] sm:text-xs text-(--text-primary)">Projects Completed</p>
+                                            <p className="text-xs sm:text-xs text-(--text-primary)">Projects Completed</p>
                                         </div>
                                     </div>
 
                                     {/* Title */}
-                                    <h3 className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold text-[#333333]">
+                                    <h3 className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold text-(--text-secondary)">
                                         {industry.title}
                                     </h3>
 
                                     {/* Description */}
-                                    <p className="text-[0.625rem] sm:text-xs text-[#5D5D5D] leading-relaxed">
+                                    <p className="text-xs sm:text-xs text-(--text-muted) leading-relaxed">
                                         {industry.description}
                                     </p>
                                 </div>
@@ -178,8 +178,8 @@ const IndustriesGridSection: React.FC = () => {
                                 <div className="space-y-1.5 sm:space-y-2">
                                     {industry.features.map((feature, idx) => (
                                         <div key={idx} className="flex items-center gap-2 sm:gap-2.5">
-                                            <div className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-[#BA2028] rounded flex items-center justify-center shrink-0">
-                                                <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" strokeWidth={3} />
+                                            <div className="w-4 h-4 sm:w-4.5 sm:h-4.5 bg-(--primary-background) rounded flex items-center justify-center shrink-0">
+                                                <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-(--text-white)" strokeWidth={3} />
                                             </div>
                                             <span className="text-xs sm:text-sm md:text-base lg:text-lg text-(--text-primary)">{feature}</span>
                                         </div>
@@ -188,7 +188,7 @@ const IndustriesGridSection: React.FC = () => {
 
                                 {/* Explore Link */}
                                 <div>
-                                    <Link href={`/industrial-served/${industry.slug}`} className="text-[#BA2028] font-semibold text-sm sm:text-base lg:text-lg hover:underline inline-flex items-center gap-1">
+                                    <Link href={`/industrial-served/${industry.slug}`} className=" text-(--text-brand) font-semibold text-sm sm:text-base lg:text-lg hover:underline inline-flex items-center gap-1">
                                         Explore →
                                     </Link>
                                 </div>

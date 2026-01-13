@@ -1,30 +1,28 @@
 "use client"
 import React from 'react';
 import CallToActionSection from "@/components/home/CallToActionSection";
-import AboutHeroSection from "@/components/about/AboutHeroSection";
 import AboutInfraconSection from '@/components/about/AboutInfraconSection';
 import Achievements from '@/components/ui/Achievements';
 import MissionVisionSection from '@/components/about/MissionVisionSection';
 import ServicesSection from '@/components/about/ServicesSection';
 import TestimonialsSection from '@/components/about/TestimonialsSection';
+import ImageBanner from '@/components/ui/ImageBanner';
 
 export default function AboutUsPage() {
     return (
         <main className="flex min-h-screen flex-col items-center justify-between">
-            {/* Hero Section */}
-            <AboutHeroSection />
-
+            <ImageBanner
+                description=" Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium."
+                children={<h1 className="text-2xl sm:text-4xl md:text-5xl max-w-[90%] md:max-w-[80%] lg:max-w-[60%] font-bold leading-tight text-(--text-white) mb-4 md:mb-5">
+                    <span className="text-(--text-white)">Your Trusted Partner in</span><br></br>
+                    <span className="text-(--text-brand)">Industrial Excellence</span>
+                </h1>}
+                backgroundImage='/About/about-hero-bg.png'
+                breadcrumbText='About Us' />
             <AboutInfraconSection />
-
             <MissionVisionSection />
-
             <ServicesSection />
-
             <TestimonialsSection />
-
-            {/* Add specific About Us sections here */}
-
-            {/* Reusing CTA from Home */}
             <CallToActionSection />
             <Achievements stats={[
                 { value: 8, label: "Industries Served" },

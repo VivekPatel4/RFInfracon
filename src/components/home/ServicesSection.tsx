@@ -81,14 +81,14 @@ export default function ServicesSection() {
                 {/* Header */}
                 <div className="text-center mb-16 space-y-4">
                     <div className="inline-block px-4 py-1.5 bg-[#3333334D] rounded-full">
-                        <span className="text-sm font-play text-[var(--text-secondary)] uppercase tracking-wider">Our Services</span>
+                        <span className="text-sm font-play text-(--text-secondary) uppercase tracking-wider">Our Services</span>
                     </div>
 
-                    <h2 className="text-4xl md:text-5xl font-bold font-play text-[var(--text-secondary)]">
-                        Comprehensive <span className="text-[var(--primary-background)]">Services</span>
+                    <h2 className="text-4xl md:text-5xl font-bold font-play text-(--text-secondary)">
+                        Comprehensive <span className="text-(--primary-background)">Services</span>
                     </h2>
 
-                    <p className="max-w-[59rem] mx-auto text-[var(--text-secondary)] text-lg font-play">
+                    <p className="max-w-5xl mx-auto text-(--text-secondary) text-lg font-play">
                         Lorem iRpsum dolor sit amet, consectetur adipiscing elit. Lorem iRpsum dolor sit amet, consectetur adipiscing elit.                    </p>
                 </div>
 
@@ -111,7 +111,7 @@ export default function ServicesSection() {
                             {/* Icon Container */}
                             <div className={`
                         w-16 h-16 mb-6 flex items-center justify-center rounded-lg transition-colors relative
-                        ${service.isActive ? 'bg-[#BA2028]' : 'bg-[#BA202826] group-hover:bg-[#BA2028]'}
+                        ${service.isActive ? 'bg-(--primary-background)' : 'bg-[#BA202826] group-hover:bg-(--primary-background)'}
                     `}>
                                 {/* Default Icon (Red) - Hidden on Hover/Active */}
                                 <Image
@@ -131,11 +131,11 @@ export default function ServicesSection() {
                                 />
                             </div>
 
-                            <h3 className={`text-xl font-bold font-play mb-3 ${service.isActive ? 'text-[var(--text-primary)]' : 'text-[var(--text-secondary)] group-hover:text-[var(--primary-background)]'}`}>
+                            <h3 className={`text-xl font-bold font-play mb-3 ${service.isActive ? 'text-(--text-primary)' : 'text-(--text-secondary) group-hover:text-(--primary-background)'}`}>
                                 {service.title}
                             </h3>
 
-                            <p className="text-[#5D5D5D] leading-relaxed text-sm">
+                            <p className="text-(--text-muted) leading-relaxed text-sm">
                                 {service.description}
                             </p>
                         </div>
@@ -162,9 +162,9 @@ export default function ServicesSection() {
                         {/* Center Play Button with Outer Glow */}
                         <div className="relative z-10 flex items-center justify-center">
                             {/* Outer Pulse/Glow */}
-                            <div className="absolute w-25 h-25 bg-[#BA2028] opacity-20 rounded-full"></div>
+                            <div className="absolute w-25 h-25 bg-(--primary-background) opacity-20 rounded-full"></div>
                             {/* Main Button */}
-                            <div className="w-20 h-20 bg-[#BA2028] rounded-full flex items-center justify-center text-white shadow-lg relative z-20">
+                            <div className="w-20 h-20 bg-(--primary-background) rounded-full flex items-center justify-center text-(--text-white) shadow-lg relative z-20">
                                 <IoPlaySharp size={30} fill="currentColor" className="ml-1" />
                             </div>
                         </div>

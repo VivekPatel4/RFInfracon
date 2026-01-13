@@ -69,7 +69,7 @@ export default function WhatWeDoSection() {
 
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-play leading-6xl">
                         <span className="text-(--text-primary)">What We </span>
-                        <span className="text-[#BA2028]">Do</span>
+                        <span className=" text-(--text-brand)">Do</span>
                     </h2>
 
                     <p className="text-sm sm:text-base lg:text-lg text-(--text-primary) font-play font-normal leading-xl max-w-5xl mx-auto">
@@ -98,7 +98,7 @@ export default function WhatWeDoSection() {
                                     {/* Number Badge */}
                                     <div className="absolute -bottom-7 left-8 z-10">
                                         <div className="w-12 h-12 bg-black border border-white rounded-full flex items-center justify-center">
-                                            <span className="text-lg font-bold text-white font-play leading-none">
+                                            <span className="text-lg font-bold text-(--text-white) font-play leading-none">
                                                 {item.number}
                                             </span>
                                         </div>
@@ -109,7 +109,7 @@ export default function WhatWeDoSection() {
                                     <h3 className="text-sm lg:text-lg font-bold text-(--text-primary) font-play leading-tight">
                                         {item.title}
                                     </h3>
-                                    <p className="xl:text-base md:text-xs text-sm  text-[#5D5D5D] font-play font-normal leading-relaxed">
+                                    <p className="xl:text-base md:text-xs text-sm  text-(--text-muted) font-play font-normal leading-relaxed">
                                         {item.description}
                                     </p>
                                 </div>

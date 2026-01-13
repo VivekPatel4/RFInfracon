@@ -23,7 +23,7 @@ export default function MissionVisionSection() {
                             <h2 className="text-xl sm:text-2xl lg:text-2xl font-bold text-(--text-primary) mb-3">
                                 Our Mission
                             </h2>
-                            <p className="text-[#333333] leading-relaxed text-sm sm:text-base lg:text-lg">
+                            <p className="text-(--text-secondary) leading-relaxed text-sm sm:text-base lg:text-lg">
                                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna.
                             </p>
                         </div>
@@ -44,7 +44,7 @@ export default function MissionVisionSection() {
                         <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-white"></div>
 
                         <div className="relative z-10">
-                            <h2 className="text-xl sm:text-2xl lg:text-2xl font-bold text-white mb-3">
+                            <h2 className="text-xl sm:text-2xl lg:text-2xl font-bold text-(--text-white) mb-3">
                                 Our Vision
                             </h2>
                             <p className="text-[#B0AEAE] leading-relaxed text-sm sm:text-base lg:text-lg">

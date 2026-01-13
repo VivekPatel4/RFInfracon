@@ -39,7 +39,7 @@ const Modal: React.FC<ModalProps> = ({
     if (!mounted || !isOpen) return null;
 
     return createPortal(
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
+        <div className="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-6">
             {/* Backdrop */}
             <div
                 className="absolute inset-0 bg-black/70 backdrop-blur-sm transition-all duration-300"
@@ -48,7 +48,7 @@ const Modal: React.FC<ModalProps> = ({
 
             {/* Modal Content Container */}
             <div
-                className={`relative bg-white rounded-[2rem] shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-y-auto overflow-x-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200 ${className}`}
+                className={`relative bg-white rounded-4xl shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-y-auto overflow-x-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200 ${className}`}
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Close Button */}

@@ -8,7 +8,7 @@ const buttonClasses = cva(
   {
     variants: {
       variant: {
-        primary: 'w-full !py-3 !text-base bg-[var(--button-bg-primary)] text-white !font-bold rounded-lg uppercase hover:opacity-90 transition-all border-none',
+        primary: 'w-full !py-3 !text-base bg-[var(--button-bg-primary)] text-(--text-white) !font-bold rounded-lg uppercase hover:opacity-90 transition-all border-none',
         secondary: 'bg-button-bg-secondary text-button-text-primary hover:bg-secondary-light focus:ring-secondary-background',
         outline: 'border-2 border-button-border text-button-text-secondary bg-transparent hover:bg-gray-50 focus:ring-primary-background',
         ghost: 'text-button-text-secondary bg-transparent hover:bg-gray-100 focus:ring-primary-background',

@@ -145,7 +145,7 @@ const page = () => {
                                             setSelectedProject(project.id);
                                         }}
                                         style={{ background: "linear-gradient(89.51deg, #BA2028 -1.91%, rgba(186, 32, 40, 0.36) 99.13%)" }}
-                                        className="cursor-pointer text-white px-8 py-3 rounded-lg text-sm transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300"
+                                        className="cursor-pointer text-(--text-white) px-8 py-3 rounded-lg text-sm transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300"
                                     >
                                         View Project
                                     </button>
@@ -192,7 +192,7 @@ const page = () => {
                                     e.stopPropagation();
                                     setCurrentImageIndex((prev) => (prev === 0 ? currentProject.images.length - 1 : prev - 1));
                                 }}
-                                className="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/30 text-white backdrop-blur-sm hover:bg-black/50 transition-all z-20"
+                                className="absolute left-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/30 text-(--text-white) backdrop-blur-sm hover:bg-black/50 transition-all z-20"
                                 aria-label="Previous image"
                             >
                                 <ChevronLeft size={24} />
@@ -203,7 +203,7 @@ const page = () => {
                                     e.stopPropagation();
                                     setCurrentImageIndex((prev) => (prev + 1) % currentProject.images.length);
                                 }}
-                                className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/30 text-white backdrop-blur-sm hover:bg-black/50 transition-all z-20"
+                                className="absolute right-4 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/30 text-(--text-white) backdrop-blur-sm hover:bg-black/50 transition-all z-20"
                                 aria-label="Next image"
                             >
                                 <ChevronRight size={24} />

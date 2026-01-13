@@ -191,7 +191,7 @@ const Pagination = ({
               size,
             }),
             'rounded-sm border border-button-border',
-            page === currentPage && 'border-[var(--primary-background)]'
+            page === currentPage && 'border-(--primary-background)'
           )}
           aria-label={
             page === '...' ? 'More pages'

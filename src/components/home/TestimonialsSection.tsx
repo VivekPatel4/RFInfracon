@@ -68,17 +68,17 @@ export default function TestimonialsSection() {
                         {/* Section Header */}
                         <div className="text-center space-y-4 lg:space-y-3">
                             <div className="inline-flex px-6 py-1 bg-[#3333334D] rounded-full">
-                                <span className="text-sm text-[#333333] font-play font-normal leading-sm uppercase tracking-wider">
+                                <span className="text-sm text-(--text-secondary) font-play font-normal leading-sm uppercase tracking-wider">
                                     Reviews
                                 </span>
                             </div>
 
                             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-play leading-tight">
                                 <span className="text-(--text-primary)">What Our </span>
-                                <span className="text-[#BA2028]">Clients Say</span>
+                                <span className=" text-(--text-brand)">Clients Say</span>
                             </h2>
 
-                            <p className="text-sm sm:text-base lg:text-lg text-[#333333] font-play font-normal leading-relaxed">
+                            <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) font-play font-normal leading-relaxed">
                                 We offer comprehensive pre-engineered building solutions
                                 tailored to your specific needs.
                             </p>
@@ -100,7 +100,7 @@ export default function TestimonialsSection() {
                                     />
                                 </div>
                                 {/* Message */}
-                                <p className="text-base sm:text-lg lg:text-xl text-[#333333] font-play font-normal leading-relaxed mb-6 lg:mb-8 text-center relative z-10">
+                                <p className="text-base sm:text-lg lg:text-xl text-(--text-secondary) font-play font-normal leading-relaxed mb-6 lg:mb-8 text-center relative z-10">
                                     {testimonials[currentTestimonial]?.message}
                                 </p>
                                 {/* Client Name */}
@@ -129,7 +129,7 @@ export default function TestimonialsSection() {
                                 {[0, 1, 2, 3].map((dot, i) => (
                                     <div
                                         key={i}
-                                        className={`w-3 h-3 lg:w-4 lg:h-4 ${i === 0 ? "bg-[#BA2028]" : "bg-[#AFAFAF]"}`}
+                                        className={`w-3 h-3 lg:w-4 lg:h-4 ${i === 0 ? "bg-(--primary-background)" : "bg-[#AFAFAF]"}`}
                                     ></div>
                                 ))}
                             </div>

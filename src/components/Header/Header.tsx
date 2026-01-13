@@ -33,7 +33,7 @@ const Header = () => {
     return (
         <header className="w-full font-sans">
             {/* Top Bar */}
-            <div className="w-full bg-(--secondary-background) text-white h-12 flex items-center">
+            <div className="w-full bg-(--secondary-background) text-(--text-white) h-12 flex items-center">
                 <div className="container mx-auto px-4 md:px-10 flex justify-between items-center h-full">
                     {/* Left Text */}
                     <div className="text-sm font-normal truncate hidden sm:block">
@@ -86,7 +86,7 @@ const Header = () => {
                             {/* Phone */}
                             <div className="flex items-center gap-3">
                                 <div className="w-5 h-5 rounded-full bg-(--secondary-background) flex items-center justify-center">
-                                    <Phone className="w-3 h-3 text-white fill-white" />
+                                    <Phone className="w-3 h-3 text-(--text-white) fill-white" />
                                 </div>
                                 <span className="text-(--text-secondary) font-medium text-sm md:text-base">+91 88662 01010</span>
                             </div>
@@ -102,7 +102,7 @@ const Header = () => {
                         {/* Button */}
                         <div>
                             <button
-                                className="w-44 h-11 rounded-full bg-(--primary-background) text-white font-bold text-lg border border-white shadow-md hover:bg-[#a02227] transition-colors flex items-center justify-center gap-2.5"
+                                className="w-44 h-11 rounded-full bg-(--primary-background) text-(--text-white) font-bold text-lg border border-white shadow-md hover:bg-[#a02227] transition-colors flex items-center justify-center gap-2.5"
                             >
                                 Get Quote
                             </button>

@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function TrustedPartnerSection() {
     return (
-        <section className="relative w-full bg-[var(--secondary-background)] overflow-hidden text-white">
+        <section className="relative w-full bg-(--secondary-background) overflow-hidden text-(--text-white)">
             {/* Background Image */}
             <div className="absolute inset-0 z-0 bg-[url('/home/trusted-partner-bg.png')] bg-cover bg-center bg-no-repeat"></div>
             <div className="absolute right-0 bottom-0 z-0 w-full h-[300px] sm:h-[400px] lg:w-[725px] lg:h-[701px] bg-[url('/home/Construction.png')] bg-contain bg-bottom-right bg-no-repeat"></div>
@@ -24,7 +24,7 @@ export default function TrustedPartnerSection() {
                             <h2 className="text-3xl sm:text-4xl lg:text-3xl xl:text-5xl font-bold font-play leading-tight">
                                 <span className="text-[#EFEDED] lg:whitespace-nowrap">Your Trusted Partner in </span>
                                 <br />
-                                <span className="text-[#BA2028]">Construction <br className="hidden lg:block" /> Excellence</span>
+                                <span className=" text-(--text-brand)">Construction <br className="hidden lg:block" /> Excellence</span>
                             </h2>
                         </div>
 
@@ -44,7 +44,7 @@ export default function TrustedPartnerSection() {
 
                         {/* Button */}
                         <div className="pt-4">
-                            <button className="group relative bg-[#BA2028] border-2 border-white rounded-lg px-8 py-4 text-white transition-all duration-300 hover:bg-[#a01b22] shadow-lg flex items-center gap-4">
+                            <button className="group relative bg-(--primary-background) border-2 border-white rounded-lg px-8 py-4 text-(--text-white) transition-all duration-300 hover:bg-[#a01b22] shadow-lg flex items-center gap-4">
                                 <div className="text-left">
                                     <div className="text-4xl font-bold font-play leading-none">
                                         100%

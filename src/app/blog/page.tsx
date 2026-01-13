@@ -5,6 +5,7 @@ import Pagination from '@/components/ui/Pagination'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
+import { FiCalendar } from 'react-icons/fi'
 import { IoIosArrowRoundForward } from 'react-icons/io'
 
 interface BlogPost {
@@ -194,13 +195,7 @@ const page = () => {
                   <div className="flex flex-col gap-3 w-full px-5 pb-3">
                     {/* Date */}
                     <div className="flex items-center gap-2">
-                      <Image
-                        src="/images/img_uil_calender.svg"
-                        alt=""
-                        width={20}
-                        height={20}
-                        className="w-5 h-5"
-                      />
+                      <FiCalendar />
                       <span className="text-lg font-normal leading-relaxed text-text-muted ">
                         {post.date}
                       </span>

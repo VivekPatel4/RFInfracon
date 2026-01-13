@@ -22,7 +22,7 @@ const Card = ({
   return (
     <div className="bg-white rounded-[20px] p-6 shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-md transition-shadow">
       {icon && (
-        <div className="w-14 h-14 bg-[var(--bg-brand)] rounded-2xl flex items-center justify-center mb-6 shrink-0">
+        <div className="w-14 h-14 bg-(--bg-brand) rounded-2xl flex items-center justify-center mb-6 shrink-0">
           {icon}
         </div>
       )}
@@ -39,7 +39,7 @@ const Card = ({
 
       {/* List */}
       {items.length > 0 && (
-        <ul className="space-y-2 mb-4 text-sm text-gray-600 flex-grow">
+        <ul className="space-y-2 mb-4 text-sm text-gray-600 grow">
           {items.map((item, idx) => (
             <li key={idx} className="flex items-start gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 shrink-0" />
@@ -50,7 +50,7 @@ const Card = ({
       )}
 
       {/* Link */}
-      <a href={linkHref} className="inline-flex items-center gap-2 font-bold text-gray-900 hover:text-[var(--text-brand)] transition-colors mt-auto group">
+      <a href={linkHref} className="inline-flex items-center gap-2 font-bold text-gray-900 hover:text-(--text-brand) transition-colors mt-auto group">
         {linkText}
         <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />

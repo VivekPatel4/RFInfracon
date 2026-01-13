@@ -42,7 +42,7 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                                     key={index}
                                     onClick={() => setCurrentImageIndex(index)}
                                     className={`hover:cursor-pointer rounded-full transition-all duration-300 ${index === currentImageIndex
-                                        ? 'bg-[#BA2028] w-4 h-4 sm:w-5 sm:h-5'
+                                        ? 'bg-(--primary-background) w-4 h-4 sm:w-5 sm:h-5'
                                         : 'bg-[#D9D9D9] w-3 h-3 sm:w-4 sm:h-4'
                                         }`}
                                     aria-label={`Go to image ${index + 1}`}
@@ -54,10 +54,10 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                     {/* Description */}
                     <div className="w-full space-y-4 sm:space-y-6">
                         <div className="space-y-3 sm:space-y-4">
-                            <p className="text-sm sm:text-base lg:text-lg text-[#333333] leading-relaxed max-w-full sm:max-w-[560px] mx-auto">
+                            <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) leading-relaxed max-w-full sm:max-w-[560px] mx-auto">
                                 {description}
                             </p>
-                            <p className="text-sm sm:text-base lg:text-lg text-[#333333] leading-relaxed max-w-full sm:max-w-[560px] mx-auto">
+                            <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) leading-relaxed max-w-full sm:max-w-[560px] mx-auto">
                                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium. Lorem ipsum dolor sit amet, consectetur elit. Nulla facilisi. Suspendisse potenti. Sed id nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium.
                             </p>
                         </div>
@@ -74,7 +74,7 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                     <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-(--text-primary)">
                         {serviceName}
                     </h2>
-                    <p className="text-sm sm:text-base lg:text-lg text-[#333333] leading-relaxed max-w-full sm:max-w-3xl lg:max-w-5xl mx-auto">
+                    <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) leading-relaxed max-w-full sm:max-w-3xl lg:max-w-5xl mx-auto">
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium.
                     </p>
                 </div>

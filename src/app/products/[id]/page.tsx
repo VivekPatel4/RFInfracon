@@ -179,7 +179,7 @@ const page = () => {
                                     </div>
                                     {/* Title on Dark Bar */}
                                     <div className='pt-6 pb-4'>
-                                        <h3 className='text-lg md:text-xl font-bold text-white text-center'>{project.title}</h3>
+                                        <h3 className='text-lg md:text-xl font-bold text-(--text-white) text-center'>{project.title}</h3>
                                     </div>
                                 </div>
                             ))}

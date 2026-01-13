@@ -97,17 +97,17 @@ export default function ProjectsSection() {
                 {/* Section Header */}
                 <div className="text-center space-y-4 lg:space-y-4">
                     <div className="inline-flex px-6 py-1 bg-[#3333334D] rounded-full">
-                        <span className="text-sm text-[var(--text-secondary)] font-play font-normal uppercase tracking-wider">
+                        <span className="text-sm text-(--text-secondary) font-play font-normal uppercase tracking-wider">
                             Projects
                         </span>
                     </div>
 
                     <h2 className="text-5xl font-bold font-play leading-tight">
-                        <span className="text-[var(--text-secondary)]">Featured </span>
-                        <span className="text-[var(--primary-background)]">Projects</span>
+                        <span className="text-(--text-secondary)">Featured </span>
+                        <span className="text-(--primary-background)">Projects</span>
                     </h2>
 
-                    <p className="text-sm sm:text-base lg:text-lg text-[var(--text-secondary)] font-play font-normal max-w-3xl mx-auto">
+                    <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) font-play font-normal max-w-3xl mx-auto">
                         We offer comprehensive pre-engineered building solutions tailored to
                         your specific needs.
                     </p>
@@ -202,7 +202,7 @@ export default function ProjectsSection() {
                 <div className="flex justify-center gap-12 mb-12 lg:mb-16">
                     <button
                         onClick={handlePrevious}
-                        className="w-12 h-12 rounded-full bg-black shadow-lg flex items-center justify-center hover:scale-110 hover:bg-[#BA2028] transition-all duration-300"
+                        className="w-12 h-12 rounded-full bg-black shadow-lg flex items-center justify-center hover:scale-110 hover:bg-(--primary-background) transition-all duration-300"
                         aria-label="Previous project"
                     >
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
@@ -211,7 +211,7 @@ export default function ProjectsSection() {
                     </button>
                     <button
                         onClick={handleNext}
-                        className="w-12 h-12 rounded-full bg-black shadow-lg flex items-center justify-center hover:scale-110 hover:bg-[#BA2028] transition-all duration-300"
+                        className="w-12 h-12 rounded-full bg-black shadow-lg flex items-center justify-center hover:scale-110 hover:bg-(--primary-background) transition-all duration-300"
                         aria-label="Next project"
                     >
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">

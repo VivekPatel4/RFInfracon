@@ -178,13 +178,13 @@ export default function ServicesDetailSection() {
                                                 className="w-6 h-6 sm:w-8 sm:h-8"
                                             />
                                         </div>
-                                        <h3 className="text-xl sm:text-2xl xl:text-2xl font-bold text-[#333333] leading-tight">
+                                        <h3 className="text-xl sm:text-2xl xl:text-2xl font-bold text-(--text-secondary) leading-tight">
                                             {service.title}
                                         </h3>
                                     </div>
 
                                     {/* Description */}
-                                    <p className="text-sm sm:text-base lg:text-lg text-[#5D5D5D] leading-relaxed max-w-full xl:max-w-[605px]">
+                                    <p className="text-sm sm:text-base lg:text-lg text-(--text-muted) leading-relaxed max-w-full xl:max-w-[605px]">
                                         {service.description}
                                     </p>
 
@@ -192,8 +192,8 @@ export default function ServicesDetailSection() {
                                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">
                                         {service.features.map((feature, idx) => (
                                             <div key={idx} className="flex items-center gap-3">
-                                                <div className="w-4 h-4 bg-[#BA2028] rounded flex items-center justify-center">
-                                                    <Check className="w-3 h-3 text-white" strokeWidth={3} />
+                                                <div className="w-4 h-4 bg-(--primary-background) rounded flex items-center justify-center">
+                                                    <Check className="w-3 h-3 text-(--text-white)" strokeWidth={3} />
                                                 </div>
                                                 <span className="text-sm sm:text-base lg:text-lg text-(--text-primary)">{feature}</span>
                                             </div>
@@ -203,7 +203,7 @@ export default function ServicesDetailSection() {
                                     {/* Learn More Link */}
                                     <Link
                                         href={`/services/${service.slug}`}
-                                        className="inline-flex items-center gap-2 text-[#BA2028] font-semibold text-sm sm:text-lg hover:gap-3 transition-all duration-300"
+                                        className="inline-flex items-center gap-2  text-(--text-brand) font-semibold text-sm sm:text-lg hover:gap-3 transition-all duration-300"
                                     >
                                         Learn More →
                                     </Link>

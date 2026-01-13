@@ -11,7 +11,7 @@ export default function CallToActionSection() {
         <section className="w-full px-4 sm:px-6 lg:px-12 py-10 lg:py-10">
             <div className="w-full max-w-[1342px] mx-auto relative">
                 {/* Background Container with Images */}
-                <div className="relative bg-[#BA2028] rounded-[2.5rem] overflow-hidden">
+                <div className="relative bg-(--primary-background) rounded-[2.5rem] overflow-hidden">
                     {/* Background Images */}
                     <div className="absolute inset-0 flex">
                         {/* Left Image - Using placeholder or actual if available */}
@@ -37,11 +37,11 @@ export default function CallToActionSection() {
                     {/* Content Overlay */}
                     <div className="relative z-10 px-4 sm:px-6 lg:px-14 py-12 lg:py-14">
                         <div className="text-center space-y-6 lg:space-y-6">
-                            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-white font-play leading-tight">
+                            <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-(--text-white) font-play leading-tight">
                                 Ready to Start your Next Project?
                             </h2>
 
-                            <p className="text-base sm:text-lg lg:text-2xl text-white font-play font-normal leading-relaxed max-w-5xl mx-auto">
+                            <p className="text-base sm:text-lg lg:text-2xl text-(--text-white) font-play font-normal leading-relaxed max-w-5xl mx-auto">
                                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.
                             </p>
 
