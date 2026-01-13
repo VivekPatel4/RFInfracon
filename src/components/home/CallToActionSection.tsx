@@ -1,6 +1,7 @@
 "use client";
 import Image from 'next/image';
 import Button from '../ui/Button';
+import Link from 'next/link';
 
 export default function CallToActionSection() {
     const handleGetQuote = (): void => {
@@ -46,16 +47,17 @@ export default function CallToActionSection() {
                             </p>
 
                             <div className="pt-4 flex justify-center">
-                                <Button
-                                    text="Get a Free Quote →"
-                                    text_font_size="text-lg lg:text-2xl"
-                                    text_color="text-[var(--text-secondary)]"
-                                    fill_background_color="bg-white"
-                                    border_border_radius="rounded-md"
-                                    border_border="none"
-                                    className="px-6 py-3 lg:px-8 lg:py-3 bg-(--primary-foreground)"
-                                    onClick={handleGetQuote}
-                                />
+                                <Link href={"/contactUs"}>
+                                    <Button
+                                        text="Get a Free Quote →"
+                                        text_font_size="text-lg lg:text-2xl"
+                                        text_color="text-[var(--text-secondary)]"
+                                        fill_background_color="bg-white"
+                                        border_border_radius="rounded-md"
+                                        border_border="none"
+                                        className="px-6 py-3 lg:px-8 lg:py-3 bg-(--primary-foreground)"
+                                        onClick={handleGetQuote}
+                                    /></Link>
                             </div>
                         </div>
                     </div>

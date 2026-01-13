@@ -9,6 +9,7 @@ import { faFacebookF, faYoutube, faLinkedinIn, faInstagram, faFacebook, faSquare
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -119,7 +120,7 @@ const Header = () => {
                         {/* Desktop Menu */}
                         <nav className="hidden xl:flex w-full justify-between items-center">
                             {navLinks.map((link, idx) => (
-                                <a
+                                <Link
                                     key={idx}
                                     href={link.href}
                                     className={`text-sm font-medium transition-colors hover:text-(--primary-background) whitespace-nowrap px-1 flex items-center gap-1 pb-0.5 ${link.active ? 'text-(--primary-background) font-bold border-b-2 border-(--primary-background)' : 'text-(--text-secondary)'
@@ -127,7 +128,7 @@ const Header = () => {
                                 >
                                     {link.active && <span className="text-lg leading-none">•</span>}
                                     {link.name}
-                                </a>
+                                </Link>
                             ))}
                         </nav>
 

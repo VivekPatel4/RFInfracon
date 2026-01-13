@@ -6,6 +6,7 @@ import SelectField from '@/components/ui/SelectField'
 import TextArea from '@/components/ui/TextArea'
 import Button from '@/components/ui/Button'
 import Image from 'next/image'
+import Link from 'next/link'
 
 const page = () => {
     return (
@@ -170,16 +171,18 @@ const page = () => {
                                 </p>
 
                                 <div className="pt-4 flex justify-center">
-                                    <Button
-                                        text="Get a Free Quote →"
-                                        text_font_size="text-lg lg:text-2xl"
-                                        text_color="text-[var(--text-secondary)]"
-                                        fill_background_color="bg-white"
-                                        border_border_radius="rounded-md"
-                                        border_border="none"
-                                        className="px-6 py-3 lg:px-8 lg:py-3 bg-(--primary-foreground)"
-                                    // onClick={handleGetQuote}
-                                    />
+                                    <Link href={"/contactUs"}>
+                                        <Button
+                                            text="Get a Free Quote →"
+                                            text_font_size="text-lg lg:text-2xl"
+                                            text_color="text-[var(--text-secondary)]"
+                                            fill_background_color="bg-white"
+                                            border_border_radius="rounded-md"
+                                            border_border="none"
+                                            className="px-6 py-3 lg:px-8 lg:py-3 bg-(--primary-foreground)"
+                                        // onClick={handleGetQuote}
+                                        />
+                                    </Link>
                                 </div>
                             </div>
                         </div>

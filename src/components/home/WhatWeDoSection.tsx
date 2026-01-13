@@ -58,7 +58,7 @@ export default function WhatWeDoSection() {
                 />
             </div>
 
-            <div className="relative w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-20 py-16 lg:py-20">
+            <div className="relative w-full px-4 sm:px-6 lg:px-20 py-16 lg:py-20">
                 {/* Section Header */}
                 <div className="text-center space-y-4 lg:space-y-3 mb-12 lg:mb-16">
                     <div className="inline-flex px-6 py-1 bg-[#3333334D] rounded-full">
@@ -79,11 +79,11 @@ export default function WhatWeDoSection() {
                 </div>
 
                 {/* What We Do Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-10 pb-8 px-2 justify-items-center lg:justify-items-start">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-8 pb-8 px-2 justify-items-center lg:justify-items-start">
                     {whatWeDoItems.map((item, index) => (
-                        <div key={item.id} className="filter drop-shadow-xl group w-full max-w-sm h-112">
+                        <div key={item.id} className="filter drop-shadow-xl group w-full max-w-sm h-112 ">
                             <div
-                                className="bg-white h-full overflow-hidden transition-transform duration-300 group-hover:-translate-y-2"
+                                className="bg-white rounded-lg h-full overflow-hidden transition-transform duration-300 group-hover:-translate-y-2"
                                 style={{ clipPath: "polygon(3.75rem 0, 100% 0, 100% 100%, 0 100%, 0 3.75rem)" }}
                             >
                                 {/* Image Container */}

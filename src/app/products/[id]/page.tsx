@@ -1,4 +1,5 @@
 "use client"
+import FAQSection from '@/components/industrial-served/FAQSection';
 import Banner from '@/components/ui/Banner';
 import Image from 'next/image';
 import { useSearchParams } from "next/navigation";
@@ -20,6 +21,26 @@ const page = () => {
             text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium. Lorem ipsum dolor sit amet, consectetur elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium."
         }
     ];
+
+    const faqs = [
+        {
+            question: 'What is the typical construction timeline for a manufacturing facility?',
+            answer: 'Construction timelines vary based on project size and complexity, but typically range from 4-8 months for standard manufacturing facilities. Our pre-engineered approach significantly reduces construction time compared to conventional methods.'
+        },
+        {
+            question: 'Can the building be expanded in the future?',
+            answer: 'Yes, our PEB structures are designed with future expansion in mind. We can easily add bays, extend the length, or increase the height of your facility as your business grows.'
+        },
+        {
+            question: 'What crane capacities can be accommodated?',
+            answer: 'Our structures can support crane capacities ranging from 5 tons to 50+ tons, with custom engineering available for specialized requirements. We integrate crane support systems directly into the building design.'
+        },
+        {
+            question: 'Are these buildings suitable for heavy machinery?',
+            answer: 'Absolutely. Our manufacturing facilities are specifically designed to accommodate heavy machinery, with reinforced foundations, proper load distribution, and adequate floor loading capacity.'
+        }
+    ];
+
     return (
         <>
             <div>
@@ -186,6 +207,8 @@ const page = () => {
                         </div>
                     </div>
                 </div>
+
+                <FAQSection faqs={faqs} />
             </div>
         </>
     )

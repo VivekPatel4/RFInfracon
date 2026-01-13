@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import React, { ReactNode } from 'react';
 
 interface CardProps {
@@ -50,12 +51,12 @@ const Card = ({
       )}
 
       {/* Link */}
-      <a href={linkHref} className="inline-flex items-center gap-2 font-bold text-gray-900 hover:text-(--text-brand) transition-colors mt-auto group">
+      <Link href={linkHref} className="inline-flex items-center gap-2 font-bold text-gray-900 hover:text-(--text-brand) transition-colors mt-auto group">
         {linkText}
         <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-      </a>
+      </Link>
     </div>
   );
 };
