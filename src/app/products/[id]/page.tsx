@@ -182,7 +182,7 @@ const page = () => {
 
                     <div className='relative'>
                         {/* Dark Footer Bar */}
-                        <div className='hidded lg:block absolute bottom-0 left-0 right-0 h-24 md:h-72 bg-(--secondary-background) z-0'></div>
+                        <div className='hidden lg:block absolute bottom-0 left-0 right-0 h-24 md:h-72 bg-(--secondary-background) z-0'></div>
 
                         {/* Project Cards Grid */}
                         <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 px-12 gap-6 md:gap-14 relative z-10'>
