@@ -44,7 +44,7 @@ export default function TrustedPartnerSection() {
 
                         {/* Button */}
                         <div className="pt-4">
-                            <button className="group relative bg-(--primary-background) border-2 border-white rounded-lg px-8 py-4 text-(--text-white) transition-all duration-300 hover:bg-[#a01b22] shadow-lg flex items-center gap-4">
+                            <button className="group relative bg-(--primary-background) border-2 border-(--border-light) rounded-lg px-8 py-4 text-(--text-white) transition-all duration-300 hover:bg-[#a01b22] shadow-lg flex items-center gap-4">
                                 <div className="text-left">
                                     <div className="text-4xl font-bold font-play leading-none">
                                         100%

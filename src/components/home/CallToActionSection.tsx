@@ -53,7 +53,7 @@ export default function CallToActionSection() {
                                     fill_background_color="bg-white"
                                     border_border_radius="rounded-md"
                                     border_border="none"
-                                    className="px-6 py-3 lg:px-8 lg:py-3 bg-white"
+                                    className="px-6 py-3 lg:px-8 lg:py-3 bg-(--primary-foreground)"
                                     onClick={handleGetQuote}
                                 />
                             </div>

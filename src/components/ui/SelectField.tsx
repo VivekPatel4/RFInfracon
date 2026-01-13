@@ -24,7 +24,7 @@ const SelectField: React.FC<SelectFieldProps> = ({
                 </label>
             )}
             <select
-                className={`w-full p-3 rounded border border-gray-300 focus:outline-none focus:border-(--border-brand) bg-white ${className}`}
+                className={`w-full p-3 rounded border border-gray-300 focus:outline-none focus:border-(--border-brand) bg-(--primary-foreground) ${className}`}
                 required={required}
                 {...props}
                 defaultValue=""

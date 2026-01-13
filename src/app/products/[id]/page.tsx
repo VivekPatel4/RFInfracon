@@ -108,7 +108,7 @@ const page = () => {
                                 <div className='absolute w-1/2 h-1/2 top-0 left-0 -translate-x-4 -translate-y-4 border-t-2 border-l-2 border-[#333333] rounded-3xl z-0 hidden md:block'></div>
                                 <div className='absolute w-1/2 h-1/2 bottom-0 right-0 translate-x-4 translate-y-4 border-b-2 border-r-2 border-(--text-brand) rounded-3xl z-0 hidden md:block'></div>
 
-                                <div className='grid grid-cols-2 relative z-10 bg-white rounded-3xl overflow-hidden shadow-lg'>
+                                <div className='grid grid-cols-2 relative z-10 bg-(--primary-foreground) rounded-3xl overflow-hidden shadow-lg'>
                                     <div className='aspect-square relative overflow-hidden rounded-tl-3xl'>
                                         <Image src="/Products/Product.jpg" alt="Feature 1" fill className='object-cover' />
                                     </div>

@@ -49,7 +49,7 @@ const Page = () => {
               <h3 className="text-xl font-bold mb-6">Categories</h3>
               <div className="flex flex-wrap gap-3">
                 {["All", "PEB", "Industrial Sheds", "Warehouse", "Turnkey EPC"].map((cat) => (
-                  <span key={cat} className="px-5 py-2.5 rounded-full text-sm font-medium text-black border border-black cursor-pointer transition-all hover:bg-black hover:text-white">
+                  <span key={cat} className="px-5 py-2.5 rounded-full text-sm font-medium text-black border border-(--border-primary) cursor-pointer transition-all hover:bg-black hover:text-white">
                     {cat}
                   </span>
                 ))}

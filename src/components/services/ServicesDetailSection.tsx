@@ -152,10 +152,10 @@ export default function ServicesDetailSection() {
                                 {/* Image */}
                                 <div className="w-full xl:w-1/2 relative">
                                     {/* Decorative Frame - Only visible on desktop */}
-                                    <div className="hidden xl:block absolute -bottom-5 left-5 w-130 h-100 border-2 border-[#BA2028] rounded-[0.625rem] z-0"></div>
+                                    <div className="hidden xl:block absolute -bottom-5 left-5 w-130 h-100 border-2 border-(--border-brand) rounded-[0.625rem] z-0"></div>
 
                                     {/* Main Image */}
-                                    <div className="relative w-full h-76 sm:h-88 lg:h-100 xl:w-130 xl:h-100 rounded-[0.625rem] border-2 border-[#BA2028] overflow-hidden z-10">
+                                    <div className="relative w-full h-76 sm:h-88 lg:h-100 xl:w-130 xl:h-100 rounded-[0.625rem] border-2 border-(--border-brand) overflow-hidden z-10">
                                         <Image
                                             src={service.image}
                                             alt={service.title}

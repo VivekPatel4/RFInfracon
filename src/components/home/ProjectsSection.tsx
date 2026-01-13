@@ -168,7 +168,7 @@ export default function ProjectsSection() {
                             return (
                                 <div
                                     key={project.id}
-                                    className={`absolute transform -translate-x-1/2 transition-all duration-700 ease-in-out bg-gray-200 overflow-hidden border-[0.5px] border-black shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full ${sizeClasses} ${grayscale} ${zIndexClass} ${positionClasses} ${opacityClass}`}
+                                    className={`absolute transform -translate-x-1/2 transition-all duration-700 ease-in-out bg-gray-200 overflow-hidden border-[0.5px] border-(--border-primary) shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full ${sizeClasses} ${grayscale} ${zIndexClass} ${positionClasses} ${opacityClass}`}
                                 >
                                     <Image
                                         src={project.src}
@@ -228,7 +228,7 @@ export default function ProjectsSection() {
                         text_color="text-white"
                         fill_background_color="bg-black"
                         border_border_radius="rounded-lg"
-                        className="w-96 h-12 border border-black hover:bg-gray-900"
+                        className="w-96 h-12 border border-(--border-primary) hover:bg-gray-900"
                         onClick={handleViewAllProjects}
                     />
                 </div>

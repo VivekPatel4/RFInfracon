@@ -6,18 +6,18 @@ export default function MissionVisionSection() {
             <div className="max-w-screen-2xl mx-auto">
                 <div className="grid grid-cols-1 2xl:grid-cols-2 gap-6 sm:gap-8">
                     {/* Our Mission - White Card with Red Corner Brackets */}
-                    <div className="relative bg-white p-6 sm:p-8 lg:p-10 w-full 2xl:w-155 h-auto 2xl:h-49 shadow-[0px_0px_10.3px_-1px_#00000082] min-w-0">
+                    <div className="relative bg-(--primary-foreground) p-6 sm:p-8 lg:p-10 w-full 2xl:w-155 h-auto 2xl:h-49 shadow-[0px_0px_10.3px_-1px_#00000082] min-w-0">
                         {/* Top Left Corner */}
-                        <div className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-[#BA2028]"></div>
+                        <div className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-(--border-brand)"></div>
 
                         {/* Top Right Corner */}
-                        <div className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-[#BA2028]"></div>
+                        <div className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-(--border-brand)"></div>
 
                         {/* Bottom Left Corner */}
-                        <div className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-[#BA2028]"></div>
+                        <div className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-(--border-brand)"></div>
 
                         {/* Bottom Right Corner */}
-                        <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-[#BA2028]"></div>
+                        <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-(--border-brand)"></div>
 
                         <div className="relative z-10">
                             <h2 className="text-xl sm:text-2xl lg:text-2xl font-bold text-(--text-primary) mb-3">
@@ -32,16 +32,16 @@ export default function MissionVisionSection() {
                     {/* Our Vision - Black Card */}
                     <div className="relative bg-(--text-primary) p-6 sm:p-8 lg:p-10 w-full 2xl:w-155 h-auto 2xl:h-49 shadow-[0px_0px_10.3px_-1px_#00000082] min-w-0">
                         {/* Top Left Corner */}
-                        <div className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-white"></div>
+                        <div className="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-(--border-light)"></div>
 
                         {/* Top Right Corner */}
-                        <div className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-white"></div>
+                        <div className="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-(--border-light)"></div>
 
                         {/* Bottom Left Corner */}
-                        <div className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-white"></div>
+                        <div className="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-(--border-light)"></div>
 
                         {/* Bottom Right Corner */}
-                        <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-white"></div>
+                        <div className="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-(--border-light)"></div>
 
                         <div className="relative z-10">
                             <h2 className="text-xl sm:text-2xl lg:text-2xl font-bold text-(--text-white) mb-3">

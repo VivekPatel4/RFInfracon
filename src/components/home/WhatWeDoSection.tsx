@@ -97,7 +97,7 @@ export default function WhatWeDoSection() {
 
                                     {/* Number Badge */}
                                     <div className="absolute -bottom-7 left-8 z-10">
-                                        <div className="w-12 h-12 bg-black border border-white rounded-full flex items-center justify-center">
+                                        <div className="w-12 h-12 bg-black border border-(--border-light) rounded-full flex items-center justify-center">
                                             <span className="text-lg font-bold text-(--text-white) font-play leading-none">
                                                 {item.number}
                                             </span>

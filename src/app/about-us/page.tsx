@@ -21,15 +21,18 @@ export default function AboutUsPage() {
                 breadcrumbText='About Us' />
             <AboutInfraconSection />
             <MissionVisionSection />
+            <Achievements
+                title="Our Achievements"
+                subtitle="We offer comprehensive pre-engineered building solutions tailored to your specific needs"
+                stats={[
+                    { value: 8, label: "Industries Served" },
+                    { value: 35, label: "Projects Delivered" },
+                    { value: 85, label: "Client Satisfaction" },
+                    { value: 85, label: "Client Satisfaction" },
+                ]} />
             <ServicesSection />
             <TestimonialsSection />
             <CallToActionSection />
-            <Achievements stats={[
-                { value: 8, label: "Industries Served" },
-                { value: 35, label: "Projects Delivered" },
-                { value: 85, label: "Client Satisfaction" },
-                { value: 85, label: "Client Satisfaction" },
-            ]} />
         </main>
     );
 }

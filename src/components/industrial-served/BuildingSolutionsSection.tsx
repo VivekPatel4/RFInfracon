@@ -12,7 +12,7 @@ interface BuildingSolutionsProps {
 
 const BuildingSolutionsSection: React.FC<BuildingSolutionsProps> = ({ industryName, solutions }) => {
     return (
-        <section className="w-full bg-white py-12 sm:py-16 lg:py-20">
+        <section className="w-full bg-(--primary-foreground) py-12 sm:py-16 lg:py-20">
             <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 <div className="text-center mb-12 sm:mb-16">

@@ -122,7 +122,7 @@ const page = () => {
                         <div
                             key={project.id}
                             onClick={() => setSelectedProject(project.id)}
-                            className="group relative bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] transition-all duration-300 overflow-hidden cursor-pointer"
+                            className="group relative bg-(--primary-foreground) rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.12)] transition-all duration-300 overflow-hidden cursor-pointer"
                         >
                             {/* Image Container */}
                             <div className="relative h-64 md:h-72 w-full overflow-hidden">
@@ -133,7 +133,7 @@ const page = () => {
                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                                 />
                                 {/* Tag */}
-                                <span className="absolute top-6 left-6 bg-white/50 group-hover:bg-(--primary-background) group-hover:text-(--text-white) duration-300 backdrop-blur-sm px-4 py-1.5 text-xs font-semibold text-gray-700 rounded-full uppercase tracking-wider z-10 shadow-sm">
+                                <span className="absolute top-6 left-6 bg-(--primary-foreground)/50 group-hover:bg-(--primary-background) group-hover:text-(--text-white) duration-300 backdrop-blur-sm px-4 py-1.5 text-xs font-semibold text-gray-700 rounded-full uppercase tracking-wider z-10 shadow-sm">
                                     {project.category}
                                 </span>
 
@@ -153,7 +153,7 @@ const page = () => {
                             </div>
 
                             {/* Content */}
-                            <div className="p-6 md:p-8 bg-white relative z-10">
+                            <div className="p-6 md:p-8 bg-(--primary-foreground) relative z-10">
                                 <h3 className="text-xl md:text-2xl font-bold text-(--primary-background) mb-2 group-hover:text-[#a01b22] transition-colors">
                                     {project.title}
                                 </h3>

@@ -19,7 +19,7 @@ const Achievements: React.FC<AchievementsProps> = ({
     stats
 }) => {
     return (
-        <section className="w-full py-16 bg-linear-to-r from-[#1a1a1a] via-[#4a0e10] to-(--bg-brand) overflow-hidden">
+        <section className="w-full py-16 bg-linear-to-r from-[#1a1a1a] via-[#4a0e10] to-(--primary-background) overflow-hidden">
             <div className="w-full max-w-screen-2xl mx-auto px-4 md:px-8">
                 <div className="text-center mb-10 space-y-4">
                     <h2 className="text-4xl md:text-5xl font-bold text-(--text-white) drop-shadow-lg">

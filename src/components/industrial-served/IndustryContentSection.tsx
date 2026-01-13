@@ -9,7 +9,7 @@ interface IndustryContentSectionProps {
 
 const IndustryContentSection: React.FC<IndustryContentSectionProps> = ({ title, description, image }) => {
     return (
-        <section className="w-full bg-white py-12 sm:py-16 lg:py-20">
+        <section className="w-full bg-(--primary-foreground) py-12 sm:py-16 lg:py-20">
             <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
                     {/* Left Content */}

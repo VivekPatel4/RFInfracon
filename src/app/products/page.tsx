@@ -82,7 +82,7 @@ const page = () => {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3/4 h-2 bg-(--bg-brand)"></div>
+                                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3/4 h-2 bg-(--primary-background)"></div>
                             </div>
                         ))}
                     </div>

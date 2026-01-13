@@ -2,7 +2,7 @@ import React from 'react';
 
 const AboutSection = () => {
     return (
-        <section className="relative w-full py-20 bg-white overflow-hidden">
+        <section className="relative w-full py-20 bg-(--primary-foreground) overflow-hidden">
             {/* Background Wireframe Placeholder */}
             {/* You can replace this with an actual image later */}
             <div className="absolute left-10 bottom-0 opacity-10 pointer-events-none">
@@ -19,7 +19,7 @@ const AboutSection = () => {
 
                 {/* Left Side: Title */}
                 <div className="w-full xl:w-4/11">
-                    <h2 className="text-[var(--text-secondary)] font-bold text-3xl md:text-4xl xl:text-5xl leading-tight tracking-wide font-play">
+                    <h2 className="text-(--text-secondary) font-bold text-3xl md:text-4xl xl:text-5xl leading-tight tracking-wide font-play">
                         About Ridhish <br />
                         Factory Infracon <br />
                         Pre-Engineered <br />

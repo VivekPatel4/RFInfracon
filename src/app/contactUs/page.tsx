@@ -110,7 +110,7 @@ const page = () => {
                         </div>
 
                         {/* Quick Contact Card */}
-                        <div className="bg-(--bg-brand) text-(--text-white) p-8 rounded-lg flex items-center gap-6">
+                        <div className="bg-(--primary-background) text-(--text-white) p-8 rounded-lg flex items-center gap-6">
                             <div className="bg-white/20 p-4 rounded-full">
                                 <Headset className="w-8 h-8 text-(--text-white)" />
                             </div>
@@ -177,7 +177,7 @@ const page = () => {
                                         fill_background_color="bg-white"
                                         border_border_radius="rounded-md"
                                         border_border="none"
-                                        className="px-6 py-3 lg:px-8 lg:py-3 bg-white"
+                                        className="px-6 py-3 lg:px-8 lg:py-3 bg-(--primary-foreground)"
                                     // onClick={handleGetQuote}
                                     />
                                 </div>

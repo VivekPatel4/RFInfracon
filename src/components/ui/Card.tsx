@@ -22,7 +22,7 @@ const Card = ({
   return (
     <div className="bg-white rounded-[20px] p-6 shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-md transition-shadow">
       {icon && (
-        <div className="w-14 h-14 bg-(--bg-brand) rounded-2xl flex items-center justify-center mb-6 shrink-0">
+        <div className="w-14 h-14 bg-(--primary-background) rounded-2xl flex items-center justify-center mb-6 shrink-0">
           {icon}
         </div>
       )}

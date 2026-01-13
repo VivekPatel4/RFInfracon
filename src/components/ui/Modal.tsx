@@ -48,13 +48,13 @@ const Modal: React.FC<ModalProps> = ({
 
             {/* Modal Content Container */}
             <div
-                className={`relative bg-white rounded-4xl shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-y-auto overflow-x-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200 ${className}`}
+                className={`relative bg-(--primary-foreground) rounded-4xl shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-y-auto overflow-x-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200 ${className}`}
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Close Button */}
                 <button
                     onClick={onClose}
-                    className="absolute top-5 right-5 z-50 p-2 rounded-full bg-black/40 text-white transition-colors backdrop-blur-md border border-white/20"
+                    className="absolute top-5 right-5 z-50 p-2 rounded-full bg-black/40 text-white transition-colors backdrop-blur-md border border-(--border-light)/20"
                 >
                     <X size={20} />
                 </button>

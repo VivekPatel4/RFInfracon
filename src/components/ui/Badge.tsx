@@ -11,7 +11,7 @@ const badgeClasses = cva(
                 neutral: 'bg-[var(--bg-tertiary)] text-[var(--text-secondary)] hover:bg-[var(--bg-quaternary)]',
                 primary: 'bg-[var(--primary-background)] text-[var(--primary-foreground)] hover:bg-[var(--primary-dark)]',
                 outline: 'border border-[var(--border-primary)] text-[var(--text-secondary)] bg-transparent hover:bg-gray-50',
-                brand: 'bg-[var(--bg-brand)] text-[var(--text-white)]',
+                brand: 'bg-[var(--primary-background)] text-[var(--text-white)]',
                 success: 'bg-green-100 text-green-800',
                 warning: 'bg-yellow-100 text-yellow-800',
                 error: 'bg-red-100 text-red-800',

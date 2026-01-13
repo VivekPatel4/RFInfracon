@@ -56,10 +56,10 @@ const WhyChooseIndustrySection: React.FC<WhyChooseIndustryProps> = ({ industryNa
                             {benefits.map((benefit, index) => (
                                 <div
                                     key={index}
-                                    className="w-full h-[6.6875rem] bg-white rounded-[0.625rem] border-[0.3px] border-[#00000080] p-4 flex items-center gap-3"
+                                    className="w-full h-24 bg-(--primary-foreground) rounded-[0.625rem] border-[0.3px] border-[#00000080] p-4 flex items-center gap-3"
                                 >
                                     {/* Check Icon */}
-                                    <div className="flex-shrink-0">
+                                    <div className="shrink-0">
                                         <Image
                                             src="/Service/service-true-icon.png"
                                             alt="Check"

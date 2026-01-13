@@ -50,7 +50,7 @@ const Header = () => {
                         ].map((item, index) => (
                             <div
                                 key={index}
-                                className="w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-[0px_13px_18px_0px_#11132314] cursor-pointer hover:bg-gray-200 transition-colors"
+                                className="w-9 h-9 bg-(--primary-foreground) rounded-full flex items-center justify-center shadow-[0px_13px_18px_0px_#11132314] cursor-pointer hover:bg-gray-200 transition-colors"
                             >
                                 <FontAwesomeIcon icon={item.icon} style={{ color: "#333333" }} className="w-5 h-5" />
                             </div>
@@ -60,7 +60,7 @@ const Header = () => {
             </div>
 
             {/* Main Header Area */}
-            <div className="w-full bg-white border-b border-black">
+            <div className="w-full bg-(--primary-foreground) border-b border-(--border-primary)">
                 <div className="container mx-auto px-4 md:px-10 flex flex-col xl:flex-row justify-between items-center gap-6">
 
                     {/* Logo Section */}
@@ -102,7 +102,7 @@ const Header = () => {
                         {/* Button */}
                         <div>
                             <button
-                                className="w-44 h-11 rounded-full bg-(--primary-background) text-(--text-white) font-bold text-lg border border-white shadow-md hover:bg-[#a02227] transition-colors flex items-center justify-center gap-2.5"
+                                className="w-44 h-11 rounded-full bg-(--primary-background) text-(--text-white) font-bold text-lg border border-(--border-light) shadow-md hover:bg-[#a02227] transition-colors flex items-center justify-center gap-2.5"
                             >
                                 Get Quote
                             </button>
@@ -112,7 +112,7 @@ const Header = () => {
             </div>
 
             {/* Navigation Bar */}
-            <div className="w-full bg-white border-b border-gray-200 shadow-sm relative z-20">
+            <div className="w-full bg-(--primary-foreground) border-b border-gray-200 shadow-sm relative z-20">
                 <div className="container mx-auto px-4 md:px-10">
                     <div className="flex justify-between items-start md:items-center py-4">
 

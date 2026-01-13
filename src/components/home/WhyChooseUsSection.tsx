@@ -56,7 +56,7 @@ export default function WhyChooseUsSection() {
     ];
 
     return (
-        <section className="relative w-full bg-white overflow-hidden py-20">
+        <section className="relative w-full bg-(--primary-foreground) overflow-hidden py-20">
             {/* Background Image */}
             {/* Background Image */}
             <div
@@ -106,7 +106,7 @@ export default function WhyChooseUsSection() {
                     </div>
 
                     <div className="w-full xl:w-1/3 flex justify-center xl:justify-start">
-                        <div className="relative w-88 h-112 bg-gray-200 rounded-[30px] overflow-hidden shadow-2xl border border-black">
+                        <div className="relative w-88 h-112 bg-gray-200 rounded-[30px] overflow-hidden shadow-2xl border border-(--border-primary)">
                             <Image
                                 src="/home/worker.jpg"
                                 alt="Workers"

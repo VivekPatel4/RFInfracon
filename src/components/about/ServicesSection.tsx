@@ -99,11 +99,11 @@ export default function ServicesSection() {
                             key={service.id}
                             className={`
                         relative p-8 
-                        bg-white 
+                        bg-(--primary-foreground) 
                         rounded-sm
                         border transition-all duration-300 group
                         ${service.isActive
-                                    ? 'border-[#BA2028] shadow-[0_4px_20px_rgba(186,32,40,0.15)]'
+                                    ? 'border-(--border-brand) shadow-[0_4px_20px_rgba(186,32,40,0.15)]'
                                     : 'border-transparent shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0px_0px_5.9px_-1px_#B5272C] hover:backdrop-blur-[15px]'
                                 }
                     `}
@@ -131,7 +131,7 @@ export default function ServicesSection() {
                                 />
                             </div>
 
-                            <h3 className={`text-xl font-bold font-play mb-3 ${service.isActive ? ' text-(--text-brand)' : 'text-(--text-secondary) group-hover: text-(--text-brand)'}`}>
+                            <h3 className={`text-xl font-bold font-play mb-3 ${service.isActive ? ' text-(--text-brand)' : 'text-(--text-secondary) group-hover:text-(--text-brand)'}`}>
                                 {service.title}
                             </h3>
 
