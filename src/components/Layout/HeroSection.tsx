@@ -68,6 +68,25 @@ const HeroSection = () => {
                             <div className="absolute inset-0 bg-black/60"></div>
                         </div>
                     </SwiperSlide>
+
+                    <SwiperSlide>
+                        <div className="relative w-full h-full">
+                            <video
+                                key="video2"
+                                autoPlay
+                                loop
+                                muted
+                                playsInline
+                                className="w-full h-full object-cover"
+                            >
+                                <source src="/home/herovideo3.mp4" type="video/mp4" />
+                                {/* Fallback image */}
+                                <img src="/home/hero-bg-construction.jpg" alt="Hero Background" className="w-full h-full object-cover" />
+                            </video>
+                            {/* Overlay */}
+                            <div className="absolute inset-0 bg-black/60"></div>
+                        </div>
+                    </SwiperSlide>
                 </Swiper>
             </div>
 
