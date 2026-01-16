@@ -32,7 +32,7 @@ const Header = () => {
     ];
 
     return (
-        <header className="w-full font-sans">
+        <header className="w-full font-sans sticky top-0 z-50 bg-[#FBFBFB]/80 backdrop-blur-md">
             {/* Top Bar */}
             <div className="w-full bg-(--secondary-background) text-(--text-white) h-12 flex items-center">
                 <div className="container mx-auto px-4 md:px-10 flex justify-between items-center h-full">
@@ -61,8 +61,8 @@ const Header = () => {
             </div>
 
             {/* Main Header Area */}
-            <div className="w-full bg-(--primary-foreground) border-b border-(--border-primary)">
-                <div className="container mx-auto px-4 md:px-10 flex flex-col xl:flex-row justify-between items-center gap-6">
+            <div className="w-full bg-transparent border-b border-(--border-primary)">
+                <div className="container mx-auto px-4 md:px-10 py-4 flex flex-col xl:flex-row justify-between items-center gap-6">
 
                     {/* Logo Section */}
                     <div className="relative shrink-0">
@@ -103,7 +103,7 @@ const Header = () => {
                         {/* Button */}
                         <div>
                             <button
-                                className="w-44 h-11 rounded-full bg-(--primary-background) text-(--text-white) font-bold text-lg border border-(--border-light) shadow-md hover:bg-[#a02227] transition-colors flex items-center justify-center gap-2.5"
+                                className="w-44 h-11 rounded-full bg-(--primary-background) text-(--text-white) font-bold text-lg border border-(--border-light) shadow-md hover:bg-[#a02227] transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center gap-2.5"
                             >
                                 Get Quote
                             </button>

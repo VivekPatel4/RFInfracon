@@ -139,7 +139,7 @@ export default function ServicesDetailSection() {
 
     return (
         <section className="w-full bg-cover bg-center bg-no-repeat py-12 sm:py-16 lg:py-20" style={{ backgroundImage: "url('/Service/Services-main-bg.png')" }}>
-            <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="space-y-16 sm:space-y-20 lg:space-y-24">
                     {services.map((service, index) => {
                         const isEven = index % 2 === 0;
@@ -147,10 +147,10 @@ export default function ServicesDetailSection() {
                         return (
                             <div
                                 key={service.id}
-                                className={`flex flex-col ${isEven ? 'xl:flex-row-reverse' : 'xl:flex-row'} gap-8 xl:gap-10 items-center`}
+                                className={`flex flex-col ${isEven ? 'xl:flex-row-reverse' : 'xl:flex-row'} gap-8 xl:gap-12 items-center justify-center`}
                             >
                                 {/* Image */}
-                                <div className="w-full xl:w-1/2 relative">
+                                <div className="w-full xl:w-auto xl:flex-shrink-0 relative">
                                     {/* Decorative Frame - Only visible on desktop */}
                                     <div className="hidden xl:block absolute -bottom-5 left-5 w-130 h-100 border-2 border-(--border-brand) rounded-[0.625rem] z-0"></div>
 
@@ -166,7 +166,7 @@ export default function ServicesDetailSection() {
                                 </div>
 
                                 {/* Content */}
-                                <div className="w-full xl:w-1/2 space-y-4 sm:space-y-4.5">
+                                <div className="w-full xl:w-auto xl:flex-1 xl:max-w-[605px] space-y-4 sm:space-y-4.5">
                                     {/* Icon & Title */}
                                     <div className="flex items-center gap-4">
                                         <div className="w-12 h-12 sm:w-15 sm:h-15 bg-[#BA202826] rounded-lg flex items-center justify-center shrink-0">
@@ -184,7 +184,7 @@ export default function ServicesDetailSection() {
                                     </div>
 
                                     {/* Description */}
-                                    <p className="text-sm sm:text-base lg:text-lg text-(--text-muted) leading-relaxed max-w-full xl:max-w-[605px]">
+                                    <p className="text-sm sm:text-base lg:text-lg text-(--text-muted) leading-relaxed">
                                         {service.description}
                                     </p>
 

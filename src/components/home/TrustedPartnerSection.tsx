@@ -12,7 +12,8 @@ export default function TrustedPartnerSection() {
                 <div className="flex flex-col lg:flex-row items-center min-h-[600px]">
                     {/* Left Content */}
                     <div className="w-full px-6 sm:px-12 lg:pl-52 lg:pr-8 py-12 lg:py-24 space-y-8">
-                        <div className="space-y-4">
+                        {/* Heading */}
+                        <div className="space-y-4 animate-fadeInUp">
                             {/* Pill Label */}
                             <div className="inline-flex px-4 py-1 bg-[#EFEDED4D] rounded-full">
                                 <span className="text-sm font-play font-normal text-[#EFEDED] tracking-wide">
@@ -29,7 +30,7 @@ export default function TrustedPartnerSection() {
                         </div>
 
                         {/* Description Text */}
-                        <div className="space-y-7 text-[#EFEDED] font-play text-lg max-w-2xl">
+                        <div className="space-y-7 text-[#EFEDED] font-play text-lg max-w-2xl animate-fadeInUp delay-200">
                             <p>
                                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla
                                 facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan
@@ -43,8 +44,8 @@ export default function TrustedPartnerSection() {
                         </div>
 
                         {/* Button */}
-                        <div className="pt-4">
-                            <button className="group relative bg-(--primary-background) border-2 border-(--border-light) rounded-lg px-8 py-4 text-(--text-white) transition-all duration-300 hover:bg-[#a01b22] shadow-lg flex items-center gap-4">
+                        <div className="pt-4 animate-fadeInUp delay-300">
+                            <button className="group relative bg-(--primary-background) border-2 border-(--border-light) rounded-lg px-8 py-4 text-(--text-white) transition-all duration-300 hover:bg-[#a01b22] shadow-lg flex items-center gap-4 hover:scale-105">
                                 <div className="text-left">
                                     <div className="text-4xl font-bold font-play leading-none">
                                         100%

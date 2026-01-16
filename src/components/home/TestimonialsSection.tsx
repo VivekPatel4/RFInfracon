@@ -21,6 +21,27 @@ export default function TestimonialsSection() {
                 "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium.",
             rating: 5,
         },
+        {
+            id: "2",
+            name: "Rahul Sharma",
+            message:
+                "Excellent service and timely delivery. The team at RF Infracon is highly professional and dedicated to their work. Highly recommended for industrial projects.",
+            rating: 5,
+        },
+        {
+            id: "3",
+            name: "Priya Patel",
+            message:
+                "The quality of the PEB structure provided was top-notch. They understood our requirements perfectly and delivered exactly what we needed within the budget.",
+            rating: 4,
+        },
+        {
+            id: "4",
+            name: "Amit Verma",
+            message:
+                "Great experience working with Ridhish Factory. Their expertise in turnkey projects is evident in the flawless execution of our warehouse construction.",
+            rating: 5,
+        },
     ];
 
     const handlePrevious = (): void => {
@@ -86,7 +107,7 @@ export default function TestimonialsSection() {
 
                         {/* Testimonial Card */}
                         <div className="relative">
-                            <div className="bg-white shadow-[0px_0px_10.3px_-1px_#00000082] p-6 lg:p-8 relative overflow-hidden w-full lg:w-[800px] h-auto lg:h-[297px] flex flex-col justify-center z-15 mx-auto">
+                            <div className="bg-white shadow-[0px_0px_10.3px_-1px_#00000082] p-6 lg:p-8 relative overflow-hidden w-full lg:w-[800px] h-auto lg:h-[297px] flex flex-col justify-center z-15 mx-auto transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
                                 {/* Corner Borders */}
                                 <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-(--border-brand) z-20"></div>
                                 <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-(--border-brand) z-20"></div>
@@ -100,12 +121,12 @@ export default function TestimonialsSection() {
                                     />
                                 </div>
                                 {/* Message */}
-                                <p className="text-base sm:text-lg lg:text-xl text-(--text-secondary) font-play font-normal leading-relaxed mb-6 lg:mb-8 text-center relative z-10">
+                                <p className="text-base sm:text-lg lg:text-xl text-(--text-secondary) font-play font-normal leading-relaxed mb-6 lg:mb-8 text-center relative z-10 animate-fadeIn">
                                     {testimonials[currentTestimonial]?.message}
                                 </p>
                                 {/* Client Name */}
                                 <div className="text-center relative z-10">
-                                    <h4 className="text-xl lg:text-2xl font-normal text-(--text-primary) font-play">
+                                    <h4 className="text-xl lg:text-2xl font-normal text-(--text-primary) font-play animate-fadeIn">
                                         {testimonials[currentTestimonial]?.name}
                                     </h4>
                                 </div>
@@ -116,7 +137,7 @@ export default function TestimonialsSection() {
                         <div className="flex items-center justify-center gap-6 md:gap-12">
                             <button
                                 onClick={handlePrevious}
-                                className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center border-[0.5px] border-(--border-primary) hover:bg-black hover:text-white transition-colors duration-300 bg-transparent"
+                                className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center border-[0.5px] border-(--border-primary) hover:bg-black hover:text-white transition-colors duration-300 bg-transparent active:scale-95"
                                 aria-label="Previous testimonial"
                             >
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -126,17 +147,18 @@ export default function TestimonialsSection() {
 
                             {/* Dots */}
                             <div className="flex items-center gap-2 lg:gap-4">
-                                {[0, 1, 2, 3].map((dot, i) => (
+                                {testimonials.map((_, i) => (
                                     <div
                                         key={i}
-                                        className={`w-3 h-3 lg:w-4 lg:h-4 ${i === 0 ? "bg-(--primary-background)" : "bg-[#AFAFAF]"}`}
+                                        className={`w-3 h-3 lg:w-4 lg:h-4 transition-colors duration-300 cursor-pointer ${i === currentTestimonial ? "bg-(--primary-background)" : "bg-[#AFAFAF]"}`}
+                                        onClick={() => setCurrentTestimonial(i)}
                                     ></div>
                                 ))}
                             </div>
 
                             <button
                                 onClick={handleNext}
-                                className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center border-[0.5px] border-(--border-primary) hover:bg-black hover:text-white transition-colors duration-300 bg-transparent"
+                                className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center border-[0.5px] border-(--border-primary) hover:bg-black hover:text-white transition-colors duration-300 bg-transparent active:scale-95"
                                 aria-label="Next testimonial"
                             >
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

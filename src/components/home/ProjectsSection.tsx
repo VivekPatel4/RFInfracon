@@ -115,7 +115,7 @@ export default function ProjectsSection() {
 
                 {/* Projects Carousel */}
                 <div className="relative mb-12 lg:mb-20">
-                    <div className="relative h-[350px] sm:h-[450px] md:h-[500px] lg:h-[550px] w-full ">
+                    <div className="relative h-[350px] sm:h-[450px] md:h-[500px] lg:h-[550px] w-full perspective-1000">
                         {projectImages.map((project, index) => {
                             // Calculate offset relative to currentSlide
                             const len = projectImages.length;
@@ -130,6 +130,7 @@ export default function ProjectsSection() {
                             let grayscale = "grayscale";
                             let positionClasses = "left-1/2 bottom-0";
                             let opacityClass = "opacity-100";
+                            let transformScale = "scale-75";
 
                             if (offset === 0) {
                                 // Center
@@ -138,11 +139,14 @@ export default function ProjectsSection() {
                                 // Mobile: w-64 (256px), Tablet: w-80 (320px), Desktop: w-96 (384px) - Preserved
                                 sizeClasses = "w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96";
                                 positionClasses = "left-1/2 bottom-[20px] md:bottom-[50px] lg:bottom-[80px]";
+                                transformScale = "scale-100";
                             } else if (Math.abs(offset) === 1) {
                                 // Neighbors
                                 zIndexClass = "z-40";
                                 // Mobile: w-40 (160px), Tablet: w-56 (224px), Desktop: w-64 (256px) - Preserved
                                 sizeClasses = "w-40 h-40 md:w-56 md:h-56 lg:w-64 lg:h-64";
+
+                                transformScale = "scale-90";
 
                                 const leftVal = offset === 1 ? "calc(50%+32%)" : "calc(50%-32%)";
                                 const leftValLg = offset === 1 ? "calc(50%+28%)" : "calc(50%-28%)";
@@ -154,6 +158,7 @@ export default function ProjectsSection() {
                                 // Far outer
                                 zIndexClass = "z-30";
                                 sizeClasses = "w-28 h-28 md:w-40 md:h-40 lg:w-64 lg:h-64";
+                                transformScale = "scale-75";
                                 // Hide on mobile/tablet to avoid clutter, show on desktop
                                 opacityClass = "opacity-0 lg:opacity-100";
 
@@ -163,12 +168,13 @@ export default function ProjectsSection() {
                             } else {
                                 opacityClass = "opacity-0";
                                 positionClasses = "left-1/2 bottom-0"; // Prevent jumping
+                                transformScale = "scale-50";
                             }
 
                             return (
                                 <div
                                     key={project.id}
-                                    className={`absolute transform -translate-x-1/2 transition-all duration-700 ease-in-out bg-gray-200 overflow-hidden border-[0.5px] border-(--border-primary) shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full ${sizeClasses} ${grayscale} ${zIndexClass} ${positionClasses} ${opacityClass}`}
+                                    className={`absolute transform -translate-x-1/2 transition-all duration-500 ease-out bg-gray-200 overflow-hidden border-[0.5px] border-(--border-primary) shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full ${sizeClasses} ${grayscale} ${zIndexClass} ${positionClasses} ${opacityClass}`}
                                 >
                                     <Image
                                         src={project.src}
@@ -179,7 +185,7 @@ export default function ProjectsSection() {
 
                                     {/* Overlay for Center Slide */}
                                     {offset === 0 && (
-                                        <div className="absolute inset-0 bg-black/20 flex flex-col justify-end items-center pb-8 p-4 text-center">
+                                        <div className="absolute inset-0 bg-black/20 flex flex-col justify-end items-center pb-8 p-4 text-center animate-fadeIn">
                                             {project.title && (
                                                 <h3 className="text-white font-play font-bold text-lg lg:text-2xl mb-1 drop-shadow-md">
                                                     {project.title}
@@ -202,33 +208,33 @@ export default function ProjectsSection() {
                 <div className="flex justify-center gap-12 mb-12 lg:mb-16">
                     <button
                         onClick={handlePrevious}
-                        className="w-12 h-12 rounded-full bg-black shadow-lg flex items-center justify-center hover:scale-110 hover:bg-(--primary-background) transition-all duration-300"
+                        className="group w-14 h-14 rounded-full bg-black shadow-xl flex items-center justify-center hover:bg-[#BA2028] transition-all duration-300 active:scale-90"
                         aria-label="Previous project"
                     >
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white transform group-hover:-translate-x-1 transition-transform duration-300">
                             <path d="M15 19L8 12L15 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                     </button>
                     <button
                         onClick={handleNext}
-                        className="w-12 h-12 rounded-full bg-black shadow-lg flex items-center justify-center hover:scale-110 hover:bg-(--primary-background) transition-all duration-300"
+                        className="group w-14 h-14 rounded-full bg-black shadow-xl flex items-center justify-center hover:bg-[#BA2028] transition-all duration-300 active:scale-90"
                         aria-label="Next project"
                     >
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-white transform group-hover:translate-x-1 transition-transform duration-300">
                             <path d="M9 5L16 12L9 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                     </button>
                 </div>
 
                 {/* View All Projects Button */}
-                <div className="text-center">
+                <div className="text-center animate-fadeInUp delay-300">
                     <Button
                         text="View All Projects →"
                         text_font_size="text-base lg:text-lg"
                         text_color="text-white"
                         fill_background_color="bg-black"
                         border_border_radius="rounded-lg"
-                        className="w-96 h-12 border border-(--border-primary) hover:bg-gray-900"
+                        className="w-96 h-12 border border-(--border-primary) hover:bg-[#BA2028] transition-colors duration-300 hover:scale-105"
                         onClick={handleViewAllProjects}
                     />
                 </div>

@@ -66,7 +66,7 @@ export default function WhyChooseUsSection() {
             <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-14 relative z-10">
 
                 {/* Section Header */}
-                <div className="text-center space-y-4 mb-16">
+                <div className="text-center space-y-4 mb-16 animate-fadeInUp">
                     <div className="inline-flex px-6 py-2 bg-[#3333334D] rounded-full">
                         <span className="text-sm text-(--text-secondary) font-play uppercase tracking-wider font-semibold">
                             Why Choose Us
@@ -82,9 +82,9 @@ export default function WhyChooseUsSection() {
                 <div className="flex flex-col xl:flex-row items-center gap-12 xl:gap-8">
 
                     {/* Left Features */}
-                    <div className="w-full xl:w-1/3 space-y-5">
+                    <div className="w-full xl:w-1/3 space-y-5 animate-slideInLeft delay-200">
                         {leftFeatures.map((feature) => (
-                            <div key={feature.id} className="group">
+                            <div key={feature.id} className="group hover:bg-white/50 p-4 rounded-xl transition-colors duration-300">
                                 <div className="flex items-center justify-start md:justify-center xl:justify-start gap-3 mb-2">
                                     <div className="text-(--text-secondary) group-hover:text-(--text-brand) transition-colors">
                                         <Image
@@ -105,8 +105,8 @@ export default function WhyChooseUsSection() {
                         ))}
                     </div>
 
-                    <div className="w-full xl:w-1/3 flex justify-center xl:justify-start">
-                        <div className="relative w-88 h-112 bg-gray-200 rounded-[30px] overflow-hidden shadow-2xl border border-(--border-primary)">
+                    <div className="w-full xl:w-1/3 flex justify-center xl:justify-start animate-zoomIn delay-300">
+                        <div className="relative w-88 h-112 bg-gray-200 rounded-[30px] overflow-hidden shadow-2xl border border-(--border-primary) hover:scale-105 transition-transform duration-500">
                             <Image
                                 src="/home/worker.jpg"
                                 alt="Workers"
@@ -117,9 +117,9 @@ export default function WhyChooseUsSection() {
                     </div>
 
                     {/* Right Features */}
-                    <div className="w-full xl:w-1/3 space-y-5">
+                    <div className="w-full xl:w-1/3 space-y-5 animate-slideInRight delay-200">
                         {rightFeatures.map((feature) => (
-                            <div key={feature.id} className="group">
+                            <div key={feature.id} className="group hover:bg-white/50 p-4 rounded-xl transition-colors duration-300">
                                 <div className="flex items-center justify-start md:justify-center xl:justify-start gap-3 mb-2">
                                     <div className="text-(--text-secondary) group-hover:text-(--text-brand) transition-colors">
                                         <Image

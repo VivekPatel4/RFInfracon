@@ -54,7 +54,6 @@ export default function WhatWeDoSection() {
                     alt="Decorative Graphics"
                     width={474}
                     height={360}
-                    className="w-full h-full"
                 />
             </div>
 
@@ -79,43 +78,45 @@ export default function WhatWeDoSection() {
                 </div>
 
                 {/* What We Do Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 lg:gap-8 pb-8 px-2 justify-items-center lg:justify-items-start">
-                    {whatWeDoItems.map((item, index) => (
-                        <div key={item.id} className="filter drop-shadow-xl group w-full max-w-sm h-112 ">
-                            <div
-                                className="bg-white rounded-lg h-full overflow-hidden transition-transform duration-300 group-hover:-translate-y-2"
-                                style={{ clipPath: "polygon(3.75rem 0, 100% 0, 100% 100%, 0 100%, 0 3.75rem)" }}
-                            >
-                                {/* Image Container */}
-                                <div className="relative h-64 w-full">
-                                    <Image
-                                        src={item.image}
-                                        alt={item.title}
-                                        fill
-                                        className="object-cover rounded-xl"
-                                    />
+                <div className="w-full max-w-[1400px] mx-auto">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 xl:gap-10 pb-8 px-2">
+                        {whatWeDoItems.map((item, index) => (
+                            <div key={item.id} className="group w-full max-w-[450px] h-112 mx-auto" style={{ filter: "drop-shadow(0px 0px 3px #000000)" }}>
+                                <div
+                                    className="bg-white border border-[#000000] rounded-xl h-full overflow-hidden transition-transform duration-300 group-hover:-translate-y-2"
+                                    style={{ clipPath: "polygon(3.75rem 0, 100% 0, 100% 100%, 0 100%, 0 3.75rem)" }}
+                                >
+                                    {/* Image Container */}
+                                    <div className="relative h-64 w-full">
+                                        <Image
+                                            src={item.image}
+                                            alt={item.title}
+                                            fill
+                                            className="object-cover rounded-xl"
+                                        />
 
-                                    {/* Number Badge */}
-                                    <div className="absolute -bottom-7 left-8 z-10">
-                                        <div className="w-12 h-12 bg-black border border-(--border-light) rounded-full flex items-center justify-center">
-                                            <span className="text-lg font-bold text-(--text-white) font-play leading-none">
-                                                {item.number}
-                                            </span>
+                                        {/* Number Badge */}
+                                        <div className="absolute -bottom-7 left-8 z-10">
+                                            <div className="w-12 h-12 bg-black border border-(--border-light) rounded-full flex items-center justify-center">
+                                                <span className="text-lg font-bold text-(--text-white) font-play leading-none">
+                                                    {item.number}
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
 
-                                <div className="pt-12 pb-8 px-8 space-y-3">
-                                    <h3 className="text-sm lg:text-lg font-bold text-(--text-primary) font-play leading-tight">
-                                        {item.title}
-                                    </h3>
-                                    <p className="xl:text-base md:text-xs text-sm  text-(--text-muted) font-play font-normal leading-relaxed">
-                                        {item.description}
-                                    </p>
+                                    <div className="pt-12 pb-8 px-8 space-y-3">
+                                        <h3 className="text-sm lg:text-lg font-bold text-(--text-primary) font-play leading-tight">
+                                            {item.title}
+                                        </h3>
+                                        <p className="xl:text-base md:text-xs text-sm  text-(--text-muted) font-play font-normal leading-relaxed">
+                                            {item.description}
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    ))}
+                        ))}
+                    </div>
                 </div>
             </div>
         </section >

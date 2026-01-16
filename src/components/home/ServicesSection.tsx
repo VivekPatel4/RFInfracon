@@ -79,7 +79,7 @@ export default function ServicesSection() {
             <div className="container mx-auto px-4 md:px-10 xl:px-36 relative z-10">
 
                 {/* Header */}
-                <div className="text-center mb-16 space-y-4">
+                <div className="text-center mb-16 space-y-4 animate-fadeInUp">
                     <div className="inline-block px-4 py-1.5 bg-[#3333334D] rounded-full">
                         <span className="text-sm font-play text-(--text-secondary) uppercase tracking-wider">Our Services</span>
                     </div>
@@ -94,14 +94,16 @@ export default function ServicesSection() {
 
                 {/* Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-                    {services.map((service) => (
+                    {services.map((service, index) => (
                         <div
                             key={service.id}
+                            style={{ animationDelay: `${index * 100}ms` }}
                             className={`
                         relative p-8 
                         bg-(--primary-foreground) 
                         rounded-sm
                         border transition-all duration-300 group
+                        animate-fadeInUp
                         ${service.isActive
                                     ? 'border-(--border-brand) shadow-[0_4px_20px_rgba(186,32,40,0.15)]'
                                     : 'border-transparent shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0px_0px_5.9px_-1px_#B5272C] hover:backdrop-blur-[15px]'
