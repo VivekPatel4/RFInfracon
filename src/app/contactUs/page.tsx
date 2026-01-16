@@ -1,5 +1,7 @@
+'use client'
+
 import ImageBanner from '@/components/ui/ImageBanner'
-import React from 'react'
+import { useActionState, useRef } from 'react'
 import { Phone, Mail, MapPin, Headset } from 'lucide-react'
 import InputField from '@/components/ui/InputField'
 import SelectField from '@/components/ui/SelectField'
@@ -7,8 +9,50 @@ import TextArea from '@/components/ui/TextArea'
 import Button from '@/components/ui/Button'
 import Image from 'next/image'
 import Link from 'next/link'
+import { CreateContact } from '@/axios/AxiosConfig'
 
-const page = () => {
+interface ActionState {
+    success: boolean;
+    error: string | null;
+}
+
+const initialState: ActionState = {
+    success: false,
+    error: null
+};
+
+const submitContactForm = async (prevState: ActionState, formData: FormData): Promise<ActionState> => {
+    try {
+        const data = {
+            fullName: formData.get('fullName') as string,
+            phoneNumber: formData.get('phoneNumber') as string,
+            email: formData.get('email') as string,
+            serviceRequired: formData.get('serviceRequired') as string,
+            projectDetails: formData.get('projectDetails') as string
+        };
+
+        const response = await CreateContact(data);
+        if (response.status === 201) {
+            return { success: true, error: null };
+        }
+        return { success: false, error: 'Something went wrong. Please try again.' };
+    } catch (err: any) {
+        return {
+            success: false,
+            error: err.response?.data?.message || 'Something went wrong. Please try again.'
+        };
+    }
+};
+
+const Page = () => {
+    const [state, formAction, isPending] = useActionState(submitContactForm, initialState);
+    const formRef = useRef<HTMLFormElement>(null);
+
+    // Reset form on success
+    if (state.success && formRef.current) {
+        formRef.current.reset();
+    }
+
     return (
         <>
             <ImageBanner
@@ -37,15 +81,30 @@ const page = () => {
                         <p className="text-(--text-muted) mb-8">
                             Fill out the form below and our team will get back to you within 24 hours with a detailed proposal.
                         </p>
-                        <form className="space-y-6">
+
+                        {state.success && (
+                            <div className="mb-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
+                                Thank you! Your message has been sent successfully. We will get back to you soon.
+                            </div>
+                        )}
+
+                        {state.error && (
+                            <div className="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+                                {state.error}
+                            </div>
+                        )}
+
+                        <form className="space-y-6" action={formAction} ref={formRef}>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <InputField
                                     label="Full Name"
+                                    name="fullName"
                                     placeholder="your name"
                                     required
                                 />
                                 <InputField
                                     label="Phone Number"
+                                    name="phoneNumber"
                                     placeholder="+91 88662 01010"
                                     required
                                 />
@@ -53,6 +112,7 @@ const page = () => {
 
                             <InputField
                                 label="Email Address"
+                                name="email"
                                 type="email"
                                 placeholder="ridhishfactory@gmail.com"
                                 required
@@ -60,6 +120,7 @@ const page = () => {
 
                             <SelectField
                                 label="Select Services Required"
+                                name="serviceRequired"
                                 placeholder="Select Services Required"
                                 options={['Service 1', 'Service 2']}
                                 required
@@ -68,12 +129,13 @@ const page = () => {
 
                             <TextArea
                                 label="Project Details"
+                                name="projectDetails"
                                 placeholder="Project Details..."
                                 required
                                 rows={4}
                             />
-                            <Button variant={"primary"}>
-                                Send Message
+                            <Button variant={"primary"} type="submit" disabled={isPending}>
+                                {isPending ? 'Sending...' : 'Send Message'}
                             </Button>
                         </form>
                     </div>
@@ -193,4 +255,4 @@ const page = () => {
     )
 }
 
-export default page
+export default Page
