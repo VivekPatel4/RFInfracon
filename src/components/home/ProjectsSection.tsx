@@ -110,6 +110,7 @@ export default function ProjectsSection() {
                             let positionClasses = "left-1/2 bottom-0";
                             let opacityClass = "opacity-100";
                             let transformScale = "scale-75";
+                            let cursorClass = "cursor-pointer"; // Enable clicking
 
                             if (offset === 0) {
                                 // Center
@@ -118,6 +119,7 @@ export default function ProjectsSection() {
                                 sizeClasses = "w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96";
                                 positionClasses = "left-1/2 bottom-[20px] md:bottom-[50px] lg:bottom-[80px]";
                                 transformScale = "scale-100";
+                                cursorClass = "cursor-default"; // Center image might not need pointer if clicking it does nothing, or keep it for consistency
                             } else if (Math.abs(offset) === 1) {
                                 // Neighbors
                                 zIndexClass = "z-40";
@@ -125,8 +127,6 @@ export default function ProjectsSection() {
 
                                 transformScale = "scale-90";
 
-                                const leftVal = offset === 1 ? "calc(50%+32%)" : "calc(50%-32%)";
-                                const leftValLg = offset === 1 ? "calc(50%+28%)" : "calc(50%-28%)";
                                 positionClasses = offset === 1
                                     ? "left-[calc(50%+32%)] lg:left-[calc(50%+28%)] bottom-[40px] md:bottom-[80px] lg:bottom-[112px]"
                                     : "left-[calc(50%-32%)] lg:left-[calc(50%-28%)] bottom-[40px] md:bottom-[80px] lg:bottom-[112px]";
@@ -143,12 +143,14 @@ export default function ProjectsSection() {
                                 opacityClass = "opacity-0";
                                 positionClasses = "left-1/2 bottom-0"; // Prevent jumping
                                 transformScale = "scale-50";
+                                cursorClass = ""; // Not clickable if invisible
                             }
 
                             return (
                                 <div
                                     key={project.id}
-                                    className={`absolute transform -translate-x-1/2 transition-all duration-500 ease-out bg-gray-200 overflow-hidden border-[0.5px] border-(--border-primary) shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full ${sizeClasses} ${grayscale} ${zIndexClass} ${positionClasses} ${opacityClass}`}
+                                    onClick={() => setCurrentSlide(index)}
+                                    className={`absolute transform -translate-x-1/2 transition-all duration-500 ease-out bg-gray-200 overflow-hidden border-[0.5px] border-(--border-primary) shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full ${sizeClasses} ${grayscale} ${zIndexClass} ${positionClasses} ${opacityClass} ${cursorClass}`}
                                 >
                                     <Image
                                         src={project.src}

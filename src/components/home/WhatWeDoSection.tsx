@@ -48,7 +48,7 @@ export default function WhatWeDoSection() {
             ></div> */} 
 
             {/* Decorative Graphics */}
-            <div className="absolute top-0 left-0 w-44 h-28 lg:w-130 lg:h-96">
+            <div className="absolute top-0 left-0 w-44 h-28 lg:w-130 lg:h-96 opacity-30">
                 <Image
                     src="/home/What-We-Do-bg-2.png"
                     alt="Decorative Graphics"

@@ -104,7 +104,7 @@ const HeroSection = () => {
                     </div>
 
                     {/* Main Headline */}
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold uppercase leading-tight xl:leading-tight tracking-wide text-(--text-white) font-play animate-fadeInUp delay-100">
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold uppercase leading-none xl:leading-16 tracking-wide text-(--text-white) font-play animate-fadeInUp delay-100">
                         PEB STRUCTURE <br />
                         <span className=" text-(--text-brand)">Factory</span> <br />
                         <span className=" text-(--text-brand)">Infracon</span>
@@ -186,7 +186,7 @@ const HeroSection = () => {
                 </div>
 
             </div>
-            
+
         </section>
     );
 
