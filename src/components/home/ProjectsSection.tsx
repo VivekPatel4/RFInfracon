@@ -3,6 +3,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { IoIosArrowBack, IoIosArrowForward, IoMdArrowForward } from "react-icons/io";
 import Button from '@/components/ui/Button';
+import Link from "next/link";
 
 
 interface ProjectImage {
@@ -63,7 +64,6 @@ export default function ProjectsSection() {
     };
 
     const handleViewAllProjects = (): void => {
-        // Handle view all projects navigation
         console.log("View all projects");
     };
 
@@ -141,9 +141,9 @@ export default function ProjectsSection() {
                                     : "left-[calc(50%-50%)] bottom-[-15px]";
                             } else {
                                 opacityClass = "opacity-0";
-                                positionClasses = "left-1/2 bottom-0"; // Prevent jumping
+                                positionClasses = "left-1/2 bottom-0";
                                 transformScale = "scale-50";
-                                cursorClass = ""; // Not clickable if invisible
+                                cursorClass = "";
                             }
 
                             return (
@@ -198,17 +198,19 @@ export default function ProjectsSection() {
                 </div>
 
                 <div className="text-center animate-fadeInUp duration-300">
-                    <Button
-                        text_font_size="text-base lg:text-lg"
-                        text_color="text-white"
-                        fill_background_color="bg-black"
-                        border_border_radius="rounded-lg"
-                        className="group w-96 h-12 bg-black border border-(--border-primary) hover:bg-(--primary-background) hover:scale-105"
-                        onClick={handleViewAllProjects}
-                        endIcon={<IoMdArrowForward color="white" size={18} className="transition-transform duration-300 group-hover:translate-x-1" />}
-                    >
-                        View All Projects
-                    </Button>
+                    <Link href="/projects">
+                        <Button
+                            text_font_size="text-base lg:text-lg"
+                            text_color="text-white"
+                            fill_background_color="bg-black"
+                            border_border_radius="rounded-lg"
+                            className="group w-96 h-12 bg-black border border-(--border-primary) hover:bg-(--primary-background) hover:scale-105"
+                            onClick={handleViewAllProjects}
+                            endIcon={<IoMdArrowForward color="white" size={18} className="transition-transform duration-300 group-hover:translate-x-1" />}
+                        >
+                            View All Projects
+                        </Button>
+                    </Link>
                 </div>
             </div>
         </section>

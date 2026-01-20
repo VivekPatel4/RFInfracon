@@ -80,7 +80,7 @@ export default function TestimonialsSection() {
                         </div>
                     </div>
 
-                    <div className="w-full xl:flex-[2] space-y-8 lg:space-y-12">
+                    <div className="w-full xl:flex-2 space-y-8 lg:space-y-12">
                         <div className="text-center space-y-4 lg:space-y-3">
                             <div className="inline-flex px-6 py-1 bg-[#3333334D] rounded-full">
                                 <span className="text-sm text-(--text-secondary) font-play font-normal leading-sm uppercase tracking-wider">

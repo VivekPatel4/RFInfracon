@@ -1,0 +1,93 @@
+<svg width="100%" height="100%" viewBox="180 50 440 1150" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <style>
+    .building-lines {
+      stroke: #334155; /* Slate 700 */
+      stroke-width: 1.5;
+      fill: none;
+      stroke-dasharray: 2500;
+      stroke-dashoffset: 2500;
+      animation: drawLines 8s ease-in-out infinite;
+      opacity: 0.8;
+    }
+    
+    .building-lines-heavy {
+      stroke: #1e293b; /* Slate 800 */
+      stroke-width: 2.5;
+      fill: none;
+      stroke-dasharray: 2500;
+      stroke-dashoffset: 2500;
+      animation: drawLines 8s ease-in-out infinite;
+      opacity: 1;
+    }
+
+    /* Stagger animations */
+    path:nth-child(odd) { animation-delay: 0s; }
+    path:nth-child(even) { animation-delay: 1.5s; }
+    path:nth-child(3n) { animation-delay: 3s; }
+
+    @keyframes drawLines {
+      0% {
+        stroke-dashoffset: 2500;
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.4;
+      }
+      85% {
+        stroke-dashoffset: 0;
+        opacity: 0.4;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+      }
+    }
+  </style>
+
+  <!-- Main Corner Spine -->
+  <path class="building-lines-heavy" d="M400 50 L400 1200" />
+  
+  <!-- Left Face Vertical Columns -->
+  <path class="building-lines" d="M360 70 L360 1200" />
+  <path class="building-lines" d="M320 90 L320 1200" />
+  <path class="building-lines" d="M280 110 L280 1200" />
+  <path class="building-lines" d="M240 130 L240 1200" />
+  <path class="building-lines" d="M200 150 L200 1200" />
+  
+  <!-- Right Face Vertical Columns -->
+  <path class="building-lines" d="M440 70 L440 1200" />
+  <path class="building-lines" d="M480 90 L480 1200" />
+  <path class="building-lines" d="M520 110 L520 1200" />
+  <path class="building-lines" d="M560 130 L560 1200" />
+  <path class="building-lines" d="M600 150 L600 1200" />
+
+  <!-- Horizontal 'Floors' Grid - Dense -->
+  <!-- Top Section -->
+  <path class="building-lines" d="M200 150 L400 50 L600 150" />
+  <path class="building-lines" d="M200 200 L400 100 L600 200" />
+  <path class="building-lines" d="M200 250 L400 150 L600 250" />
+  <path class="building-lines" d="M200 300 L400 200 L600 300" />
+  <path class="building-lines" d="M200 350 L400 250 L600 350" />
+  
+  <!-- Middle Section -->
+  <path class="building-lines" d="M200 450 L400 350 L600 450" />
+  <path class="building-lines" d="M200 550 L400 450 L600 550" />
+  <path class="building-lines" d="M200 650 L400 550 L600 650" />
+  <path class="building-lines" d="M200 750 L400 650 L600 750" />
+  
+  <!-- Bottom Section -->
+  <path class="building-lines" d="M200 850 L400 750 L600 850" />
+  <path class="building-lines" d="M200 950 L400 850 L600 950" />
+  <path class="building-lines" d="M200 1050 L400 950 L600 1050" />
+  <path class="building-lines" d="M200 1150 L400 1050 L600 1150" />
+
+  <!-- Diagonal Bracing / Cross-hatching for detail -->
+  <path class="building-lines" d="M280 110 L320 200" opacity="0.3"/>
+  <path class="building-lines" d="M320 200 L280 300" opacity="0.3"/>
+  <path class="building-lines" d="M280 300 L320 400" opacity="0.3"/>
+  
+  <path class="building-lines" d="M520 110 L480 200" opacity="0.3"/>
+  <path class="building-lines" d="M480 200 L520 300" opacity="0.3"/>
+  <path class="building-lines" d="M520 300 L480 400" opacity="0.3"/>
+
+</svg>

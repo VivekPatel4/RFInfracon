@@ -1,0 +1,28 @@
+<svg width="100%" height="100%" viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <g stroke="#94a3b8" stroke-width="1.5">
+    <!-- Left Building Perspective -->
+    <path d="M-100 800 L200 200 L500 300 L500 800" stroke-opacity="0.5"/>
+    <path d="M200 200 L200 800" stroke-opacity="0.3"/>
+    <path d="M-50 800 L200 300" stroke-opacity="0.3"/>
+    <path d="M50 800 L200 400" stroke-opacity="0.3"/>
+    <path d="M150 800 L200 500" stroke-opacity="0.3"/>
+    
+    <!-- Horizontal lines for floors (Left) -->
+    <path d="M-80 700 L200 350 L500 400" stroke-opacity="0.2"/>
+    <path d="M-70 600 L200 450 L500 500" stroke-opacity="0.2"/>
+    <path d="M-60 500 L200 550 L500 600" stroke-opacity="0.2"/>
+    <path d="M-50 400 L200 250 L500 300" stroke-opacity="0.1"/>
+
+    <!-- Right Building Perspective -->
+    <path d="M1540 800 L1240 100 L940 200 L940 800" stroke-opacity="0.5"/>
+    <path d="M1240 100 L1240 800" stroke-opacity="0.3"/>
+    <path d="M1490 800 L1240 250" stroke-opacity="0.3"/>
+    <path d="M1390 800 L1240 400" stroke-opacity="0.3"/>
+    
+    <!-- Horizontal lines for floors (Right) -->
+    <path d="M1520 700 L1240 300 L940 350" stroke-opacity="0.2"/>
+    <path d="M1500 600 L1240 450 L940 500" stroke-opacity="0.2"/>
+    <path d="M1480 500 L1240 600 L940 650" stroke-opacity="0.2"/>
+    <path d="M1460 400 L1240 150 L940 250" stroke-opacity="0.1"/>
+  </g>
+</svg>

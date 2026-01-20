@@ -57,11 +57,16 @@ export default function WhyChooseUsSection() {
 
     return (
         <section className="relative w-full bg-(--primary-foreground) overflow-hidden py-20">
-            {/* Background Image */}
-            {/* Background Image */}
             <div
-                className="absolute inset-0 pointer-events-none bg-[url('/home/why-choose-us-bg.png')] bg-cover bg-center bg-no-repeat"
-            ></div>
+                className="absolute bottom-0 left-0 w-[24rem] h-180 pointer-events-none mix-blend-multiply"
+            >
+                <Image
+                    src="/home/building-sketch-animated.svg"
+                    alt="Background Pattern"
+                    fill
+                    className="object-contain object-bottom"
+                />
+            </div>
 
             <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-14 relative z-10">
 
