@@ -47,7 +47,7 @@ export default function CallToActionSection() {
                             </p>
 
                             <div className="pt-4 flex justify-center animate-fadeInUp delay-300">
-                                <Link href={"/contactUs"}>
+                                <Link suppressHydrationWarning href={"/contactUs"}>
                                     <Button
                                         text="Get a Free Quote →"
                                         text_font_size="text-lg lg:text-2xl"

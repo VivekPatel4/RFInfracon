@@ -63,7 +63,7 @@ const Header = () => {
 
                 {/* Main Header Area */}
                 <div className="w-full bg-transparent border-b border-(--border-primary)">
-                    <div className="container mx-auto px-4 md:px-10 py-4 flex flex-row justify-between items-center gap-2 md:gap-6">
+                    <div className="px-4 md:px-8 py-4 flex flex-row justify-between items-center gap-2 md:gap-6">
                         <div className="relative shrink-0">
                             <div className="md:p-2 flex items-center justify-start">
                                 <Image
@@ -77,9 +77,8 @@ const Header = () => {
                             </div>
                         </div>
                         <div className="flex flex-row items-center gap-2 xl:gap-8 w-full xl:w-auto justify-end">
-
                             {/* Contact Info */}
-                            <div className="flex flex-row items-center gap-3 md:gap-8">
+                            <div className="flex sm:flex-col lg:flex-row items-center gap-3 lg:gap-8">
                                 {/* Phone */}
                                 <div className="flex items-center gap-3">
                                     <div className="w-5 h-5 rounded-full bg-(--secondary-background) flex items-center justify-center">
@@ -110,7 +109,7 @@ const Header = () => {
                 {/* Navigation Bar */}
             </header >
             <div className="w-full bg-(--primary-foreground) border-b border-gray-200 shadow-sm sticky top-0 z-50">
-                <div className="container mx-auto">
+                <div>
                     <div className="flex justify-between items-start md:items-center py-2 px-4 md:px-10">
                         {/* Desktop Menu */}
                         <nav className="hidden xl:flex w-full justify-between items-center">
@@ -118,6 +117,7 @@ const Header = () => {
                                 <Link
                                     key={idx}
                                     href={link.href}
+                                    suppressHydrationWarning
                                     className={`text-sm font-medium transition-colors hover:text-(--primary-background) whitespace-nowrap px-1 flex items-center gap-1 pb-0.5 ${link.active ? 'text-(--primary-background) font-bold border-b-2 border-(--primary-background)' : 'text-(--text-secondary)'
                                         }`}
                                 >
@@ -139,14 +139,15 @@ const Header = () => {
                     {isMenuOpen && (
                         <div className="xl:hidden flex flex-col gap-2 pb-4">
                             {navLinks.map((link, idx) => (
-                                <a
+                                <Link
                                     key={idx}
                                     href={link.href}
+                                    suppressHydrationWarning
                                     className={`text-lg font-medium py-2 px-4 rounded hover:bg-gray-50 text-(--text-secondary) ${link.active ? 'text-(--primary-background)' : ''
                                         }`}
                                 >
                                     {link.name}
-                                </a>
+                                </Link>
                             ))}
                         </div>
                     )}

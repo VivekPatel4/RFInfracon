@@ -61,7 +61,7 @@ const Footer = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
             {/* Column 1: Brand Info (4 cols) */}
             <div className="lg:col-span-4 space-y-6 text-center lg:text-left">
-              <Link href="/" className="inline-block relative w-92 h-28 max-w-full mx-auto lg:mx-0">
+              <Link href="/" suppressHydrationWarning className="inline-block relative w-92 h-28 max-w-full mx-auto lg:mx-0">
                 {/* Using a placeholder for logo path if actual logo path is different, user listed 'logo.png' in public */}
                 <Image
                   src="/footer/logo.svg"
@@ -87,6 +87,7 @@ const Footer = () => {
                   <Link
                     key={i}
                     href="#"
+                    suppressHydrationWarning
                     aria-label={item.label}
                     className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-(--primary-background) transition-all duration-300 group hover:scale-110 hover:-translate-y-1"
                   >
@@ -117,6 +118,7 @@ const Footer = () => {
                   <li key={link.name}>
                     <Link
                       href={link.href}
+                      suppressHydrationWarning
                       className="text-(--text-light) hover:text-(--text-brand) text-md font-play transition-all duration-300 hover:translate-x-2 inline-block"
                     >
                       {link.name}
@@ -145,6 +147,7 @@ const Footer = () => {
                   <li key={service}>
                     <Link
                       href="#"
+                      suppressHydrationWarning
                       className="text-(--text-light) hover:text-(--text-brand) text-md font-play transition-all duration-300 hover:translate-x-2 inline-block"
                     >
                       {service}
@@ -175,6 +178,7 @@ const Footer = () => {
                   </div>
                   <a
                     href="mailto:ridhishfactory@gmail.com"
+                    suppressHydrationWarning
                     className="text-(--text-light) text-md hover:text-(--text-brand) font-play transition-colors"
                   >
                     ridhishfactory@gmail.com
@@ -186,6 +190,7 @@ const Footer = () => {
                   </div>
                   <a
                     href="tel:+918866201010"
+                    suppressHydrationWarning
                     className="text-(--text-light) text-md hover:text-(--text-brand) font-play transition-colors"
                   >
                     +91 88662 01010
@@ -199,12 +204,14 @@ const Footer = () => {
           <div className="mt-11 flex justify-end gap-6 pt-6">
             <Link
               href="#"
+              suppressHydrationWarning
               className="text-(--text-white) text-md hover:text-(--text-brand) font-play"
             >
               Privacy Policy
             </Link>
             <Link
               href="#"
+              suppressHydrationWarning
               className="text-(--text-white) text-md hover:text-(--text-brand) font-play"
             >
               Terms & Conditions
@@ -215,7 +222,7 @@ const Footer = () => {
 
       {/* Copyright Bar */}
       <div className="w-full bg-(--primary-background) py-4 text-center relative z-20">
-        <p className="text-(--text-white) text-lg font-medium font-play">
+        <p suppressHydrationWarning className="text-(--text-white) text-lg font-medium font-play">
           Copyright © {new Date().getFullYear()} Ridhish Factory
         </p>
       </div>
