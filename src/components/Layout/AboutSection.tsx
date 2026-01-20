@@ -7,7 +7,7 @@ const AboutSection = () => {
             {/* Background Image */}
             <div className="absolute left-0 bottom-0 w-full h-full pointer-events-none">
                 <Image
-                    src="/home/Abbout-bg.png"
+                    src="/home/Abbout-bg1.png"
                     alt="Background"
                     fill
                     className="object-cover"
