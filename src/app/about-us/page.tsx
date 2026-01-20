@@ -13,10 +13,12 @@ export default function AboutUsPage() {
         <main className="flex min-h-screen flex-col items-center justify-between">
             <ImageBanner
                 description=" Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium."
-                children={<h1 className="text-2xl sm:text-4xl md:text-5xl max-w-[90%] md:max-w-[80%] lg:max-w-[60%] font-bold leading-tight text-(--text-white) mb-4 md:mb-5">
+                children={
+                <h1 className="text-2xl sm:text-4xl md:text-5xl max-w-[90%] md:max-w-[80%] lg:max-w-[60%] font-bold text-(--text-white) mb-4 md:mb-5">
                     <span className="text-(--text-white)">Your Trusted Partner in</span><br></br>
                     <span className="text-(--text-brand)">Industrial Excellence</span>
-                </h1>}
+                </h1>
+                }
                 backgroundImage='/About/about-hero-bg.png'
                 breadcrumbText='About Us' />
             <AboutInfraconSection />

@@ -27,7 +27,6 @@ const ImageBanner: React.FC<ImageBannerProps> = ({
         className="absolute inset-0 "
         style={{ background: gradient }}
       />
-
       <div
         className="relative w-full py-16"
         style={{ height }}

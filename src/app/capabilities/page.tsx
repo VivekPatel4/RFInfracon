@@ -11,7 +11,7 @@ const page = () => {
             <ImageBanner
                 backgroundImage="/capabilities/banner.png"
                 breadcrumbText="KNOWLEDGE HUB"
-                children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight text-(--text-white) mb-4 md:mb-6">
+                children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-(--text-white) mb-4 md:mb-6">
                     <span className="text-(--text-brand)">Engineering Excellence</span> <span className="text-(--text-white)">at </span><br />
                     <span className="text-(--text-white)">Every Stage</span>
                 </h1>}
