@@ -97,7 +97,7 @@ const Header = () => {
                             {/* Button */}
                             <div>
                                 <button
-                                    className="w-20 h-9 md:w-44 md:h-11 rounded-full bg-(--primary-background) text-(--text-white) font-bold text-xs md:text-lg border border-(--border-light) shadow-md hover:bg-[#a02227] transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center gap-2.5"
+                                    className="w-20 h-9 md:w-44 md:h-11 rounded-full bg-(--primary-background) text-(--text-white) font-bold text-xs md:text-lg border border-(--border-light) shadow-md hover:bg-[#a02227] transition-all duration-300 hover:scale-105 cursor-pointer flex items-center justify-center gap-2.5"
                                 >
                                     Get Quote
                                 </button>
@@ -118,9 +118,8 @@ const Header = () => {
                                     key={idx}
                                     href={link.href}
                                     suppressHydrationWarning
-                                    className={`text-sm font-medium transition-colors hover:text-(--primary-background) whitespace-nowrap px-1 flex items-center gap-1 pb-0.5 ${link.active ? 'text-(--primary-background) font-bold border-b-2 border-(--primary-background)' : 'text-(--text-secondary)'
-                                        }`}
-                                >
+                                    className={`text-sm 3xl:text-xl transition-colors hover:text-(--primary-background) whitespace-nowrap flex items-center gap-1 p-1 3xl:p-3 xl: ${link.active ? 'text-(--primary-background) font-bold border-b-2 border-(--primary-background)' : 'text-(--text-secondary)'
+                                        }`}>
                                     {link.active && <span className="text-lg leading-none">•</span>}
                                     {link.name}
                                 </Link>
@@ -129,7 +128,7 @@ const Header = () => {
 
                         {/* Mobile Menu Button */}
                         <div className="xl:hidden w-full flex justify-end">
-                            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 text-(--text-secondary)">
+                            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2 cursor-pointer text-(--text-secondary)">
                                 {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
                             </button>
                         </div>
@@ -143,6 +142,7 @@ const Header = () => {
                                     key={idx}
                                     href={link.href}
                                     suppressHydrationWarning
+                                    onClick={() => setIsMenuOpen(false)}
                                     className={`text-lg font-medium py-2 px-4 rounded hover:bg-gray-50 text-(--text-secondary) ${link.active ? 'text-(--primary-background)' : ''
                                         }`}
                                 >

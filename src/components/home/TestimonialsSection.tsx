@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import RatingBar from "../ui/RatingBar";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
 interface Testimonial {
     id: string;
@@ -59,14 +60,9 @@ export default function TestimonialsSection() {
     return (
         <section className="w-full bg-[#EFEDED]">
             <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-20 py-16 lg:py-24">
-                <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-                    {/* Left Decorative Elements */}
-                    <div className="hidden xl:flex w-full lg:w-1/4 flex-col items-center lg:items-start space-y-24 lg:space-y-48">
-                        {/* Note: User had large space-y (48/71) - keeping it manageable or as requested */}
-                        <div className="relative w-20 h-20 lg:w-32 lg:h-32">
-                            {/* Placeholder for quote icon if missing */}
-                            {/* <Image src="/images/img_ri_double_quotes_r.svg" ... /> */}
-                            {/* Since images might be missing, I'll use a text quote or simple div if image fails. But user provided code. I will use the code images but formatted. */}
+                <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
+                    <div className="hidden xl:flex flex-1 flex-col items-center lg:items-start space-y-24 lg:space-y-48">
+                        <div className="relative w-20 h-20 lg:w-32 lg:h-32 animate-float-1">
                             <Image
                                 src="/home/quote.png"
                                 alt="Quote Icon"
@@ -74,7 +70,7 @@ export default function TestimonialsSection() {
                                 className="object-contain"
                             />
                         </div>
-                        <div className="relative w-16 h-20 lg:w-28 lg:h-32">
+                        <div className="relative w-16 h-20 lg:w-28 lg:h-32 animate-float-2">
                             <Image
                                 src="/home/box1.png"
                                 alt="Decorative Graphics"
@@ -84,9 +80,7 @@ export default function TestimonialsSection() {
                         </div>
                     </div>
 
-                    {/* Center Content */}
-                    <div className="w-full space-y-8 lg:space-y-12">
-                        {/* Section Header */}
+                    <div className="w-full xl:flex-[2] space-y-8 lg:space-y-12">
                         <div className="text-center space-y-4 lg:space-y-3">
                             <div className="inline-flex px-6 py-1 bg-[#3333334D] rounded-full">
                                 <span className="text-sm text-(--text-secondary) font-play font-normal leading-sm uppercase tracking-wider">
@@ -105,10 +99,8 @@ export default function TestimonialsSection() {
                             </p>
                         </div>
 
-                        {/* Testimonial Card */}
                         <div className="relative">
                             <div className="bg-white shadow-[0px_0px_10.3px_-1px_#00000082] p-6 lg:p-8 relative overflow-hidden w-full lg:w-[800px] h-auto lg:h-[297px] flex flex-col justify-center z-15 mx-auto transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
-                                {/* Corner Borders */}
                                 <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-(--border-brand) z-20"></div>
                                 <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-(--border-brand) z-20"></div>
                                 <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-(--border-brand) z-20"></div>
@@ -133,19 +125,15 @@ export default function TestimonialsSection() {
                             </div>
                         </div>
 
-                        {/* Navigation Dots */}
                         <div className="flex items-center justify-center gap-6 md:gap-12">
                             <button
                                 onClick={handlePrevious}
-                                className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center border-[0.5px] border-(--border-primary) hover:bg-black hover:text-(--text-white) transition-colors duration-300 bg-transparent active:scale-95"
+                                // className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center border-[0.5px] border-(--border-primary) hover:bg-black hover:text-(--text-white) transition-colors duration-300 bg-transparent active:scale-95"
                                 aria-label="Previous testimonial"
                             >
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M15 18l-6-6 6-6" />
-                                </svg>
+                                <IoIosArrowBack size={24} className="transition-transform duration-300 group-hover:-translate-x-1" />
                             </button>
 
-                            {/* Dots */}
                             <div className="flex items-center gap-2 lg:gap-4">
                                 {testimonials.map((_, i) => (
                                     <div
@@ -158,19 +146,16 @@ export default function TestimonialsSection() {
 
                             <button
                                 onClick={handleNext}
-                                className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center border-[0.5px] border-(--border-primary) hover:bg-black hover:text-(--text-white) transition-colors duration-300 bg-transparent active:scale-95"
+                                // className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center border-[0.5px] border-(--border-primary) hover:bg-black hover:text-(--text-white) transition-colors duration-300 bg-transparent active:scale-95"
                                 aria-label="Next testimonial"
                             >
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M9 18l6-6-6-6" />
-                                </svg>
+                                <IoIosArrowForward size={24} className="transition-transform duration-300 group-hover:translate-x-1" />
                             </button>
                         </div>
                     </div>
 
-                    {/* Right Decorative Element */}
-                    <div className="hidden xl:flex w-full lg:w-1/4 justify-center lg:justify-start">
-                        <div className="relative w-20 h-24 lg:w-32 lg:h-40 right-20">
+                    <div className="hidden xl:flex flex-1 justify-center lg:justify-start">
+                        <div className="relative w-20 h-24 lg:w-32 lg:h-40 right-20 animate-float-3">
                             <Image
                                 src="/home/box2.png"
                                 alt="Decorative Graphics Right"

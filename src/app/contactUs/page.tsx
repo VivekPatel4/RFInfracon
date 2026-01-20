@@ -11,7 +11,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { CreateContact } from '@/axios/AxiosConfig'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
-import { fetchContactInfo } from '@/store/Slice/contactInfoSlice'
+import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
 
 interface ActionState {
     success: boolean;
@@ -71,12 +71,7 @@ const getMapEmbedUrl = (url: string | undefined) => {
 const Page = () => {
     const [state, formAction, isPending] = useActionState(submitContactForm, initialState);
     const formRef = useRef<HTMLFormElement>(null);
-    const dispatch = useAppDispatch();
-    const { contactInfo, loading } = useAppSelector((state) => state.contactInfo);
-
-    useEffect(() => {
-        dispatch(fetchContactInfo());
-    }, [dispatch]);
+    const { contactInfo } = useAppSelector((state) => state.contactInfo);
 
     if (state.success && formRef.current) {
         formRef.current.reset();
@@ -178,7 +173,9 @@ const Page = () => {
 
                             <div className="space-y-6">
                                 <div className="flex items-start gap-4">
-                                    <Phone className="w-5 h-5 mt-1 text-(--text-primary)" />
+                                    <div>
+                                        <MdPhoneInTalk className="w-6 h-6 mt-1 text-(--text-primary)" />
+                                    </div>
                                     <div>
                                         <p className="font-bold text-(--text-secondary)">Call Us</p>
                                         <Link
@@ -190,7 +187,9 @@ const Page = () => {
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-4">
-                                    <Mail className="w-5 h-5 mt-1 text-(--text-primary)" />
+                                    <div>
+                                        <Mail className="w-6 h-6 mt-1 text-(--text-primary)" />
+                                    </div>
                                     <div>
                                         <p className="font-bold text-(--text-secondary)">Email</p>
                                         <Link
@@ -204,7 +203,9 @@ const Page = () => {
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-4">
-                                    <MapPin className="w-5 h-5 mt-1 text-(--text-primary)" />
+                                    <div>
+                                        <MdLocationOn className="w-6 h-6 mt-1 text-(--text-primary)" />
+                                    </div>
                                     <div>
                                         <p className="font-bold text-(--text-secondary)">Address</p>
                                         <Link
@@ -222,9 +223,7 @@ const Page = () => {
 
                         {/* Quick Contact Card */}
                         <div className="bg-(--primary-background) text-(--text-white) p-8 rounded-lg flex items-center gap-6">
-                            <div className="bg-white/20 p-4 rounded-full">
-                                <Headset className="w-8 h-8 text-(--text-white)" />
-                            </div>
+                            <Image src="/ContactUs/Vector_2.svg" alt="" width={48} height={48} className="object-contain" />
                             <div>
                                 <h3 className="text-xl font-bold uppercase">Quick Contact</h3>
                                 <Link
@@ -250,11 +249,9 @@ const Page = () => {
                 ></iframe>
             </div>
 
-            <section className="w-full px-4 sm:px-6 lg:px-12 pt-10 lg:pt-16">
+            {/* <section className="w-full px-4 sm:px-6 lg:px-12 pt-10 lg:pt-16">
                 <div className="w-full max-w-screen-2xl mx-auto relative">
-                    {/* Background Container with Images */}
                     <div className="relative bg-(--primary-background) rounded-[2.5rem] overflow-hidden">
-                        {/* Background Images */}
                         <div className="absolute inset-0 flex">
                             <div className="relative w-1/2 h-full">
                                 <Image
@@ -274,7 +271,6 @@ const Page = () => {
                             </div>
                         </div>
 
-                        {/* Content Overlay */}
                         <div className="relative z-10 px-4 sm:px-6 lg:px-14 py-12 lg:py-14">
                             <div className="text-center space-y-6 lg:space-y-6">
                                 <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-(--text-white) font-play leading-tight">
@@ -303,7 +299,7 @@ const Page = () => {
                         </div>
                     </div>
                 </div>
-            </section>
+            </section> */}
         </>
     )
 }

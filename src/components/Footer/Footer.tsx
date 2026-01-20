@@ -3,15 +3,20 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Mail, Phone, PhoneCall, PhoneCallIcon } from "lucide-react";
+import { Mail } from "lucide-react";
 import { faFacebook, faYoutube, faSquareLinkedin, faInstagram } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
 import { usePathname } from "next/navigation";
+import { useAppSelector } from "@/store/hooks";
 
 const Footer = () => {
 
   const pathname = usePathname()
+
+  const { contactInfo } = useAppSelector((state) => state.contactInfo);
+
+  const info = contactInfo && contactInfo.length > 0 ? contactInfo[0] : null;
 
   return (
     <footer className={`relative w-full ${pathname === "/blog" ? "mt-24" : "mt-32 md:mt-40"}`}>
@@ -167,34 +172,38 @@ const Footer = () => {
                   <div className="mt-1 shrink-0">
                     <MdLocationOn className="w-6 h-6 text-(--text-light)" />
                   </div>
-                  <p className="text-(--text-light) text-md leading-relaxed font-play">
-                    A-28-29, Swastik Ind Park, Village: Kuha, Kuha Dascroi
-                    Ahmedabad, Gujarat - 382433.
-                  </p>
+                  <Link
+                    href={info?.mapLink || "#"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-(--text-light) text-md leading-relaxed"
+                  >
+                    {info?.address || "A-28-29, Swastik Ind Park, Village: Kuha, Kuha Dascroi Ahmedabad, Gujarat - 382433"}
+                  </Link>
                 </div>
                 <div className="flex gap-3 items-center justify-center lg:justify-start">
                   <div className="shrink-0">
                     <Mail className="w-6 h-6 text-(--text-light)" />
                   </div>
-                  <a
-                    href="mailto:ridhishfactory@gmail.com"
-                    suppressHydrationWarning
-                    className="text-(--text-light) text-md hover:text-(--text-brand) font-play transition-colors"
+                  <Link
+                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${info?.email || "ridhishfactory@gmail.com"}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-(--text-light) text-md leading-relaxed "
                   >
-                    ridhishfactory@gmail.com
-                  </a>
+                    {info?.email || "ridhishfactory@gmail.com"}
+                  </Link>
                 </div>
                 <div className="flex gap-3 items-center justify-center lg:justify-start">
                   <div className="shrink-0">
                     <MdPhoneInTalk className="w-6 h-6 text-(--text-light)" />
                   </div>
-                  <a
-                    href="tel:+918866201010"
-                    suppressHydrationWarning
-                    className="text-(--text-light) text-md hover:text-(--text-brand) font-play transition-colors"
+                  <Link
+                    href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
+                    className="text-(--text-light) text-md leading-relaxed "
                   >
-                    +91 88662 01010
-                  </a>
+                    {info?.phoneNumber || "+91 88662 01010"}
+                  </Link>
                 </div>
               </div>
             </div>

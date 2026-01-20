@@ -40,12 +40,12 @@ export default function WhatWeDoSection() {
     return (
         <section className="w-full relative">
             {/* Background Image */}
-            <div
+            {/* <div
                 className="absolute inset-0 bg-cover bg-center bg-no-repeat"
                 style={{
                     backgroundImage: "url('/home/What-We-Do-bg.png')",
                 }}
-            ></div>
+            ></div> */} 
 
             {/* Decorative Graphics */}
             <div className="absolute top-0 left-0 w-44 h-28 lg:w-130 lg:h-96">

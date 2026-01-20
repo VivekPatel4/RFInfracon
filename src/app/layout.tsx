@@ -31,7 +31,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         suppressHydrationWarning
-        className={`${play.variable} antialiased font-sans`}
+        className={`${play.variable} antialiased`}
       >
         <ReduxProvider>
           <Header />

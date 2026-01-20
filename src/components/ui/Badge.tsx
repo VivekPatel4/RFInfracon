@@ -4,7 +4,7 @@ import { twMerge } from 'tailwind-merge';
 import { HTMLAttributes, ReactNode } from 'react';
 
 const badgeClasses = cva(
-    'inline-flex items-center justify-center font-sans font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2',
+    'inline-flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2',
     {
         variants: {
             variant: {

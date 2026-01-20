@@ -41,27 +41,28 @@ const page = () => {
                             height={1000}
                         />
                     </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-16 relative">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                            <Card
-                                key={i}
-                                title="Design & Engineering"
-                                description="Our in-house design team uses advanced 3D modeling and structural analysis software to create optimized PEB solutions that meet exact specifications."
-                                icon={
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                                    </svg>
-                                }
-                                items={[
-                                    "3D BIM Modeling (Tekla, AutoCAD)",
-                                    "Structural Analysis (STAAD Pro)",
-                                    "Connection Design & Detailing",
-                                    "Shop Drawing Preparation",
-                                    "Load Calculation & Optimization"
-                                ]}
-                            />
-                        ))}
+                    <div className='flex justify-center'>
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-screen-2xl gap-6 mt-16 relative">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                                <Card
+                                    key={i}
+                                    title="Design & Engineering"
+                                    description="Our in-house design team uses advanced 3D modeling and structural analysis software to create optimized PEB solutions that meet exact specifications."
+                                    icon={
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    }
+                                    items={[
+                                        "3D BIM Modeling (Tekla, AutoCAD)",
+                                        "Structural Analysis (STAAD Pro)",
+                                        "Connection Design & Detailing",
+                                        "Shop Drawing Preparation",
+                                        "Load Calculation & Optimization"
+                                    ]}
+                                />
+                            ))}
+                        </div>
                     </div>
                 </div>
             </div>

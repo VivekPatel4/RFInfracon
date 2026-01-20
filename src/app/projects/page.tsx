@@ -95,7 +95,7 @@ const page = () => {
                 description='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium.'
             />
             {/* Category Filter */}
-            <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-14 py-8 border-b">
+            <div className="w-full mx-auto px-4 sm:px-6 lg:px-14 py-8 border-b">
                 <div className="flex flex-wrap justify-start items-center gap-3 md:gap-4 lg:gap-5 w-full">
                     {categories.map((category) => (
                         <div key={category} onClick={() => setActiveCategory(category)}>
@@ -125,7 +125,7 @@ const page = () => {
                         >
                             {/* Image Container */}
                             <div className="relative h-64 md:h-72 w-full overflow-hidden">
-                                <div className="absolute inset-0" /> {/* Placeholder loading state */}
+                                <div className="absolute inset-0" />
                                 <img
                                     src={project.image}
                                     alt={project.title}
