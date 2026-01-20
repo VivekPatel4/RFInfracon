@@ -7,30 +7,34 @@ import { MapPin, Mail, Phone, PhoneCall, PhoneCallIcon } from "lucide-react";
 import { faFacebook, faYoutube, faSquareLinkedin, faInstagram } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
+import { usePathname } from "next/navigation";
 
 const Footer = () => {
+
+  const pathname = usePathname()
+
   return (
-    <footer className="relative w-full mt-32 md:mt-40">
+    <footer className={`relative w-full ${pathname === "/blog" ? "mt-24" : "mt-32 md:mt-40"}`}>
       {/* Newsletter Section - Overlapping Box */}
       <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-[955px] z-20">
-        <div className="bg-[#B5272C] rounded-[50px] px-8 md:px-[162px] py-8 md:py-[28px] flex flex-col items-start gap-2.5 shadow-xl relative overflow-hidden h-auto min-h-[219px] justify-center">
+        <div className="bg-(--bg-brand-alt) rounded-[50px] px-6 lg:px-12 xl:px-24 py-8 lg:py-[28px] flex flex-col items-start gap-2.5 shadow-xl relative overflow-hidden h-auto min-h-[219px] justify-center">
           <div className="w-full flex flex-col gap-1 text-left">
-            <h2 className="text-2xl md:text-4xl font-bold text-white font-play">
+            <h2 className="text-2xl md:text-4xl font-bold text-(--text-white) font-play">
               Subscribe to Newsletter
             </h2>
-            <p className="text-white text-sm md:text-lg font-play max-w-[425px]">
+            <p className="text-(--text-white) text-sm md:text-lg font-play max-w-[425px]">
               Subscribe to our newsletter to receive latest updates.
             </p>
           </div>
 
           <div className="w-full">
-            <div className="flex w-full h-12 md:h-[50px]">
+            <div className="flex w-full h-12 lg:h-12">
               <input
                 type="email"
                 placeholder="Enter email address"
                 className="flex-1 px-6 h-full text-gray-700 outline-none border-none placeholder:text-gray-500 font-play rounded-l-md bg-white transition-all focus:ring-2 focus:ring-[#BA2028]"
               />
-              <button className="bg-[#333333] hover:bg-black text-white px-8 h-full font-medium transition-all font-play rounded-r-md hover:scale-105 active:scale-95 duration-300">
+              <button className="bg-(--secondary-background) hover:bg-black text-(--text-white) px-8 h-full font-medium transition-all font-play rounded-r-md hover:scale-105 active:scale-95 duration-300">
                 Join
               </button>
             </div>
@@ -51,13 +55,13 @@ const Footer = () => {
         </div>
 
         {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-[#333333] opacity-[0.1] z-0"></div>
+        <div className="absolute inset-0 bg-(--secondary-background) opacity-10 z-0"></div>
 
         <div className="container mx-auto px-6 lg:px-22 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
             {/* Column 1: Brand Info (4 cols) */}
             <div className="lg:col-span-4 space-y-6 text-center lg:text-left">
-              <Link href="/" className="inline-block relative w-[380px] h-[115px] max-w-full mx-auto lg:mx-0">
+              <Link href="/" className="inline-block relative w-92 h-28 max-w-full mx-auto lg:mx-0">
                 {/* Using a placeholder for logo path if actual logo path is different, user listed 'logo.png' in public */}
                 <Image
                   src="/footer/logo.svg"
@@ -66,7 +70,7 @@ const Footer = () => {
                   className="object-contain object-left"
                 />
               </Link>
-              <p className="text-white text-lg leading-relaxed font-play">
+              <p className="text-(--text-white) text-lg leading-relaxed font-play">
                 At Ridhish Factory Infracon, we are committed to transforming
                 visions into reality by providing world-class PEB Structures and
                 Turnkey projects. With a legacy of trust and innovation, we
@@ -84,9 +88,9 @@ const Footer = () => {
                     key={i}
                     href="#"
                     aria-label={item.label}
-                    className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-[#BA2028] transition-all duration-300 group hover:scale-110 hover:-translate-y-1"
+                    className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-(--primary-background) transition-all duration-300 group hover:scale-110 hover:-translate-y-1"
                   >
-                    <FontAwesomeIcon icon={item.icon} className="w-5 h-5 text-[#333333] group-hover:text-white transition-colors" />
+                    <FontAwesomeIcon icon={item.icon} className="w-5 h-5 text-(--text-secondary) group-hover:text-(--text-white) transition-colors" />
                   </Link>
                 ))}
               </div>
@@ -94,7 +98,7 @@ const Footer = () => {
 
             {/* Column 2: Quick Links (2 cols) */}
             <div className="lg:col-span-2 space-y-6 text-center lg:text-left">
-              <h3 className="text-white text-lg font-bold font-play">
+              <h3 className="text-(--text-white) text-lg font-bold font-play">
                 Quick Link
               </h3>
               <ul className="space-y-3">
@@ -104,7 +108,7 @@ const Footer = () => {
                   { name: "Projects", href: "/projects" },
                   { name: "Services", href: "/services" },
                   { name: "Products", href: "/products" },
-                  { name: "Industries Served", href: "/industries-served" },
+                  { name: "Industries Served", href: "/industrial-served" },
                   { name: "Capabilities", href: "/capabilities" },
                   { name: "Service Locations", href: "/service-locations" },
                   { name: "Blog", href: "/blog" },
@@ -113,7 +117,7 @@ const Footer = () => {
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="text-[#D3D3D3] hover:text-[#BA2028] text-xs font-play transition-all duration-300 hover:translate-x-2 inline-block"
+                      className="text-(--text-light) hover:text-(--text-brand) text-md font-play transition-all duration-300 hover:translate-x-2 inline-block"
                     >
                       {link.name}
                     </Link>
@@ -124,7 +128,7 @@ const Footer = () => {
 
             {/* Column 3: Our Services (3 cols) */}
             <div className="lg:col-span-3 space-y-6 text-center lg:text-left">
-              <h3 className="text-white text-lg font-bold font-play">
+              <h3 className="text-(--text-white) text-lg font-bold font-play">
                 Our Services
               </h3>
               <ul className="space-y-3">
@@ -141,7 +145,7 @@ const Footer = () => {
                   <li key={service}>
                     <Link
                       href="#"
-                      className="text-[#D3D3D3] hover:text-[#BA2028] text-xs font-play transition-all duration-300 hover:translate-x-2 inline-block"
+                      className="text-(--text-light) hover:text-(--text-brand) text-md font-play transition-all duration-300 hover:translate-x-2 inline-block"
                     >
                       {service}
                     </Link>
@@ -152,37 +156,37 @@ const Footer = () => {
 
             {/* Column 4: Contact (3 cols) */}
             <div className="lg:col-span-3 space-y-6 text-center lg:text-left">
-              <h3 className="text-white text-lg font-bold font-play">
+              <h3 className="text-(--text-white) text-lg font-bold font-play">
                 Contact
               </h3>
               <div className="space-y-5">
                 <div className="flex gap-3 justify-center lg:justify-start">
                   <div className="mt-1 shrink-0">
-                    <MdLocationOn className="w-6 h-6 text-[#D3D3D3]" />
+                    <MdLocationOn className="w-6 h-6 text-(--text-light)" />
                   </div>
-                  <p className="text-[#D3D3D3] text-xs leading-relaxed font-play">
+                  <p className="text-(--text-light) text-md leading-relaxed font-play">
                     A-28-29, Swastik Ind Park, Village: Kuha, Kuha Dascroi
                     Ahmedabad, Gujarat - 382433.
                   </p>
                 </div>
                 <div className="flex gap-3 items-center justify-center lg:justify-start">
                   <div className="shrink-0">
-                    <Mail className="w-6 h-6 text-[#D3D3D3]" />
+                    <Mail className="w-6 h-6 text-(--text-light)" />
                   </div>
                   <a
                     href="mailto:ridhishfactory@gmail.com"
-                    className="text-[#D3D3D3] text-xs hover:text-[#BA2028] font-play transition-colors"
+                    className="text-(--text-light) text-md hover:text-(--text-brand) font-play transition-colors"
                   >
                     ridhishfactory@gmail.com
                   </a>
                 </div>
                 <div className="flex gap-3 items-center justify-center lg:justify-start">
                   <div className="shrink-0">
-                    <MdPhoneInTalk className="w-6 h-6 text-[#D3D3D3]" />
+                    <MdPhoneInTalk className="w-6 h-6 text-(--text-light)" />
                   </div>
                   <a
                     href="tel:+918866201010"
-                    className="text-[#D3D3D3] text-xs hover:text-[#BA2028] font-play transition-colors"
+                    className="text-(--text-light) text-md hover:text-(--text-brand) font-play transition-colors"
                   >
                     +91 88662 01010
                   </a>
@@ -195,13 +199,13 @@ const Footer = () => {
           <div className="mt-11 flex justify-end gap-6 pt-6">
             <Link
               href="#"
-              className="text-white text-xs hover:text-[#BA2028] font-play"
+              className="text-(--text-white) text-md hover:text-(--text-brand) font-play"
             >
               Privacy Policy
             </Link>
             <Link
               href="#"
-              className="text-white text-xs hover:text-[#BA2028] font-play"
+              className="text-(--text-white) text-md hover:text-(--text-brand) font-play"
             >
               Terms & Conditions
             </Link>
@@ -210,8 +214,8 @@ const Footer = () => {
       </div>
 
       {/* Copyright Bar */}
-      <div className="w-full bg-[#BA2028] py-4 text-center relative z-20">
-        <p className="text-white text-lg font-medium font-play">
+      <div className="w-full bg-(--primary-background) py-4 text-center relative z-20">
+        <p className="text-(--text-white) text-lg font-medium font-play">
           Copyright © {new Date().getFullYear()} Ridhish Factory
         </p>
       </div>

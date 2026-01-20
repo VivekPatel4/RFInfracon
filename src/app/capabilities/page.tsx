@@ -7,7 +7,7 @@ import ImageBanner from '@/components/ui/ImageBanner'
 
 const page = () => {
     return (
-        <div className="flex flex-col items-center justify-start w-full shadow-[25px_30px_100px_#664a3f3f] bg-(--bg-primary)">
+        <div className="flex flex-col items-center justify-start w-full bg-(--bg-primary)">
             <ImageBanner
                 backgroundImage="/capabilities/banner.png"
                 breadcrumbText="KNOWLEDGE HUB"
@@ -66,7 +66,7 @@ const page = () => {
                 </div>
             </div>
 
-            <div className="w-full flex flex-col items-center gap-12 md:gap-8 py-16 md:mb-24">
+            <div className="w-full flex flex-col items-center gap-12 md:gap-8 pt-16">
                 {/* Header */}
                 <div className="flex flex-col items-center gap-4 text-center">
                     <Badge text="Our Process" variant="neutral" />
@@ -81,7 +81,7 @@ const page = () => {
                 {/* Timeline Steps */}
                 <div className="w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-12 md:gap-x-5 md:gap-y-12 relative px-4 md:px-10">
 
-                    <div className="md:hidden absolute top-0 bottom-0 left-1/2 w-[2px] -translate-x-1/2 bg-red-100/50 z-0" />
+                    <div className="md:hidden absolute top-0 bottom-0 left-1/2 w-0.5 -translate-x-1/2 bg-red-100/50 z-0" />
                     {[
                         {
                             step: '01',
@@ -122,7 +122,7 @@ const page = () => {
                     ].map((item, index) => (
                         <div key={index} className="flex flex-col items-center text-center gap-4 flex-1 relative z-10 bg-(--bg-primary) md:bg-transparent px-3 py-5 w-full md:w-auto">
                             {index < 5 && (
-                                <div className={`hidden md:block absolute top-[60px] left-1/2 w-[calc(100%+1.25rem)] h-[2px] bg-red-100/50 -z-10 ${index === 2 ? 'md:hidden lg:block' : ''}`} />
+                                <div className={`hidden md:block absolute top-[60px] left-1/2 w-[calc(100%+1.25rem)] h-0.5 bg-red-100/50 -z-10 ${index === 2 ? 'md:hidden lg:block' : ''}`} />
                             )}
                             <div className="w-20 h-20 bg-(--bg-brand-soft) border border-(--bg-brand-alt) flex items-center justify-center relative shadow-sm">
                                 {item.icon}

@@ -9,7 +9,7 @@ export default function CallToActionSection() {
     }
 
     return (
-        <section className="w-full px-4 sm:px-6 lg:px-12 py-10 lg:py-10">
+        <section className="w-full px-4 sm:px-6 lg:px-12 pt-10 lg:pt-10">
             <div className="w-full max-w-[1342px] mx-auto relative">
                 {/* Background Container with Images */}
                 <div className="relative bg-(--primary-background) rounded-[2.5rem] overflow-hidden animate-zoomIn">

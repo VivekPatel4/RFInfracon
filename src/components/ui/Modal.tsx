@@ -54,7 +54,7 @@ const Modal: React.FC<ModalProps> = ({
                 {/* Close Button */}
                 <button
                     onClick={onClose}
-                    className="absolute top-5 right-5 z-50 p-2 rounded-full bg-black/40 text-white transition-colors backdrop-blur-md border border-(--border-light)/20"
+                    className="absolute top-5 right-5 z-50 p-2 rounded-full bg-black/40 text-(--text-white) transition-colors backdrop-blur-md border border-(--border-light)/20"
                 >
                     <X size={20} />
                 </button>

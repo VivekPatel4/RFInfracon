@@ -1,7 +1,7 @@
 'use client'
 
 import ImageBanner from '@/components/ui/ImageBanner'
-import { useActionState, useRef } from 'react'
+import { useActionState, useRef, useEffect } from 'react'
 import { Phone, Mail, MapPin, Headset } from 'lucide-react'
 import InputField from '@/components/ui/InputField'
 import SelectField from '@/components/ui/SelectField'
@@ -10,6 +10,8 @@ import Button from '@/components/ui/Button'
 import Image from 'next/image'
 import Link from 'next/link'
 import { CreateContact } from '@/axios/AxiosConfig'
+import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { fetchContactInfo } from '@/store/Slice/contactInfoSlice'
 
 interface ActionState {
     success: boolean;
@@ -44,14 +46,43 @@ const submitContactForm = async (prevState: ActionState, formData: FormData): Pr
     }
 };
 
+const getMapEmbedUrl = (url: string | undefined) => {
+    if (!url) return "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3673.107028987452!2d72.7667953748364!3d22.983196979267954!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e63b652758879%3A0xc4a18063717208ff!2sSwastik%20industrial%20park%20kuha!5e0!3m2!1sen!2sin!4v1705045000000!5m2!1sen!2sin";
+
+    if (url.includes("google.com/maps/embed")) {
+        return url;
+    }
+
+    try {
+        if (url.includes("/maps/place/")) {
+            const parts = url.split("/maps/place/");
+            if (parts.length > 1) {
+                const queryPart = parts[1].split("/")[0];
+                return `https://maps.google.com/maps?q=${queryPart}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+            }
+        }
+    } catch (e) {
+        console.error("Error parsing map URL", e);
+    }
+
+    return url;
+};
+
 const Page = () => {
     const [state, formAction, isPending] = useActionState(submitContactForm, initialState);
     const formRef = useRef<HTMLFormElement>(null);
+    const dispatch = useAppDispatch();
+    const { contactInfo, loading } = useAppSelector((state) => state.contactInfo);
 
-    // Reset form on success
+    useEffect(() => {
+        dispatch(fetchContactInfo());
+    }, [dispatch]);
+
     if (state.success && formRef.current) {
         formRef.current.reset();
     }
+
+    const info = contactInfo && contactInfo.length > 0 ? contactInfo[0] : null;
 
     return (
         <>
@@ -64,7 +95,7 @@ const Page = () => {
                 description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium."
             />
 
-            <div className="px-6 md:px-24 lg:px-24 py-10 lg:py-16">
+            <div className="px-6 py-10 lg:px-12 lg:py-12 xl:px-24 xl:py-16">
                 {/* Header Section */}
                 <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-8">
                     <h2 className="text-4xl font-bold uppercase text-(--text-secondary)">Contact Us</h2>
@@ -150,23 +181,40 @@ const Page = () => {
                                     <Phone className="w-5 h-5 mt-1 text-(--text-primary)" />
                                     <div>
                                         <p className="font-bold text-(--text-secondary)">Call Us</p>
-                                        <p className="text-(--text-muted)">+91 88662 01010</p>
+                                        <Link
+                                            href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
+                                            className="text-(--text-muted)"
+                                        >
+                                            {info?.phoneNumber || "+91 88662 01010"}
+                                        </Link>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-4">
                                     <Mail className="w-5 h-5 mt-1 text-(--text-primary)" />
                                     <div>
                                         <p className="font-bold text-(--text-secondary)">Email</p>
-                                        <p className="text-(--text-muted)">ridhishfactory@gmail.com</p>
+                                        <Link
+                                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${info?.email || "ridhishfactory@gmail.com"}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-(--text-muted) hover:text-(--text-primary) transition-colors"
+                                        >
+                                            {info?.email || "ridhishfactory@gmail.com"}
+                                        </Link>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-4">
                                     <MapPin className="w-5 h-5 mt-1 text-(--text-primary)" />
                                     <div>
                                         <p className="font-bold text-(--text-secondary)">Address</p>
-                                        <p className="text-(--text-muted) text-sm">
-                                            A-28-29, Swastik Ind Park, Village: Kuha, Kuha Dascroi Ahmedabad, Gujarat - 382433
-                                        </p>
+                                        <Link
+                                            href={info?.mapLink || "#"}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className={`text-(--text-muted) text-sm ${info?.mapLink ? 'hover:text-(--text-primary) transition-colors' : ''}`}
+                                        >
+                                            {info?.address || "A-28-29, Swastik Ind Park, Village: Kuha, Kuha Dascroi Ahmedabad, Gujarat - 382433"}
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
@@ -179,16 +227,21 @@ const Page = () => {
                             </div>
                             <div>
                                 <h3 className="text-xl font-bold uppercase">Quick Contact</h3>
-                                <p className="text-lg">+91 88662 01010</p>
+                                <Link
+                                    href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
+                                    className="text-lg"
+                                >
+                                    {info?.phoneNumber || "+91 88662 01010"}
+                                </Link>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div className="px-6 py-0 md:px-24">
+            <div className="px-6 lg:px-12 xl:px-24">
                 <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3673.107028987452!2d72.7667953748364!3d22.983196979267954!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e63b652758879%3A0xc4a18063717208ff!2sSwastik%20industrial%20park%20kuha!5e0!3m2!1sen!2sin!4v1705045000000!5m2!1sen!2sin"
+                    src={getMapEmbedUrl(info?.mapLink)}
                     width="100%"
                     className="h-80 border-0 w-full rounded-2xl"
                     allowFullScreen={true}
@@ -197,7 +250,7 @@ const Page = () => {
                 ></iframe>
             </div>
 
-            <section className="w-full px-4 sm:px-6 lg:px-12 py-10 lg:py-16">
+            <section className="w-full px-4 sm:px-6 lg:px-12 pt-10 lg:pt-16">
                 <div className="w-full max-w-screen-2xl mx-auto relative">
                     {/* Background Container with Images */}
                     <div className="relative bg-(--primary-background) rounded-[2.5rem] overflow-hidden">

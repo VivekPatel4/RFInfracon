@@ -116,7 +116,7 @@ const page = () => {
   )
 
   return (
-    <div className="flex flex-col items-center justify-start w-full shadow-[25px_30px_100px_#664a3f3f] bg-(--bg-primary)">
+    <div className="flex flex-col items-center justify-start w-full bg-(--bg-primary)">
       <ImageBanner
         backgroundImage="/Blog/BlogHeroImage.png"
         breadcrumbText="KNOWLEDGE HUB"
@@ -139,7 +139,7 @@ const page = () => {
           />
         </div>
 
-        <div className="relative z-10 w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-14 py-16 md:py-20 lg:py-20">
+        <div className="relative z-10 w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-14 py-16 md:py-20">
           <div className="flex flex-col gap-6 md:gap-8 lg:gap-9 items-center">
 
             {/* Title and Category Filters */}

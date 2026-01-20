@@ -137,7 +137,7 @@ export default function TestimonialsSection() {
                         <div className="flex items-center justify-center gap-6 md:gap-12">
                             <button
                                 onClick={handlePrevious}
-                                className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center border-[0.5px] border-(--border-primary) hover:bg-black hover:text-white transition-colors duration-300 bg-transparent active:scale-95"
+                                className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center border-[0.5px] border-(--border-primary) hover:bg-black hover:text-(--text-white) transition-colors duration-300 bg-transparent active:scale-95"
                                 aria-label="Previous testimonial"
                             >
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -158,7 +158,7 @@ export default function TestimonialsSection() {
 
                             <button
                                 onClick={handleNext}
-                                className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center border-[0.5px] border-(--border-primary) hover:bg-black hover:text-white transition-colors duration-300 bg-transparent active:scale-95"
+                                className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center border-[0.5px] border-(--border-primary) hover:bg-black hover:text-(--text-white) transition-colors duration-300 bg-transparent active:scale-95"
                                 aria-label="Next testimonial"
                             >
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
