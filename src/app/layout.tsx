@@ -20,6 +20,9 @@ const play = Play({
 export const metadata: Metadata = {
   title: "RFInfracon",
   description: "RFInfracon",
+  icons: {
+    icon: "/favicon.svg"
+  }
 };
 
 export default function RootLayout({
