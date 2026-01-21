@@ -1,9 +1,28 @@
 import Image from 'next/image'
-import React from 'react'
 import Card from '@/components/ui/Card'
 import Badge from '@/components/ui/Badge'
 import { Users, Ruler, Factory, ClipboardCheck, Construction, PackageCheck } from 'lucide-react'
 import ImageBanner from '@/components/ui/ImageBanner'
+
+import type { Metadata } from 'next'
+import { GetSeoByPage } from '@/axios/AxiosConfig'
+
+export async function generateMetadata(): Promise<Metadata> {
+    const seo = await GetSeoByPage('capabilities')
+
+    if (!seo) {
+        return {
+            title: 'Capabilities | RFInfracon',
+            description: 'Our Capabilities',
+        }
+    }
+
+    return {
+        title: seo.title,
+        description: seo.description,
+        keywords: seo.keywords,
+    }
+}
 
 const page = () => {
     return (

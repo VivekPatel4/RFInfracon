@@ -16,3 +16,12 @@ export const GetAllContactInfo = async () => {
     const response = await axiosInstance.get("/api/v1/contact-info/get-all-contact-info");
     return response;
 };
+
+export const GetSeoByPage = async (page: string) => {
+    try {
+        const response = await axiosInstance.get(`/api/v1/seo/${page}`);
+        return response.data;
+    } catch (error) {
+        return null;
+    }
+};

@@ -4,6 +4,26 @@ import Link from 'next/link'
 import React from 'react'
 import { IoIosArrowRoundForward } from 'react-icons/io'
 
+import type { Metadata } from 'next'
+import { GetSeoByPage } from '@/axios/AxiosConfig'
+
+export async function generateMetadata(): Promise<Metadata> {
+    const seo = await GetSeoByPage('products')
+
+    if (!seo) {
+        return {
+            title: 'Products | RFInfracon',
+            description: 'Our Products',
+        }
+    }
+
+    return {
+        title: seo.title,
+        description: seo.description,
+        keywords: seo.keywords,
+    }
+}
+
 const page = () => {
     return (
         <div>

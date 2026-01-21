@@ -1,36 +1,24 @@
-"use client"
-import HeroSection from "@/components/Layout/HeroSection";
-import AboutSection from "@/components/Layout/AboutSection";
-import ServicesSection from "@/components/home/ServicesSection";
-import ProjectsSection from "@/components/home/ProjectsSection";
-import WhatWeDoSection from "@/components/home/WhatWeDoSection";
-import TestimonialsSection from "@/components/home/TestimonialsSection";
-import CallToActionSection from "@/components/home/CallToActionSection";
-import WhyChooseUsSection from "@/components/home/WhyChooseUsSection";
-import TrustedPartnerSection from "@/components/home/TrustedPartnerSection";
-import { useEffect } from "react";
-import { fetchContactInfo } from "@/store/Slice/contactInfoSlice";
-import { useAppDispatch } from "@/store/hooks";
+import type { Metadata } from 'next'
+import HomeClient from './HomeClient'
+import { GetSeoByPage } from '@/axios/AxiosConfig'
 
-export default function Home() {
+export async function generateMetadata(): Promise<Metadata> {
+    const seo = await GetSeoByPage('home')
 
-  const dispatch = useAppDispatch();
+    if (!seo) {
+        return {
+            title: 'RFInfracon',
+            description: 'RFInfracon Construction',
+        }
+    }
 
-  useEffect(() => {
-    dispatch(fetchContactInfo());
-  }, []);
+    return {
+        title: seo.title,
+        description: seo.description,
+        keywords: seo.keywords,
+    }
+}
 
-  return (
-    <main>
-      <HeroSection />
-      <AboutSection />
-      <ServicesSection />
-      <WhyChooseUsSection />
-      <TrustedPartnerSection />
-      <ProjectsSection />
-      <WhatWeDoSection />
-      <TestimonialsSection />
-      <CallToActionSection />
-    </main>
-  );
+export default function Page() {
+    return <HomeClient />
 }

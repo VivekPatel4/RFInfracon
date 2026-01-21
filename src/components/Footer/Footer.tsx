@@ -175,6 +175,7 @@ const Footer = () => {
                   <Link
                     href={info?.mapLink || "#"}
                     target="_blank"
+                    suppressHydrationWarning
                     rel="noopener noreferrer"
                     className="text-(--text-light) text-md leading-relaxed"
                   >
@@ -188,6 +189,7 @@ const Footer = () => {
                   <Link
                     href={`https://mail.google.com/mail/?view=cm&fs=1&to=${info?.email || "ridhishfactory@gmail.com"}`}
                     target="_blank"
+                    suppressHydrationWarning
                     rel="noopener noreferrer"
                     className="text-(--text-light) text-md leading-relaxed "
                   >
@@ -199,6 +201,7 @@ const Footer = () => {
                     <MdPhoneInTalk className="w-6 h-6 text-(--text-light)" />
                   </div>
                   <Link
+                    suppressHydrationWarning
                     href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
                     className="text-(--text-light) text-md leading-relaxed "
                   >

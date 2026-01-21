@@ -198,7 +198,7 @@ export default function ProjectsSection() {
                 </div>
 
                 <div className="text-center animate-fadeInUp duration-300">
-                    <Link href="/projects">
+                    <Link suppressHydrationWarning href="/projects">
                         <Button
                             text_font_size="text-base lg:text-lg"
                             text_color="text-white"
