@@ -137,7 +137,7 @@ const IndustriesGridSection: React.FC = () => {
         >
             <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-10">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-10">
                     {industries.map((industry) => (
                         <div
                             key={industry.id}

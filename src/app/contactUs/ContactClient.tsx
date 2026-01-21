@@ -242,7 +242,7 @@ const Page = () => {
                 </div>
             </div>
 
-            <div className="px-6 lg:px-12 xl:px-24">
+            <div className="px-6 lg:px-12 xl:px-24 pb-12 lg:pb-16">
                 {loading ? (
                     <div className="h-80 w-full rounded-2xl bg-gray-200 animate-pulse" />
                 ) : (

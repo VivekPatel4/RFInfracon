@@ -19,9 +19,9 @@ const Footer = () => {
   const info = contactInfo && contactInfo.length > 0 ? contactInfo[0] : null;
 
   return (
-    <footer className={`relative w-full ${pathname === "/blog" ? "mt-24" : "mt-32 md:mt-40"}`}>
+    <footer className={`relative w-full`}>
       {/* Newsletter Section - Overlapping Box */}
-      <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-[955px] z-20">
+      {/* <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-[955px] z-20">
         <div className="bg-(--bg-brand-alt) rounded-[50px] px-6 lg:px-12 xl:px-24 py-8 lg:py-[28px] flex flex-col items-start gap-2.5 shadow-xl relative overflow-hidden h-auto min-h-[219px] justify-center">
           <div className="w-full flex flex-col gap-1 text-left">
             <h2 className="text-2xl md:text-4xl font-bold text-(--text-white) font-play">
@@ -45,7 +45,7 @@ const Footer = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Main Footer Content */}
       <div className="w-full pt-40 pb-10 relative">

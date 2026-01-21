@@ -11,24 +11,26 @@ interface AchievementsProps {
     title?: string;
     subtitle?: string;
     stats?: Stat[];
+    className?: string;
 }
 
 const Achievements: React.FC<AchievementsProps> = ({
     title,
     subtitle,
-    stats
+    stats,
+    className
 }) => {
     return (
-        <section className="w-full py-16 bg-linear-to-r from-[#8A0109] via-[#BA2028] to-(--primary-background) overflow-hidden">
-            <div className="w-full max-w-screen-2xl mx-auto px-4 md:px-8">
-                <div className="text-center mb-10 space-y-4">
+        <section className={`w-full py-16 bg-linear-to-r from-[#8A0109] via-[#BA2028] to-(--primary-background) ${className} overflow-hidden`}>
+            <div className="w-full max-w-screen-2xl mx-auto px-4 md:px-8 items-center">
+                {title || subtitle && <div className="text-center mb-10 space-y-4">
                     <h2 className="text-4xl md:text-5xl font-bold text-(--text-white) drop-shadow-lg">
                         {title}
                     </h2>
                     <p className="text-base md:text-lg text-(--text-light) max-w-3xl mx-auto font-light opacity-90">
                         {subtitle}
                     </p>
-                </div>
+                </div>}
 
                 {/* Flex container for dynamic centering */}
                 <div className="flex flex-wrap justify-center gap-6 md:gap-15">

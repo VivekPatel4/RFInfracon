@@ -86,7 +86,7 @@ const page = () => {
                 </div>
             </div>
 
-            <div className="w-full flex flex-col items-center gap-12 md:gap-8 pt-16">
+            <div className="w-full flex flex-col items-center gap-12 md:gap-8 py-16">
                 {/* Header */}
                 <div className="flex flex-col items-center gap-4 text-center">
                     <Badge text="Our Process" variant="neutral" />
