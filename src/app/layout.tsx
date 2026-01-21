@@ -31,10 +31,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${play.variable}`}>
       <body
         suppressHydrationWarning
-        className={`${play.variable} antialiased`}
+        className={`antialiased font-sans`}
       >
         <ReduxProvider>
           <Header />

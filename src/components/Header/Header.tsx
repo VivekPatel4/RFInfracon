@@ -26,7 +26,7 @@ const Header = () => {
         { name: 'Products', href: '/products', active: isActive('/products') },
         { name: 'Industries Served', href: '/industrial-served', active: isActive('/industrial-served') },
         { name: 'Capabilities', href: '/capabilities', active: isActive('/capabilities') },
-        { name: 'Service Location', href: '#', active: isActive('/service-location') },
+        { name: 'Service Location', href: '/service-location', active: isActive('/service-location') },
         { name: 'Blog', href: '/blog', active: isActive('/blog') },
         { name: 'Contact Us', href: '/contactUs', active: isActive('/contactUs') },
     ];
@@ -38,7 +38,7 @@ const Header = () => {
                 <div className="w-full bg-(--secondary-background) text-(--text-white) h-12 flex items-center">
                     <div className="container mx-auto px-4 md:px-10 flex justify-between items-center h-full">
                         {/* Left Text */}
-                        <div className="text-sm font-normal truncate hidden sm:block">
+                        <div className="text-sm truncate hidden sm:block">
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                         </div>
 
@@ -71,7 +71,7 @@ const Header = () => {
                                     alt="RF Infracon"
                                     width={200}
                                     height={200}
-                                    className="object-contain object-left w-44 md:w-48 h-auto"
+                                    className="object-contain w-44 md:w-48 3xl:w-96 h-auto"
                                     priority
                                 />
                             </div>
@@ -143,7 +143,7 @@ const Header = () => {
                                     href={link.href}
                                     suppressHydrationWarning
                                     onClick={() => setIsMenuOpen(false)}
-                                    className={`text-lg font-medium py-2 px-4 rounded hover:bg-gray-50 text-(--text-secondary) ${link.active ? 'text-(--primary-background)' : ''
+                                    className={`text-lg font-medium py-2 px-6 rounded hover:bg-gray-50 text-(--text-secondary) ${link.active ? 'text-(--primary-background)' : ''
                                         }`}
                                 >
                                     {link.name}

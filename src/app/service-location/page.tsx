@@ -1,7 +1,6 @@
-import React from 'react'
-
 import type { Metadata } from 'next'
 import { GetSeoByPage } from '@/axios/AxiosConfig'
+import ServiceLocation from './ServiceLocation'
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await GetSeoByPage('service-location')
@@ -22,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const page = () => {
   return (
-    <div>Service Location</div>
+    <ServiceLocation />
   )
 }
 

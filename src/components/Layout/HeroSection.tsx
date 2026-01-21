@@ -98,7 +98,7 @@ const HeroSection = () => {
                     {/* Welcome Label */}
                     <div className="flex items-center relative animate-slideInLeft">
                         <div className="absolute right-full w-screen mb-1 mr-1 h-0.5 bg-(--primary-background)"></div>
-                        <span className=" text-(--text-brand) font-normal text-lg sm:text-xl xl:text-2xl leading-relaxed xl:leading-9 tracking-wide font-play uppercase">
+                        <span className=" text-(--text-brand)  text-lg sm:text-xl xl:text-2xl leading-relaxed xl:leading-9 tracking-wide font-play uppercase">
                             Welcome to RF Infracon
                         </span>
                     </div>
@@ -111,7 +111,7 @@ const HeroSection = () => {
                     </h1>
 
                     {/* Description */}
-                    <p className="text-[#DBDBDB] text-lg leading-8 tracking-wider font-normal font-play max-w-2xl animate-fadeInUp delay-200">
+                    <p className="text-[#DBDBDB] text-lg leading-8 tracking-wider  font-play max-w-2xl animate-fadeInUp delay-200">
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.
                         Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna.
                         Vivamus ac justo id sapien fermentum pretium.
@@ -215,7 +215,7 @@ const HeroSection = () => {
                 <div className="w-full xl:w-auto flex flex-col gap-6 text-left">
                     <div className="flex items-center relative animate-slideInLeft">
                         <div className="absolute right-full w-screen mb-1 mr-1 h-0.5 bg-(--primary-background)"></div>
-                        <span className=" text-(--text-brand) font-normal text-lg sm:text-xl xl:text-2xl leading-relaxed xl:leading-9 tracking-wide font-play uppercase">
+                        <span className=" text-(--text-brand)  text-lg sm:text-xl xl:text-2xl leading-relaxed xl:leading-9 tracking-wide font-play uppercase">
                             Welcome to RF Infracon
                         </span>
                     </div>
@@ -226,7 +226,7 @@ const HeroSection = () => {
                         <span className=" text-(--text-brand)">Infracon</span>
                     </h1>
 
-                    <p className="text-[#DBDBDB] text-lg leading-8 tracking-wider font-normal font-play max-w-2xl animate-fadeInUp delay-200">
+                    <p className="text-[#DBDBDB] text-lg leading-8 tracking-wider  font-play max-w-2xl animate-fadeInUp delay-200">
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.
                         Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna.
                         Vivamus ac justo id sapien fermentum pretium.

@@ -42,7 +42,7 @@ export default function CallToActionSection() {
                                 Ready to Start your Next Project?
                             </h2>
 
-                            <p className="text-base sm:text-lg lg:text-2xl text-(--text-white) font-play font-normal leading-relaxed max-w-5xl mx-auto animate-fadeInUp delay-200">
+                            <p className="text-base sm:text-lg lg:text-2xl text-(--text-white) font-play  leading-relaxed max-w-5xl mx-auto animate-fadeInUp delay-200">
                                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.
                             </p>
 

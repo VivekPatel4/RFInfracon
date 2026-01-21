@@ -15,7 +15,7 @@ const ImageBanner: React.FC<ImageBannerProps> = ({
   breadcrumbText,
   children,
   description,
-  gradient = "linear-gradient(266.21deg, rgba(0, 0, 0, 0) 1.21%, rgba(0, 0, 0, 0.76) 97.59%)",
+  gradient = "linear-gradient(265.4deg, rgba(0, 0, 0, 0) 16.04%, rgba(0, 0, 0, 0.76) 107.31%)",
 }) => {
   return (
     <section
@@ -46,12 +46,12 @@ const ImageBanner: React.FC<ImageBannerProps> = ({
 
             {/* Content */}
             <div className="ml-20 sm:ml-24 md:ml-40">
-              <h1>
+              <div>
                 {children}
-              </h1>
+              </div>
 
               {description && (
-                <p className="text-sm sm:text-base md:text-lg font-normal leading-relaxed text-(--bg-quaternary) max-w-[90%] md:max-w-[50%]">
+                <p className="text-sm sm:text-base md:text-lg  leading-relaxed text-(--bg-quaternary) max-w-[90%] md:max-w-[50%]">
                   {description}
                 </p>
               )}

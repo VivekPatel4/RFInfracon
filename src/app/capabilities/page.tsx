@@ -45,7 +45,7 @@ const page = () => {
                         <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.2] text-text-primary text-center">
                             Integrated Construction Capabilities
                         </h2>
-                        <p className="w-full lg:w-[60%] text-center text-sm sm:text-base md:text-lg font-normal leading-relaxed text-text-primary">
+                        <p className="w-full lg:w-[60%] text-center text-sm sm:text-base md:text-lg leading-relaxed text-text-primary">
                             Our in-house capabilities across the entire construction value chain ensure seamless project execution and consistent quality.
                         </p>
                     </div>

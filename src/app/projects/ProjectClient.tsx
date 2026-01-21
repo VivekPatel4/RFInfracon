@@ -152,8 +152,8 @@ const page = () => {
                             </div>
 
                             {/* Content */}
-                            <div className="p-6 md:p-8 bg-(--primary-foreground) relative z-10">
-                                <h3 className="text-xl md:text-2xl font-bold text-(--primary-background) mb-2 group-hover:text-[#a01b22] transition-colors">
+                            <div className="p-6 bg-(--primary-foreground) relative z-10">
+                                <h3 className="text-xl md:text-2xl font-bold text-(--primary-background) mb-2">
                                     {project.title}
                                 </h3>
                                 <p className="text-gray-500 font-medium text-sm md:text-base">

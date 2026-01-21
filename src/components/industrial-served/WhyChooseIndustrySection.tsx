@@ -46,7 +46,7 @@ const WhyChooseIndustrySection: React.FC<WhyChooseIndustryProps> = ({ industryNa
                             <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-(--text-white) font-play leading-tight">
                                 Why Choose RF Infracon for {industryName}
                             </h2>
-                            <p className="text-base sm:text-lg lg:text-2xl text-(--text-white) font-play font-normal leading-relaxed max-w-5xl mx-auto">
+                            <p className="text-base sm:text-lg lg:text-2xl text-(--text-white) font-play  leading-relaxed max-w-5xl mx-auto">
                                 {subtitle}
                             </p>
                         </div>

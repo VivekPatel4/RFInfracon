@@ -45,7 +45,7 @@ export default function WhatWeDoSection() {
                 style={{
                     backgroundImage: "url('/home/What-We-Do-bg.png')",
                 }}
-            ></div> */} 
+            ></div> */}
 
             {/* Decorative Graphics */}
             <div className="absolute top-0 left-0 w-44 h-28 lg:w-130 lg:h-96 opacity-30">
@@ -61,7 +61,7 @@ export default function WhatWeDoSection() {
                 {/* Section Header */}
                 <div className="text-center space-y-4 lg:space-y-3 mb-12 lg:mb-16">
                     <div className="inline-flex px-6 py-1 bg-[#3333334D] rounded-full">
-                        <span className="text-sm text-(--text-primary) font-play font-normal leading-sm uppercase tracking-wider">
+                        <span className="text-sm text-(--text-primary) font-play  leading-sm uppercase tracking-wider">
                             Projects
                         </span>
                     </div>
@@ -71,7 +71,7 @@ export default function WhatWeDoSection() {
                         <span className=" text-(--text-brand)">Do</span>
                     </h2>
 
-                    <p className="text-sm sm:text-base lg:text-lg text-(--text-primary) font-play font-normal leading-xl max-w-5xl mx-auto">
+                    <p className="text-sm sm:text-base lg:text-lg text-(--text-primary) font-play  leading-xl max-w-5xl mx-auto">
                         Lorem iRpsum dolor sit amet, consectetur adipiscing elit. Lorem
                         iRpsum dolor sit amet, consectetur adipiscing elit.
                     </p>
@@ -109,7 +109,7 @@ export default function WhatWeDoSection() {
                                         <h3 className="text-sm lg:text-lg font-bold text-(--text-primary) font-play leading-tight">
                                             {item.title}
                                         </h3>
-                                        <p className="xl:text-base md:text-xs text-sm  text-(--text-muted) font-play font-normal leading-relaxed">
+                                        <p className="xl:text-base md:text-xs text-sm  text-(--text-muted) font-play  leading-relaxed">
                                             {item.description}
                                         </p>
                                     </div>

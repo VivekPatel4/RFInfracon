@@ -25,7 +25,7 @@ const IndustrialDetailHeroSection: React.FC<IndustrialDetailHeroProps> = ({ indu
                                 <span className="text-(--text-brand)">{industryName} </span>
                                 <span className="text-(--text-white)">Industries</span>
                             </h1>
-                            <p className="text-sm sm:text-base md:text-lg font-normal leading-relaxed text-[#DBDBDB] max-w-[90%] md:max-w-[70%] lg:max-w-[50%]">
+                            <p className="text-sm sm:text-base md:text-lg  leading-relaxed text-[#DBDBDB] max-w-[90%] md:max-w-[70%] lg:max-w-[50%]">
                                 {description}
                             </p>
                         </div>

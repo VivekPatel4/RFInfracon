@@ -185,7 +185,7 @@ const page = () => {
                     />
                     {/* Category Badge */}
                     <div className="absolute top-4 left-4 z-10">
-                      <span className="text-xs font-normal leading-tight text-(--text-white)  bg-(--primary-background) rounded-xl px-5 py-1">
+                      <span className="text-xs leading-tight text-(--text-white)  bg-(--primary-background) rounded-xl px-5 py-1">
                         PEB
                       </span>
                     </div>
@@ -196,7 +196,7 @@ const page = () => {
                     {/* Date */}
                     <div className="flex items-center gap-2">
                       <FiCalendar />
-                      <span className="text-lg font-normal leading-relaxed text-text-muted ">
+                      <span className="text-lg leading-relaxed text-text-muted ">
                         {post.date}
                       </span>
                     </div>
@@ -208,7 +208,7 @@ const page = () => {
 
                     {/* Content */}
                     <div className="flex flex-col gap-0 items-start w-full">
-                      <p className="text-lg font-normal leading-[1.4] text-text-primary  w-full">
+                      <p className="text-lg leading-[1.4] text-text-primary  w-full">
                         {post.excerpt}
                       </p>
 

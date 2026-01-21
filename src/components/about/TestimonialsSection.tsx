@@ -68,7 +68,7 @@ export default function TestimonialsSection() {
                         {/* Section Header */}
                         <div className="text-center space-y-4 lg:space-y-3">
                             <div className="inline-flex px-6 py-1 bg-[#3333334D] rounded-full">
-                                <span className="text-sm text-(--text-secondary) font-play font-normal leading-sm uppercase tracking-wider">
+                                <span className="text-sm text-(--text-secondary) font-play  leading-sm uppercase tracking-wider">
                                     Reviews
                                 </span>
                             </div>
@@ -78,7 +78,7 @@ export default function TestimonialsSection() {
                                 <span className=" text-(--text-brand)">Clients Say</span>
                             </h2>
 
-                            <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) font-play font-normal leading-relaxed">
+                            <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) font-play  leading-relaxed">
                                 We offer comprehensive pre-engineered building solutions
                                 tailored to your specific needs.
                             </p>
@@ -100,12 +100,12 @@ export default function TestimonialsSection() {
                                     />
                                 </div>
                                 {/* Message */}
-                                <p className="text-base sm:text-lg lg:text-xl text-(--text-secondary) font-play font-normal leading-relaxed mb-6 lg:mb-8 text-center relative z-10">
+                                <p className="text-base sm:text-lg lg:text-xl text-(--text-secondary) font-play  leading-relaxed mb-6 lg:mb-8 text-center relative z-10">
                                     {testimonials[currentTestimonial]?.message}
                                 </p>
                                 {/* Client Name */}
                                 <div className="text-center relative z-10">
-                                    <h4 className="text-xl lg:text-2xl font-normal text-(--text-primary) font-play">
+                                    <h4 className="text-xl lg:text-2xl  text-(--text-primary) font-play">
                                         {testimonials[currentTestimonial]?.name}
                                     </h4>
                                 </div>
