@@ -33,7 +33,7 @@ const HowWeServeSection: React.FC<HowWeServeProps> = ({ industryName, subtitle, 
                     {steps.map((step) => (
                         <div
                             key={step.step}
-                            className="w-full h-64 bg-(--primary-foreground) rounded-[20px] border-[0.5px] border-[#00000080] p-6 flex flex-col items-center text-center space-y-4"
+                            className="w-full h-64 bg-(--primary-foreground) rounded-[20px] border-[0.5px] border-(--border-secondary) p-6 flex flex-col items-center text-center space-y-4"
                         >
                             {/* Icon */}
                             <div className="w-17.5 h-17.5 rounded-full bg-[#BA20281A] flex items-center justify-center">

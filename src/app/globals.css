@@ -14,7 +14,8 @@
     --primary-background: #ba2028;
     --primary-foreground: #ffffff;
     --primary-dark: #b5272c;
-    --primary-light: #d2d2d2;
+    --primary-light: #EBCDCF;
+
 
     /* Secondary Colors */
     --secondary-background: #333333;
@@ -42,10 +43,11 @@
 
     /* Border Colors */
     --border-primary: #000000;
-    --border-secondary: #00000099;
-    --border-tertiary: #0000009b;
+    --border-secondary: #00000080;
+    --border-tertiary: #333333;
     --border-brand: #ba2028;
     --border-light: #ffffff;
+    --border-gray: #E8E8E8;
 
     --button-bg-primary: #b5272c;
     --button-bg-secondary: #333333;

@@ -83,7 +83,7 @@ export default function WhatWeDoSection() {
                         {whatWeDoItems.map((item, index) => (
                             <div key={item.id} className="group w-full max-w-[450px] h-112 mx-auto" style={{ filter: "drop-shadow(0px 0px 3px #000000)" }}>
                                 <div
-                                    className="bg-white border border-[#000000] rounded-xl h-full overflow-hidden transition-transform duration-300 group-hover:-translate-y-2"
+                                    className="bg-(--primary-foreground) border border-(--border-primary) rounded-xl h-full overflow-hidden transition-transform duration-300 group-hover:-translate-y-2"
                                     style={{ clipPath: "polygon(3.75rem 0, 100% 0, 100% 100%, 0 100%, 0 3.75rem)" }}
                                 >
                                     {/* Image Container */}

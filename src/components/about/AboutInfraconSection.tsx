@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 export default function AboutSection() {
     return (
-        <section className="bg-white py-12 sm:py-16 md:py-16 px-4 sm:px-6 md:px-8 lg:px-32 relative bg-[url('/About/Factory-Infracon-bg.png')] bg-cover bg-center bg-no-repeat">
+        <section className="bg-(--primary-foreground) py-12 sm:py-16 md:py-16 px-4 sm:px-6 md:px-8 lg:px-32 relative bg-[url('/About/Factory-Infracon-bg.png')] bg-cover bg-center bg-no-repeat">
             <div className="Container mx-auto">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center">
                     {/* Left Content */}

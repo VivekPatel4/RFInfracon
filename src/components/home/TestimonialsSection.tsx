@@ -100,7 +100,7 @@ export default function TestimonialsSection() {
                         </div>
 
                         <div className="relative">
-                            <div className="bg-white shadow-[0px_0px_10.3px_-1px_#00000082] p-6 lg:p-8 relative overflow-hidden w-full lg:w-[800px] h-auto lg:h-[297px] flex flex-col justify-center z-15 mx-auto transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
+                            <div className="bg-(--primary-foreground) shadow-[0px_0px_10.3px_-1px_#00000082] p-6 lg:p-8 relative overflow-hidden w-full lg:w-[800px] h-auto lg:h-[297px] flex flex-col justify-center z-15 mx-auto transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
                                 <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-(--border-brand) z-20"></div>
                                 <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-(--border-brand) z-20"></div>
                                 <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-(--border-brand) z-20"></div>

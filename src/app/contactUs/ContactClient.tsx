@@ -47,7 +47,7 @@ const submitContactForm = async (prevState: ActionState, formData: FormData): Pr
 };
 
 const getMapEmbedUrl = (url: string | undefined) => {
-    if (!url) return "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3673.107028987452!2d72.7667953748364!3d22.983196979267954!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e63b652758879%3A0xc4a18063717208ff!2sSwastik%20industrial%20park%20kuha!5e0!3m2!1sen!2sin!4v1705045000000!5m2!1sen!2sin";
+    if (!url) return "https://www.google.com/maps/place/Swagat+Industrial+Park+3/@23.0001738,72.78039,15.38z/data=!4m6!3m5!1s0x395e7cb620a60cd5:0xc2366942630bb4d5!8m2!3d23.0013419!4d72.780595!16s%2Fg%2F11by_h434v?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDExMy4wIKXMDSoASAFQAw%3D%3D";
 
     if (url.includes("google.com/maps/embed")) {
         return url;
@@ -71,7 +71,7 @@ const getMapEmbedUrl = (url: string | undefined) => {
 const Page = () => {
     const [state, formAction, isPending] = useActionState(submitContactForm, initialState);
     const formRef = useRef<HTMLFormElement>(null);
-    const { contactInfo } = useAppSelector((state) => state.contactInfo);
+    const { contactInfo, loading } = useAppSelector((state) => state.contactInfo);
 
     if (state.success && formRef.current) {
         formRef.current.reset();
@@ -179,7 +179,7 @@ const Page = () => {
                                     <div>
                                         <p className="font-bold text-(--text-secondary)">Call Us</p>
                                         <Link
-                                        suppressContentEditableWarning
+                                            suppressHydrationWarning
                                             href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
                                             className="text-(--text-muted)"
                                         >
@@ -194,6 +194,7 @@ const Page = () => {
                                     <div>
                                         <p className="font-bold text-(--text-secondary)">Email</p>
                                         <Link
+                                            suppressHydrationWarning
                                             href={`https://mail.google.com/mail/?view=cm&fs=1&to=${info?.email || "ridhishfactory@gmail.com"}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
@@ -210,6 +211,7 @@ const Page = () => {
                                     <div>
                                         <p className="font-bold text-(--text-secondary)">Address</p>
                                         <Link
+                                            suppressHydrationWarning
                                             href={info?.mapLink || "#"}
                                             target="_blank"
                                             rel="noopener noreferrer"
@@ -228,6 +230,7 @@ const Page = () => {
                             <div>
                                 <h3 className="text-xl font-bold uppercase">Quick Contact</h3>
                                 <Link
+                                    suppressHydrationWarning
                                     href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
                                     className="text-lg"
                                 >
@@ -240,14 +243,18 @@ const Page = () => {
             </div>
 
             <div className="px-6 lg:px-12 xl:px-24">
-                <iframe
-                    src={getMapEmbedUrl(info?.mapLink)}
-                    width="100%"
-                    className="h-80 border-0 w-full rounded-2xl"
-                    allowFullScreen={true}
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                ></iframe>
+                {loading ? (
+                    <div className="h-80 w-full rounded-2xl bg-gray-200 animate-pulse" />
+                ) : (
+                    <iframe
+                        src={getMapEmbedUrl(info?.mapLink)}
+                        width="100%"
+                        className="h-80 border-0 w-full rounded-2xl"
+                        allowFullScreen={true}
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                    ></iframe>
+                )}
             </div>
 
             {/* <section className="w-full px-4 sm:px-6 lg:px-12 pt-10 lg:pt-16">

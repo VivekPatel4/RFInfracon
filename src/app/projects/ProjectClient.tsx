@@ -169,7 +169,7 @@ const page = () => {
             <Modal
                 isOpen={!!selectedProject}
                 onClose={() => setSelectedProject(null)}
-                className="bg-white [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                className="bg-(--primary-foreground) [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
             >
                 {currentProject && (
                     <div className="w-full h-full flex flex-col">
@@ -218,7 +218,7 @@ const page = () => {
                                             setCurrentImageIndex(index);
                                         }}
                                         className={`w-2.5 h-2.5 rounded-full shadow-sm transition-all duration-300 ${currentImageIndex === index
-                                            ? "bg-white scale-125"
+                                            ? "bg-(--primary-foreground) scale-125"
                                             : "bg-white/50 hover:bg-white/80"
                                             }`}
                                         aria-label={`Go to slide ${index + 1}`}

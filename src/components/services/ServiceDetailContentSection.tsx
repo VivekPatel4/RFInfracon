@@ -66,7 +66,7 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
             </div>
 
             {/* Divider Line - Full Width */}
-            <div className="w-full border-t-[0.1px] border-[#00000073] mb-6 sm:mb-8 mt-12 sm:mt-16 xl:mt-19"></div>
+            <div className="w-full border-t-[0.1px] border-(--border-secondary) mb-6 sm:mb-8 mt-12 sm:mt-16 xl:mt-19"></div>
 
             {/* Service Title and Full Description */}
             <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">

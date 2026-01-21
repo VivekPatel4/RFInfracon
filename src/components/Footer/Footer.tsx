@@ -37,7 +37,7 @@ const Footer = () => {
               <input
                 type="email"
                 placeholder="Enter email address"
-                className="flex-1 px-6 h-full text-gray-700 outline-none border-none placeholder:text-gray-500 font-play rounded-l-md bg-white transition-all focus:ring-2 focus:ring-[#BA2028]"
+                className="flex-1 px-6 h-full text-gray-700 outline-none border-none placeholder:text-gray-500 font-play rounded-l-md bg-(--primary-foreground) transition-all focus:ring-2 focus:ring-[#BA2028]"
               />
               <button className="bg-(--secondary-background) hover:bg-black text-(--text-white) px-8 h-full font-medium transition-all font-play rounded-r-md hover:scale-105 active:scale-95 duration-300">
                 Join
@@ -94,7 +94,7 @@ const Footer = () => {
                     href="#"
                     suppressHydrationWarning
                     aria-label={item.label}
-                    className="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-(--primary-background) transition-all duration-300 group hover:scale-110 hover:-translate-y-1"
+                    className="w-10 h-10 bg-(--primary-foreground) rounded-full flex items-center justify-center hover:bg-(--primary-background) transition-all duration-300 group hover:scale-110 hover:-translate-y-1"
                   >
                     <FontAwesomeIcon icon={item.icon} className="w-5 h-5 text-(--text-secondary) group-hover:text-(--text-white) transition-colors" />
                   </Link>

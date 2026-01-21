@@ -26,7 +26,7 @@ const BuildingSolutionsSection: React.FC<BuildingSolutionsProps> = ({ industryNa
                     {solutions.map((solution, index) => (
                         <div
                             key={index}
-                            className="w-full h-auto min-h-36 border-[0.5px] border-[#00000080] rounded-lg p-6 space-y-3"
+                            className="w-full h-auto min-h-36 border-[0.5px] border-(--border-secondary) rounded-lg p-6 space-y-3"
                         >
                             {/* Title */}
                             <h3 className="text-xl sm:text-2xl font-bold text-(--text-primary)">

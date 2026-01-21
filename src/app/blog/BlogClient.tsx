@@ -155,14 +155,10 @@ const page = () => {
                     key={category}
                     onClick={() => handleCategoryChange(category)}
                     text={category}
-                    text_font_size={category === 'All' ? "text-lg" : "text-lg"}
-                    text_font_family={category === 'All' ? "Roboto" : "Play"}
-                    text_font_weight="font-normal"
-                    text_line_height="leading-loose"
-                    text_color="text-text-primary"
-                    border_border_radius="rounded-xl"
-                    border_border=""
-                    className={"transition-all border-[0.3px] border-[#00000099] duration-200 py-1 px-6 text-lg rounded-3xl"}
+                    className={`transition-all text-lg rounded-3xl duration-300 py-1 px-4 md:px-7 uppercase tracking-wide ${selectedCategory === category
+                      ? "bg-(--primary-background) text-(--text-white) hover:bg-(--primary-background) hover:text-(--text-white)"
+                      : "text-(--text-secondary) hover:bg-(--primary-background) hover:text-(--text-white)"
+                      }`}
                   />
                 ))}
               </div>
@@ -212,7 +208,7 @@ const page = () => {
                         {post.excerpt}
                       </p>
 
-                      <Link suppressContentEditableWarning href={`/blog/${post.id}`}>
+                      <Link suppressHydrationWarning href={`/blog/${post.id}`}>
                         <Button
                           onClick={() => handleReadMore(post.slug)}
                           className="mt-4 rounded-lg px-10"
