@@ -82,7 +82,6 @@ export default function IndustrialDetailPage() {
 
     return (
         <main className="flex min-h-screen flex-col items-center justify-between">
-
             <Banner
                 breadcrumb="INDUSTRIAL SERVED"
                 backgroundImage="/industrial-served/Industries-Served-details-hero-bg.png"
@@ -91,36 +90,26 @@ export default function IndustrialDetailPage() {
                 </h1>}
                 description='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium.'
             />
-
-            {/* Content Section */}
             <IndustryContentSection
                 title="Manufacturing Industry Expertise"
                 description="The manufacturing sector demands robust, flexible structures that can accommodate heavy machinery, overhead cranes, and evolving production lines. RF Infracon specializes in designing and constructing PEB facilities that maximize operational efficiency while ensuring structural integrity for decades of industrial use."
                 image="/industrial-served/details-content.jpg"
             />
-
-            {/* How We Serve Section */}
             <HowWeServeSection
                 industryName="Manufacturing"
                 subtitle="Our systematic approach ensures that every project meets industry-specific requirements and exceeds expectations."
                 steps={serviceSteps}
             />
-
-            {/* Building Solutions Section */}
             <BuildingSolutionsSection
                 industryName="Manufacturing"
                 solutions={buildingSolutions}
             />
-
-            {/* Why Choose Section */}
             <WhyChooseIndustrySection
                 industryName="Manufacturing"
                 subtitle="Our industry-specific approach delivers tangible benefits for your operations."
                 benefits={benefits}
             />
-
-            {/* FAQ Section */}
-            <FAQSection faqs={faqs} />
+            <FAQSection faqs={faqs} margin="mb-16" />
         </main>
     );
 }

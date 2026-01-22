@@ -13,10 +13,10 @@ interface WhyChooseIndustryProps {
 
 const WhyChooseIndustrySection: React.FC<WhyChooseIndustryProps> = ({ industryName, subtitle, benefits }) => {
     return (
-        <section className="w-full px-4 sm:px-6 lg:px-12 py-10 lg:py-10">
-            <div className="w-full max-w-[1342px] mx-auto relative">
+        <section className="w-full px-4 py-8 lg:px-12 lg:py-12">
+            <div className="w-full max-w-screen-2xl mx-auto relative">
                 {/* Background Container with Images */}
-                <div className="relative bg-(--primary-background) rounded-[2.5rem] overflow-hidden">
+                <div className="relative bg-(--primary-background) rounded-[30px] overflow-hidden">
                     {/* Background Images */}
                     <div className="absolute inset-0 flex">
                         {/* Left Image */}
@@ -52,11 +52,11 @@ const WhyChooseIndustrySection: React.FC<WhyChooseIndustryProps> = ({ industryNa
                         </div>
 
                         {/* Benefits Grid */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                             {benefits.map((benefit, index) => (
                                 <div
                                     key={index}
-                                    className="w-full bg-(--primary-foreground) rounded-lg border border-(--border-secondary) py-6 px-5 flex items-center gap-3"
+                                    className="w-full bg-(--primary-foreground) rounded-lg border border-(--border-secondary) p-3 md:py-6 md:px-5 flex items-center gap-3"
                                 >
                                     {/* Check Icon */}
                                     <div className='flex items-start gap-3'>
@@ -69,7 +69,6 @@ const WhyChooseIndustrySection: React.FC<WhyChooseIndustryProps> = ({ industryNa
                                                 className="w-6 h-6"
                                             />
                                         </div>
-
                                         {/* Text */}
                                         <p className="text-sm sm:text-base font-opensans text-(--text-primary) leading-relaxed">
                                             {benefit.text}

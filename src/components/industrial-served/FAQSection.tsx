@@ -10,9 +10,10 @@ interface FAQ {
 
 interface FAQSectionProps {
     faqs: FAQ[];
+    margin?: string;
 }
 
-const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
+const FAQSection: React.FC<FAQSectionProps> = ({ faqs, margin }) => {
     const [openIndex, setOpenIndex] = useState<number | null>(null);
 
     const toggleFAQ = (index: number) => {
@@ -20,7 +21,7 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqs }) => {
     };
 
     return (
-        <section className="w-full bg-[#F5F5F5] py-12 sm:py-16 lg:py-20">
+        <section className={`w-full bg-(--bg-quinary) py-12 sm:py-16 lg:py-20 ${margin}`}>
             <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 <div className="text-center mb-8">

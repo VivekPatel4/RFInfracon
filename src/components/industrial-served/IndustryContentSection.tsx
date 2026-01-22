@@ -9,22 +9,22 @@ interface IndustryContentSectionProps {
 
 const IndustryContentSection: React.FC<IndustryContentSectionProps> = ({ title, description, image }) => {
     return (
-        <section className="w-full bg-(--primary-foreground) py-12 sm:py-16 lg:py-20">
-            <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="w-full bg-(--primary-foreground) p-8 md:px-12 sm:py-12 lg:px-20 lg:py-16">
+            <div className="w-full max-w-screen-2xl mx-auto">
                 <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
                     {/* Left Content */}
-                    <div className="w-full lg:w-1/2 space-y-6">
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-(--text-primary) leading-tight">
+                    <div className="w-full lg:w-1/2 space-y-6 text-center lg:text-left mx-auto lg:mx-0">
+                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
                             {title}
                         </h2>
-                        <p className="text-base font-opensans sm:text-lg text-(--text-primary) leading-relaxed max-w-[540px]">
+
+                        <p className="text-base sm:text-lg font-opensans leading-relaxed max-w-xl mx-auto lg:mx-0">
                             {description}
                         </p>
                     </div>
-
                     {/* Right Image */}
                     <div className="w-full lg:w-1/2">
-                        <div className="relative w-full h-72 sm:h-88 lg:w-166 lg:h-110 rounded-[1.875rem] overflow-hidden">
+                        <div className="relative w-full h-72 sm:h-96 lg:h-112 rounded-3xl overflow-hidden">
                             <Image
                                 src={image}
                                 alt={title}
@@ -36,6 +36,7 @@ const IndustryContentSection: React.FC<IndustryContentSectionProps> = ({ title, 
                 </div>
             </div>
         </section>
+
     );
 };
 

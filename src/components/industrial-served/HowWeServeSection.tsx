@@ -16,8 +16,8 @@ interface HowWeServeProps {
 
 const HowWeServeSection: React.FC<HowWeServeProps> = ({ industryName, subtitle, steps }) => {
     return (
-        <section className="w-full bg-cover bg-center bg-no-repeat py-12 sm:py-16 lg:py-20" style={{ backgroundImage: "url('/industrial-served/details-Manufacturing-bg.png')" }}>
-            <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="w-full bg-cover bg-center bg-no-repeat p-8 md:px-12 sm:py-12 lg:px-20 lg:py-16" style={{ backgroundImage: "url('/industrial-served/details-Manufacturing-bg.png')" }}>
+            <div className="w-full max-w-screen-2xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-12 sm:mb-16 space-y-4">
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-(--text-primary)">
