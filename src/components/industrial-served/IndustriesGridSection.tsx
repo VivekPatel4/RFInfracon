@@ -191,7 +191,7 @@ const IndustriesGridSection: React.FC = () => {
 
                                 {/* Explore Link */}
                                 <div>
-                                    <Link href={`/industrial-served/${industry.slug}`} className=" text-(--text-brand) font-semibold text-sm sm:text-base lg:text-lg hover:underline inline-flex items-center gap-1">
+                                    <Link suppressHydrationWarning href={`/industrial-served/${industry.slug}`} className=" text-(--text-brand) font-semibold text-sm sm:text-base lg:text-lg hover:underline inline-flex items-center gap-1">
                                         Explore →
                                     </Link>
                                 </div>

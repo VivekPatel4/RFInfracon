@@ -25,3 +25,8 @@ export const GetSeoByPage = async (page: string) => {
         return null;
     }
 };
+
+export const getAllBanners = async () => {
+    const response = await axiosInstance.get("/api/v1/banner/get-all-banners?isActive=true");
+    return response;
+};
