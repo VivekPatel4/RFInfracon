@@ -10,10 +10,15 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { useAppSelector } from '@/store/hooks';
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const pathname = usePathname();
+
+    const { contactInfo } = useAppSelector((state) => state.contactInfo);
+
+    const info = contactInfo && contactInfo.length > 0 ? contactInfo[0] : null;
 
     const isActive = (path: string) => pathname === path || pathname?.startsWith(`${path}/`);
 
@@ -80,27 +85,43 @@ const Header = () => {
                             {/* Contact Info */}
                             <div className="flex sm:flex-col lg:flex-row items-center gap-3 lg:gap-8">
                                 {/* Phone */}
-                                <div className="flex items-center gap-3">
-                                    <div className="w-5 h-5 rounded-full bg-(--secondary-background) flex items-center justify-center">
-                                        <Phone className="w-3 h-3 text-(--text-white) fill-white" />
+                                <Link
+                                    suppressHydrationWarning
+                                    href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
+                                    className="text-(--text-light) hover:text-(--text-brand) duration-300 text-md leading-relaxed "
+                                >
+                                    <div className="flex items-center gap-3">
+                                        <div className="w-5 h-5 rounded-full bg-(--secondary-background) flex items-center justify-center">
+                                            <Phone className="w-3 h-3 text-(--text-white) fill-white" />
+                                        </div>
+                                        <span className="text-(--text-secondary) text-sm md:text-base hidden md:block">{info?.phoneNumber || "+91 88662 01010"}</span>
                                     </div>
-                                    <span className="text-(--text-secondary) text-sm md:text-base hidden md:block">+91 88662 01010</span>
-                                </div>
+                                </Link>
                                 {/* Mail */}
-                                <div className="flex items-center gap-3">
-                                    <div className="w-5 h-5 rounded-full bg-(--secondary-background) flex items-center justify-center">
-                                        <Image src="/mail.svg" alt="Mail" width={12} height={10} className="w-3 h-3" />
+                                <Link
+                                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${info?.email || "ridhishfactory@gmail.com"}`}
+                                    target="_blank"
+                                    suppressHydrationWarning
+                                    rel="noopener noreferrer"
+                                    className="text-(--text-light) hover:text-(--text-brand) duration-300 text-md leading-relaxed "
+                                >
+                                    <div className="flex items-center gap-3">
+                                        <div className="w-5 h-5 rounded-full bg-(--secondary-background) flex items-center justify-center">
+                                            <Image src="/mail.svg" alt="Mail" width={12} height={10} className="w-3 h-3" />
+                                        </div>
+                                        <span className="text-(--text-secondary) text-sm md:text-base hidden md:block">{info?.email || "ridhishfactory@gmail.com"}</span>
                                     </div>
-                                    <span className="text-(--text-secondary) text-sm md:text-base hidden md:block">ridhishfactory@gmail.com</span>
-                                </div>
+                                </Link>
                             </div>
                             {/* Button */}
                             <div>
-                                <button
-                                    className="w-20 h-9 md:w-44 md:h-11 rounded-full bg-(--primary-background) text-(--text-white) font-bold text-xs md:text-lg border border-(--border-light) shadow-md hover:bg-[#a02227] transition-all duration-300 hover:scale-105 cursor-pointer flex items-center justify-center gap-2.5"
-                                >
-                                    Get Quote
-                                </button>
+                                <Link href="/contactUs" suppressHydrationWarning>
+                                    <button
+                                        className="w-20 h-9 md:w-44 md:h-11 rounded-full bg-(--primary-background) text-(--text-white) font-bold text-xs md:text-lg border border-(--border-light) shadow-md hover:bg-[#a02227] transition-all duration-300 hover:scale-105 cursor-pointer flex items-center justify-center gap-2.5"
+                                    >
+                                        Get Quote
+                                    </button>
+                                </Link>
                             </div>
                         </div>
                     </div>

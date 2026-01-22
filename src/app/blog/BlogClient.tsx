@@ -2,16 +2,17 @@
 import Button from '@/components/ui/Button'
 import ImageBanner from '@/components/ui/ImageBanner'
 import Pagination from '@/components/ui/Pagination'
+import { getAllBlogs } from '@/axios/AxiosConfig'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FiCalendar } from 'react-icons/fi'
 import { IoIosArrowRoundForward } from 'react-icons/io'
 
 interface BlogPost {
-  id: number
+  id: string
   title: string
-  excerpt: string
+  description: string
   date: string
   category: string
   image: string
@@ -20,73 +21,105 @@ interface BlogPost {
 
 type CategoryType = 'All' | 'PEB' | 'Industrial Sheds' | 'Warehouse' | 'Turnkey EPC'
 
+const BlogSkeleton = () => {
+  return (
+    <div className="flex flex-col gap-5 rounded-xl items-center w-full bg-(--bg-primary) border-0 border-solid border-text-primary shadow-sm overflow-hidden animate-pulse">
+      {/* Image Placeholder */}
+      <div className="relative w-full aspect-398/260 bg-gray-200 "></div>
+
+      {/* Content Placeholder */}
+      <div className="flex flex-col gap-3 w-full px-5 pb-3">
+        {/* Date Placeholder */}
+        <div className="flex items-center gap-2 mt-2">
+          <div className="w-4 h-4 bg-gray-200 rounded"></div>
+          <div className="w-24 h-4 bg-gray-200 rounded"></div>
+        </div>
+
+        {/* Title Placeholder */}
+        <div className="h-6 bg-gray-200 rounded w-3/4"></div>
+        <div className="h-6 bg-gray-200 rounded w-1/2"></div>
+
+        {/* Excerpt Placeholder */}
+        <div className="space-y-2 w-full mt-2">
+          <div className="h-4 bg-gray-200 rounded w-full"></div>
+          <div className="h-4 bg-gray-200 rounded w-5/6"></div>
+        </div>
+
+        {/* Button Placeholder */}
+        <div className="w-16 h-8 bg-gray-200 rounded-lg mt-4 mb-2"></div>
+      </div>
+    </div>
+  )
+}
+
 const page = () => {
 
   const [selectedCategory, setSelectedCategory] = useState<CategoryType>('All')
   const [currentPage, setCurrentPage] = useState(1)
+  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
+  const [loading, setLoading] = useState(true)
 
-  // Mock blog posts data
-  const blogPosts: BlogPost[] = [
-    {
-      id: 1,
-      title: 'PEB vs Conventional Construction: Which is Right for ...',
-      excerpt: 'A comprehensive comparison of Pre-Engineered Buildings and conventional construction methods, covering cost, time, and quality factors.',
-      date: '15 December 2025',
-      category: 'PEB',
-      image: '/Blog/BlogHeroImage.png',
-      slug: 'peb-vs-conventional-construction'
-    },
-    {
-      id: 2,
-      title: 'PEB vs Conventional Construction: Which is Right for ...',
-      excerpt: 'A comprehensive comparison of Pre-Engineered Buildings and conventional construction methods, covering cost, time, and quality factors.',
-      date: '15 December 2025',
-      category: 'PEB',
-      image: '/Blog/BlogHeroImage.png',
-      slug: 'peb-vs-conventional-construction-2'
-    },
-    {
-      id: 3,
-      title: 'PEB vs Conventional Construction: Which is Right for ...',
-      excerpt: 'A comprehensive comparison of Pre-Engineered Buildings and conventional construction methods, covering cost, time, and quality factors.',
-      date: '15 December 2025',
-      category: 'PEB',
-      image: '/Blog/BlogHeroImage.png',
-      slug: 'peb-vs-conventional-construction-3'
-    },
-    {
-      id: 4,
-      title: 'PEB vs Conventional Construction: Which is Right for ...',
-      excerpt: 'A comprehensive comparison of Pre-Engineered Buildings and conventional construction methods, covering cost, time, and quality factors.',
-      date: '15 December 2025',
-      category: 'PEB',
-      image: '/Blog/BlogHeroImage.png',
-      slug: 'peb-vs-conventional-construction-4'
-    },
-    {
-      id: 5,
-      title: 'PEB vs Conventional Construction: Which is Right for ...',
-      excerpt: 'A comprehensive comparison of Pre-Engineered Buildings and conventional construction methods, covering cost, time, and quality factors.',
-      date: '15 December 2025',
-      category: 'PEB',
-      image: '/Blog/BlogHeroImage.png',
-      slug: 'peb-vs-conventional-construction-5'
-    },
-    {
-      id: 6,
-      title: 'PEB vs Conventional Construction: Which is Right for ...',
-      excerpt: 'A comprehensive comparison of Pre-Engineered Buildings and conventional construction methods, covering cost, time, and quality factors.',
-      date: '15 December 2025',
-      category: 'PEB',
-      image: '/Blog/BlogHeroImage.png',
-      slug: 'peb-vs-conventional-construction-6'
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        setLoading(true)
+        const response = await getAllBlogs()
+        const posts = response.data.data || []
+        const mappedPosts: BlogPost[] = posts.map((post: any) => {
+          let descriptionHtml = post.description || '';
+
+          // Try to parse description if it looks like a JSON array string
+          if (typeof descriptionHtml === 'string' && descriptionHtml.trim().startsWith('[')) {
+            try {
+              const parsed = JSON.parse(descriptionHtml);
+              if (Array.isArray(parsed) && parsed.length > 0) {
+                // Join all content parts or just take the first one
+                descriptionHtml = parsed.map((item: any) => item.content).join('');
+              }
+            } catch (e) {
+              // If parsing fails, use original string
+              console.warn("Failed to parse blog description JSON", e);
+            }
+          }
+
+          return {
+            id: post._id,
+            title: post.title,
+            description: descriptionHtml,
+            date: new Date(post.createdAt).toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'long',
+              year: 'numeric'
+            }),
+            category: post.category,
+            image: post.blogImages?.[0] || '/Blog/BlogHeroImage.png',
+            slug: post._id
+          }
+        })
+
+        setBlogPosts(mappedPosts)
+      } catch (error) {
+        console.error("Error fetching blogs:", error)
+      } finally {
+        setLoading(false)
+      }
     }
-  ]
+
+    fetchBlogs()
+  }, [])
 
   const categories: CategoryType[] = ['All', 'PEB', 'Industrial Sheds', 'Warehouse', 'Turnkey EPC']
 
+  // Filter posts based on selected category
+  const filteredPosts = selectedCategory === 'All'
+    ? blogPosts
+    : blogPosts.filter(post => post.category === selectedCategory ||
+      (selectedCategory === 'Industrial Sheds' && post.category === 'Industrial Sheds') || // Exact match
+      (selectedCategory === 'Warehouse' && post.category === 'WAREHOUSE') // Handle potential case mismatch
+    )
+
   const postsPerPage = 6
-  const totalPages = Math.ceil(blogPosts.length / postsPerPage)
+  const totalPages = Math.ceil(filteredPosts.length / postsPerPage)
 
   const handleCategoryChange = (category: CategoryType) => {
     setSelectedCategory(category)
@@ -101,16 +134,7 @@ const page = () => {
     console.log('Navigate to:', slug)
   }
 
-  // Newsletter subscription
-  const [email, setEmail] = useState('')
-
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    console.log('Newsletter subscription:', email)
-    setEmail('')
-  }
-
-  const currentPosts = blogPosts.slice(
+  const currentPosts = filteredPosts.slice(
     (currentPage - 1) * postsPerPage,
     currentPage * postsPerPage
   )
@@ -165,74 +189,89 @@ const page = () => {
             </div>
 
             {/* Blog Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 lg:gap-9 lg:px-20">
-              {currentPosts.map((post) => (
-                <article
-                  key={post.id}
-                  className="flex flex-col gap-5 rounded-xl items-center w-full bg-(--bg-primary) border-0 border-solid border-text-primary shadow-sm hover:shadow-md transition-shadow duration-200"
-                >
-                  {/* Blog Post Image */}
-                  <div className="relative w-full aspect-398/260 rounded-t-[20px] overflow-hidden">
-                    <Image
-                      src={post.image}
-                      alt={post.title}
-                      fill
-                      className="object-cover"
-                    />
-                    {/* Category Badge */}
-                    <div className="absolute top-4 left-4 z-10">
-                      <span className="text-xs leading-tight text-(--text-white)  bg-(--primary-background) rounded-xl px-5 py-1">
-                        PEB
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Blog Post Content */}
-                  <div className="flex flex-col gap-3 w-full px-5 pb-3">
-                    {/* Date */}
-                    <div className="flex items-center gap-2">
-                      <FiCalendar />
-                      <span className="font-opensans leading-relaxed text-text-muted ">
-                        {post.date}
-                      </span>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 lg:gap-9 lg:px-20 w-full">
+              {loading ? (
+                // Show skeletons while loading
+                Array.from({ length: 6 }).map((_, index) => (
+                  <BlogSkeleton key={index} />
+                ))
+              ) : currentPosts.length > 0 ? (
+                currentPosts.map((post) => (
+                  <article
+                    key={post.id}
+                    className="flex flex-col gap-5 rounded-xl items-center w-full bg-(--bg-primary) border-0 border-solid border-text-primary shadow-sm hover:shadow-md transition-shadow duration-200"
+                  >
+                    {/* Blog Post Image */}
+                    <div className="relative w-full aspect-398/260 rounded-t-[20px] overflow-hidden">
+                      <Image
+                        src={`${process.env.NEXT_PUBLIC_BASE_URL}${post.image}`}
+                        alt={post.title}
+                        fill
+                        className="object-cover"
+                        unoptimized
+                      />
+                      {/* Category Badge */}
+                      <div className="absolute top-4 left-4 z-10">
+                        <span className="text-xs leading-tight text-(--text-white)  bg-(--primary-background) rounded-xl px-5 py-1">
+                          {post.category}
+                        </span>
+                      </div>
                     </div>
 
-                    {/* Title */}
-                    <h3 className="text-lg font-bold leading-normal line-clamp-2">
-                      {post.title}
-                    </h3>
+                    {/* Blog Post Content */}
+                    <div className="flex flex-col gap-3 w-full px-5 pb-3">
+                      {/* Date */}
+                      <div className="flex items-center gap-2">
+                        <FiCalendar />
+                        <span className="font-opensans leading-relaxed text-text-muted ">
+                          {post.date}
+                        </span>
+                      </div>
 
-                    {/* Content */}
-                    <div className="flex flex-col gap-0 items-start w-full">
-                      <p className="font-opensans leading-[1.4] text-text-primary  w-full">
-                        {post.excerpt}
-                      </p>
+                      {/* Title */}
+                      <h3 className="text-lg font-bold leading-normal line-clamp-2">
+                        {post.title}
+                      </h3>
 
-                      <Link suppressHydrationWarning href={`/blog/${post.id}`}>
-                        <Button
-                          onClick={() => handleReadMore(post.slug)}
-                          className="mt-4 rounded-lg px-10 cursor-pointer"
-                          endIcon={<IoIosArrowRoundForward size={18} />}
+                      {/* Content */}
+                      <div className="flex flex-col gap-0 items-start w-full">
+                        <div
+                          className="font-opensans leading-[1.4] text-text-primary w-full line-clamp-3"
+                          dangerouslySetInnerHTML={{ __html: post.description }}
                         />
-                      </Link>
+
+                        <Link suppressHydrationWarning href={`/blog/${post.id}`}>
+                          <Button
+                            onClick={() => handleReadMore(post.slug)}
+                            className="mt-4 rounded-lg px-10 cursor-pointer"
+                            endIcon={<IoIosArrowRoundForward size={18} />}
+                          />
+                        </Link>
+                      </div>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                ))
+              ) : (
+                <div className="col-span-full text-center py-20 text-gray-500">
+                  <p>No blogs found in this category.</p>
+                </div>
+              )}
             </div>
 
             {/* Pagination */}
-            <div>
-              <Pagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                onPageChange={handlePageChange}
-                showPrevNext={true}
-                showFirstLast={false}
-                maxVisiblePages={5}
-                className="justify-center"
-              />
-            </div>
+            {!loading && totalPages > 1 && (
+              <div>
+                <Pagination
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  onPageChange={handlePageChange}
+                  showPrevNext={true}
+                  showFirstLast={false}
+                  maxVisiblePages={5}
+                  className="justify-center"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>

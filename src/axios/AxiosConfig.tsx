@@ -30,3 +30,14 @@ export const getAllBanners = async () => {
     const response = await axiosInstance.get("/api/v1/banner/get-all-banners?isActive=true");
     return response;
 };
+
+export const getAllBlogs = async () => {
+    const response = await axiosInstance.get("/api/v1/blog/get-all-blogs?isActive=true");
+    return response;
+};
+
+export const getBlogById = async (id: string) => {
+    const response = await axiosInstance.get(`/api/v1/blog/get-blog/${id}`);
+    return response;
+};
+
