@@ -94,7 +94,7 @@ const Page = () => {
                 {/* Header Section */}
                 <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-8">
                     <h2 className="text-4xl font-bold uppercase text-(--text-secondary)">Contact Us</h2>
-                    <p className="md:w-1/2 text-(--text-muted) text-sm md:text-lg">
+                    <p className="md:w-1/2 font-opensans text-(--text-muted) text-sm md:text-lg">
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna.
                     </p>
                 </div>
@@ -104,7 +104,7 @@ const Page = () => {
                     <div className="lg:col-span-2 bg-(--bg-tertiary) p-8 rounded-2xl">
                         <h3 className="text-xl font-bold uppercase text-(--text-secondary) mb-4">Get In Touch</h3>
                         <div className="h-px bg-gray-300 w-full mb-6"></div>
-                        <p className="text-(--text-muted) mb-8">
+                        <p className="text-(--text-muted) font-opensans mb-8">
                             Fill out the form below and our team will get back to you within 24 hours with a detailed proposal.
                         </p>
 
@@ -181,7 +181,7 @@ const Page = () => {
                                         <Link
                                             suppressHydrationWarning
                                             href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
-                                            className="text-(--text-muted)"
+                                            className="text-(--text-muted) font-opensans hover:text-(--text-brand) duration-300"
                                         >
                                             {info?.phoneNumber || "+91 88662 01010"}
                                         </Link>
@@ -198,7 +198,7 @@ const Page = () => {
                                             href={`https://mail.google.com/mail/?view=cm&fs=1&to=${info?.email || "ridhishfactory@gmail.com"}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="text-(--text-muted) hover:text-(--text-primary) transition-colors"
+                                            className="text-(--text-muted) font-opensans hover:text-(--text-brand) duration-300 transition-colors"
                                         >
                                             {info?.email || "ridhishfactory@gmail.com"}
                                         </Link>
@@ -215,7 +215,7 @@ const Page = () => {
                                             href={info?.mapLink || "#"}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className={`text-(--text-muted) text-sm ${info?.mapLink ? 'hover:text-(--text-primary) transition-colors' : ''}`}
+                                            className={`text-(--text-muted) text-sm hover:text-(--text-brand) duration-300 font-opensans transition-colors`}
                                         >
                                             {info?.address || "A-28-29, Swastik Ind Park, Village: Kuha, Kuha Dascroi Ahmedabad, Gujarat - 382433"}
                                         </Link>

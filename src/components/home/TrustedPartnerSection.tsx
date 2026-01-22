@@ -16,7 +16,7 @@ export default function TrustedPartnerSection() {
                         <div className="space-y-4 animate-fadeInUp">
                             {/* Pill Label */}
                             <div className="inline-flex px-4 py-1 bg-[#EFEDED4D] rounded-full">
-                                <span className="text-sm font-play  text-[#EFEDED] tracking-wide">
+                                <span className="text-sm font-opensans text-[#EFEDED] tracking-wide">
                                     Who We Are
                                 </span>
                             </div>
@@ -30,7 +30,7 @@ export default function TrustedPartnerSection() {
                         </div>
 
                         {/* Description Text */}
-                        <div className="space-y-7 text-[#EFEDED] font-play text-lg max-w-2xl animate-fadeInUp delay-200">
+                        <div className="space-y-7 text-[#EFEDED] font-opensans text-lg max-w-2xl animate-fadeInUp delay-200">
                             <p>
                                 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla
                                 facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan

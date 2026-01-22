@@ -51,7 +51,7 @@ const ImageBanner: React.FC<ImageBannerProps> = ({
               </div>
 
               {description && (
-                <p className="text-sm sm:text-base md:text-lg  leading-relaxed text-(--bg-quaternary) max-w-[90%] md:max-w-[50%]">
+                <p className="text-sm sm:text-base md:text-lg font-opensans leading-relaxed text-(--bg-quaternary) max-w-[90%] md:max-w-[50%]">
                   {description}
                 </p>
               )}

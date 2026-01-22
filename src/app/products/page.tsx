@@ -37,7 +37,7 @@ const page = () => {
             />
 
             <div className="w-full bg-[url('/Products/background.png')] bg-cover bg-center bg-no-repeat">
-                <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-14 py-16 mb-16">
+                <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-14 py-16">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-10">
                         {[
                             {
@@ -77,7 +77,7 @@ const page = () => {
                                 image: "/Products/banner.png"
                             }
                         ].map((product, index) => (
-                            <div className='relative'>
+                            <div className='relative' key={index}>
                                 <div key={index} className="hover:ring-1 hover:ring-(--border-brand) duration-300 bg-(--bg-primary) rounded-xl overflow-hidden flex flex-col group h-full">
                                     <div className="h-64 overflow-hidden">
                                         <img
@@ -88,11 +88,11 @@ const page = () => {
                                     </div>
                                     <div className="p-6 pb-5 text-center grow flex flex-col items-center">
                                         <h3 className="text-xl font-bold mb-2 text-(--text-secondary)">{product.title}</h3>
-                                        <p className="text-(--text-muted) text-sm mb-5 leading-relaxed line-clamp-2">
+                                        <p className="text-(--text-muted) text-sm sm:text-base lg:text-lg mb-5 leading-relaxed line-clamp-2">
                                             {product.description}
                                         </p>
-                                        <div className="mt-auto">
-                                            <Link href={`/products/${product.id}`}>
+                                        <div>
+                                            <Link suppressHydrationWarning href={`/products/${product.id}`}>
                                                 <Button
                                                     text='View More'
                                                     className="mt-4 rounded-lg px-10"

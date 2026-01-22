@@ -34,7 +34,7 @@ const Card = ({
       </h3>
 
       {/* Description */}
-      <p className="text-gray-600 mb-6 leading-relaxed">
+      <p className="text-gray-600 font-opensans mb-6 leading-relaxed lg:text-lg">
         {description}
       </p>
 
@@ -43,8 +43,8 @@ const Card = ({
         <ul className="space-y-2 mb-4 text-sm text-gray-600 grow">
           {items.map((item, idx) => (
             <li key={idx} className="flex items-start gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-gray-400 mt-2 shrink-0" />
-              <span>{item}</span>
+              <span className="w-1 h-1 rounded-full bg-gray-400 mt-2 shrink-0" />
+              <span className='font-opensans'>{item}</span>
             </li>
           ))}
         </ul>

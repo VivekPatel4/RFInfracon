@@ -111,7 +111,7 @@ const HeroSection = () => {
                     </h1>
 
                     {/* Description */}
-                    <p className="text-[#DBDBDB] text-lg leading-8 tracking-wider  font-play max-w-2xl animate-fadeInUp delay-200">
+                    <p className="text-[#DBDBDB] font-opensans text-lg leading-8 tracking-wider max-w-2xl animate-fadeInUp delay-200">
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.
                         Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna.
                         Vivamus ac justo id sapien fermentum pretium.

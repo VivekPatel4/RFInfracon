@@ -60,8 +60,8 @@ export default function WhatWeDoSection() {
             <div className="relative w-full px-4 sm:px-6 lg:px-20 py-16 lg:py-20">
                 {/* Section Header */}
                 <div className="text-center space-y-4 lg:space-y-3 mb-12 lg:mb-16">
-                    <div className="inline-flex px-6 py-1 bg-[#3333334D] rounded-full">
-                        <span className="text-sm text-(--text-primary) font-play  leading-sm uppercase tracking-wider">
+                    <div className="inline-flex px-4 py-1 bg-[#3333334D] rounded-full">
+                        <span className="text-sm text-(--text-primary) font-opensans  leading-sm uppercase tracking-wider">
                             Projects
                         </span>
                     </div>
@@ -71,14 +71,14 @@ export default function WhatWeDoSection() {
                         <span className=" text-(--text-brand)">Do</span>
                     </h2>
 
-                    <p className="text-sm sm:text-base lg:text-lg text-(--text-primary) font-play  leading-xl max-w-5xl mx-auto">
+                    <p className="text-sm sm:text-base lg:text-lg text-(--text-primary) font-opensans  leading-xl max-w-5xl mx-auto">
                         Lorem iRpsum dolor sit amet, consectetur adipiscing elit. Lorem
                         iRpsum dolor sit amet, consectetur adipiscing elit.
                     </p>
                 </div>
 
                 {/* What We Do Grid */}
-                <div className="w-full max-w-[1400px] mx-auto">
+                <div className="w-full max-w-screen-2xl mx-auto">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 xl:gap-10 pb-8 px-2">
                         {whatWeDoItems.map((item, index) => (
                             <div key={item.id} className="group w-full max-w-[450px] h-112 mx-auto" style={{ filter: "drop-shadow(0px 0px 3px #000000)" }}>
@@ -109,7 +109,7 @@ export default function WhatWeDoSection() {
                                         <h3 className="text-sm lg:text-lg font-bold text-(--text-primary) font-play leading-tight">
                                             {item.title}
                                         </h3>
-                                        <p className="xl:text-base md:text-xs text-sm  text-(--text-muted) font-play  leading-relaxed">
+                                        <p className="xl:text-base md:text-xs text-sm  text-(--text-muted) font-opensans leading-relaxed">
                                             {item.description}
                                         </p>
                                     </div>

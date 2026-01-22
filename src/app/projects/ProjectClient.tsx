@@ -104,6 +104,7 @@ const page = () => {
                                 text_font_size="text-sm md:text-base font-bold"
                                 border_border_radius="rounded"
                                 border_border="none"
+                                text_font_family='font-opensans'
                                 className={`transition-all duration-300 py-2 px-6 md:px-7 uppercase tracking-wide shadow-sm ${activeCategory === category
                                     ? "bg-(--primary-background) text-(--text-white) hover:bg-(--primary-background) hover:text-(--text-white)"
                                     : "bg-[#F4F4F4] text-(--text-secondary) hover:bg-(--primary-background) hover:text-(--text-white)"
@@ -156,7 +157,7 @@ const page = () => {
                                 <h3 className="text-xl md:text-2xl font-bold text-(--primary-background) mb-2">
                                     {project.title}
                                 </h3>
-                                <p className="text-gray-500 font-medium text-sm md:text-base">
+                                <p className="text-gray-500 font-medium font-opensans text-sm md:text-base">
                                     {project.location}
                                 </p>
                             </div>
@@ -233,14 +234,14 @@ const page = () => {
                                 <h2 className="text-2xl md:text-4xl font-bold text-(--text-brand)">
                                     {currentProject.title}
                                 </h2>
-                                <p className="text-gray-500 font-medium text-base md:text-lg">
+                                <p className="text-gray-500 font-opensans font-medium text-base md:text-lg">
                                     {currentProject.location}
                                 </p>
                             </div>
 
                             <div className="w-full h-px bg-gray-200 my-2" />
 
-                            <p className="text-gray-600 leading-relaxed text-sm md:text-base text-justify">
+                            <p className="text-gray-600 font-opensans leading-relaxed text-sm md:text-base text-justify">
                                 {currentProject.description}
                             </p>
                         </div>

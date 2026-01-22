@@ -183,7 +183,7 @@ export default function ServicesDetailSection() {
                                     </div>
 
                                     {/* Description */}
-                                    <p className="text-sm sm:text-base lg:text-lg text-(--text-muted) leading-relaxed">
+                                    <p className="text-sm font-opensans sm:text-base lg:text-lg text-(--text-muted) leading-relaxed">
                                         {service.description}
                                     </p>
 
@@ -194,7 +194,7 @@ export default function ServicesDetailSection() {
                                                 <div className="w-4 h-4 bg-(--primary-background) rounded flex items-center justify-center transition-colors duration-300 group-hover/feature:bg-(--text-brand)">
                                                     <Check className="w-3 h-3 text-(--text-white)" strokeWidth={3} />
                                                 </div>
-                                                <span className="text-sm sm:text-base lg:text-lg text-(--text-primary) group-hover/feature:text-(--text-secondary)">{feature}</span>
+                                                <span className="text-sm font-opensans sm:text-base lg:text-lg text-(--text-primary) group-hover/feature:text-(--text-secondary)">{feature}</span>
                                             </div>
                                         ))}
                                     </div>

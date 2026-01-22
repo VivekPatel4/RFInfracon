@@ -46,16 +46,16 @@ const ServiceLocation = () => {
             <div className="w-full lg:w-2/3">
               <h4 className="text-(--primary-background) font-bold uppercase tracking-wider mb-2 text-sm md:text-base">Headquarters</h4>
               <h2 className="text-3xl md:text-4xl font-bold text-(--text-primary) mb-6">Ahmedabad Industrial Presence</h2>
-              <p className="text-(--text-secondary) mb-8 leading-relaxed max-w-2xl text-sm md:text-base">
+              <p className="text-(--text-secondary) font-opensans mb-8 leading-relaxed max-w-2xl text-sm md:text-base">
                 As Gujarat's commercial capital, Ahmedabad and its surrounding industrial areas form the core of our operations.
                 We serve all major industrial estates and GIDC zones in the Ahmedabad region.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {locations.map((item, index) => (
-                  <div key={index} className="flex items-start gap-3 bg-gray-50 p-4 rounded-lg border border-gray-100 hover:shadow-sm transition-shadow group">
+                  <div key={index} className="flex items-start gap-3 bg-(--bg-quinary) p-4 rounded-md border border-gray-100 hover:shadow-sm transition-shadow group">
                     <Image src="/service/service-true-icon.png" alt="Check" width={20} height={20} className="w-5 h-5" />
-                    <span className="text-(--text-secondary) font-medium text-sm md:text-base">{item}</span>
+                    <span className="text-(--text-secondary) font-opensans font-medium text-sm md:text-base">{item}</span>
                   </div>
                 ))}
               </div>
@@ -63,14 +63,14 @@ const ServiceLocation = () => {
 
             {/* Right Content - Head Office Card */}
             <div className="w-full lg:w-1/3">
-              <div className="bg-gray-50 p-6 md:p-8 rounded-lg relative z-20">
+              <div className="bg-(--bg-quinary) p-6 md:p-8 rounded-md relative z-20">
                 <h3 className="text-xl font-bold text-(--text-primary) mb-6">Head Office</h3>
 
                 <div className="flex items-start gap-4 mb-8">
                   <MdLocationOn className="text-(--text-brand) shrink-0 mt-1 w-6 h-6" />
                   <div>
                     <h4 className="font-bold text-(--text-primary) text-base">RF Infracon Pvt. Ltd.</h4>
-                    <p className="text-(--text-secondary) text-sm mt-1 leading-relaxed">
+                    <p className="text-(--text-secondary) font-opensans mt-1 leading-relaxed">
                       A-28-29, Swastik Ind Park, Village: Kuha,<br />
                       Kuha Dascroi Ahmedabad, Gujarat - 382433
                     </p>
@@ -84,7 +84,7 @@ const ServiceLocation = () => {
                   {services.map((service, idx) => (
                     <div key={idx} className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-(--text-secondary)"></span>
-                      <span className="text-(--text-secondary) text-sm">{service}</span>
+                      <span className="text-(--text-secondary) font-opensans text-sm">{service}</span>
                     </div>
                   ))}
                 </div>
@@ -120,7 +120,7 @@ const ServiceLocation = () => {
           <div className="text-center mb-12 md:mb-16">
             <h4 className="text-(--text-brand) font-medium text-lg md:text-xl mb-3">Statewide Coverage</h4>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-(--text-secondary) mb-6">Gujarat Industrial Corridors</h2>
-            <p className="text-(--text-secondary) max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+            <p className="text-(--text-secondary) font-opensans max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
               Our presence extends across Gujarat's major industrial zones, ensuring timely project execution and local support.
             </p>
           </div>
@@ -143,7 +143,7 @@ const ServiceLocation = () => {
                   <span className="text-xs font-semibold text-(--text-brand)">25+ Projects</span>
                 </div>
                 <h3 className="text-lg md:text-xl font-bold text-(--text-secondary) mb-3">{item.title}</h3>
-                <p className="text-[#666666] text-xs md:text-sm leading-relaxed">
+                <p className="text-[#666666] font-opensans text-xs md:text-sm leading-relaxed">
                   Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti.
                 </p>
               </div>
@@ -158,13 +158,13 @@ const ServiceLocation = () => {
           <div className="text-center mb-10 md:mb-14">
             <h4 className="text-(--text-brand) font-medium text-lg md:text-xl mb-3">Coverage Area</h4>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-(--text-secondary) mb-6">Our Gujarat Footprint</h2>
-            <p className="text-(--text-secondary) max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+            <p className="text-(--text-secondary) font-opensans max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
               With projects completed across the state, we understand the unique requirements of each industrial region.
             </p>
           </div>
 
           {/* Main Content Box */}
-          <div className="bg-[#F9F9F9] rounded-2xl p-8 md:p-12 lg:p-16 text-center">
+          <div className="bg-(--bg-quinary) rounded-2xl p-8 md:p-12 lg:p-16 text-center">
             {/* Icon */}
             <div className="flex justify-center mb-6 md:mb-8">
               <div className="w-16 h-16 md:w-20 md:h-20 bg-(--primary-light) rounded-full flex items-center justify-center">
@@ -174,7 +174,7 @@ const ServiceLocation = () => {
 
             {/* Content */}
             <h3 className="text-2xl md:text-3xl font-bold text-(--text-secondary) mb-4">Pan-Gujarat Service Coverage</h3>
-            <p className="text-(--text-secondary) max-w-3xl mx-auto text-sm md:text-base leading-relaxed mb-10 md:mb-12">
+            <p className="text-(--text-secondary) font-opensans max-w-3xl mx-auto text-sm md:text-base leading-relaxed mb-10 md:mb-12">
               From the Kutch region in the west to the tribal belt in the east, from Mehsana in the north to
               Valsad in the south – RF Infracon serves industries across all of Gujarat's major industrial zones.
             </p>
@@ -187,7 +187,7 @@ const ServiceLocation = () => {
               ].map((city, index) => (
                 <span
                   key={index}
-                  className="bg-(--primary-light) text-(--text-brand) px-6 py-2 md:px-8 md:py-3 rounded-md text-sm md:text-base font-medium transition-colors hover:bg-[#e0b8ba]"
+                  className="bg-(--primary-light) font-opensans text-(--text-brand) px-6 py-2 md:px-8 md:py-3 rounded-md text-sm md:text-base font-medium transition-colors hover:bg-[#e0b8ba]"
                 >
                   {city}
                 </span>

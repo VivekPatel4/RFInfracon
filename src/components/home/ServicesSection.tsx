@@ -80,15 +80,15 @@ export default function ServicesSection() {
 
                 {/* Header */}
                 <div className="text-center mb-16 space-y-4 animate-fadeInUp">
-                    <div className="inline-block px-4 py-1.5 bg-[#3333334D] rounded-full">
-                        <span className="text-sm font-play text-(--text-secondary) uppercase tracking-wider">Our Services</span>
+                    <div className="inline-block px-4 py-1 bg-[#3333334D] rounded-full">
+                        <span className="text-sm font-opensans text-(--text-secondary) uppercase tracking-wider">Our Services</span>
                     </div>
 
                     <h2 className="text-4xl md:text-5xl font-bold font-play text-(--text-secondary)">
                         Comprehensive <span className="text-(--primary-background)">Services</span>
                     </h2>
 
-                    <p className="max-w-5xl mx-auto text-(--text-secondary) text-lg font-play">
+                    <p className="max-w-5xl font-opensans mx-auto text-(--text-secondary) text-lg">
                         Lorem iRpsum dolor sit amet, consectetur adipiscing elit. Lorem iRpsum dolor sit amet, consectetur adipiscing elit.                    </p>
                 </div>
 
@@ -137,7 +137,7 @@ export default function ServicesSection() {
                                 {service.title}
                             </h3>
 
-                            <p className="text-(--text-muted) leading-relaxed text-sm">
+                            <p className="text-(--text-muted) font-opensans leading-relaxed text-sm">
                                 {service.description}
                             </p>
                         </div>

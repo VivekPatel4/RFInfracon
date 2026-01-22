@@ -28,7 +28,7 @@ const AboutSection = () => {
 
                 {/* Right Side: Description */}
                 <div className="w-full xl:w-7/12">
-                    <p className="text-gray-600 text-base md:text-xl xl:text-2xl leading-relaxed xl:leading-9 tracking-wide font-play text-justify animate-fadeInUp delay-200">
+                    <p className="text-gray-600 font-opensans text-base md:text-xl xl:text-2xl leading-relaxed xl:leading-9 tracking-wide text-justify animate-fadeInUp delay-200">
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.
                         Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna.
                         Vivamus ac justo id sapien fermentum pretium. Cras commodo, erat non ultricies vulputate,

@@ -37,7 +37,7 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer, isOpen,
             >
                 <div className="overflow-hidden">
                     <div className="px-6 pb-6">
-                        <p className="text-sm sm:text-base text-(--text-muted) leading-relaxed">
+                        <p className="text-sm sm:text-base font-opensans text-(--text-muted) leading-relaxed">
                             {answer}
                         </p>
                     </div>

@@ -1,11 +1,10 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-play);
-}
-
 @theme {
-  --breakpoint-3xl: 1980px
+  --font-play: var(--font-play);
+  --font-opensans: var(--font-open-sans);
+
+  --breakpoint-3xl: 1980px;
 }
 
 @layer base {
@@ -15,7 +14,6 @@
     --primary-foreground: #ffffff;
     --primary-dark: #b5272c;
     --primary-light: #EBCDCF;
-
 
     /* Secondary Colors */
     --secondary-background: #333333;

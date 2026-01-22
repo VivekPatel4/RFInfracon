@@ -146,7 +146,7 @@ const IndustriesGridSection: React.FC = () => {
                             {/* Left Content */}
                             <div className="flex-1 p-4 sm:p-5 lg:p-3 flex flex-col justify-between gap-4 sm:gap-5 lg:gap-0">
                                 {/* Header */}
-                                <div className="space-y-3 sm:space-y-4">
+                                <div className="space-y-3">
                                     {/* Icon and Count */}
                                     <div className="flex items-center gap-2 sm:gap-2.5">
                                         <div className="w-12 h-12 sm:w-14 sm:h-14 lg:w-15 lg:h-16 bg-[#BA202826] rounded-[3px] p-2 sm:p-2.5 flex items-center justify-center">
@@ -172,7 +172,7 @@ const IndustriesGridSection: React.FC = () => {
                                     </h3>
 
                                     {/* Description */}
-                                    <p className="text-xs sm:text-xs text-(--text-muted) leading-relaxed">
+                                    <p className="text-xs md:text-md lg:text-base line-clamp-2 font-opensans text-(--text-muted) leading-relaxed">
                                         {industry.description}
                                     </p>
                                 </div>

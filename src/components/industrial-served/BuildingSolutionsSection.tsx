@@ -34,7 +34,7 @@ const BuildingSolutionsSection: React.FC<BuildingSolutionsProps> = ({ industryNa
                             </h3>
 
                             {/* Description */}
-                            <p className="text-sm sm:text-base text-(--text-muted) leading-relaxed">
+                            <p className="text-sm font-opensans sm:text-base text-(--text-muted) leading-relaxed">
                                 {solution.description}
                             </p>
                         </div>

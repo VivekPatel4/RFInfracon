@@ -34,7 +34,7 @@ const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ serviceName, benefi
                 <div className="space-y-4 sm:space-y-6 lg:space-y-8 max-w-4xl w-full">
                     {/* Badge */}
                     <div className="flex items-center">
-                        <span className="px-4 py-1.5 sm:px-6 sm:py-2 bg-[#3333332E] text-(--text-primary) text-xs sm:text-base lg:text-lg rounded-full">
+                        <span className="px-4 py-1 bg-[#3333332E] text-(--text-primary) text-xs sm:text-base lg:text-lg rounded-full">
                             Benefits
                         </span>
                     </div>
@@ -57,7 +57,7 @@ const WhyChooseSection: React.FC<WhyChooseSectionProps> = ({ serviceName, benefi
                                         className="w-full h-full"
                                     />
                                 </div>
-                                <p className="text-xs sm:text-sm md:text-base lg:text-lg text-(--text-primary) leading-relaxed">
+                                <p className="text-xs font-opensans sm:text-sm md:text-base lg:text-lg text-(--text-primary) leading-relaxed">
                                     {benefit}
                                 </p>
                             </div>

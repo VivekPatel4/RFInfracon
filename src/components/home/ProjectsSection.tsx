@@ -75,21 +75,21 @@ export default function ProjectsSection() {
                     "url('/home/Featured-Projects-bg.png')",
             }}
         >
-            <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-14 py-16 lg:py-20 relative z-10">
+            <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-14 py-16 lg:py-20 relative z-10">
                 {/* Section Header */}
                 <div className="text-center space-y-4 lg:space-y-4">
-                    <div className="inline-flex px-6 py-1 bg-[#3333334D] rounded-full">
-                        <span className="text-sm text-(--text-secondary) font-play  uppercase tracking-wider">
+                    <div className="inline-flex px-4 py-1 bg-[#3333334D] rounded-full">
+                        <span className="text-sm text-(--text-secondary) font-opensans  uppercase tracking-wider">
                             Projects
                         </span>
                     </div>
 
                     <h2 className="text-5xl font-bold font-play leading-tight">
                         <span className="text-(--text-secondary)">Featured </span>
-                        <span className="text-(--primary-background)">Projects</span>
+                        <span className="text-(--primary-background) ">Projects</span>
                     </h2>
 
-                    <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) font-play  max-w-3xl mx-auto">
+                    <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) font-opensans  max-w-3xl mx-auto">
                         We offer comprehensive pre-engineered building solutions tailored to
                         your specific needs.
                     </p>

@@ -7,13 +7,9 @@ import { Mail } from "lucide-react";
 import { faFacebook, faYoutube, faSquareLinkedin, faInstagram } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
-import { usePathname } from "next/navigation";
 import { useAppSelector } from "@/store/hooks";
 
 const Footer = () => {
-
-  const pathname = usePathname()
-
   const { contactInfo } = useAppSelector((state) => state.contactInfo);
 
   const info = contactInfo && contactInfo.length > 0 ? contactInfo[0] : null;
@@ -48,7 +44,7 @@ const Footer = () => {
       </div> */}
 
       {/* Main Footer Content */}
-      <div className="w-full pt-40 pb-10 relative">
+      <div className="w-full relative">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -62,20 +58,20 @@ const Footer = () => {
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-(--secondary-background) opacity-10 z-0"></div>
 
-        <div className="container mx-auto px-6 lg:px-22 relative z-10">
+        <div className="px-6 pb-9 pt-16 md:px-16 lg:px-20 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
             {/* Column 1: Brand Info (4 cols) */}
             <div className="lg:col-span-4 space-y-6 text-center lg:text-left">
-              <Link href="/" suppressHydrationWarning className="inline-block relative w-92 h-28 max-w-full mx-auto lg:mx-0">
+              <Link href="/" suppressHydrationWarning className="inline-block relative w-60 h-20 lg:w-92 lg:h-28 max-w-full lg:mx-0">
                 {/* Using a placeholder for logo path if actual logo path is different, user listed 'logo.png' in public */}
                 <Image
                   src="/footer/logo.svg"
                   alt="RF Infracon"
                   fill
-                  className="object-contain object-left"
+                  className="object-contain"
                 />
               </Link>
-              <p className="text-(--text-white) text-lg leading-relaxed font-play">
+              <p className="max-w-2xl mx-auto text-(--text-white) md:text-base text-lg leading-relaxed font-opensans">
                 At Ridhish Factory Infracon, we are committed to transforming
                 visions into reality by providing world-class PEB Structures and
                 Turnkey projects. With a legacy of trust and innovation, we
@@ -177,7 +173,7 @@ const Footer = () => {
                     target="_blank"
                     suppressHydrationWarning
                     rel="noopener noreferrer"
-                    className="text-(--text-light) text-md leading-relaxed"
+                    className="text-(--text-light) hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed"
                   >
                     {info?.address || "A-28-29, Swastik Ind Park, Village: Kuha, Kuha Dascroi Ahmedabad, Gujarat - 382433"}
                   </Link>
@@ -191,7 +187,7 @@ const Footer = () => {
                     target="_blank"
                     suppressHydrationWarning
                     rel="noopener noreferrer"
-                    className="text-(--text-light) text-md leading-relaxed "
+                    className="text-(--text-light) hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed "
                   >
                     {info?.email || "ridhishfactory@gmail.com"}
                   </Link>
@@ -203,7 +199,7 @@ const Footer = () => {
                   <Link
                     suppressHydrationWarning
                     href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
-                    className="text-(--text-light) text-md leading-relaxed "
+                    className="text-(--text-light) hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed "
                   >
                     {info?.phoneNumber || "+91 88662 01010"}
                   </Link>
@@ -217,14 +213,14 @@ const Footer = () => {
             <Link
               href="#"
               suppressHydrationWarning
-              className="text-(--text-white) text-md hover:text-(--text-brand) font-play"
+              className="text-(--text-white) duration-300 text-md hover:text-(--text-brand) font-play"
             >
               Privacy Policy
             </Link>
             <Link
               href="#"
               suppressHydrationWarning
-              className="text-(--text-white) text-md hover:text-(--text-brand) font-play"
+              className="text-(--text-white) duration-300 text-md hover:text-(--text-brand) font-play"
             >
               Terms & Conditions
             </Link>
@@ -233,7 +229,7 @@ const Footer = () => {
       </div>
 
       {/* Copyright Bar */}
-      <div className="w-full bg-(--primary-background) py-4 text-center relative z-20">
+      <div className="w-full bg-(--primary-background) py-4 text-center">
         <p suppressHydrationWarning className="text-(--text-white) text-lg font-medium font-play">
           Copyright © {new Date().getFullYear()} Ridhish Factory
         </p>

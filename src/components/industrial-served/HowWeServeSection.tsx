@@ -23,7 +23,7 @@ const HowWeServeSection: React.FC<HowWeServeProps> = ({ industryName, subtitle, 
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-(--text-primary)">
                         How We Serve the {industryName} Industry
                     </h2>
-                    <p className="text-base sm:text-lg text-(--text-primary) max-w-3xl mx-auto">
+                    <p className="text-base font-opensans sm:text-lg text-(--text-primary) max-w-3xl mx-auto">
                         {subtitle}
                     </p>
                 </div>
@@ -36,7 +36,7 @@ const HowWeServeSection: React.FC<HowWeServeProps> = ({ industryName, subtitle, 
                             className="w-full h-64 bg-(--primary-foreground) rounded-[20px] border-[0.5px] border-(--border-secondary) p-6 flex flex-col items-center text-center space-y-4"
                         >
                             {/* Icon */}
-                            <div className="w-17.5 h-17.5 rounded-full bg-[#BA20281A] flex items-center justify-center">
+                            <div className="w-16 h-16 rounded-full bg-[#BA20281A] flex items-center justify-center">
                                 <Image
                                     src={step.icon}
                                     alt={step.title}
@@ -55,7 +55,7 @@ const HowWeServeSection: React.FC<HowWeServeProps> = ({ industryName, subtitle, 
                             </h3>
 
                             {/* Description */}
-                            <p className="text-sm text-(--text-muted) leading-relaxed">
+                            <p className="text-sm font-opensans text-(--text-muted) leading-relaxed">
                                 {step.description}
                             </p>
                         </div>

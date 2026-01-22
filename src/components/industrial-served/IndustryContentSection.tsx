@@ -17,7 +17,7 @@ const IndustryContentSection: React.FC<IndustryContentSectionProps> = ({ title, 
                         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-(--text-primary) leading-tight">
                             {title}
                         </h2>
-                        <p className="text-base sm:text-lg text-(--text-primary) leading-relaxed max-w-[540px]">
+                        <p className="text-base font-opensans sm:text-lg text-(--text-primary) leading-relaxed max-w-[540px]">
                             {description}
                         </p>
                     </div>

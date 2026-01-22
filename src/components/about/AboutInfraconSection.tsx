@@ -12,11 +12,11 @@ export default function AboutSection() {
                             About <span className="text-(--text-brand)">Ridhish Factory Infracon</span>
                         </h2>
 
-                        <p className="text-black text-base sm:text-lg mb-4 sm:mb-6">
+                        <p className="text-black font-opensans sm:text-lg mb-4 sm:mb-6">
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit.
                         </p>
 
-                        <p className="text-(--text-secondary) leading-relaxed text-sm sm:text-base md:text-lg max-w-full md:max-w-xl">
+                        <p className="text-(--text-secondary) font-opensans leading-relaxed text-sm sm:text-base md:text-lg max-w-full md:max-w-xl">
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.
                             Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna.
                             Vivamus ac justo id sapien fermentum pretium.
@@ -25,19 +25,19 @@ export default function AboutSection() {
                         <ul className="space-y-2 sm:space-y-3 mt-6 sm:mt-8">
                             <li className="flex items-start">
                                 <span className="text-black mr-2 sm:mr-3 text-lg sm:text-xl">•</span>
-                                <span className="text-(--text-secondary) font-medium text-sm sm:text-base md:text-lg">Industry-leading expertise</span>
+                                <span className="text-(--text-secondary) font-opensans font-medium text-sm sm:text-base md:text-lg">Industry-leading expertise</span>
                             </li>
                             <li className="flex items-start">
                                 <span className="text-black mr-2 sm:mr-3 text-lg sm:text-xl">•</span>
-                                <span className="text-(--text-secondary) font-medium text-sm sm:text-base md:text-lg">Cost-effective solutions</span>
+                                <span className="text-(--text-secondary) font-opensans font-medium text-sm sm:text-base md:text-lg">Cost-effective solutions</span>
                             </li>
                             <li className="flex items-start">
                                 <span className="text-black mr-2 sm:mr-3 text-lg sm:text-xl">•</span>
-                                <span className="text-(--text-secondary) font-medium text-sm sm:text-base md:text-lg">Quality assured materials</span>
+                                <span className="text-(--text-secondary) font-opensans font-medium text-sm sm:text-base md:text-lg">Quality assured materials</span>
                             </li>
                             <li className="flex items-start">
                                 <span className="text-black mr-2 sm:mr-3 text-lg sm:text-xl">•</span>
-                                <span className="text-(--text-secondary) font-medium text-sm sm:text-base md:text-lg">On-time project delivery</span>
+                                <span className="text-(--text-secondary) font-opensans font-medium text-sm sm:text-base md:text-lg">On-time project delivery</span>
                             </li>
                         </ul>
                     </div>

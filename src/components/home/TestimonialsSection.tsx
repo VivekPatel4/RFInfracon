@@ -82,8 +82,8 @@ export default function TestimonialsSection() {
 
                     <div className="w-full xl:flex-2 space-y-8 lg:space-y-12">
                         <div className="text-center space-y-4 lg:space-y-3">
-                            <div className="inline-flex px-6 py-1 bg-[#3333334D] rounded-full">
-                                <span className="text-sm text-(--text-secondary) font-play  leading-sm uppercase tracking-wider">
+                            <div className="inline-flex px-4 py-1 bg-[#3333334D] rounded-full">
+                                <span className="text-sm text-(--text-secondary) font-opensans leading-sm uppercase tracking-wider">
                                     Reviews
                                 </span>
                             </div>
@@ -93,7 +93,7 @@ export default function TestimonialsSection() {
                                 <span className=" text-(--text-brand)">Clients Say</span>
                             </h2>
 
-                            <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) font-play  leading-relaxed">
+                            <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) font-opensans leading-relaxed">
                                 We offer comprehensive pre-engineered building solutions
                                 tailored to your specific needs.
                             </p>
@@ -113,7 +113,7 @@ export default function TestimonialsSection() {
                                     />
                                 </div>
                                 {/* Message */}
-                                <p className="text-base sm:text-lg lg:text-xl text-(--text-secondary) font-play  leading-relaxed mb-6 lg:mb-8 text-center relative z-10 animate-fadeIn">
+                                <p className="text-base sm:text-lg lg:text-xl text-(--text-secondary) font-opensans leading-relaxed mb-6 lg:mb-8 text-center relative z-10 animate-fadeIn">
                                     {testimonials[currentTestimonial]?.message}
                                 </p>
                                 {/* Client Name */}

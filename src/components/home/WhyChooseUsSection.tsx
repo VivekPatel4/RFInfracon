@@ -72,8 +72,8 @@ export default function WhyChooseUsSection() {
 
                 {/* Section Header */}
                 <div className="text-center space-y-4 mb-16 animate-fadeInUp">
-                    <div className="inline-flex px-6 py-2 bg-[#3333334D] rounded-full">
-                        <span className="text-sm text-(--text-secondary) font-play uppercase tracking-wider font-semibold">
+                    <div className="inline-flex px-4 py-1 bg-[#3333334D] rounded-full">
+                        <span className="text-sm font-opensans text-(--text-secondary) uppercase tracking-wider">
                             Why Choose Us
                         </span>
                     </div>
@@ -86,6 +86,16 @@ export default function WhyChooseUsSection() {
                 {/* Main Content */}
                 <div className="flex flex-col xl:flex-row items-center gap-12 xl:gap-8">
 
+                    <div className="w-full xl:w-1/3 flex justify-center xl:justify-start animate-zoomIn delay-300">
+                        <div className="relative w-88 h-112 bg-gray-200 rounded-[30px] overflow-hidden shadow-2xl border border-(--border-primary) hover:scale-105 transition-transform duration-500">
+                            <Image
+                                src="/home/worker.jpg"
+                                alt="Workers"
+                                fill
+                                className="object-cover object-[23%_center]"
+                            />
+                        </div>
+                    </div>
                     {/* Left Features */}
                     <div className="w-full xl:w-1/3 space-y-5 animate-slideInLeft delay-200">
                         {leftFeatures.map((feature) => (
@@ -103,23 +113,13 @@ export default function WhyChooseUsSection() {
                                         {feature.title}
                                     </h3>
                                 </div>
-                                <p className="text-(--text-secondary) font-play text-lg leading-relaxed text-left md:text-center xl:text-left pl-10 md:pl-0 xl:pl-10">
+                                <p className="text-(--text-secondary) font-opensans text-lg leading-relaxed text-left md:text-center xl:text-left pl-10 md:pl-0 xl:pl-10">
                                     {feature.description}
                                 </p>
                             </div>
                         ))}
                     </div>
 
-                    <div className="w-full xl:w-1/3 flex justify-center xl:justify-start animate-zoomIn delay-300">
-                        <div className="relative w-88 h-112 bg-gray-200 rounded-[30px] overflow-hidden shadow-2xl border border-(--border-primary) hover:scale-105 transition-transform duration-500">
-                            <Image
-                                src="/home/worker.jpg"
-                                alt="Workers"
-                                fill
-                                className="object-cover object-[23%_center]"
-                            />
-                        </div>
-                    </div>
 
                     {/* Right Features */}
                     <div className="w-full xl:w-1/3 space-y-5 animate-slideInRight delay-200">
@@ -138,7 +138,7 @@ export default function WhyChooseUsSection() {
                                         {feature.title}
                                     </h3>
                                 </div>
-                                <p className="text-(--text-muted) font-play text-lg leading-relaxed text-left md:text-center xl:text-left pl-10 md:pl-0 xl:pl-10">
+                                <p className="text-(--text-muted) font-opensans text-lg leading-relaxed text-left md:text-center xl:text-left pl-10 md:pl-0 xl:pl-10">
                                     {feature.description}
                                 </p>
                             </div>

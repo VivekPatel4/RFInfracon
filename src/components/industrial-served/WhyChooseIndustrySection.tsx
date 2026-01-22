@@ -46,7 +46,7 @@ const WhyChooseIndustrySection: React.FC<WhyChooseIndustryProps> = ({ industryNa
                             <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-(--text-white) font-play leading-tight">
                                 Why Choose RF Infracon for {industryName}
                             </h2>
-                            <p className="text-base sm:text-lg lg:text-2xl text-(--text-white) font-play  leading-relaxed max-w-5xl mx-auto">
+                            <p className="text-base font-opensans lg:text-lg text-(--text-white) leading-relaxed max-w-5xl mx-auto">
                                 {subtitle}
                             </p>
                         </div>
@@ -56,23 +56,25 @@ const WhyChooseIndustrySection: React.FC<WhyChooseIndustryProps> = ({ industryNa
                             {benefits.map((benefit, index) => (
                                 <div
                                     key={index}
-                                    className="w-full h-24 bg-(--primary-foreground) rounded-[0.625rem] border-[0.3px] border-(--border-secondary) p-4 flex items-center gap-3"
+                                    className="w-full bg-(--primary-foreground) rounded-lg border border-(--border-secondary) py-6 px-5 flex items-center gap-3"
                                 >
                                     {/* Check Icon */}
-                                    <div className="shrink-0">
-                                        <Image
-                                            src="/Service/service-true-icon.png"
-                                            alt="Check"
-                                            width={24}
-                                            height={24}
-                                            className="w-6 h-6"
-                                        />
-                                    </div>
+                                    <div className='flex items-start gap-3'>
+                                        <div className="shrink-0">
+                                            <Image
+                                                src="/Service/service-true-icon.png"
+                                                alt="Check"
+                                                width={24}
+                                                height={24}
+                                                className="w-6 h-6"
+                                            />
+                                        </div>
 
-                                    {/* Text */}
-                                    <p className="text-sm sm:text-base text-(--text-primary) leading-relaxed">
-                                        {benefit.text}
-                                    </p>
+                                        {/* Text */}
+                                        <p className="text-sm sm:text-base font-opensans text-(--text-primary) leading-relaxed">
+                                            {benefit.text}
+                                        </p>
+                                    </div>
                                 </div>
                             ))}
                         </div>

@@ -37,7 +37,7 @@ const Page = () => {
                   "10 Critical Warehouse Design Tips",
                   "GMP-Compliant Facilities"
                 ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-3 group cursor-pointer transition-colors">
+                  <li key={i} className="flex font-opensans items-start gap-3 group cursor-pointer transition-colors">
                     <span className="text-gray-600 font-medium">{item}</span>
                   </li>
                 ))}
@@ -49,7 +49,7 @@ const Page = () => {
               <h3 className="text-xl font-bold mb-6">Categories</h3>
               <div className="flex flex-wrap gap-3">
                 {["All", "PEB", "Industrial Sheds", "Warehouse", "Turnkey EPC"].map((cat) => (
-                  <span key={cat} className="px-5 py-2.5 rounded-full text-sm font-medium text-black border border-(--border-primary) cursor-pointer transition-all hover:bg-black hover:text-white">
+                  <span key={cat} className="px-5 py-2.5 rounded-full font-opensans text-sm font-medium text-black border border-(--border-primary) cursor-pointer transition-all hover:bg-black hover:text-white">
                     {cat}
                   </span>
                 ))}
@@ -63,7 +63,7 @@ const Page = () => {
           <div className="absolute inset-0 flex items-center justify-center -z-10 pointer-events-none">
             <Image
               src="/Blog/BDPBackground.png"
-              alt=""
+              alt="background"
               className="w-full h-full object-contain"
               width={1000}
               height={1000}
@@ -72,14 +72,14 @@ const Page = () => {
 
           <section>
             <h2 className="text-2xl md:text-3xl font-bold  mb-6">Introduction</h2>
-            <p className="text-gray-600 leading-relaxed text-base md:text-lg">
+            <p className="text-gray-600 font-opensans leading-relaxed text-base md:text-lg">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium.
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl md:text-3xl font-bold  mb-6">What is PEB Construction?</h2>
-            <p className="text-gray-600 leading-relaxed text-base md:text-lg">
+            <p className="text-gray-600 leading-relaxed font-opensans text-base md:text-lg">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna.
             </p>
           </section>

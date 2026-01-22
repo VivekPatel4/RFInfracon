@@ -155,7 +155,7 @@ const page = () => {
                     key={category}
                     onClick={() => handleCategoryChange(category)}
                     text={category}
-                    className={`transition-all text-lg rounded-3xl duration-300 py-1 px-4 md:px-7 uppercase tracking-wide ${selectedCategory === category
+                    className={`transition-all font-opensans text-lg rounded-3xl duration-300 py-1 px-4 md:px-7 uppercase tracking-wide ${selectedCategory === category
                       ? "bg-(--primary-background) text-(--text-white) hover:bg-(--primary-background) hover:text-(--text-white)"
                       : "text-(--text-secondary) hover:bg-(--primary-background) hover:text-(--text-white)"
                       }`}
@@ -192,26 +192,26 @@ const page = () => {
                     {/* Date */}
                     <div className="flex items-center gap-2">
                       <FiCalendar />
-                      <span className="text-lg leading-relaxed text-text-muted ">
+                      <span className="font-opensans leading-relaxed text-text-muted ">
                         {post.date}
                       </span>
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-lg font-bold leading-normal text-text-primary ">
+                    <h3 className="text-lg font-bold leading-normal line-clamp-2">
                       {post.title}
                     </h3>
 
                     {/* Content */}
                     <div className="flex flex-col gap-0 items-start w-full">
-                      <p className="text-lg leading-[1.4] text-text-primary  w-full">
+                      <p className="font-opensans leading-[1.4] text-text-primary  w-full">
                         {post.excerpt}
                       </p>
 
                       <Link suppressHydrationWarning href={`/blog/${post.id}`}>
                         <Button
                           onClick={() => handleReadMore(post.slug)}
-                          className="mt-4 rounded-lg px-10"
+                          className="mt-4 rounded-lg px-10 cursor-pointer"
                           endIcon={<IoIosArrowRoundForward size={18} />}
                         />
                       </Link>

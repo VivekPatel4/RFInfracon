@@ -36,7 +36,7 @@ const Banner = ({ backgroundImage, breadcrumb, children, description, startIcon 
                             {description && (
                                 <div className="flex items-center gap-1 text-(--text-white) max-w-[90%]">
                                     {startIcon && <span>{startIcon}</span>}
-                                    <p className="text-sm sm:text-base md:text-lg  leading-relaxed">
+                                    <p className="text-sm sm:text-base md:text-lg font-opensans leading-relaxed">
                                         {description}
                                     </p>
                                 </div>

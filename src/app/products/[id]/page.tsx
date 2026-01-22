@@ -57,7 +57,7 @@ const page = () => {
 
                 <div className='px-4 py-8 md:px-12 md:py-12 lg:px-24 lg:py-16 text-center bg-[url("/Products/SectionBG.svg")] bg-cover bg-center bg-no-repeat'>
                     <h2 className='text-2xl md:text-3xl lg:text-4xl font-bold mb-4'>Primary Frames (Columns & Rafters)</h2>
-                    <span className='text-sm md:text-base lg:text-lg text-(--text-secondary) inline-block max-w-4xl mx-auto'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium.</span>
+                    <span className='text-sm md:text-base lg:text-lg font-opensans text-(--text-secondary) inline-block max-w-4xl mx-auto'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium.</span>
                 </div>
 
                 <div className='px-6 py-12 md:px-16 lg:px-32 lg:py-24 flex flex-col gap-16 md:gap-24'>
@@ -67,7 +67,7 @@ const page = () => {
                                 <Image src={section.image} alt={section.alt} width={800} height={600} className='w-full h-64 md:h-80 lg:h-96 object-cover' />
                             </div>
                             <div className={`flex-1 order-2 ${index % 2 === 0 ? 'lg:order-2' : 'lg:order-1'}`}>
-                                <p className='text-base md:text-lg text-(--text-secondary) leading-relaxed'>
+                                <p className='text-base md:text-lg font-opensans text-(--text-secondary) leading-relaxed'>
                                     {section.text}
                                 </p>
                             </div>
@@ -107,7 +107,7 @@ const page = () => {
                                         <div className='shrink-0 mt-1'>
                                             <Image src="/service/service-true-icon.png" alt="Background Pattern" width={24} height={24} className="object-cover" />
                                         </div>
-                                        <p className='text-base md:text-lg text-gray-800 font-medium leading-relaxed'>{item}</p>
+                                        <p className='text-base md:text-lg font-opensans text-gray-800 font-medium leading-relaxed'>{item}</p>
                                     </div>
                                 ))}
                             </div>
@@ -165,7 +165,7 @@ const page = () => {
                                         <div className='shrink-0'>
                                             <Image src="/service/service-true-icon.png" alt="Check" width={24} height={24} />
                                         </div>
-                                        <span className='text-lg md:text-xl font-medium text-gray-800'>{feature}</span>
+                                        <span className='text-lg md:text-xl font-medium font-opensans text-gray-800'>{feature}</span>
                                     </div>
                                 ))}
                             </div>
@@ -176,7 +176,7 @@ const page = () => {
                 {/* Related Project Section */}
                 <div className='px-6 md:px-12 lg:px-20 py-8 lg:py-16'>
                     <h2 className='px-12 text-3xl md:text-4xl font-bold mb-4'>Related Project</h2>
-                    <p className='px-12 text-base md:text-lg text-(--text-secondary) mb-12 max-w-4xl'>
+                    <p className='px-12 text-base font-opensans md:text-lg text-(--text-secondary) mb-12 max-w-4xl'>
                         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium.
                     </p>
 

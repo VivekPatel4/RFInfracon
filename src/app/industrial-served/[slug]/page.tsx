@@ -1,10 +1,9 @@
-import React from 'react';
-import IndustrialDetailHeroSection from '@/components/industrial-served/IndustrialDetailHeroSection';
 import IndustryContentSection from '@/components/industrial-served/IndustryContentSection';
 import HowWeServeSection from '@/components/industrial-served/HowWeServeSection';
 import BuildingSolutionsSection from '@/components/industrial-served/BuildingSolutionsSection';
 import WhyChooseIndustrySection from '@/components/industrial-served/WhyChooseIndustrySection';
 import FAQSection from '@/components/industrial-served/FAQSection';
+import Banner from '@/components/ui/Banner';
 
 export default function IndustrialDetailPage() {
     const serviceSteps = [
@@ -83,10 +82,14 @@ export default function IndustrialDetailPage() {
 
     return (
         <main className="flex min-h-screen flex-col items-center justify-between">
-            {/* Hero Section */}
-            <IndustrialDetailHeroSection
-                industryName="Manufacturing"
-                description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium."
+
+            <Banner
+                breadcrumb="INDUSTRIAL SERVED"
+                backgroundImage="/industrial-served/Industries-Served-details-hero-bg.png"
+                children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-(--text-white) mb-4 md:mb-6">
+                    <span className="text-(--text-brand)">Manufacturing <span className="text-(--text-white)">Industries</span></span>
+                </h1>}
+                description='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium.'
             />
 
             {/* Content Section */}
