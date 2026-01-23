@@ -68,8 +68,12 @@ const page = () => {
         const mappedPosts: BlogPost[] = posts.map((post: any) => {
           let descriptionHtml = post.description || '';
 
-          // Try to parse description if it looks like a JSON array string
-          if (typeof descriptionHtml === 'string' && descriptionHtml.trim().startsWith('[')) {
+          // Check if items array exists and has content
+          if (post.items && Array.isArray(post.items) && post.items.length > 0) {
+            descriptionHtml = post.items[0].content;
+          }
+          // Fallback: Try to parse description if it looks like a JSON array string
+          else if (typeof descriptionHtml === 'string' && descriptionHtml.trim().startsWith('[')) {
             try {
               const parsed = JSON.parse(descriptionHtml);
               if (Array.isArray(parsed) && parsed.length > 0) {
@@ -92,7 +96,10 @@ const page = () => {
               year: 'numeric'
             }),
             category: post.category,
-            image: post.blogImages?.[0] || '/Blog/BlogHeroImage.png',
+            // Use image from items if available, otherwise fallback to blogImages or default
+            image: (post.items && post.items.length > 0 && post.items[0].image)
+              ? post.items[0].image
+              : (post.blogImages?.[0] || '/Blog/BlogHeroImage.png'),
             slug: post._id
           }
         })

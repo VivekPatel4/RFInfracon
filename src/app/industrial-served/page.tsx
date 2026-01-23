@@ -31,7 +31,7 @@ export default function IndustrialServedPage() {
     return (
         <main className="flex min-h-screen flex-col items-center justify-between">
             <ImageBanner
-                backgroundImage="/industrial-served/hero-bg.jpg"
+                backgroundImage="/industrial-served/hero-bg.png"
                 breadcrumbText="INDUSTRIAL SERVED"
                 description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium."
                 children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-(--text-white) mb-4 md:mb-6">

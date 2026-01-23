@@ -3,7 +3,7 @@ import React from 'react';
 import ServiceDetailHeroSection from '@/components/services/ServiceDetailHeroSection';
 import ServiceDetailContentSection from '@/components/services/ServiceDetailContentSection';
 import WhyChooseSection from '@/components/services/WhyChooseSection';
-import CallToActionSection from '@/components/home/CallToActionSection';
+import CallToActionSection from '@/components/Layout/CallToActionSection';
 
 export default function ServiceDetailPage() {
     const images = [

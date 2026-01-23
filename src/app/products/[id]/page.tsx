@@ -1,5 +1,5 @@
 "use client"
-import FAQSection from '@/components/industrial-served/FAQSection';
+import FAQSection from '@/components/Layout/FAQSection';
 import Banner from '@/components/ui/Banner';
 import Image from 'next/image';
 import { useSearchParams } from "next/navigation";

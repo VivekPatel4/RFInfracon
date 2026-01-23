@@ -2,7 +2,7 @@ import IndustryContentSection from '@/components/industrial-served/IndustryConte
 import HowWeServeSection from '@/components/industrial-served/HowWeServeSection';
 import BuildingSolutionsSection from '@/components/industrial-served/BuildingSolutionsSection';
 import WhyChooseIndustrySection from '@/components/industrial-served/WhyChooseIndustrySection';
-import FAQSection from '@/components/industrial-served/FAQSection';
+import FAQSection from '@/components/Layout/FAQSection';
 import Banner from '@/components/ui/Banner';
 
 export default function IndustrialDetailPage() {

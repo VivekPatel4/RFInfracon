@@ -1,8 +1,8 @@
 'use client'
 
 import ImageBanner from '@/components/ui/ImageBanner'
-import { useActionState, useRef, useEffect } from 'react'
-import { Phone, Mail, MapPin, Headset } from 'lucide-react'
+import { useActionState, useRef, useEffect, useState } from 'react'
+import { Phone, Mail, MapPin, Headset, CheckCircle, X } from 'lucide-react'
 import InputField from '@/components/ui/InputField'
 import SelectField from '@/components/ui/SelectField'
 import TextArea from '@/components/ui/TextArea'
@@ -12,6 +12,7 @@ import Link from 'next/link'
 import { CreateContact } from '@/axios/AxiosConfig'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
+import CallToActionSection from '@/components/Layout/CallToActionSection'
 
 interface ActionState {
     success: boolean;
@@ -68,14 +69,110 @@ const getMapEmbedUrl = (url: string | undefined) => {
     return url;
 };
 
+const SuccessModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
+    if (!isOpen) return null;
+
+    return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+            <div className="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative animate-in fade-in zoom-in duration-300">
+                <button
+                    onClick={onClose}
+                    className="absolute right-4 top-4 text-gray-400 hover:text-gray-600 transition-colors"
+                >
+                    <X size={24} />
+                </button>
+                <div className="flex flex-col items-center text-center space-y-4 pt-4">
+                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center">
+                        <CheckCircle className="w-8 h-8 text-green-600" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-gray-800">Thank You!</h3>
+                    <p className="text-gray-600">
+                        Your message has been sent successfully. We will get back to you soon with a detailed proposal.
+                    </p>
+                    <button
+                        onClick={onClose}
+                        className="w-full bg-(--primary-background) text-white py-3 rounded-lg font-semibold hover:bg-opacity-90 transition-all duration-300 shadow-md hover:shadow-lg mt-2"
+                    >
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+};
+
 const Page = () => {
     const [state, formAction, isPending] = useActionState(submitContactForm, initialState);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
     const formRef = useRef<HTMLFormElement>(null);
     const { contactInfo, loading } = useAppSelector((state) => state.contactInfo);
 
-    if (state.success && formRef.current) {
-        formRef.current.reset();
-    }
+    useEffect(() => {
+        if (state.success) {
+            setIsDialogOpen(true);
+            if (formRef.current) {
+                formRef.current.reset();
+            }
+        }
+    }, [state.success]);
+
+    const [errors, setErrors] = useState<{ [key: string]: string }>({});
+
+    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        const formData = new FormData(e.currentTarget);
+        const newErrors: { [key: string]: string } = {};
+
+        const fullName = formData.get('fullName') as string;
+        if (!fullName || fullName.trim() === '') {
+            newErrors.fullName = 'Please enter Full Name';
+        }
+
+        const phoneNumber = formData.get('phoneNumber') as string;
+        if (!phoneNumber || phoneNumber.trim() === '') {
+            newErrors.phoneNumber = 'Please enter Phone Number';
+        }
+
+        const email = formData.get('email') as string;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email || !emailRegex.test(email)) {
+            newErrors.email = 'Please enter a valid Email Address';
+        }
+
+        const serviceRequired = formData.get('serviceRequired') as string;
+        if (!serviceRequired || serviceRequired.trim() === '') {
+            newErrors.serviceRequired = 'Please select a Service';
+        }
+
+        const projectDetails = formData.get('projectDetails') as string;
+        if (!projectDetails || projectDetails.trim() === '') {
+            newErrors.projectDetails = 'Please enter Project Details';
+        }
+
+        if (Object.keys(newErrors).length > 0) {
+            setErrors(newErrors);
+            return;
+        }
+
+        setErrors({});
+        formAction(formData);
+    };
+
+    const handleInputChange = (field: string) => {
+        if (errors[field]) {
+            setErrors((prev) => {
+                const newErrors = { ...prev };
+                delete newErrors[field];
+                return newErrors;
+            });
+        }
+    };
+
+    const formContainerRef = useRef<HTMLDivElement>(null);
+
+    const scrollToForm = () => {
+        formContainerRef.current?.scrollIntoView({ behavior: 'smooth' });
+    };
 
     const info = contactInfo && contactInfo.length > 0 ? contactInfo[0] : null;
 
@@ -101,18 +198,14 @@ const Page = () => {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                     {/* Left Column: Get in Touch Form */}
-                    <div className="lg:col-span-2 bg-(--bg-tertiary) p-8 rounded-2xl">
+                    <div ref={formContainerRef} className="lg:col-span-2 bg-(--bg-tertiary) p-8 rounded-2xl">
                         <h3 className="text-xl font-bold uppercase text-(--text-secondary) mb-4">Get In Touch</h3>
                         <div className="h-px bg-gray-300 w-full mb-6"></div>
                         <p className="text-(--text-muted) font-opensans mb-8">
                             Fill out the form below and our team will get back to you within 24 hours with a detailed proposal.
                         </p>
 
-                        {state.success && (
-                            <div className="mb-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
-                                Thank you! Your message has been sent successfully. We will get back to you soon.
-                            </div>
-                        )}
+
 
                         {state.error && (
                             <div className="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
@@ -120,46 +213,61 @@ const Page = () => {
                             </div>
                         )}
 
-                        <form className="space-y-6" action={formAction} ref={formRef}>
+                        <form className="space-y-6" onSubmit={handleSubmit} ref={formRef}>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <InputField
-                                    label="Full Name"
-                                    name="fullName"
-                                    placeholder="your name"
-                                    required
-                                />
-                                <InputField
-                                    label="Phone Number"
-                                    name="phoneNumber"
-                                    placeholder="+91 88662 01010"
-                                    required
-                                />
+                                <div>
+                                    <InputField
+                                        label="Full Name"
+                                        name="fullName"
+                                        placeholder="your name"
+                                        onChange={() => handleInputChange('fullName')}
+                                    />
+                                    {errors.fullName && <p className="text-red-500 text-sm mt-1">{errors.fullName}</p>}
+                                </div>
+                                <div>
+                                    <InputField
+                                        label="Phone Number"
+                                        name="phoneNumber"
+                                        placeholder="+91 88662 01010"
+                                        onChange={() => handleInputChange('phoneNumber')}
+                                    />
+                                    {errors.phoneNumber && <p className="text-red-500 text-sm mt-1">{errors.phoneNumber}</p>}
+                                </div>
                             </div>
 
-                            <InputField
-                                label="Email Address"
-                                name="email"
-                                type="email"
-                                placeholder="ridhishfactory@gmail.com"
-                                required
-                            />
+                            <div>
+                                <InputField
+                                    label="Email Address"
+                                    name="email"
+                                    type="email"
+                                    placeholder="ridhishfactory@gmail.com"
+                                    onChange={() => handleInputChange('email')}
+                                />
+                                {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
+                            </div>
 
-                            <SelectField
-                                label="Select Services Required"
-                                name="serviceRequired"
-                                placeholder="Select Services Required"
-                                options={['Service 1', 'Service 2']}
-                                required
-                                className="text-gray-500"
-                            />
+                            <div>
+                                <SelectField
+                                    label="Select Services Required"
+                                    name="serviceRequired"
+                                    placeholder="Select Services Required"
+                                    options={['Service 1', 'Service 2']}
+                                    className="text-gray-500"
+                                    onChange={() => handleInputChange('serviceRequired')}
+                                />
+                                {errors.serviceRequired && <p className="text-red-500 text-sm mt-1">{errors.serviceRequired}</p>}
+                            </div>
 
-                            <TextArea
-                                label="Project Details"
-                                name="projectDetails"
-                                placeholder="Project Details..."
-                                required
-                                rows={4}
-                            />
+                            <div>
+                                <TextArea
+                                    label="Project Details"
+                                    name="projectDetails"
+                                    placeholder="Project Details..."
+                                    rows={4}
+                                    onChange={() => handleInputChange('projectDetails')}
+                                />
+                                {errors.projectDetails && <p className="text-red-500 text-sm mt-1">{errors.projectDetails}</p>}
+                            </div>
                             <Button variant={"primary"} type="submit" disabled={isPending}>
                                 {isPending ? 'Sending...' : 'Send Message'}
                             </Button>
@@ -256,60 +364,10 @@ const Page = () => {
                     ></iframe>
                 )}
             </div>
-
-            {/* <section className="w-full px-4 sm:px-6 lg:px-12 pt-10 lg:pt-16">
-                <div className="w-full max-w-screen-2xl mx-auto relative">
-                    <div className="relative bg-(--primary-background) rounded-[2.5rem] overflow-hidden">
-                        <div className="absolute inset-0 flex">
-                            <div className="relative w-1/2 h-full">
-                                <Image
-                                    src="/home/Ready-to-Start-bg.png"
-                                    alt="Construction Background Left"
-                                    fill
-                                    className="w-full h-full object-cover opacity-[0.17]"
-                                />
-                            </div>
-                            <div className="relative w-1/2 h-full">
-                                <Image
-                                    src="/home/Ready-to-Start-bg.png"
-                                    alt="Construction Background Right"
-                                    fill
-                                    className="w-full h-full object-cover opacity-[0.17]"
-                                />
-                            </div>
-                        </div>
-
-                        <div className="relative z-10 px-4 sm:px-6 lg:px-14 py-12 lg:py-14">
-                            <div className="text-center space-y-6 lg:space-y-6">
-                                <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-(--text-white) font-play leading-tight">
-                                    Ready to Start your Next Project?
-                                </h2>
-
-                                <p className="text-base sm:text-lg lg:text-2xl text-(--text-white) font-play font-normal leading-relaxed max-w-5xl mx-auto">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.
-                                </p>
-
-                                <div className="pt-4 flex justify-center">
-                                    <Link href={"/contactUs"}>
-                                        <Button
-                                            text="Get a Free Quote →"
-                                            text_font_size="text-lg lg:text-2xl"
-                                            text_color="text-[var(--text-secondary)]"
-                                            fill_background_color="bg-white"
-                                            border_border_radius="rounded-md"
-                                            border_border="none"
-                                            className="px-6 py-3 lg:px-8 lg:py-3 bg-(--primary-foreground)"
-                                        // onClick={handleGetQuote}
-                                        />
-                                    </Link>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section> */}
+            <CallToActionSection onQuoteClick={scrollToForm} />
+            <SuccessModal isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)} />
         </>
-    )
+    );
 }
 
 export default Page

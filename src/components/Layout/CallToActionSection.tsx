@@ -2,10 +2,18 @@
 import Image from 'next/image';
 import Button from '../ui/Button';
 import Link from 'next/link';
+import { IoIosArrowRoundForward } from 'react-icons/io';
 
-export default function CallToActionSection() {
-    const handleGetQuote = (): void => {
-        // Handle get quote navigation
+interface CallToActionSectionProps {
+    onQuoteClick?: () => void;
+}
+
+export default function CallToActionSection({ onQuoteClick }: CallToActionSectionProps) {
+    const handleGetQuote = (e: any): void => {
+        if (onQuoteClick) {
+            e.preventDefault();
+            onQuoteClick();
+        }
     }
 
     return (
@@ -49,7 +57,7 @@ export default function CallToActionSection() {
                             <div className="pt-4 flex justify-center animate-fadeInUp delay-300">
                                 <Link suppressHydrationWarning href={"/contactUs"}>
                                     <Button
-                                        text="Get a Free Quote →"
+                                        text="Get a Free Quote"
                                         text_font_size="text-lg lg:text-2xl"
                                         text_color="text-[var(--text-secondary)]"
                                         fill_background_color="bg-white"
@@ -57,6 +65,7 @@ export default function CallToActionSection() {
                                         border_border="none"
                                         className="px-6 py-3 lg:px-8 lg:py-3 bg-(--primary-foreground) transition-transform hover:scale-105 duration-300"
                                         onClick={handleGetQuote}
+                                        endIcon={<IoIosArrowRoundForward />}
                                     /></Link>
                             </div>
                         </div>

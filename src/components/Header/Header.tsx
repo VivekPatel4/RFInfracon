@@ -2,7 +2,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Phone, Mail, Facebook, Youtube, Linkedin, Instagram, Menu, X, MailCheck, MailIcon } from 'lucide-react';
+import { Phone, Mail, Facebook, Youtube, Linkedin, Instagram, Menu, X, MailCheck, MailIcon, ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 
 import { faFacebookF, faYoutube, faLinkedinIn, faInstagram, faFacebook, faSquareLinkedin } from '@fortawesome/free-brands-svg-icons';
@@ -27,9 +27,49 @@ const Header = () => {
         { name: 'Home', href: '/', active: pathname === '/' },
         { name: 'About Us', href: '/about-us', active: isActive('/about-us') },
         { name: 'Projects', href: '/projects', active: isActive('/projects') },
-        { name: 'Services', href: '/services', active: isActive('/services') },
-        { name: 'Products', href: '/products', active: isActive('/products') },
-        { name: 'Industries Served', href: '/industrial-served', active: isActive('/industrial-served') },
+        {
+            name: 'Services',
+            href: '/services',
+            active: isActive('/services'),
+            dropdown: [
+                { name: 'PEB Steel Buildings', href: '/services/peb-steel-buildings' },
+                { name: 'Industrial Shed Construction', href: '/services/industrial-shed-construction' },
+                { name: 'Warehouse Construction', href: '/services/warehouse-construction' },
+                { name: 'Turnkey Industrial EPC Projects', href: '/services/turnkey-industrial-epc-projects' },
+                { name: 'Civil Construction & RCC Works', href: '/services/civil-construction-rcc-works' },
+                { name: 'Structural Steel Fabrication', href: '/services/structural-steel-fabrication' },
+                { name: 'Precast Boundary Walls', href: '/services/precast-boundary-walls' },
+                { name: 'Prefab Building Solutions', href: '/services/prefab-building-solutions' },
+            ]
+        },
+        {
+            name: 'Products',
+            href: '/products',
+            active: isActive('/products'),
+            dropdown: [
+                { name: 'Primary Frames (Columns & Rafters)', href: '/products/primary-frames' },
+                { name: 'Purlins & Girts', href: '/products/purlins-girts' },
+                { name: 'Roofing Sheets', href: '/products/roofing-sheets' },
+                { name: 'Wall Cladding Panels', href: '/products/wall-cladding-panels' },
+                { name: 'Mezzanine Floors', href: '/products/mezzanine-floors' },
+                { name: 'Steel Staircases & Platforms', href: '/products/steel-staircases-platforms' },
+            ]
+        },
+        {
+            name: 'Industries Served',
+            href: '/industrial-served',
+            active: isActive('/industrial-served'),
+            dropdown: [
+                { name: 'Manufacturing Industries', href: '/industrial-served/manufacturing-industries' },
+                { name: 'Warehousing & Logistics', href: '/industrial-served/warehousing-logistics' },
+                { name: 'Pharma & Chemical', href: '/industrial-served/pharma-chemical' },
+                { name: 'Food Processing', href: '/industrial-served/food-processing' },
+                { name: 'Agriculture & Cold Storage', href: '/industrial-served/agriculture-cold-storage' },
+                { name: 'Textile & Garments', href: '/industrial-served/textile-garments' },
+                { name: 'Automotive Workshops', href: '/industrial-served/automotive-workshops' },
+                { name: 'Fabrication & Engineering Units', href: '/industrial-served/fabrication-engineering-units' },
+            ]
+        },
         { name: 'Capabilities', href: '/capabilities', active: isActive('/capabilities') },
         { name: 'Service Location', href: '/service-location', active: isActive('/service-location') },
         { name: 'Blog', href: '/blog', active: isActive('/blog') },
@@ -134,16 +174,33 @@ const Header = () => {
                     <div className="flex justify-between items-start md:items-center py-2 px-4 md:px-10">
                         {/* Desktop Menu */}
                         <nav className="hidden xl:flex w-full justify-between items-center">
-                            {navLinks.map((link, idx) => (
-                                <Link
-                                    key={idx}
-                                    href={link.href}
-                                    suppressHydrationWarning
-                                    className={`text-sm 3xl:text-xl transition-colors hover:text-(--primary-background) whitespace-nowrap flex items-center gap-1 p-1 3xl:p-3 xl: ${link.active ? 'text-(--primary-background) font-bold border-b-2 border-(--primary-background)' : 'text-(--text-secondary)'
-                                        }`}>
-                                    {link.active && <span className="text-lg leading-none">•</span>}
-                                    {link.name}
-                                </Link>
+                            {navLinks.map((link: any, idx) => (
+                                <div key={idx} className="relative group h-full flex items-center">
+                                    <Link
+                                        href={link.href}
+                                        suppressHydrationWarning
+                                        className={`text-sm 3xl:text-xl transition-colors hover:text-(--primary-background) whitespace-nowrap flex items-center gap-1 p-1 3xl:p-3 xl: ${link.active ? 'text-(--primary-background) font-bold border-b-2 border-(--primary-background)' : 'text-(--text-secondary)'
+                                            }`}>
+                                        {link.active && <span className="text-lg leading-none">•</span>}
+                                        {link.name}
+                                        {link.dropdown && <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />}
+                                    </Link>
+                                    {link.dropdown && (
+                                        <div className="absolute top-full left-0 pt-2 w-72 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-300 z-50">
+                                            <div className="bg-white shadow-xl rounded-md overflow-hidden flex flex-col py-2 border border-gray-100/50">
+                                                {link.dropdown.map((subItem: any, subIdx: number) => (
+                                                    <Link
+                                                        key={subIdx}
+                                                        href={subItem.href}
+                                                        className="px-5 py-3 text-sm text-(--text-secondary) hover:bg-gray-50 hover:text-(--primary-background) hover:pl-7 transition-all duration-300 border-b border-gray-50 last:border-0 block text-left"
+                                                    >
+                                                        {subItem.name}
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
                             ))}
                         </nav>
 
