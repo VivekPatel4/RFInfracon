@@ -42,7 +42,7 @@ export default function IndustrialServedPage() {
             <IndustriesGridSection />
             <Achievements
                 stats={achievementStats}
-                className='mb-16'
+                className='mb-16 w-full'
             />
         </main>
     );

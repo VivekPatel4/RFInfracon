@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import AccordionItem from '../ui/Accordion';
+import { usePathname } from 'next/navigation';
 
 interface FAQ {
     question: string;
@@ -19,6 +20,8 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqs, margin }) => {
     const toggleFAQ = (index: number) => {
         setOpenIndex(openIndex === index ? null : index);
     };
+
+    const pathname = usePathname()
 
     return (
         <section className={`w-full bg-(--bg-quinary) py-12 sm:py-16 lg:py-20 ${margin}`}>

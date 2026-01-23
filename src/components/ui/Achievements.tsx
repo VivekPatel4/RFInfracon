@@ -12,16 +12,24 @@ interface AchievementsProps {
     subtitle?: string;
     stats?: Stat[];
     className?: string;
+    height?: string;
+    width?: string;
+    style?: React.CSSProperties;
 }
 
 const Achievements: React.FC<AchievementsProps> = ({
     title,
     subtitle,
     stats,
-    className
+    className,
+    height,
+    width,
+    style
 }) => {
     return (
-        <section className={`w-full py-16 bg-linear-to-r from-[#8A0109] via-[#BA2028] to-(--primary-background) ${className} overflow-hidden`}>
+        <section
+            className={`py-16 bg-linear-to-r from-[#8A0109] via-[#BA2028] to-(--primary-background) ${className} overflow-hidden`}
+        >
             <div className="w-full max-w-screen-2xl mx-auto px-4 md:px-8 items-center">
                 {(title || subtitle) && (
                     <div className="text-center mb-10 space-y-4">
@@ -43,7 +51,8 @@ const Achievements: React.FC<AchievementsProps> = ({
                     {stats?.map((stat, index) => (
                         <div
                             key={index}
-                            className="group relative w-66 h-32 bg-[#00000052] border border-x-white/50 rounded-md p-6 flex flex-col items-center justify-center text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white/10 hover:shadow-[0_8px_30px_rgb(0,0,0,0.3)]"
+                            className={`group relative w-66 h-32 ${height} ${width} bg-[#00000052] border border-x-white/50 rounded-md p-6 flex flex-col items-center justify-center text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white/10 hover:shadow-[0_8px_30px_rgb(0,0,0,0.3)]`}
+                            style={style}
                         >
                             <div className="text-4xl md:text-5xl font-extrabold text-(--text-white) tracking-tight group-hover:scale-110 transition-transform duration-300">
                                 <CountUp end={Number(stat.value)} />+

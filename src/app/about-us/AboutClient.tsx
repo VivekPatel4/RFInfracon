@@ -24,6 +24,7 @@ export default function AboutUsPage() {
             <MissionVisionSection />
             <Achievements
                 title="Our Achievements"
+                className="w-full"
                 subtitle="We offer comprehensive pre-engineered building solutions tailored to your specific needs"
                 stats={[
                     { value: 8, label: "Industries Served" },

@@ -4,6 +4,7 @@ import "./globals.css";
 import { ReduxProvider } from "@/store/provider";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
+import ClientLayout from "./ClientLayout";
 
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
@@ -43,9 +44,9 @@ export default function RootLayout({
         className={`antialiased font-play`}
       >
         <ReduxProvider>
-          <Header />
-          {children}
-          <Footer />
+          <ClientLayout header={<Header />} footer={<Footer />}>
+            {children}
+          </ClientLayout>
         </ReduxProvider>
       </body>
     </html>

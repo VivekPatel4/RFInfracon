@@ -6,9 +6,10 @@ import { IoIosArrowRoundForward } from 'react-icons/io';
 
 interface CallToActionSectionProps {
     onQuoteClick?: () => void;
+    className?: string;
 }
 
-export default function CallToActionSection({ onQuoteClick }: CallToActionSectionProps) {
+export default function CallToActionSection({ onQuoteClick, className }: CallToActionSectionProps) {
     const handleGetQuote = (e: any): void => {
         if (onQuoteClick) {
             e.preventDefault();
@@ -17,8 +18,8 @@ export default function CallToActionSection({ onQuoteClick }: CallToActionSectio
     }
 
     return (
-        <section className="w-full px-4 sm:px-6 lg:px-12 py-10 lg:py-10">
-            <div className="w-full max-w-[1342px] mx-auto relative">
+        <section className={`w-full px-4 sm:px-6 lg:px-12 py-10 lg:py-10 ${className}`}>
+            <div className="w-full max-w-screen-2xl mx-auto relative">
                 {/* Background Container with Images */}
                 <div className="relative bg-(--primary-background) rounded-[2.5rem] overflow-hidden animate-zoomIn">
                     {/* Background Images */}
