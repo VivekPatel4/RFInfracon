@@ -3,6 +3,7 @@ import { useState } from "react";
 import Image from "next/image";
 import RatingBar from "../ui/RatingBar";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import Badge from "../ui/Badge";
 
 interface Testimonial {
     id: string;
@@ -82,12 +83,7 @@ export default function TestimonialsSection() {
 
                     <div className="w-full xl:flex-2 space-y-8 lg:space-y-12">
                         <div className="text-center space-y-4 lg:space-y-3">
-                            <div className="inline-flex px-4 py-1 bg-[#3333334D] rounded-full">
-                                <span className="text-sm text-(--text-secondary) font-opensans leading-sm uppercase tracking-wider">
-                                    Reviews
-                                </span>
-                            </div>
-
+                            <Badge text="Reviews" variant={"outline"} />
                             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-play leading-tight">
                                 <span className="text-(--text-primary)">What Our </span>
                                 <span className=" text-(--text-brand)">Clients Say</span>

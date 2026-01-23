@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Badge from "../ui/Badge";
 
 interface WhatWeDoItem {
     id: string;
@@ -60,12 +61,7 @@ export default function WhatWeDoSection() {
             <div className="relative w-full px-4 sm:px-6 lg:px-20 py-12 lg:py-16">
                 {/* Section Header */}
                 <div className="text-center space-y-4 lg:space-y-3 mb-12 lg:mb-16">
-                    <div className="inline-flex px-4 py-1 bg-[#3333334D] rounded-full">
-                        <span className="text-sm text-(--text-primary) font-opensans  leading-sm uppercase tracking-wider">
-                            Projects
-                        </span>
-                    </div>
-
+                    <Badge text="Projects" />
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-play leading-6xl">
                         <span className="text-(--text-primary)">What We </span>
                         <span className=" text-(--text-brand)">Do</span>

@@ -41,3 +41,8 @@ export const getBlogById = async (id: string) => {
     return response;
 };
 
+
+export const getAllProjects = async () => {
+    const response = await axiosInstance.get("/api/v1/project/get-all-projects?isActive=true");
+    return response;
+};

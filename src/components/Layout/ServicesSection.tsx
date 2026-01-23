@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { LucidePlay } from 'lucide-react';
 import { IoPlaySharp } from "react-icons/io5";
+import Badge from '../ui/Badge';
 
 interface Service {
     id: string;
@@ -80,10 +81,7 @@ export default function ServicesSection() {
 
                 {/* Header */}
                 <div className="text-center mb-16 space-y-4 animate-fadeInUp">
-                    <div className="inline-block px-4 py-1 bg-[#3333334D] rounded-full">
-                        <span className="text-sm font-opensans text-(--text-secondary) uppercase tracking-wider">Our Services</span>
-                    </div>
-
+                    <Badge text="Our Services" />
                     <h2 className="text-4xl md:text-5xl font-bold font-play text-(--text-secondary)">
                         Comprehensive <span className="text-(--primary-background)">Services</span>
                     </h2>

@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { IoCheckmarkDoneCircleSharp } from "react-icons/io5";
+import Badge from '../ui/Badge';
 
 interface Feature {
     id: string;
@@ -72,12 +73,7 @@ export default function WhyChooseUsSection() {
 
                 {/* Section Header */}
                 <div className="text-center space-y-4 mb-16 animate-fadeInUp">
-                    <div className="inline-flex px-4 py-1 bg-[#3333334D] rounded-full">
-                        <span className="text-sm font-opensans text-(--text-secondary) uppercase tracking-wider">
-                            Why Choose Us
-                        </span>
-                    </div>
-
+                    <Badge text="Why Choose Us" />
                     <h2 className="text-5xl font-bold font-play text-(--text-primary)">
                         Why Clients <span className="text-(--text-brand)">Trust Us</span>
                     </h2>

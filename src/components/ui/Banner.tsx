@@ -11,7 +11,7 @@ interface BannerProps {
 const Banner = ({ backgroundImage, breadcrumb, children, description, startIcon }: BannerProps) => {
     return (
         <section
-            className="relative bg-(--secondary-background) bg-cover bg-center bg-no-repeat z-50"
+            className="relative bg-(--secondary-background) bg-cover bg-center bg-no-repeat z-40"
             style={backgroundImage ? { backgroundImage: `url('${backgroundImage}')` } : undefined}
         >
             {/* Overlay */}

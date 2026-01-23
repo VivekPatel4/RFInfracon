@@ -4,6 +4,7 @@ import Image from "next/image";
 import { IoIosArrowBack, IoIosArrowForward, IoMdArrowForward } from "react-icons/io";
 import Button from '@/components/ui/Button';
 import Link from "next/link";
+import Badge from "../ui/Badge";
 
 
 interface ProjectImage {
@@ -78,11 +79,7 @@ export default function ProjectsSection() {
             <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-14 py-16 lg:py-20 relative z-10">
                 {/* Section Header */}
                 <div className="text-center space-y-4 lg:space-y-4">
-                    <div className="inline-flex px-4 py-1 bg-[#3333334D] rounded-full">
-                        <span className="text-sm text-(--text-secondary) font-opensans  uppercase tracking-wider">
-                            Projects
-                        </span>
-                    </div>
+                    <Badge text="Projects" />
 
                     <h2 className="text-5xl font-bold font-play leading-tight">
                         <span className="text-(--text-secondary)">Featured </span>
