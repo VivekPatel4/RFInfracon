@@ -34,8 +34,54 @@ const Page = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-xl font-semibold">Loading...</div>
+      <div className="animate-pulse w-full bg-(--bg-primary)">
+        {/* Banner Skeleton */}
+        <div className="w-full h-80 md:h-96 bg-gray-200 relative">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-12 bg-gray-300 rounded-lg" />
+        </div>
+
+        <div className="w-full max-w-screen-2xl mx-auto p-6 md:p-16">
+          <div className="flex flex-col lg:flex-row gap-6 mb-8 lg:gap-10 lg:mb-20">
+            {/* Main Image Skeleton */}
+            <div className="w-full lg:flex-1 h-76 sm:h-100 md:h-120 bg-gray-200 rounded-3xl" />
+
+            {/* Sidebar Skeleton */}
+            <div className="w-full lg:w-1/3 flex flex-col gap-8">
+              {/* Recent Articles Skeleton */}
+              <div className="bg-gray-100 p-8 rounded-3xl h-64">
+                <div className="h-6 w-1/2 bg-gray-200 rounded mb-6" />
+                <div className="space-y-4">
+                  <div className="h-4 w-full bg-gray-200 rounded" />
+                  <div className="h-4 w-5/6 bg-gray-200 rounded" />
+                  <div className="h-4 w-full bg-gray-200 rounded" />
+                </div>
+              </div>
+
+              {/* Categories Skeleton */}
+              <div className="bg-gray-100 p-8 rounded-3xl h-48">
+                <div className="h-6 w-1/2 bg-gray-200 rounded mb-6" />
+                <div className="flex flex-wrap gap-2">
+                  <div className="h-8 w-16 bg-gray-200 rounded-full" />
+                  <div className="h-8 w-20 bg-gray-200 rounded-full" />
+                  <div className="h-8 w-24 bg-gray-200 rounded-full" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Content Text Skeleton */}
+          <div className="space-y-6">
+            <div className="h-4 bg-gray-200 rounded w-full" />
+            <div className="h-4 bg-gray-200 rounded w-11/12" />
+            <div className="h-4 bg-gray-200 rounded w-full" />
+            <div className="h-4 bg-gray-200 rounded w-4/5" />
+
+            <div className="h-64 sm:h-80 bg-gray-200 rounded-2xl w-full mt-4" />
+
+            <div className="h-4 bg-gray-200 rounded w-full mt-4" />
+            <div className="h-4 bg-gray-200 rounded w-full" />
+          </div>
+        </div>
       </div>
     );
   }
