@@ -26,56 +26,53 @@ const Header = () => {
     const navLinks = [
         { name: 'Home', href: '/', active: pathname === '/' },
         { name: 'About Us', href: '/about-us', active: isActive('/about-us'), },
-        { name: 'Projects', href: '/projects', active: isActive('/projects'), disabled: true },
+        { name: 'Projects', href: '/projects', active: isActive('/projects'), },
         {
             name: 'Services',
             href: '/services',
-            disabled: true,
             active: isActive('/services'),
-            dropdown: [
-                { name: 'PEB Steel Buildings', href: '/services/peb-steel-buildings' },
-                { name: 'Industrial Shed Construction', href: '/services/industrial-shed-construction' },
-                { name: 'Warehouse Construction', href: '/services/warehouse-construction' },
-                { name: 'Turnkey Industrial EPC Projects', href: '/services/turnkey-industrial-epc-projects' },
-                { name: 'Civil Construction & RCC Works', href: '/services/civil-construction-rcc-works' },
-                { name: 'Structural Steel Fabrication', href: '/services/structural-steel-fabrication' },
-                { name: 'Precast Boundary Walls', href: '/services/precast-boundary-walls' },
-                { name: 'Prefab Building Solutions', href: '/services/prefab-building-solutions' },
-            ]
+            // dropdown: [
+            //     { name: 'PEB Steel Buildings', href: '/services/peb-steel-buildings' },
+            //     { name: 'Industrial Shed Construction', href: '/services/industrial-shed-construction' },
+            //     { name: 'Warehouse Construction', href: '/services/warehouse-construction' },
+            //     { name: 'Turnkey Industrial EPC Projects', href: '/services/turnkey-industrial-epc-projects' },
+            //     { name: 'Civil Construction & RCC Works', href: '/services/civil-construction-rcc-works' },
+            //     { name: 'Structural Steel Fabrication', href: '/services/structural-steel-fabrication' },
+            //     { name: 'Precast Boundary Walls', href: '/services/precast-boundary-walls' },
+            //     { name: 'Prefab Building Solutions', href: '/services/prefab-building-solutions' },
+            // ]
         },
         {
             name: 'Products',
             href: '/products',
-            disabled: true,
             active: isActive('/products'),
-            dropdown: [
-                { name: 'Primary Frames (Columns & Rafters)', href: '/products/primary-frames' },
-                { name: 'Purlins & Girts', href: '/products/purlins-girts' },
-                { name: 'Roofing Sheets', href: '/products/roofing-sheets' },
-                { name: 'Wall Cladding Panels', href: '/products/wall-cladding-panels' },
-                { name: 'Mezzanine Floors', href: '/products/mezzanine-floors' },
-                { name: 'Steel Staircases & Platforms', href: '/products/steel-staircases-platforms' },
-            ]
+            // dropdown: [
+            //     { name: 'Primary Frames (Columns & Rafters)', href: '/products/primary-frames' },
+            //     { name: 'Purlins & Girts', href: '/products/purlins-girts' },
+            //     { name: 'Roofing Sheets', href: '/products/roofing-sheets' },
+            //     { name: 'Wall Cladding Panels', href: '/products/wall-cladding-panels' },
+            //     { name: 'Mezzanine Floors', href: '/products/mezzanine-floors' },
+            //     { name: 'Steel Staircases & Platforms', href: '/products/steel-staircases-platforms' },
+            // ]
         },
         {
             name: 'Industries Served',
             href: '/industrial-served',
-            disabled: true,
             active: isActive('/industrial-served'),
-            dropdown: [
-                { name: 'Manufacturing Industries', href: '/industrial-served/manufacturing-industries' },
-                { name: 'Warehousing & Logistics', href: '/industrial-served/warehousing-logistics' },
-                { name: 'Pharma & Chemical', href: '/industrial-served/pharma-chemical' },
-                { name: 'Food Processing', href: '/industrial-served/food-processing' },
-                { name: 'Agriculture & Cold Storage', href: '/industrial-served/agriculture-cold-storage' },
-                { name: 'Textile & Garments', href: '/industrial-served/textile-garments' },
-                { name: 'Automotive Workshops', href: '/industrial-served/automotive-workshops' },
-                { name: 'Fabrication & Engineering Units', href: '/industrial-served/fabrication-engineering-units' },
-            ]
+            // dropdown: [
+            //     { name: 'Manufacturing Industries', href: '/industrial-served/manufacturing-industries' },
+            //     { name: 'Warehousing & Logistics', href: '/industrial-served/warehousing-logistics' },
+            //     { name: 'Pharma & Chemical', href: '/industrial-served/pharma-chemical' },
+            //     { name: 'Food Processing', href: '/industrial-served/food-processing' },
+            //     { name: 'Agriculture & Cold Storage', href: '/industrial-served/agriculture-cold-storage' },
+            //     { name: 'Textile & Garments', href: '/industrial-served/textile-garments' },
+            //     { name: 'Automotive Workshops', href: '/industrial-served/automotive-workshops' },
+            //     { name: 'Fabrication & Engineering Units', href: '/industrial-served/fabrication-engineering-units' },
+            // ]
         },
-        { name: 'Capabilities', disabled: true, href: '/capabilities', active: isActive('/capabilities') },
-        { name: 'Service Location', disabled: true, href: '/service-location', active: isActive('/service-location') },
-        { name: 'Blog', disabled: true, href: '/blog', active: isActive('/blog') },
+        { name: 'Capabilities', href: '/capabilities', active: isActive('/capabilities') },
+        { name: 'Service Location', href: '/service-location', active: isActive('/service-location') },
+        { name: 'Blog', href: '/blog', active: isActive('/blog') },
         { name: 'Contact Us', href: '/contactUs', active: isActive('/contactUs') },
     ];
 

@@ -194,7 +194,7 @@ export default function ProjectsSection() {
                 </div>
 
                 <div className="text-center animate-fadeInUp duration-300">
-                    <Link suppressHydrationWarning href="/projects">
+                    {/* <Link suppressHydrationWarning href="/projects"> */}
                         <Button
                             text_font_size="text-base lg:text-lg"
                             text_color="text-white"
@@ -206,7 +206,7 @@ export default function ProjectsSection() {
                         >
                             Your Trusted Partner in Industrial Construction Excellence
                         </Button>
-                    </Link>
+                    {/* </Link> */}
                 </div>
             </div>
         </section>

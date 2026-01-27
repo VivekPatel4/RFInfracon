@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import ServiceClient from './ServiceClient'
 import { GetSeoByPage } from '@/axios/AxiosConfig'
+import ComingSoon from '@/components/Layout/coming-soon'
 
 export async function generateMetadata(): Promise<Metadata> {
     const seo = await GetSeoByPage('services')
@@ -20,5 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-    return <ServiceClient />
+    return <ComingSoon />
+    // <ServiceClient />
 }
