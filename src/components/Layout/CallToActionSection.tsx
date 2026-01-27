@@ -12,7 +12,7 @@ interface CallToActionSectionProps {
     ButtonName?: string;
 }
 
-export default function CallToActionSection({ onQuoteClick, className, title, description, ButtonName }: CallToActionSectionProps) {
+export default function CallToActionSection({ onQuoteClick, className, title = "Ready to Start Your Next Project?", description = "We’re here to help you achieve your goals with our expert team and proven solutions.", ButtonName = "Get a Quote" }: CallToActionSectionProps) {
     const handleGetQuote = (e: any): void => {
         if (onQuoteClick) {
             e.preventDefault();

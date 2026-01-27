@@ -35,9 +35,8 @@ const Footer = () => {
         <div className="absolute inset-0 bg-(--secondary-background) opacity-10 z-0"></div>
 
         <div className="px-6 pb-9 pt-16 md:px-16 lg:px-20 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-            {/* Column 1: Brand Info (4 cols) */}
-            <div className="lg:col-span-4 space-y-6 text-center lg:text-left">
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-12 gap-10 lg:gap-16">
+            <div className="xl:col-span-4 space-y-6 text-center lg:text-left">
               <Link href="/" suppressHydrationWarning className="inline-block relative w-60 h-20 lg:w-92 lg:h-28 max-w-full lg:mx-0">
                 {/* Using a placeholder for logo path if actual logo path is different, user listed 'logo.png' in public */}
                 <Image
@@ -73,9 +72,7 @@ const Footer = () => {
                 ))}
               </div>
             </div>
-
-            {/* Column 2: Quick Links (2 cols) */}
-            <div className="lg:col-span-2 space-y-6 text-center lg:text-left">
+            <div className="xl:col-span-2 space-y-6 text-center lg:text-left">
               <h3 className="text-(--text-white) text-lg font-bold font-play">
                 Quick Link
               </h3>
@@ -104,9 +101,7 @@ const Footer = () => {
                 ))}
               </ul>
             </div>
-
-            {/* Column 3: Our Services (3 cols) */}
-            <div className="lg:col-span-3 space-y-6 text-center lg:text-left">
+            <div className="xl:col-span-3 space-y-6 text-center lg:text-left">
               <h3 className="text-(--text-white) text-lg font-bold font-play">
                 Our Services
               </h3>
@@ -133,9 +128,7 @@ const Footer = () => {
                 ))}
               </ul>
             </div>
-
-            {/* Column 4: Contact (3 cols) */}
-            <div className="lg:col-span-3 space-y-6 text-center lg:text-left">
+            <div className="xl:col-span-3 space-y-6 text-center lg:text-left">
               <h3 className="text-(--text-white) text-lg font-bold font-play">
                 Contact
               </h3>

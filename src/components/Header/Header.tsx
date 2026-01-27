@@ -114,14 +114,16 @@ const Header = () => {
                     <div className="px-4 md:px-8 py-4 flex flex-row justify-between items-center gap-2 md:gap-6">
                         <div className="relative shrink-0">
                             <div className="md:p-2 flex items-center justify-start">
-                                <Image
-                                    src="/logo.png"
-                                    alt="RF Infracon"
-                                    width={200}
-                                    height={200}
-                                    className="object-contain w-44 md:w-48 3xl:w-96 h-auto"
-                                    priority
-                                />
+                                <Link href={"/"}>
+                                    <Image
+                                        src="/logo.png"
+                                        alt="RF Infracon"
+                                        width={200}
+                                        height={200}
+                                        className="object-contain w-44 md:w-48 3xl:w-96 h-auto"
+                                        priority
+                                    />
+                                </Link>
                             </div>
                         </div>
                         <div className="flex flex-row items-center gap-2 xl:gap-8 w-full xl:w-auto justify-end">
