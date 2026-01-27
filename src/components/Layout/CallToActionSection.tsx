@@ -52,7 +52,7 @@ export default function CallToActionSection({ onQuoteClick, className }: CallToA
                             </h2>
 
                             <p className="text-base sm:text-lg lg:text-2xl text-(--text-white) font-opensans leading-relaxed max-w-5xl mx-auto animate-fadeInUp delay-200">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.
+                                Get a Free Quote nowadays and construct with confidence.
                             </p>
 
                             <div className="pt-4 flex justify-center animate-fadeInUp delay-300">

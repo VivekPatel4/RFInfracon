@@ -11,35 +11,32 @@ export default function AboutSection() {
                         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">
                             About <span className="text-(--text-brand)">Ridhish Factory Infracon</span>
                         </h2>
-
-                        <p className="text-black font-opensans sm:text-lg mb-4 sm:mb-6">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                        </p>
-
                         <p className="text-(--text-secondary) font-opensans leading-relaxed text-sm sm:text-base md:text-lg max-w-full md:max-w-xl">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.
-                            Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna.
-                            Vivamus ac justo id sapien fermentum pretium.
+                            Ridhish Factory Infracon specializes in PEB Steel Buildings, business shed creation, warehouse improvement, and turnkey industrial EPC projects. With integrated information throughout design, fabrication, civil works, and erection, we provide single-factor duty for industrial construction initiatives. Our approach is going beyond production. We engineer manufacturing facility environments that guide equipment masses, workflow performance, compliance requirements, and destiny growth, handing over better factory solutions for the current industry.
                         </p>
-
-                        <ul className="space-y-2 sm:space-y-3 mt-6 sm:mt-8">
-                            <li className="flex items-start">
-                                <span className="text-black mr-2 sm:mr-3 text-lg sm:text-xl">•</span>
-                                <span className="text-(--text-secondary) font-opensans font-medium text-sm sm:text-base md:text-lg">Industry-leading expertise</span>
-                            </li>
-                            <li className="flex items-start">
-                                <span className="text-black mr-2 sm:mr-3 text-lg sm:text-xl">•</span>
-                                <span className="text-(--text-secondary) font-opensans font-medium text-sm sm:text-base md:text-lg">Cost-effective solutions</span>
-                            </li>
-                            <li className="flex items-start">
-                                <span className="text-black mr-2 sm:mr-3 text-lg sm:text-xl">•</span>
-                                <span className="text-(--text-secondary) font-opensans font-medium text-sm sm:text-base md:text-lg">Quality assured materials</span>
-                            </li>
-                            <li className="flex items-start">
-                                <span className="text-black mr-2 sm:mr-3 text-lg sm:text-xl">•</span>
-                                <span className="text-(--text-secondary) font-opensans font-medium text-sm sm:text-base md:text-lg">On-time project delivery</span>
-                            </li>
-                        </ul>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4 mt-8">
+                            {[
+                                "Industry-leading engineering know-how",
+                                "Cost-effective, execution-centered solutions",
+                                "Quality-assured materials and fabrication",
+                                "On-time challenge delivery with duty"
+                            ].map((item, index) => (
+                                <div key={index} className="flex items-start gap-3">
+                                    <div className="shrink-0 mt-1.5">
+                                        <Image
+                                            src="/home/true-icon.svg"
+                                            alt="Checkmark"
+                                            width={20}
+                                            height={20}
+                                            className="w-5 h-5"
+                                        />
+                                    </div>
+                                    <span className="text-(--text-secondary) font-opensans font-medium text-sm sm:text-base md:text-lg leading-tight">
+                                        {item}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
                     </div>
 
                     {/* Right Image */}

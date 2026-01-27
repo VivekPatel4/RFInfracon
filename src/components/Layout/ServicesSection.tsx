@@ -1,7 +1,6 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
-import { LucidePlay } from 'lucide-react';
 import { IoPlaySharp } from "react-icons/io5";
 import Badge from '../ui/Badge';
 
@@ -12,58 +11,7 @@ interface Service {
     isActive?: boolean;
 }
 
-export default function ServicesSection() {
-    const [services] = useState<Service[]>([
-        {
-            id: '1',
-            title: 'PEB Steel Buildings',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            isActive: false
-        },
-        {
-            id: '2',
-            title: 'Industrial Shed Construction',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            isActive: false
-        },
-        {
-            id: '3',
-            title: 'Warehouse Construction',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            isActive: false
-        },
-        {
-            id: '4',
-            title: 'Civil Construction & RCC Works',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            isActive: false
-        },
-        {
-            id: '5',
-            title: 'Turnkey Industrial EPC Projects',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            isActive: false
-        },
-        {
-            id: '6',
-            title: 'Structural Steel Fabrication',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            isActive: false
-        },
-        {
-            id: '7',
-            title: 'Precast Boundary Walls',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            isActive: false
-        },
-        {
-            id: '8',
-            title: 'Prefab Building Solutions',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            isActive: false
-        }
-    ]);
-
+export default function ServicesSection({ title, services }: { title?: string, services: Service[] }) {
     return (
         <section className="relative w-full py-20 bg-[#F8F9FA] overflow-hidden">
             {/* Background Image */}
@@ -83,9 +31,8 @@ export default function ServicesSection() {
                 <div className="text-center mb-16 space-y-4 animate-fadeInUp">
                     <Badge text="Our Services" />
                     <h2 className="text-4xl md:text-5xl font-bold font-play text-(--text-secondary)">
-                        Comprehensive <span className="text-(--primary-background)">Services</span>
+                        {title} <span className="text-(--primary-background)">Services</span>
                     </h2>
-
                     <p className="max-w-5xl font-opensans mx-auto text-(--text-secondary) text-lg">
                         Lorem iRpsum dolor sit amet, consectetur adipiscing elit. Lorem iRpsum dolor sit amet, consectetur adipiscing elit.                    </p>
                 </div>

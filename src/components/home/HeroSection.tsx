@@ -113,9 +113,9 @@ const HeroSection = () => {
 
                     {/* Description */}
                     <p className="text-[#DBDBDB] font-opensans text-lg leading-8 tracking-wider max-w-2xl animate-fadeInUp delay-200">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.
-                        Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna.
-                        Vivamus ac justo id sapien fermentum pretium.
+                        Ridhish Factory Infracon can provide stop-to-cease PEB steel buildings, industrial sheds, warehouses, and turnkey industrial EPC projects across Ahmedabad and Gujarat.
+                        From design and engineering to fabrication, civil works, and erection, we build commercial infrastructure that is sturdy, compliant, rapid to execute, and future-prepared.
+                        Serving Ahmedabad, Changodar, Sanand, Vatva GIDC, Naroda GIDC, Bavla, Dahej SEZ, Vapi & Gujarat statewide.
                     </p>
 
                     {/* Buttons */}

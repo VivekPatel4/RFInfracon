@@ -90,8 +90,7 @@ export default function TestimonialsSection() {
                             </h2>
 
                             <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) font-opensans leading-relaxed">
-                                We offer comprehensive pre-engineered building solutions
-                                tailored to your specific needs.
+                                We build long-term partnerships by delivering reliable results, transparent communication, and centers that perform reliably under real commercial situations.
                             </p>
                         </div>
 

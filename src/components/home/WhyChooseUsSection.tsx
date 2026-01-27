@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import { IoCheckmarkDoneCircleSharp } from "react-icons/io5";
+
 import Badge from '../ui/Badge';
 
 interface Feature {
@@ -10,50 +10,37 @@ interface Feature {
 }
 
 export default function WhyChooseUsSection() {
-    const leftFeatures: Feature[] = [
+    const features: Feature[] = [
         {
             id: '1',
-            title: 'Quality Material',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit dolor sit amet.',
+            title: 'In-House Design & Fabrication',
+            description: 'No third-party dependency',
         },
         {
             id: '2',
-            title: 'Experienced Team',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit dolor sit amet.',
+            title: 'PEB + Civil Integration',
+            description: 'Fewer coordination failures',
         },
         {
             id: '3',
-            title: 'Certified Excellence',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit dolor sit amet.',
+            title: 'Industrial Compliance Expertise',
+            description: 'GIDC & SEZ experience',
         },
         {
             id: '4',
-            title: 'Cost Effective',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit dolor sit amet.',
-        }
-    ];
-
-    const rightFeatures: Feature[] = [
+            title: 'On-Time Delivery Focus',
+            description: 'Structured execution planning',
+        },
         {
             id: '5',
-            title: 'On-Time Delivery',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit dolor sit amet.',
+            title: 'Cost-Efficient Engineering ',
+            description: 'Optimized steel consumption',
         },
         {
             id: '6',
-            title: 'Modern Technology',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit dolor sit amet.',
+            title: 'Safety-First Construction',
+            description: 'Controlled site execution',
         },
-        {
-            id: '7',
-            title: 'Customer Focus',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit dolor sit amet.',
-        },
-        {
-            id: '8',
-            title: 'Custom Solutions',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit dolor sit amet.',
-        }
     ];
 
     return (
@@ -75,7 +62,7 @@ export default function WhyChooseUsSection() {
                 <div className="text-center space-y-4 mb-16 animate-fadeInUp">
                     <Badge text="Why Choose Us" />
                     <h2 className="text-5xl font-bold font-play text-(--text-primary)">
-                        Why Clients <span className="text-(--text-brand)">Trust Us</span>
+                        Why Choose <span className="text-(--text-brand)">Ridhish Factory Infracon</span>
                     </h2>
                 </div>
 
@@ -92,11 +79,11 @@ export default function WhyChooseUsSection() {
                             />
                         </div>
                     </div>
-                    {/* Left Features */}
-                    <div className="w-full xl:w-1/3 space-y-5 animate-slideInLeft delay-200">
-                        {leftFeatures.map((feature) => (
+                    {/* Features Grid */}
+                    <div className="w-full xl:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 animate-slideInRight delay-200">
+                        {features.map((feature) => (
                             <div key={feature.id} className="group hover:bg-white/50 p-4 rounded-xl transition-colors duration-300">
-                                <div className="flex items-center justify-start md:justify-center xl:justify-start gap-3 mb-2">
+                                <div className="flex items-center justify-start gap-3 mb-2">
                                     <div className="text-(--text-secondary) group-hover:text-(--text-brand) transition-colors">
                                         <Image
                                             src="/home/true-icon.svg"
@@ -109,32 +96,7 @@ export default function WhyChooseUsSection() {
                                         {feature.title}
                                     </h3>
                                 </div>
-                                <p className="text-(--text-secondary) font-opensans text-lg leading-relaxed text-left md:text-center xl:text-left pl-10 md:pl-0 xl:pl-10">
-                                    {feature.description}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
-
-
-                    {/* Right Features */}
-                    <div className="w-full xl:w-1/3 space-y-5 animate-slideInRight delay-200">
-                        {rightFeatures.map((feature) => (
-                            <div key={feature.id} className="group hover:bg-white/50 p-4 rounded-xl transition-colors duration-300">
-                                <div className="flex items-center justify-start md:justify-center xl:justify-start gap-3 mb-2">
-                                    <div className="text-(--text-secondary) group-hover:text-(--text-brand) transition-colors">
-                                        <Image
-                                            src="/home/true-icon.svg"
-                                            alt="Checkmark"
-                                            width={20}
-                                            height={18}
-                                        />
-                                    </div>
-                                    <h3 className="text-lg font-bold text-(--text-secondary) font-play">
-                                        {feature.title}
-                                    </h3>
-                                </div>
-                                <p className="text-(--text-muted) font-opensans text-lg leading-relaxed text-left md:text-center xl:text-left pl-10 md:pl-0 xl:pl-10">
+                                <p className="text-(--text-secondary) font-opensans text-lg leading-relaxed text-left pl-10 md:pl-0 xl:pl-10">
                                     {feature.description}
                                 </p>
                             </div>

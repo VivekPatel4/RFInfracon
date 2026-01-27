@@ -19,26 +19,18 @@ const AboutSection = () => {
                 {/* Left Side: Title */}
                 <div className="w-full xl:w-4/11">
                     <h2 className="text-(--text-secondary) font-bold text-3xl md:text-4xl xl:text-5xl leading-tight tracking-wide font-play animate-slideInLeft">
-                        About Ridhish <br />
-                        Factory Infracon <br />
-                        Pre-Engineered <br />
-                        Buildings
+                        About Ridhish <br />Factory Infracon
                     </h2>
                 </div>
 
                 {/* Right Side: Description */}
                 <div className="w-full xl:w-7/12">
                     <p className="text-gray-600 font-opensans text-base md:text-xl xl:text-2xl leading-relaxed xl:leading-9 tracking-wide text-justify animate-fadeInUp delay-200">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi.
-                        Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna.
-                        Vivamus ac justo id sapien fermentum pretium. Cras commodo, erat non ultricies vulputate,
-                        eros neque placerat eros, et congue est lacus vel augue. Cras commodo, erat non ultricies
-                        vulputate, eros neque placerat eros, et congue est lacus vel augue. Cras commodo, erat non
-                        ultricies vulputate, eros neque placerat eros, et congue est lacus vel augue. Cras commodo,
-                        erat non ultricies vulputate, eros neque placerat eros, et congue est lacus vel augue.
+                        Ridhish Factory Infracon is a trusted PEB structure manufacturer and industrial construction company in Ahmedabad, specializing in factory setup, industrial shed construction, warehouse development, and turnkey EPC execution.<br />
+                        Unlike established shed contractors, we perform with a machine-driven approach combining structural metal fabrication, PEB layout, and on-site execution under a single responsibility model. This guarantees faster approvals, controlled charges, and predictable shipping timelines.<br />
+                        Our crew supports manufacturing units, logistics companies, pharma plants, food processing facilities, and engineering industries with systems designed for overall load performance, workflow efficiency, and long-term durability.
                     </p>
                 </div>
-
             </div>
         </section>
     );

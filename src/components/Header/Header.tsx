@@ -25,11 +25,12 @@ const Header = () => {
     // Navigation Links
     const navLinks = [
         { name: 'Home', href: '/', active: pathname === '/' },
-        { name: 'About Us', href: '/about-us', active: isActive('/about-us') },
-        { name: 'Projects', href: '/projects', active: isActive('/projects') },
+        { name: 'About Us', href: '/about-us', active: isActive('/about-us'), },
+        { name: 'Projects', href: '/projects', active: isActive('/projects'), disabled: true },
         {
             name: 'Services',
             href: '/services',
+            disabled: true,
             active: isActive('/services'),
             dropdown: [
                 { name: 'PEB Steel Buildings', href: '/services/peb-steel-buildings' },
@@ -45,6 +46,7 @@ const Header = () => {
         {
             name: 'Products',
             href: '/products',
+            disabled: true,
             active: isActive('/products'),
             dropdown: [
                 { name: 'Primary Frames (Columns & Rafters)', href: '/products/primary-frames' },
@@ -58,6 +60,7 @@ const Header = () => {
         {
             name: 'Industries Served',
             href: '/industrial-served',
+            disabled: true,
             active: isActive('/industrial-served'),
             dropdown: [
                 { name: 'Manufacturing Industries', href: '/industrial-served/manufacturing-industries' },
@@ -70,9 +73,9 @@ const Header = () => {
                 { name: 'Fabrication & Engineering Units', href: '/industrial-served/fabrication-engineering-units' },
             ]
         },
-        { name: 'Capabilities', href: '/capabilities', active: isActive('/capabilities') },
-        { name: 'Service Location', href: '/service-location', active: isActive('/service-location') },
-        { name: 'Blog', href: '/blog', active: isActive('/blog') },
+        { name: 'Capabilities', disabled: true, href: '/capabilities', active: isActive('/capabilities') },
+        { name: 'Service Location', disabled: true, href: '/service-location', active: isActive('/service-location') },
+        { name: 'Blog', disabled: true, href: '/blog', active: isActive('/blog') },
         { name: 'Contact Us', href: '/contactUs', active: isActive('/contactUs') },
     ];
 
@@ -176,15 +179,25 @@ const Header = () => {
                         <nav className="hidden xl:flex w-full justify-between items-center">
                             {navLinks.map((link: any, idx) => (
                                 <div key={idx} className="relative group h-full flex items-center">
-                                    <Link
-                                        href={link.href}
-                                        suppressHydrationWarning
-                                        className={`text-sm 3xl:text-xl transition-colors hover:text-(--primary-background) whitespace-nowrap flex items-center gap-1 p-1 3xl:p-3 xl: ${link.active ? 'text-(--primary-background) font-bold border-b-2 border-(--primary-background)' : 'text-(--text-secondary)'
-                                            }`}>
-                                        {link.active && <span className="text-lg leading-none">•</span>}
-                                        {link.name}
-                                        {link.dropdown && <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />}
-                                    </Link>
+                                    {link.disabled ? (
+                                        <span
+                                            className={`text-sm 3xl:text-xl whitespace-nowrap flex items-center gap-1 p-1 3xl:p-3 xl: text-gray-400 cursor-not-allowed ${link.active ? 'font-bold' : ''
+                                                }`}>
+                                            {link.active && <span className="text-lg leading-none">•</span>}
+                                            {link.name}
+                                            {link.dropdown && <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />}
+                                        </span>
+                                    ) : (
+                                        <Link
+                                            href={link.href}
+                                            suppressHydrationWarning
+                                            className={`text-sm 3xl:text-xl transition-colors hover:text-(--primary-background) whitespace-nowrap flex items-center gap-1 p-1 3xl:p-3 xl: ${link.active ? 'text-(--primary-background) font-bold border-b-2 border-(--primary-background)' : 'text-(--text-secondary)'
+                                                }`}>
+                                            {link.active && <span className="text-lg leading-none">•</span>}
+                                            {link.name}
+                                            {link.dropdown && <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />}
+                                        </Link>
+                                    )}
                                     {link.dropdown && (
                                         <div className="absolute top-full left-0 pt-2 w-72 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-300 z-50">
                                             <div className="bg-white shadow-xl rounded-md overflow-hidden flex flex-col py-2 border border-gray-100/50">
@@ -215,17 +228,27 @@ const Header = () => {
                     {/* Mobile Dropdown */}
                     {isMenuOpen && (
                         <div className="xl:hidden flex flex-col gap-2 pb-4">
-                            {navLinks.map((link, idx) => (
-                                <Link
-                                    key={idx}
-                                    href={link.href}
-                                    suppressHydrationWarning
-                                    onClick={() => setIsMenuOpen(false)}
-                                    className={`text-lg font-medium py-2 px-6 rounded hover:bg-gray-50 text-(--text-secondary) ${link.active ? 'text-(--primary-background)' : ''
-                                        }`}
-                                >
-                                    {link.name}
-                                </Link>
+                            {navLinks.map((link: any, idx) => (
+                                link.disabled ? (
+                                    <span
+                                        key={idx}
+                                        className={`text-lg font-medium py-2 px-6 rounded text-gray-400 cursor-not-allowed ${link.active ? 'text-gray-500' : ''
+                                            }`}
+                                    >
+                                        {link.name}
+                                    </span>
+                                ) : (
+                                    <Link
+                                        key={idx}
+                                        href={link.href}
+                                        suppressHydrationWarning
+                                        onClick={() => setIsMenuOpen(false)}
+                                        className={`text-lg font-medium py-2 px-6 rounded hover:bg-gray-50 text-(--text-secondary) ${link.active ? 'text-(--primary-background)' : ''
+                                            }`}
+                                    >
+                                        {link.name}
+                                    </Link>
+                                )
                             ))}
                         </div>
                     )}

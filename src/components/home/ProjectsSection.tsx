@@ -82,13 +82,12 @@ export default function ProjectsSection() {
                     <Badge text="Projects" />
 
                     <h2 className="text-5xl font-bold font-play leading-tight">
-                        <span className="text-(--text-secondary)">Featured </span>
+                        <span className="text-(--text-secondary)">Featured Industrial </span>
                         <span className="text-(--primary-background) ">Projects</span>
                     </h2>
 
                     <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) font-opensans  max-w-3xl mx-auto">
-                        We offer comprehensive pre-engineered building solutions tailored to
-                        your specific needs.
+                        We deliver factory sheds, warehouses, PEB structures, and turnkey business initiatives built to meet operational, safety, and expansion requirements.
                     </p>
                 </div>
 
@@ -205,7 +204,7 @@ export default function ProjectsSection() {
                             onClick={handleViewAllProjects}
                             endIcon={<IoMdArrowForward color="white" size={18} className="transition-transform duration-300 group-hover:translate-x-1" />}
                         >
-                            View All Projects
+                            Your Trusted Partner in Industrial Construction Excellence
                         </Button>
                     </Link>
                 </div>
