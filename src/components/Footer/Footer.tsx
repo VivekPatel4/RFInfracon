@@ -200,14 +200,14 @@ const Footer = () => {
           {/* Bottom Utility Links */}
           <div className="mt-11 flex justify-end gap-6 pt-6">
             <Link
-              href="#"
+              href="/privacy-policy"
               suppressHydrationWarning
               className="text-(--text-white) duration-300 text-md hover:text-(--text-brand) font-play"
             >
               Privacy Policy
             </Link>
             <Link
-              href="#"
+              href="/terms-&-conditions"
               suppressHydrationWarning
               className="text-(--text-white) duration-300 text-md hover:text-(--text-brand) font-play"
             >

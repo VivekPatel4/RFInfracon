@@ -182,9 +182,10 @@ const Page = () => {
                 backgroundImage="/ContactUs/banner.png"
                 breadcrumbText="GET IN TOUCH"
                 children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-(--text-white) mb-4 md:mb-6">
-                    <div className="text-(--text-white)">Something <span className="text-(--text-brand)">Great</span></div>
+                    <div className="text-(--text-white)">Let’s Build Your Factory <span className="text-(--text-brand)">Right</span></div>
                 </h1>}
-                description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium."
+                description="Share your project details and get expert guidance from our team.
+ We deliver reliable, execution-ready industrial solutions across Gujarat."
             />
 
             <div className="px-6 py-10 lg:px-12 lg:py-12 xl:px-24 xl:py-16">
@@ -192,7 +193,9 @@ const Page = () => {
                 <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-8">
                     <h2 className="text-4xl font-bold uppercase text-(--text-secondary)">Contact Us</h2>
                     <p className="md:w-1/2 font-opensans text-(--text-muted) text-sm md:text-lg">
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna.
+                        Planning a factory, warehouse, or PEB structure? <br />
+                        Share your project details and get expert guidance from our team. <br />
+                        We deliver reliable, execution-ready industrial solutions across Gujarat.
                     </p>
                 </div>
 
@@ -202,7 +205,7 @@ const Page = () => {
                         <h3 className="text-xl font-bold uppercase text-(--text-secondary) mb-4">Get In Touch</h3>
                         <div className="h-px bg-gray-300 w-full mb-6"></div>
                         <p className="text-(--text-muted) font-opensans mb-8">
-                            Fill out the form below and our team will get back to you within 24 hours with a detailed proposal.
+                            Fill the form and let’s get started.
                         </p>
 
 
