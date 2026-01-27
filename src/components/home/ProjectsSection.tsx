@@ -179,14 +179,14 @@ export default function ProjectsSection() {
                 <div className="flex justify-center gap-12 mb-12 lg:mb-16">
                     <button
                         onClick={handlePrevious}
-                        className="group w-14 h-14 rounded-full bg-black shadow-xl flex items-center justify-center hover:bg-(--primary-background) transition-all duration-300 active:scale-90"
+                        className="group cursor-pointer w-14 h-14 rounded-full bg-black shadow-xl flex items-center justify-center hover:bg-(--primary-background) transition-all duration-300 active:scale-90"
                         aria-label="Previous project"
                     >
                         <IoIosArrowBack color="white" size={24} className="transition-transform duration-300 group-hover:-translate-x-1" />
                     </button>
                     <button
                         onClick={handleNext}
-                        className="group w-14 h-14 rounded-full bg-black shadow-xl flex items-center justify-center hover:bg-(--primary-background) transition-all duration-300 active:scale-90"
+                        className="group cursor-pointer w-14 h-14 rounded-full bg-black shadow-xl flex items-center justify-center hover:bg-(--primary-background) transition-all duration-300 active:scale-90"
                         aria-label="Next project"
                     >
                         <IoIosArrowForward color="white" size={24} className="transition-transform duration-300 group-hover:translate-x-1" />

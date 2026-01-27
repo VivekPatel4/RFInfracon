@@ -120,10 +120,10 @@ const HeroSection = () => {
 
                     {/* Buttons */}
                     <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 w-full sm:w-auto animate-fadeInUp delay-300">
-                        <button className="w-full sm:w-64 xl:w-64 h-14 bg-(--primary-background) hover:bg-[#901f23] text-(--text-white) font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide hover:scale-105 duration-300">
+                        <button className="cursor-pointer w-full sm:w-64 xl:w-64 h-14 bg-(--primary-background) hover:bg-[#901f23] text-(--text-white) font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide hover:scale-105 duration-300">
                             Learn More <ArrowRight className="w-5 h-5" />
                         </button>
-                        <button className="w-full sm:w-64 xl:w-64 h-14 border border-(--border-light) text-(--text-white) hover:bg-white/10 font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide hover:scale-105 duration-300">
+                        <button className="cursor-pointer w-full sm:w-64 xl:w-64 h-14 border border-(--border-light) text-(--text-white) hover:bg-white/10 font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide hover:scale-105 duration-300">
                             <PlayCircle className="w-5 h-5" /> Watch Video
                         </button>
                     </div>

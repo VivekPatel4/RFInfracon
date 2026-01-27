@@ -107,11 +107,11 @@ export default function ServicesSection({ title, services }: { title?: string, s
                         </div>
 
                         {/* Center Play Button with Outer Glow */}
-                        <div className="relative z-10 flex items-center justify-center">
+                        <div className="relative z-10 flex items-center justify-center ">
                             {/* Outer Pulse/Glow */}
                             <div className="absolute w-25 h-25 bg-(--primary-background) opacity-20 rounded-full"></div>
                             {/* Main Button */}
-                            <div className="w-20 h-20 bg-(--primary-background) rounded-full flex items-center justify-center text-(--text-white) shadow-lg relative z-20">
+                            <div className="w-20  h-20 bg-(--primary-background) rounded-full flex items-center justify-center text-(--text-white) shadow-lg relative z-20">
                                 <IoPlaySharp size={30} fill="currentColor" className="ml-1" />
                             </div>
                         </div>

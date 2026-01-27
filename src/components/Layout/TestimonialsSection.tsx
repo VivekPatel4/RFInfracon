@@ -126,7 +126,7 @@ export default function TestimonialsSection() {
                                 // className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center border-[0.5px] border-(--border-primary) hover:bg-black hover:text-(--text-white) transition-colors duration-300 bg-transparent active:scale-95"
                                 aria-label="Previous testimonial"
                             >
-                                <IoIosArrowBack size={24} className="transition-transform duration-300 group-hover:-translate-x-1" />
+                                <IoIosArrowBack size={24} className="cursor-pointer transition-transform duration-300 group-hover:-translate-x-1" />
                             </button>
 
                             <div className="flex items-center gap-2 lg:gap-4">
@@ -144,7 +144,7 @@ export default function TestimonialsSection() {
                                 // className="w-10 h-10 lg:w-14 lg:h-14 flex items-center justify-center border-[0.5px] border-(--border-primary) hover:bg-black hover:text-(--text-white) transition-colors duration-300 bg-transparent active:scale-95"
                                 aria-label="Next testimonial"
                             >
-                                <IoIosArrowForward size={24} className="transition-transform duration-300 group-hover:translate-x-1" />
+                                <IoIosArrowForward size={24} className="cursor-pointer transition-transform duration-300 group-hover:translate-x-1" />
                             </button>
                         </div>
                     </div>
