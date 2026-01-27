@@ -7,9 +7,12 @@ import { IoIosArrowRoundForward } from 'react-icons/io';
 interface CallToActionSectionProps {
     onQuoteClick?: () => void;
     className?: string;
+    title?: string;
+    description?: string;
+    ButtonName?: string;
 }
 
-export default function CallToActionSection({ onQuoteClick, className }: CallToActionSectionProps) {
+export default function CallToActionSection({ onQuoteClick, className, title, description, ButtonName }: CallToActionSectionProps) {
     const handleGetQuote = (e: any): void => {
         if (onQuoteClick) {
             e.preventDefault();
@@ -48,17 +51,17 @@ export default function CallToActionSection({ onQuoteClick, className }: CallToA
                     <div className="relative z-10 px-4 sm:px-6 lg:px-14 py-12 lg:py-14">
                         <div className="text-center space-y-6 lg:space-y-6">
                             <h2 className="text-2xl sm:text-3xl lg:text-5xl font-bold text-(--text-white) font-play leading-tight animate-fadeInUp delay-100">
-                                Ready to Start your Next Project?
+                                {title}
                             </h2>
 
                             <p className="text-base sm:text-lg lg:text-2xl text-(--text-white) font-opensans leading-relaxed max-w-5xl mx-auto animate-fadeInUp delay-200">
-                                Get a Free Quote nowadays and construct with confidence.
+                                {description}
                             </p>
 
                             <div className="pt-4 flex justify-center animate-fadeInUp delay-300">
                                 <Link suppressHydrationWarning href={"/contactUs"}>
                                     <Button
-                                        text="Get a Free Quote"
+                                        text={ButtonName}
                                         text_font_size="text-lg lg:text-2xl"
                                         text_color="text-[var(--text-secondary)]"
                                         fill_background_color="bg-white"

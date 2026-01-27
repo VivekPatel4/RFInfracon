@@ -71,7 +71,7 @@ export default function Home() {
       <ProjectsSection />
       <WhatWeDoSection />
       <TestimonialsSection />
-      <CallToActionSection />
+      <CallToActionSection title="Your Trusted Partner in Industrial Construction Excellence" description="Whether you are planning a new factory, warehouse, or business enlargement, Ridhish Factory Infracon gives up-to-date execution with duty." ButtonName="Get a Free Quote" />
     </main>
   );
 }

@@ -86,7 +86,7 @@ export default function AboutUsPage() {
                 ]} />
             <ServicesSection title="Comprehensive" services={services} />
             <TestimonialsSection />
-            <CallToActionSection />
+            <CallToActionSection title="Ready to Start your Next Project?" description="Get a Free Quote nowadays and construct with confidence." ButtonName="Get a Free Quote" />
         </main>
     );
 }

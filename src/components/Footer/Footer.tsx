@@ -17,31 +17,7 @@ const Footer = () => {
   return (
     <footer className={`relative w-full`}>
       {/* Newsletter Section - Overlapping Box */}
-      {/* <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-[955px] z-20">
-        <div className="bg-(--bg-brand-alt) rounded-[50px] px-6 lg:px-12 xl:px-24 py-8 lg:py-[28px] flex flex-col items-start gap-2.5 shadow-xl relative overflow-hidden h-auto min-h-[219px] justify-center">
-          <div className="w-full flex flex-col gap-1 text-left">
-            <h2 className="text-2xl md:text-4xl font-bold text-(--text-white) font-play">
-              Subscribe to Newsletter
-            </h2>
-            <p className="text-(--text-white) text-sm md:text-lg font-play max-w-[425px]">
-              Subscribe to our newsletter to receive latest updates.
-            </p>
-          </div>
 
-          <div className="w-full">
-            <div className="flex w-full h-12 lg:h-12">
-              <input
-                type="email"
-                placeholder="Enter email address"
-                className="flex-1 px-6 h-full text-gray-700 outline-none border-none placeholder:text-gray-500 font-play rounded-l-md bg-(--primary-foreground) transition-all focus:ring-2 focus:ring-[#BA2028]"
-              />
-              <button className="bg-(--secondary-background) hover:bg-black text-(--text-white) px-8 h-full font-medium transition-all font-play rounded-r-md hover:scale-105 active:scale-95 duration-300">
-                Join
-              </button>
-            </div>
-          </div>
-        </div>
-      </div> */}
 
       {/* Main Footer Content */}
       <div className="w-full relative">
@@ -203,6 +179,26 @@ const Footer = () => {
                   >
                     {info?.phoneNumber || "+91 88662 01010"}
                   </Link>
+                </div>
+              </div>
+
+              {/* Newsletter Section */}
+              <div className="mt-10">
+                <h3 className="text-(--text-white) text-lg font-bold font-play mb-3">
+                  Subscribe to Newsletter
+                </h3>
+                <p className="text-[#B0AEAE] text-sm font-opensans mb-4 leading-relaxed">
+                  Subscribe to our newsletter to receive latest updates.
+                </p>
+                <div className="flex w-full h-10">
+                  <input
+                    type="email"
+                    placeholder="Enter email address"
+                    className="flex-1 px-4 h-full text-gray-700 text-sm outline-none border-none placeholder:text-gray-500 font-opensans rounded-l-md bg-(--primary-foreground) transition-all focus:ring-2 focus:ring-(--text-brand)"
+                  />
+                  <button className="bg-(--primary-background) hover:bg-(--primary-dark) text-(--text-white) px-6 h-full text-sm font-medium transition-all font-play rounded-r-md duration-300">
+                    Join
+                  </button>
                 </div>
               </div>
             </div>
