@@ -129,7 +129,7 @@ const HeroSection = () => {
                         From design & engineering to fabrication, civil construction, and erection, we build industrial infrastructure that is fast to execute, structurally compliant, and future-ready.
                         Serving Ahmedabad, Changodar, Sanand, Vatva GIDC, Naroda GIDC, Bavla, Dahej SEZ, Vapi & Gujarat statewide.
                     </p>
-                    <div className="flex gap-4 max-lg:justify-center">
+                    <div className="flex gap-4 flex-col sm:flex-row max-lg:justify-center">
                         <button className="px-8 py-3 text-base font-opensans font-semibold rounded uppercase border-2 border-(--button-bg-primary) bg-(--button-bg-primary) text-(--button-text-primary) transition-all hover:bg-[#d32f2f] hover:border-[#d32f2f] cursor-pointer">
                             Get Free Quote
                         </button>
