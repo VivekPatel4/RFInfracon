@@ -64,7 +64,7 @@ export default function ServicesSection({ title, services }: { title?: string, s
                     `}>
                                 {/* Default Icon (Red) - Hidden on Hover/Active */}
                                 <Image
-                                    src="/home/Services-icon.svg"
+                                    src={service.Red_img}
                                     alt="Service Icon"
                                     width={32}
                                     height={32}
@@ -72,7 +72,7 @@ export default function ServicesSection({ title, services }: { title?: string, s
                                 />
                                 {/* White Icon - Visible on Hover/Active */}
                                 <Image
-                                    src="/home/Services-whiteicon.svg"
+                                    src={service.White_img}
                                     alt="Service Icon White"
                                     width={32}
                                     height={32}
