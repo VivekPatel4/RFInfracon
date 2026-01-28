@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 interface ClientLayoutProps {
@@ -15,15 +15,30 @@ const ClientLayout: React.FC<ClientLayoutProps> = ({
     footer,
 }) => {
     const pathname = usePathname();
+    const [hostname, setHostname] = useState<string>("");
+
+    useEffect(() => {
+        if (typeof window !== "undefined") {
+            setHostname(window.location.hostname);
+        }
+    }, []);
 
     const noLayoutPaths = ["/landing-page", "/pebgujarat"];
-    const isNoLayoutPage = noLayoutPaths.includes(pathname);
+    const isNoLayoutPath = noLayoutPaths.includes(pathname);
+
+    const noLayoutHosts = [
+        "pebcompany.rfinfra.com",
+        "pebgujarat.rfinfra.com",
+    ];
+    const isNoLayoutHost = noLayoutHosts.includes(hostname);
+
+    const hideLayout = isNoLayoutPath || isNoLayoutHost;
 
     return (
         <>
-            {!isNoLayoutPage && header}
+            {!hideLayout && header}
             {children}
-            {!isNoLayoutPage && footer}
+            {!hideLayout && footer}
         </>
     );
 };
