@@ -30,16 +30,15 @@ export default function TrustedPartnerSection() {
                         </div>
 
                         {/* Description Text */}
-                        <div className="space-y-7 text-[#EFEDED] font-opensans text-lg max-w-2xl animate-fadeInUp delay-200">
+                        <div className="space-y-7 text-[#EFEDED] font-opensans text-lg max-w-2xl animate-fadeInUp delay-200 text-justify">
                             <p>
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla
-                                facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan
-                                tempus vel a urna. Vivamus ac justo id sapien fermentum pretium.
+                                Ridhish Factory Infracon delivers engineered industrial infrastructure for manufacturers, logistics operators, and industrial developers who demand strength, speed, and execution certainty.
                             </p>
                             <p>
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla
-                                facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan
-                                tempus vel a urna.
+                                We specialize in PEB steel buildings, factory sheds, warehouses, and turnkey industrial EPC projects, combining design intelligence with on-ground execution discipline. Every structure we build is planned for machinery loads, workflow efficiency, compliance readiness, and future expansion.
+                            </p>
+                            <p>
+                                From single-unit factories to extensive industrial facilities, we provide reliable construction solutions that perform long after project handover.
                             </p>
                         </div>
 

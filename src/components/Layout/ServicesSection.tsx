@@ -9,6 +9,8 @@ interface Service {
     title: string;
     description: string;
     isActive?: boolean;
+    White_img: string
+    Red_img: string
 }
 
 export default function ServicesSection({ title, services }: { title?: string, services: Service[] }) {
@@ -82,7 +84,7 @@ export default function ServicesSection({ title, services }: { title?: string, s
                                 {service.title}
                             </h3>
 
-                            <p className="text-(--text-muted) font-opensans leading-relaxed text-sm">
+                            <p className="text-(--text-muted) line-clamp-2 font-opensans leading-relaxed text-sm">
                                 {service.description}
                             </p>
                         </div>

@@ -49,7 +49,7 @@ export default function AboutUsPage() {
         {
             id: '7',
             title: 'Precast Boundary Walls',
-            description: 'Fast-deploy prefabricated solutions for industrial offices, utility blocks, and expansion facilities.',
+            description: 'Precast boundary walls are prefabricated concrete panels manufactured under controlled conditions and installed on-site. These panels are securely placed between precast or RCC columns, eliminating the need for conventional brickwork and enabling faster, cleaner construction.',
             isActive: false
         },
         {

@@ -86,8 +86,8 @@ export default function ProjectsSection() {
                         <span className="text-(--primary-background) ">Projects</span>
                     </h2>
 
-                    <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) font-opensans  max-w-3xl mx-auto">
-                        We deliver factory sheds, warehouses, PEB structures, and turnkey business initiatives built to meet operational, safety, and expansion requirements.
+                    <p className="text-sm sm:text-base lg:text-lg text-(--text-secondary) font-opensans  max-w-4xl mx-auto">
+                        We have delivered factory sheds, warehouses, cold storage facilities, and PEB structures designed to meet operational, safety, and scalability requirements across diverse industries.
                     </p>
                 </div>
 

@@ -23,7 +23,7 @@ export default function MissionVisionSection() {
                             <h2 className="text-xl sm:text-2xl lg:text-2xl font-bold text-(--text-primary) mb-3">
                                 Our Mission
                             </h2>
-                            <p className="text-(--text-secondary) font-opensans leading-relaxed text-sm sm:text-base lg:text-lg">
+                            <p className="text-justify text-(--text-secondary) font-opensans leading-relaxed text-sm sm:text-base lg:text-lg">
                                 To supply dependable, safe, and future-equipped industrial infrastructure via combining engineering precision, disciplined execution, and a deep knowledge of manufacturing unit operations, and to provide higher factory solutions for every customer.
                             </p>
                         </div>
@@ -47,7 +47,7 @@ export default function MissionVisionSection() {
                             <h2 className="text-xl sm:text-2xl lg:text-2xl font-bold text-(--text-white) mb-3">
                                 Our Vision
                             </h2>
-                            <p className="text-[#B0AEAE] font-opensans leading-relaxed text-sm sm:text-base lg:text-lg">
+                            <p className="text-[#B0AEAE] text-justify font-opensans leading-relaxed text-sm sm:text-base lg:text-lg">
                                 To end up a dependable commercial infrastructure partner across Gujarat by setting benchmarks in PEB production, turnkey execution, and structural excellence, while permitting industries to scale with self-assurance.
                             </p>
                         </div>

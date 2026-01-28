@@ -84,23 +84,25 @@ const Header = () => {
                     <div className="container mx-auto px-4 md:px-10 flex justify-between items-center h-full">
                         {/* Left Text */}
                         <div className="text-sm truncate hidden sm:block">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                            Better Factory Solutions
                         </div>
 
                         {/* Social Icons */}
                         <div className="flex items-center gap-3">
                             {[
-                                { icon: faFacebook, label: 'Facebook' },
-                                { icon: faYoutube, label: 'Youtube' },
-                                { icon: faSquareLinkedin, label: 'Linkedin' },
-                                { icon: faInstagram, label: 'Instagram' }
+                                { icon: faFacebook, label: 'Facebook', Link: "https://www.facebook.com/ridhishfactoryinfracon/" },
+                                // { icon: faYoutube, label: 'Youtube', Link:"https://www.youtube.com/@ridhishfactoryinfracon" },
+                                // { icon: faSquareLinkedin, label: 'Linkedin', Link:"https://www.linkedin.com/company/ridhishfactoryinfracon/" },
+                                { icon: faInstagram, label: 'Instagram', Link: "https://www.instagram.com/ridhishfactoryinfracon/" }
                             ].map((item, index) => (
-                                <div
-                                    key={index}
-                                    className="w-8 h-8 bg-(--primary-foreground) rounded-full flex items-center justify-center shadow-[0px_13px_18px_0px_#11132314] cursor-pointer hover:bg-gray-200 transition-colors"
-                                >
-                                    <FontAwesomeIcon icon={item.icon} className="w-5 h-5 text-(--text-secondary)" />
-                                </div>
+                                <Link key={index} target="_blank" href={item.Link} >
+                                    <div
+
+                                        className="w-8 h-8 bg-(--primary-foreground) rounded-full flex items-center justify-center shadow-[0px_13px_18px_0px_#11132314] cursor-pointer hover:bg-gray-200 transition-colors"
+                                    >
+                                        <FontAwesomeIcon icon={item.icon} className="w-5 h-5 text-(--text-secondary)" />
+                                    </div>
+                                </Link>
                             ))}
                         </div>
                     </div>
@@ -175,7 +177,7 @@ const Header = () => {
                 <div>
                     <div className="flex justify-between items-start md:items-center py-2 px-4 md:px-10">
                         {/* Desktop Menu */}
-                        <nav className="hidden xl:flex w-full justify-between items-center">
+                        <nav className="hidden xl:flex w-full justify-evenly items-center">
                             {navLinks.map((link: any, idx) => (
                                 <div key={idx} className="relative group h-full flex items-center">
                                     {link.disabled ? (

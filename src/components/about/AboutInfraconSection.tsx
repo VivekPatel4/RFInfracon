@@ -11,7 +11,7 @@ export default function AboutSection() {
                         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">
                             About <span className="text-(--text-brand)">Ridhish Factory Infracon</span>
                         </h2>
-                        <p className="text-(--text-secondary) font-opensans leading-relaxed text-sm sm:text-base md:text-lg max-w-full md:max-w-xl">
+                        <p className="text-(--text-secondary) text-justify font-opensans leading-relaxed text-sm sm:text-base md:text-lg max-w-full md:max-w-xl">
                             Ridhish Factory Infracon specializes in PEB Steel Buildings, business shed creation, warehouse improvement, and turnkey industrial EPC projects. With integrated information throughout design, fabrication, civil works, and erection, we provide single-factor duty for industrial construction initiatives. Our approach is going beyond production. We engineer manufacturing facility environments that guide equipment masses, workflow performance, compliance requirements, and destiny growth, handing over better factory solutions for the current industry.
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4 mt-8">
@@ -31,7 +31,7 @@ export default function AboutSection() {
                                             className="w-5 h-5"
                                         />
                                     </div>
-                                    <span className="text-(--text-secondary) font-opensans font-medium text-sm sm:text-base md:text-lg leading-tight">
+                                    <span className="text-(--text-brand) font-opensans font-medium text-sm sm:text-base md:text-lg leading-tight">
                                         {item}
                                     </span>
                                 </div>

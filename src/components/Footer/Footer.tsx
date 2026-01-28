@@ -55,19 +55,20 @@ const Footer = () => {
               </p>
               <div className="flex gap-4 pt-2 justify-center lg:justify-start">
                 {[
-                  { icon: faFacebook, label: 'Facebook' },
-                  { icon: faYoutube, label: 'Youtube' },
-                  { icon: faSquareLinkedin, label: 'Linkedin' },
-                  { icon: faInstagram, label: 'Instagram' }
+                  { icon: faFacebook, label: 'Facebook', Link:"https://www.facebook.com/ridhishfactoryinfracon/" },
+                  // { icon: faYoutube, label: 'Youtube', Link:"https://www.youtube.com/@ridhishfactoryinfracon" },
+                  // { icon: faSquareLinkedin, label: 'Linkedin', Link:"https://www.linkedin.com/company/ridhishfactoryinfracon/" },
+                  { icon: faInstagram, label: 'Instagram', Link:"https://www.instagram.com/ridhishfactoryinfracon/" }
                 ].map((item, i) => (
                   <Link
                     key={i}
-                    href="#"
+                    href={item.Link}
+                    target="_blank"
                     suppressHydrationWarning
                     aria-label={item.label}
                     className="w-10 h-10 bg-(--primary-foreground) rounded-full flex items-center justify-center hover:bg-(--primary-background) transition-all duration-300 group hover:scale-110 hover:-translate-y-1"
                   >
-                    <FontAwesomeIcon icon={item.icon} className="w-5 h-5 text-(--text-secondary) group-hover:text-(--text-white) transition-colors" />
+                    <FontAwesomeIcon icon={item.icon} size={"xl"} className="text-(--text-secondary) group-hover:text-(--text-white) transition-colors" />
                   </Link>
                 ))}
               </div>
