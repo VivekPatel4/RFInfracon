@@ -18,9 +18,9 @@ export default function TestimonialsSection() {
     const testimonials: Testimonial[] = [
         {
             id: "1",
-            name: "Naushad Khan",
+            name: "Narendra Sharma",
             message:
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium.",
+                "RF Infracon provided exceptional service for our industrial shed. The structural integrity and finish are impressive. Highly satisfied with their professionalism.",
             rating: 5,
         },
         {
@@ -28,14 +28,14 @@ export default function TestimonialsSection() {
             name: "Rahul Sharma",
             message:
                 "Excellent service and timely delivery. The team at RF Infracon is highly professional and dedicated to their work. Highly recommended for industrial projects.",
-            rating: 5,
+            rating: 4,
         },
         {
             id: "3",
-            name: "Priya Patel",
+            name: "Prateek Patel",
             message:
                 "The quality of the PEB structure provided was top-notch. They understood our requirements perfectly and delivered exactly what we needed within the budget.",
-            rating: 4,
+            rating: 5,
         },
         {
             id: "4",
@@ -43,6 +43,13 @@ export default function TestimonialsSection() {
             message:
                 "Great experience working with Ridhish Factory. Their expertise in turnkey projects is evident in the flawless execution of our warehouse construction.",
             rating: 5,
+        },
+        {
+            id: "5",
+            name: "Vinay Patel",
+            message:
+                "We engaged RF Infracon for a large-scale cold storage facility. Their attention to detail and adherence to safety standards were commendable.",
+            rating: 4,
         },
     ];
 

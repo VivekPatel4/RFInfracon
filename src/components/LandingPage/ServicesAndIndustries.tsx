@@ -17,41 +17,40 @@ const ServicesAndIndustries = () => {
     }, [dispatch]);
 
     const services = [
-        { icon: <Building2 className="w-6 h-6 text-(--text-white)" />, title: "Pre-Engineer", subtitle: "Buildings" },
-        { icon: <Warehouse className="w-6 h-6 text-(--text-white)" />, title: "Warehouse PEB", subtitle: "Structures" },
-        { icon: <Factory className="w-6 h-6 text-(--text-white)" />, title: "Factory &", subtitle: "Manufacturing Units" },
-        { icon: <Ruler className="w-6 h-6 text-(--text-white)" />, title: "Turnkey Design", subtitle: "" },
-        { icon: <Hammer className="w-6 h-6 text-(--text-white)" />, title: "Fabrication &", subtitle: "Erection" },
+        { icon: <Building2 className="w-6 h-6 text-(--text-white)" />, title: "Pre-Engineered Buildings" },
+        { icon: <Warehouse className="w-6 h-6 text-(--text-white)" />, title: "Warehouse PEB Structures" },
+        { icon: <Factory className="w-6 h-6 text-(--text-white)" />, title: "Factory & Manufacturing Units" },
+        { icon: <Ruler className="w-6 h-6 text-(--text-white)" />, title: "Turnkey Design, Fabrication & Erection" },
     ];
 
     const industries = [
         {
             icon: <Warehouse className="w-8 h-8 text-(--primary-background)" />,
-            title: "Warehouses & Logistics",
-            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing."
+            title: "Warehousing & Logistics",
+            description: "PEB warehouses, logistics parks, distribution centers, and storage facilities."
         },
         {
             icon: <Warehouse className="w-8 h-8 text-(--primary-background)" />,
             title: "Cold Storage",
-            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing."
+            description: "Temperature-controlled industrial structures designed for food, pharma, and agri storage."
         },
         {
             icon: <Factory className="w-8 h-8 text-(--primary-background)" />,
             title: "Power Plants",
-            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing."
+            description: "Structural steel and PEB buildings for energy, utility, and infrastructure projects."
         },
         {
             icon: <Factory className="w-8 h-8 text-(--primary-background)" />,
             title: "Industrial Manufacturing",
-            description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing."
+            description: "Factory sheds and industrial buildings for engineering, fabrication, pharma, textile, and food processing units."
         },
     ];
 
     return (
         <section className="w-full max-w-screen-2xl mx-auto px-4 md:px-12 py-12 font-sans text-(--text-secondary)">
             {/* Services Row */}
-            <h2 className="text-center text-3xl font-bold mb-8 font-play">Services</h2>
-            <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-16">
+            <h2 className="text-center text-3xl font-bold mb-8 font-play">Our Industrial Construction Services</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 justify-center items-center gap-6 mb-16">
                 {services.map((service, index) => (
                     <div key={index} className="bg-(--bg-primary) border border-(--bg-brand-soft) shadow-sm rounded-lg p-4 flex items-center gap-3 transition-transform hover:-translate-y-1">
                         <div className="bg-(--primary-background) p-2 rounded shrink-0">
@@ -59,7 +58,6 @@ const ServicesAndIndustries = () => {
                         </div>
                         <div className="text-sm font-bold leading-tight">
                             <div className="block">{service.title}</div>
-                            {service.subtitle && <div className="block">{service.subtitle}</div>}
                         </div>
                     </div>
                 ))}
@@ -67,7 +65,7 @@ const ServicesAndIndustries = () => {
 
             {/* Industry Served Section */}
             <div className="bg-(--bg-quinary) rounded-3xl p-8 lg:p-12 mb-16">
-                <h2 className="text-center text-3xl font-bold mb-10 font-play">Industry Served</h2>
+                <h2 className="text-center text-3xl font-bold mb-10 font-play">Industries We Serve</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {industries.map((industry, index) => (
                         <div key={index} className="bg-(--bg-primary) rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
@@ -84,10 +82,10 @@ const ServicesAndIndustries = () => {
             </div>
 
             {/* Bottom Split Section */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 md:gap-8">
                 {/* Visual Proof */}
                 <div className="col-span-2 border border-(--border-gray) rounded-2xl p-6 md:p-8">
-                    <h3 className="text-2xl font-bold mb-6 font-play">Visual Proof</h3>
+                    <h3 className="text-2xl font-bold mb-6 font-play">Visual Proof of Execution</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div className="space-y-2">
                             <div className="aspect-4/3 relative rounded-lg overflow-hidden bg-(--bg-base)">
@@ -98,7 +96,7 @@ const ServicesAndIndustries = () => {
                                     className="object-cover hover:scale-105 transition-transform duration-500"
                                 />
                             </div>
-                            <p className="text-center text-sm font-medium">Real project photos</p>
+                            <p className="text-center text-sm font-medium">Real factory shed projects</p>
                         </div>
                         <div className="space-y-2">
                             <div className="aspect-4/3 relative rounded-lg overflow-hidden bg-(--bg-base)">
@@ -109,7 +107,7 @@ const ServicesAndIndustries = () => {
                                     className="object-cover hover:scale-105 transition-transform duration-500"
                                 />
                             </div>
-                            <p className="text-center text-sm font-medium">Manufacturing unit images</p>
+                            <p className="text-center text-sm font-medium">Warehouse and manufacturing unit images</p>
                         </div>
                     </div>
                 </div>

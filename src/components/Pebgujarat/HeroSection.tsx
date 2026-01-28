@@ -1,0 +1,213 @@
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { requestQuote } from "@/axios/AxiosConfig";
+
+const HeroSection = () => {
+    const [formData, setFormData] = useState({
+        fullName: "",
+        phoneNumber: "",
+        email: "",
+        projectDetails: ""
+    });
+    const [loading, setLoading] = useState(false);
+    const [status, setStatus] = useState<{ type: 'success' | 'error' | '', message: string }>({ type: '', message: '' });
+
+    const [errors, setErrors] = useState({
+        fullName: "",
+        phoneNumber: "",
+        email: "",
+        projectDetails: ""
+    });
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+        setErrors({ ...errors, [e.target.name]: "" });
+    };
+
+    const validate = () => {
+        let tempErrors = { fullName: "", phoneNumber: "", email: "", projectDetails: "" };
+        let isValid = true;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!formData.fullName.trim()) {
+            tempErrors.fullName = "Name is required";
+            isValid = false;
+        }
+        if (!formData.phoneNumber.trim()) {
+            tempErrors.phoneNumber = "Phone No. is required";
+            isValid = false;
+        }
+        if (!formData.email.trim()) {
+            tempErrors.email = "Email is required";
+            isValid = false;
+        } else if (!emailRegex.test(formData.email)) {
+            tempErrors.email = "Invalid email format";
+            isValid = false;
+        }
+        if (!formData.projectDetails.trim()) {
+            tempErrors.projectDetails = "Requirement is required";
+            isValid = false;
+        }
+
+        setErrors(tempErrors);
+        return isValid;
+    };
+
+    const handleSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+
+        if (!validate()) return;
+
+        setLoading(true);
+        setStatus({ type: '', message: '' });
+
+        try {
+            const response = await requestQuote(formData);
+
+            if (response.status === 201) {
+                setStatus({ type: 'success', message: 'Quote request sent successfully!' });
+                setFormData({ fullName: "", phoneNumber: "", email: "", projectDetails: "" });
+            } else {
+                setStatus({ type: 'error', message: response.data?.message || 'Something went wrong.' });
+            }
+        } catch (error: any) {
+            console.error("Error submitting form:", error);
+            const errorMessage = error?.response?.data?.message || 'Failed to send request. Please try again.';
+            setStatus({ type: 'error', message: errorMessage });
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <section className="relative w-full min-h-screen bg-[url('/landing-page/banner.jpg')] bg-cover bg-center flex flex-col justify-center p-8 text-(--text-white) overflow-hidden isolate">
+            {/* Dark Gradient Overlay */}
+            <div
+                className="absolute inset-0 -z-10 opacity-90"
+                style={{
+                    background: 'linear-gradient(121.87deg, #000000 16.23%, #000000 44%, #492626 69.2%, #BA2028 94.72%)'
+                }}
+            ></div>
+
+            {/* Grid Overlay */}
+            <div
+                className="absolute inset-0 -z-10 pointer-events-none bg-size-[50px_50px]"
+                style={{
+                    backgroundImage: `
+            linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px)
+          `
+                }}
+            ></div>
+
+            {/* Navigation / Logo Area */}
+            <nav className="w-full flex items-center">
+                <Link suppressHydrationWarning href="/">
+                    <Image
+                        src="/landing-page/white-logo.png"
+                        alt="RF Infracon Logo"
+                        width={300}
+                        height={50}
+                        className="object-cover"
+                        priority
+                    />
+                </Link>
+            </nav>
+
+            <div className="flex justify-between items-center max-w-7xl w-full mx-auto gap-16 max-lg:flex-col max-lg:text-center max-lg:gap-12">
+                {/* Left Content */}
+                <div className="flex-1 max-lg:flex-none">
+                    <h1 className="font-play text-[4rem] leading-[1.1] font-bold uppercase mb-6 max-lg:text-[3rem] max-sm:text-[2.5rem]">
+                        <span className="text-(--text-white) block">PEB Structure Manufacturer</span>
+                        <span className="text-(--text-brand) block">in Ahmedabad & Gujarat</span>
+                    </h1>
+                    <p className="font-opensans text-(--text-light) text-lg leading-relaxed max-w-2xl mb-10">
+                        Ridhish Factory Infracon is a trusted PEB structure manufacturer in Ahmedabad, delivering PEB steel buildings, industrial sheds, warehouses, and turnkey industrial EPC projects across Gujarat. <br />
+                        From design & engineering to fabrication, civil construction, and erection, we build industrial infrastructure that is fast to execute, structurally compliant, and future-ready.
+                        Serving Ahmedabad, Changodar, Sanand, Vatva GIDC, Naroda GIDC, Bavla, Dahej SEZ, Vapi & Gujarat statewide.
+                    </p>
+                    <div className="flex gap-4 flex-col max-lg:justify-center">
+                        <button className="px-8 py-3 text-base font-opensans font-semibold rounded uppercase border-2 border-(--button-bg-primary) bg-(--button-bg-primary) text-(--button-text-primary) transition-all hover:bg-[#d32f2f] hover:border-[#d32f2f] cursor-pointer">
+                            Get Free Quote
+                        </button>
+                        <button className="px-10 py-3 text-base font-opensans font-semibold rounded uppercase border-2 border-white bg-transparent text-(--text-white) transition-all cursor-pointer">
+                            Call Now
+                        </button>
+                    </div>
+                </div>
+
+                {/* Right Content - Form */}
+                <div className="flex-none w-full max-w-[450px] z-10 max-lg:max-w-[500px]">
+                    <div className="bg-(--bg-primary) p-10 rounded-xl shadow-2xl max-sm:p-6">
+                        <h2 className="text-(--text-secondary) font-play text-2xl font-bold mb-6">Request a Project Quote</h2>
+                        <form onSubmit={handleSubmit}>
+                            <div className="mb-4">
+                                <input
+                                    type="text"
+                                    name="fullName"
+                                    value={formData.fullName}
+                                    onChange={handleChange}
+                                    placeholder="Name"
+                                    className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary)"
+                                />
+                                {errors.fullName && <p className="text-red-500 text-sm mt-1">{errors.fullName}</p>}
+                            </div>
+                            <div className="mb-4">
+                                <input
+                                    type="number"
+                                    name="phoneNumber"
+                                    value={formData.phoneNumber}
+                                    onChange={handleChange}
+                                    onWheel={(e) => (e.target as HTMLInputElement).blur()}
+                                    placeholder="Phone No."
+                                    className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary) [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                />
+                                {errors.phoneNumber && <p className="text-red-500 text-sm mt-1">{errors.phoneNumber}</p>}
+                            </div>
+                            <div className="mb-4">
+                                <input
+                                    type="email"
+                                    name="email"
+                                    value={formData.email}
+                                    onChange={handleChange}
+                                    placeholder="Email"
+                                    className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary)"
+                                />
+                                {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
+                            </div>
+                            <div className="mb-4">
+                                <textarea
+                                    name="projectDetails"
+                                    value={formData.projectDetails}
+                                    onChange={handleChange}
+                                    placeholder="Your Requirement"
+                                    className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary) resize-y"
+                                    rows={3}
+                                ></textarea>
+                                {errors.projectDetails && <p className="text-red-500 text-sm mt-1">{errors.projectDetails}</p>}
+                            </div>
+
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className={`w-full p-3.5 bg-(--button-bg-primary) text-(--button-text-primary) border-none rounded text-base font-bold uppercase cursor-pointer transition-colors hover:bg-[#d32f2f] mt-2 ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
+                            >
+                                {loading ? 'Sending...' : 'Get Detailed Estimate'}
+                            </button>
+                            {status.message && (
+                                <div className={`mt-4 text-center text-sm ${status.type === 'success' ? 'text-green-600' : 'text-red-600'}`}>
+                                    {status.message}
+                                </div>
+                            )}
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default HeroSection;

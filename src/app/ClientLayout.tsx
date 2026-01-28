@@ -16,13 +16,14 @@ const ClientLayout: React.FC<ClientLayoutProps> = ({
 }) => {
     const pathname = usePathname();
 
-    const isLandingPage = pathname === "/landing-page";
+    const noLayoutPaths = ["/landing-page", "/pebgujarat"];
+    const isNoLayoutPage = noLayoutPaths.includes(pathname);
 
     return (
         <>
-            {!isLandingPage && header}
+            {!isNoLayoutPage && header}
             {children}
-            {!isLandingPage && footer}
+            {!isNoLayoutPage && footer}
         </>
     );
 };
