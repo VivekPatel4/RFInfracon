@@ -190,10 +190,10 @@ const Page = () => {
 
             <div className="px-6 py-10 lg:px-12 lg:py-12 xl:px-24 xl:py-16">
                 {/* Header Section */}
-                <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-8">
+                <div className="flex flex-col justify-between mb-8 gap-8">
                     <h2 className="text-4xl font-bold uppercase text-(--text-secondary)">Contact Us</h2>
                     <p className="md:w-1/2 font-opensans text-(--text-muted) text-sm md:text-lg">
-                        Planning a factory, warehouse, or PEB structure? <br />
+                        <p className='font-semibold'>Planning a factory, warehouse, or PEB structure?</p>
                         Share your project details and get expert guidance from our team. <br />
                         We deliver reliable, execution-ready industrial solutions across Gujarat.
                     </p>
@@ -208,8 +208,6 @@ const Page = () => {
                             Fill the form and let’s get started.
                         </p>
 
-
-
                         {state.error && (
                             <div className="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
                                 {state.error}
@@ -220,7 +218,7 @@ const Page = () => {
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <InputField
-                                        label="Full Name"
+                                        label="Full Name*"
                                         name="fullName"
                                         placeholder="your name"
                                         onChange={() => handleInputChange('fullName')}
@@ -229,7 +227,7 @@ const Page = () => {
                                 </div>
                                 <div>
                                     <InputField
-                                        label="Phone Number"
+                                        label="Phone Number*"
                                         name="phoneNumber"
                                         placeholder="+91 88662 01010"
                                         onChange={() => handleInputChange('phoneNumber')}
@@ -240,7 +238,7 @@ const Page = () => {
 
                             <div>
                                 <InputField
-                                    label="Email Address"
+                                    label="Email Address*"
                                     name="email"
                                     type="email"
                                     placeholder="ridhishfactory@gmail.com"
@@ -251,10 +249,19 @@ const Page = () => {
 
                             <div>
                                 <SelectField
-                                    label="Select Services Required"
+                                    label="Select Services Required*"
                                     name="serviceRequired"
                                     placeholder="Select Services Required"
-                                    options={['Service 1', 'Service 2']}
+                                    options={[
+                                        'PEB Steel Buildings',
+                                        'Industrial Shed Construction',
+                                        'Warehouse Construction',
+                                        'Turnkey Industrial EPC Projects',
+                                        'Civil Construction & RCC Works',
+                                        'Structural Steel Fabrication',
+                                        'Precast Boundary Walls',
+                                        'Prefab Building Solutions'
+                                    ]}
                                     className="text-gray-500"
                                     onChange={() => handleInputChange('serviceRequired')}
                                 />
@@ -263,7 +270,7 @@ const Page = () => {
 
                             <div>
                                 <TextArea
-                                    label="Project Details"
+                                    label="Project Details*"
                                     name="projectDetails"
                                     placeholder="Project Details..."
                                     rows={4}

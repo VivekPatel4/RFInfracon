@@ -63,8 +63,8 @@ export default function ServicesSection({ title, services }: { title?: string, s
                         >
                             {/* Icon Container */}
                             <div className={`
-                        w-16 h-16 mb-6 flex items-center justify-center rounded-lg transition-colors relative
-                        ${service.isActive ? 'bg-(--primary-background)' : 'bg-[#BA202826] group-hover:bg-(--primary-background)'}
+                        w-16 h-16 mb-6 flex items-center justify-center rounded-lg transition-colors relative border border-transparent
+                        ${service.isActive ? 'bg-(--primary-background)' : 'bg-[#BA202826] group-hover:bg-(--primary-background) group-hover:border-white'}
                     `}>
                                 {/* Default Icon (Red) - Hidden on Hover/Active */}
                                 <Image
