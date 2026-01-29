@@ -97,16 +97,16 @@ const HeroSection = () => {
                 </Swiper>
             </div>
 
-            <div className="container mx-auto relative z-20 flex flex-col xl:flex-row items-start justify-between gap-10 xl:gap-0">
+            <div className="container mx-auto px-4 sm:px-0 py-12 xl:py-0 relative z-20 flex flex-col xl:flex-row items-start justify-between gap-10 xl:gap-0">
                 <div className="w-full xl:w-auto flex flex-col gap-6 text-left">
                     <div className="flex items-baseline gap-1">
-                        <div className="w-20 sm:w-24 md:w-40 h-px bg-(--primary-background) border border-(--text-brand)" />
+                        <div className="hidden sm:block w-20 sm:w-24 md:w-40 h-px bg-(--primary-background) border border-(--text-brand)" />
                         <h2 className="text-sm sm:text-base md:text-lg font-bold leading-relaxed text-(--text-brand) -ml-0.5">
                             WELCOME TO RF INFRACON
                         </h2>
                     </div>
 
-                    <div className="ml-20 sm:ml-24 md:ml-40">
+                    <div className="ml-0 sm:ml-24 md:ml-40">
                         <h1 className="text-2xl sm:text-4xl md:text-5xl max-w-[90%] md:max-w-[80%] lg:max-w-[60%] font-bold text-(--text-white) mb-4 md:mb-5">
                             <span className="text-(--text-white)">PEB STRUCTURE</span><br />
                             <span className="text-(--text-brand)">Factory</span><br />
@@ -123,7 +123,7 @@ const HeroSection = () => {
                         {/* Buttons */}
                         <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 w-full sm:w-auto delay-300">
                             <button className="cursor-pointer w-full sm:w-64 xl:w-64 h-14 bg-(--primary-background) hover:bg-[#901f23] text-(--text-white) font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide hover:scale-105 duration-300">
-                                Learn More <ArrowRight className="w-5 h-5" />
+                                Contact Us <ArrowRight className="w-5 h-5" />
                             </button>
                             <button className="cursor-pointer w-full sm:w-64 xl:w-64 h-14 border border-(--border-light) text-(--text-white) hover:bg-white/10 font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide hover:scale-105 duration-300">
                                 <PlayCircle className="w-5 h-5" /> Watch Video

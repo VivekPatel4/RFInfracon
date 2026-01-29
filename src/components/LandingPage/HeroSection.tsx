@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { requestQuote } from "@/axios/AxiosConfig";
+import { useAppSelector } from "@/store/hooks";
 
 const HeroSection = () => {
     const [formData, setFormData] = useState({
@@ -15,12 +16,35 @@ const HeroSection = () => {
     const [loading, setLoading] = useState(false);
     const [status, setStatus] = useState<{ type: 'success' | 'error' | '', message: string }>({ type: '', message: '' });
 
+    const { contactInfo } = useAppSelector((state) => state.contactInfo);
+    const info = contactInfo && contactInfo.length > 0 ? contactInfo[0] : null;
+
     const [errors, setErrors] = useState({
         fullName: "",
         phoneNumber: "",
         email: "",
         projectDetails: ""
     });
+
+    const formRef = useRef<HTMLDivElement>(null);
+    const nameInputRef = useRef<HTMLInputElement>(null);
+    const [isBouncing, setIsBouncing] = useState(false);
+
+    const handleGetFreeQuote = (e: React.MouseEvent) => {
+        e.preventDefault();
+        if (formRef.current) {
+            formRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setIsBouncing(false); // Reset first
+            setTimeout(() => {
+                setIsBouncing(true);
+                setTimeout(() => setIsBouncing(false), 1000); // Duration matches animation
+            }, 10);
+        }
+
+        if (nameInputRef.current) {
+            nameInputRef.current.focus({ preventScroll: true });
+        }
+    };
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -103,49 +127,59 @@ const HeroSection = () => {
                 }}
             ></div>
 
-            {/* Navigation / Logo Area */}
-            <nav className="w-full flex items-center">
-                <Link suppressHydrationWarning href="/">
-                    <Image
-                        src="/landing-page/white-logo.png"
-                        alt="RF Infracon Logo"
-                        width={200}
-                        height={50}
-                        className="object-cover"
-                        priority
-                    />
-                </Link>
-            </nav>
-
             <div className="flex justify-between items-center max-w-7xl w-full mx-auto gap-16 max-lg:flex-col max-lg:text-center max-lg:gap-12">
                 {/* Left Content */}
                 <div className="flex-1 max-lg:flex-none">
-                    <h1 className="font-play text-[4rem] leading-[1.1] font-bold uppercase mb-6 max-lg:text-[3rem] max-sm:text-[2.5rem]">
+                    <Link suppressHydrationWarning href="https://rfinfra.com/">
+                        <Image
+                            src="/landing-page/white-logo.png"
+                            alt="RF Infracon Logo"
+                            width={200}
+                            height={50}
+                            className="object-cover"
+                            priority
+                        />
+                    </Link>
+                    <h1 className="font-play text-[3rem] leading-[1.1] font-bold uppercase my-6 max-lg:text-[2rem] max-sm:text-[2rem]">
                         <span className="text-(--text-white) block">PEB Structure Manufacturer &</span>
                         <span className="text-(--text-brand) block">Turnkey Industrial Construction Company</span>
                     </h1>
-                    <p className="font-opensans text-(--text-light) text-lg leading-relaxed max-w-2xl mb-10">
+                    <p className="font-opensans text-(--text-light) text-lg leading-relaxed max-w-2xl mb-10 text-justify">
                         Ridhish Factory Infracon is a trusted PEB structure manufacturer in Ahmedabad, delivering PEB steel buildings, industrial sheds, warehouses, and turnkey industrial EPC projects across Gujarat. <br />
                         From design & engineering to fabrication, civil construction, and erection, we build industrial infrastructure that is fast to execute, structurally compliant, and future-ready.
                         Serving Ahmedabad, Changodar, Sanand, Vatva GIDC, Naroda GIDC, Bavla, Dahej SEZ, Vapi & Gujarat statewide.
                     </p>
                     <div className="flex gap-4 flex-col sm:flex-row max-lg:justify-center">
-                        <button className="px-8 py-3 text-base font-opensans font-semibold rounded uppercase border-2 border-(--button-bg-primary) bg-(--button-bg-primary) text-(--button-text-primary) transition-all hover:bg-[#d32f2f] hover:border-[#d32f2f] cursor-pointer">
+                        <button
+                            onClick={handleGetFreeQuote}
+                            className="px-8 py-3 text-base font-opensans font-semibold rounded uppercase border-2 border-(--button-bg-primary) bg-(--button-bg-primary) text-(--button-text-primary) transition-all hover:bg-[#d32f2f] hover:border-[#d32f2f] cursor-pointer"
+                        >
                             Get Free Quote
                         </button>
-                        <button className="px-10 py-3 text-base font-opensans font-semibold rounded uppercase border-2 border-white bg-transparent text-(--text-white) transition-all cursor-pointer">
-                            Call Now
-                        </button>
+                        <Link
+                            suppressHydrationWarning
+                            href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
+                            className="text-(--text-light) hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed "
+                        >
+                            <button className="px-10 py-3 text-base font-opensans font-semibold rounded uppercase border-2 border-white bg-transparent text-(--text-white) transition-all cursor-pointer">
+                                Call Now
+                            </button>
+                        </Link>
                     </div>
                 </div>
 
                 {/* Right Content - Form */}
                 <div className="flex-none w-full max-w-[450px] z-10 max-lg:max-w-[500px]">
-                    <div className="bg-(--bg-primary) p-10 rounded-xl shadow-2xl max-sm:p-6">
+                    <div
+                        id="quote-form-section"
+                        ref={formRef}
+                        className={`bg-(--bg-primary) p-10 rounded-xl shadow-2xl max-sm:p-6 ${isBouncing ? 'animate-bounce-once' : ''}`}
+                    >
                         <h2 className="text-(--text-secondary) font-play text-2xl font-bold mb-6">Request a Project Quote</h2>
                         <form onSubmit={handleSubmit}>
                             <div className="mb-4">
                                 <input
+                                    ref={nameInputRef}
                                     type="text"
                                     name="fullName"
                                     value={formData.fullName}

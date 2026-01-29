@@ -52,11 +52,11 @@ const ServicesAndIndustries = () => {
             <h2 className="text-center text-3xl font-bold mb-8 font-play">Our Industrial Construction Services</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 justify-center items-center gap-6 mb-16">
                 {services.map((service, index) => (
-                    <div key={index} className="bg-(--bg-primary) border border-(--bg-brand-soft) shadow-sm rounded-lg p-4 flex items-center gap-3 transition-transform hover:-translate-y-1">
-                        <div className="bg-(--primary-background) p-2 rounded shrink-0">
-                            {service.icon}
+                    <div key={index} className="relative bg-(--bg-primary) border border-(--bg-brand-soft) shadow-sm rounded-lg p-4 flex items-center gap-3 transition-all duration-300 group overflow-hidden isolate before:absolute before:inset-0 before:bg-[#ba2028] before:origin-left before:scale-x-0 before:transition-transform before:duration-500 before:ease-out before:z-[-1] hover:before:scale-x-100 hover:shadow-[0px_0px_5.9px_-1px_#B5272C] hover:-translate-y-1">
+                        <div className="bg-(--primary-background) p-2 rounded shrink-0 group-hover:bg-white transition-colors duration-300">
+                            {React.cloneElement(service.icon as React.ReactElement<any>, { className: "w-6 h-6 text-white group-hover:text-[#ba2028] transition-colors duration-300" })}
                         </div>
-                        <div className="text-sm font-bold leading-tight">
+                        <div className="text-sm font-bold leading-tight text-(--text-secondary) group-hover:text-white transition-colors duration-300">
                             <div className="block">{service.title}</div>
                         </div>
                     </div>
@@ -68,12 +68,12 @@ const ServicesAndIndustries = () => {
                 <h2 className="text-center text-3xl font-bold mb-10 font-play">Industries We Serve</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {industries.map((industry, index) => (
-                        <div key={index} className="bg-(--bg-primary) rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                            <div className="mb-4 bg-(--bg-brand-soft) p-3 rounded-lg w-fit">
+                        <div key={index} className="relative bg-(--bg-primary) rounded-xl p-6 shadow-sm hover:shadow-[0px_0px_5.9px_-1px_#B5272C] transition-all duration-300 group overflow-hidden isolate before:absolute before:inset-0 before:bg-[#ba2028] before:origin-left before:scale-x-0 before:transition-transform before:duration-500 before:ease-out before:z-[-1] hover:before:scale-x-100">
+                            <div className="mb-4 bg-(--bg-brand-soft) p-3 rounded-lg w-fit group-hover:bg-white transition-colors duration-300">
                                 {industry.icon}
                             </div>
-                            <h3 className="font-bold text-lg mb-3 font-play">{industry.title}</h3>
-                            <p className="text-sm text-(--text-muted) leading-relaxed">
+                            <h3 className="font-bold text-lg mb-3 font-play text-(--text-secondary) group-hover:text-white transition-colors duration-300">{industry.title}</h3>
+                            <p className="text-sm text-(--text-muted) leading-relaxed group-hover:text-white transition-colors duration-300">
                                 {industry.description}
                             </p>
                         </div>

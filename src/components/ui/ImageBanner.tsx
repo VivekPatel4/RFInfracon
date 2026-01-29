@@ -22,7 +22,6 @@ const ImageBanner: React.FC<ImageBannerProps> = ({
       className="w-full bg-cover bg-center bg-no-repeat relative"
       style={{ backgroundImage: `url(${backgroundImage})` }}
     >
-      {/* Gradient Overlay */}
       <div
         className="absolute inset-0 "
         style={{ background: gradient }}
@@ -31,13 +30,12 @@ const ImageBanner: React.FC<ImageBannerProps> = ({
         className="relative w-full py-16"
         style={{ height }}
       >
-        <div className="w-full max-w-screen-2xl mx-auto">
+        <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-0">
           <div className="flex flex-col gap-4 lg:gap-6">
-
             {/* Breadcrumb */}
             {breadcrumbText && (
               <div className="flex items-baseline gap-1">
-                <div className="w-20 sm:w-24 md:w-40 h-px bg-(--primary-background) border border-(--text-brand)" />
+                <div className="hidden sm:block w-20 sm:w-24 md:w-40 h-px bg-(--primary-background) border border-(--text-brand)" />
                 <h2 className="text-sm sm:text-base md:text-lg font-bold leading-relaxed text-(--text-brand) -ml-0.5">
                   {breadcrumbText}
                 </h2>
@@ -45,13 +43,13 @@ const ImageBanner: React.FC<ImageBannerProps> = ({
             )}
 
             {/* Content */}
-            <div className="ml-20 sm:ml-24 md:ml-40">
+            <div className="ml-0 sm:ml-24 md:ml-40">
               <div>
                 {children}
               </div>
 
               {description && (
-                <p className="text-sm sm:text-base md:text-lg text-justify font-opensans leading-relaxed text-(--bg-quaternary) max-w-[90%] md:max-w-[50%]">
+                <p className="text-sm sm:text-base md:text-lg text-justify font-opensans leading-relaxed text-(--bg-quaternary) w-full md:max-w-[50%]">
                   {description}
                 </p>
               )}

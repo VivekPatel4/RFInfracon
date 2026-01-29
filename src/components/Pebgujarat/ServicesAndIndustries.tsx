@@ -53,11 +53,11 @@ const ServicesAndIndustries = () => {
             <h2 className="text-center text-3xl font-bold mb-8 font-play">Services</h2>
             <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-16">
                 {services.map((service, index) => (
-                    <div key={index} className="bg-(--bg-primary) border border-(--bg-brand-soft) shadow-sm rounded-lg p-4 flex items-center gap-3 transition-transform hover:-translate-y-1">
-                        <div className="bg-(--primary-background) p-2 rounded shrink-0">
-                            {service.icon}
+                    <div key={index} className="relative bg-(--bg-primary) border border-(--bg-brand-soft) shadow-sm rounded-lg p-4 flex items-center gap-3 transition-all duration-300 group overflow-hidden isolate before:absolute before:inset-0 before:bg-[#ba2028] before:origin-left before:scale-x-0 before:transition-transform before:duration-500 before:ease-out before:z-[-1] hover:before:scale-x-100 hover:shadow-[0px_0px_5.9px_-1px_#B5272C] hover:-translate-y-1">
+                        <div className="bg-(--primary-background) p-2 rounded shrink-0 group-hover:bg-white transition-colors duration-300">
+                            {React.cloneElement(service.icon as React.ReactElement<any>, { className: "w-6 h-6 text-white group-hover:text-[#ba2028] transition-colors duration-300" })}
                         </div>
-                        <div className="text-sm font-bold leading-tight">
+                        <div className="text-sm font-bold leading-tight text-(--text-secondary) group-hover:text-white transition-colors duration-300">
                             <div className="block">{service.title}</div>
                             {service.subtitle && <div className="block">{service.subtitle}</div>}
                         </div>

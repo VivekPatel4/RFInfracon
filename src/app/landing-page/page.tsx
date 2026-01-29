@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react'
 import HeroSection from '@/components/LandingPage/HeroSection'
 import Achievements from '@/components/ui/Achievements'
@@ -38,6 +40,13 @@ const page = () => {
     }
   ];
 
+  const handleScrollToQuote = () => {
+    const element = document.getElementById('quote-form-section');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   return (
     <main>
       <HeroSection />
@@ -53,6 +62,7 @@ const page = () => {
         title='Ready to Start Your Industrial Project'
         description='Whether you are planning a factory shed, warehouse, or turnkey industrial project, Ridhish Factory Infracon delivers execution with accountability and engineering precision.'
         ButtonName='Get a Free Quote Today'
+        onQuoteClick={handleScrollToQuote}
       />
     </main>
   )

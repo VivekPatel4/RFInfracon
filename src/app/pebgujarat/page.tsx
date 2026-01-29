@@ -1,3 +1,5 @@
+"use client";
+
 import CallToActionSection from "@/components/Layout/CallToActionSection";
 import FAQSection from "@/components/Layout/FAQSection";
 import HeroSection from "@/components/Pebgujarat/HeroSection";
@@ -49,6 +51,13 @@ const page = () => {
     }
   ];
 
+  const handleScrollToQuote = () => {
+    const element = document.getElementById('quote-form-section');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   return (
     <main>
       <HeroSection />
@@ -59,7 +68,13 @@ const page = () => {
       />
       <ServicesAndIndustries />
       <FAQSection faqs={faqs} />
-      <CallToActionSection className={"lg:px-12!"} title="Planning a PEB Structure Project?" description="Get expert steering for PEB manufacturing unit buildings, warehouses, or business sheds in Ahmedabad & Gujarat." ButtonName="Get Free PEB Consultation" />
+      <CallToActionSection
+        className={"lg:px-12!"}
+        title="Planning a PEB Structure Project?"
+        description="Get expert steering for PEB manufacturing unit buildings, warehouses, or business sheds in Ahmedabad & Gujarat."
+        ButtonName="Get Free PEB Consultation"
+        onQuoteClick={handleScrollToQuote}
+      />
     </main>
   )
 }

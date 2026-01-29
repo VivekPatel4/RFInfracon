@@ -10,7 +10,7 @@ import Button from '@/components/ui/Button'
 import Image from 'next/image'
 import Link from 'next/link'
 import { CreateContact } from '@/axios/AxiosConfig'
-import { useAppDispatch, useAppSelector } from '@/store/hooks'
+import { useAppSelector } from '@/store/hooks'
 import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
 import CallToActionSection from '@/components/Layout/CallToActionSection'
 
@@ -48,7 +48,7 @@ const submitContactForm = async (prevState: ActionState, formData: FormData): Pr
 };
 
 const getMapEmbedUrl = (url: string | undefined) => {
-    if (!url) return "https://www.google.com/maps/place/Swagat+Industrial+Park+3/@23.0001738,72.78039,15.38z/data=!4m6!3m5!1s0x395e7cb620a60cd5:0xc2366942630bb4d5!8m2!3d23.0013419!4d72.780595!16s%2Fg%2F11by_h434v?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MDExMy4wIKXMDSoASAFQAw%3D%3D";
+    if (!url) return "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.5300250785976!2d72.7791275!3d23.004303500000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6791a3f822bde7e9%3A0x962ef8183fdf49cf!2sRidhish%20Factory%20Infracon%20–%20PEB%20Manufacturer%2C%20Steel%20Structures%20%26%20Industrial%20Sheds%20Ahmedabad!5e0!3m2!1sen!2sin!4v1769692203512!5m2!1sen!2sin";
 
     if (url.includes("google.com/maps/embed")) {
         return url;
