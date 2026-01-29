@@ -46,7 +46,7 @@ export default function WhyChooseUsSection() {
     return (
         <section className="relative w-full bg-(--primary-foreground) overflow-hidden py-20">
             <div
-                className="absolute bottom-0 left-0 w-[24rem] h-180 pointer-events-none mix-blend-multiply"
+                className="hidden md:block absolute bottom-0 left-0 w-[24rem] h-180 pointer-events-none mix-blend-multiply"
             >
                 <Image
                     src="/home/building-sketch-animated.svg"
