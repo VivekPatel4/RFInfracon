@@ -5,9 +5,9 @@ export default function TrustedPartnerSection() {
         <section className="relative w-full bg-(--secondary-background) overflow-hidden text-(--text-white)">
             {/* Background Image */}
             <div className="absolute inset-0 z-0 bg-[url('/home/trusted-partner-bg.png')] bg-cover bg-center bg-no-repeat"></div>
-            <div className="absolute right-0 bottom-0 xl:right-28 z-0 w-full h-[300px] sm:h-[400px] lg:w-[725px] lg:h-[701px] bg-[url('/home/Construction.png')] bg-contain bg-bottom-right bg-no-repeat"></div>
 
             <div className="container mx-auto z-10 relative">
+                <div className="absolute right-0 bottom-0 z-0 w-full h-[300px] sm:h-[400px] lg:w-[725px] lg:h-[701px] bg-[url('/home/Construction.png')] bg-contain bg-bottom-right bg-no-repeat"></div>
                 <div className="flex flex-col lg:flex-row items-center min-h-[600px]">
                     {/* Left Content */}
                     <div className="w-full px-6 sm:px-12 lg:pl-52 lg:pr-8 py-12 lg:py-24 space-y-8">
