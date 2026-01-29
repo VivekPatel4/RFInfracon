@@ -195,7 +195,7 @@ const Footer = () => {
           </div>
 
           {/* Bottom Utility Links */}
-          <div className="mt-11 flex justify-end gap-6 pt-6">
+          <div className="mt-6 flex justify-end gap-6">
             <Link
               href="/privacy-policy"
               suppressHydrationWarning

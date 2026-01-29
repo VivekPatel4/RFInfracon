@@ -118,10 +118,10 @@ export default function WhatWeDoSection() {
                                             </div>
                                         </div>
                                         <div className="pt-12 pb-8 px-8 space-y-3">
-                                            <h3 className="text-sm lg:text-lg font-bold text-(--text-primary) font-play leading-tight">
+                                            <h3 className="text-sm lg:text-xl font-bold text-(--text-primary) font-play leading-tight">
                                                 {item.title}
                                             </h3>
-                                            <p className="xl:text-base  md:text-xs text-sm text-(--text-muted) font-opensans leading-relaxed">
+                                            <p className="xl:text-base md:text-xs text-sm text-(--text-muted) font-opensans leading-relaxed">
                                                 {item.description}
                                             </p>
                                         </div>
