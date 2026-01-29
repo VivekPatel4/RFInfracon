@@ -193,7 +193,7 @@ const Page = () => {
                 <div className="flex flex-col justify-between mb-8 gap-8">
                     <h2 className="text-4xl font-bold uppercase text-(--text-secondary)">Contact Us</h2>
                     <p className="md:w-1/2 font-opensans text-(--text-muted) text-sm md:text-lg">
-                        <p className='font-semibold'>Planning a factory, warehouse, or PEB structure?</p>
+                        <span className='font-semibold'>Planning a factory, warehouse, or PEB structure?</span><br />
                         Share your project details and get expert guidance from our team. <br />
                         We deliver reliable, execution-ready industrial solutions across Gujarat.
                     </p>
@@ -358,7 +358,7 @@ const Page = () => {
                         </div>
                     </div>
                 </div>
-            </div>
+            </div >
 
             <div className="px-6 lg:px-12 xl:px-24 pb-12 lg:pb-16">
                 {loading ? (

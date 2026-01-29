@@ -109,7 +109,7 @@ const HeroSection = () => {
                     <Image
                         src="/landing-page/white-logo.png"
                         alt="RF Infracon Logo"
-                        width={300}
+                        width={200}
                         height={50}
                         className="object-cover"
                         priority
