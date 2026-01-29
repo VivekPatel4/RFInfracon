@@ -46,6 +46,11 @@ export const getAllProjects = async () => {
     return response;
 };
 
+export const getHomeData = async () => {
+    const response = await axiosInstance.get("/api/v1/project/get-home-data");
+    return response;
+};
+
 export const requestQuote = async (data: any) => {
     const response = await axiosInstance.post("/api/v1/contact/request-quote", data);
     return response;

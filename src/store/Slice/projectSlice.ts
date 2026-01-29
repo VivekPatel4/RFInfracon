@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { getAllProjects } from "@/axios/AxiosConfig";
+
+import { getAllProjects, getHomeData } from "@/axios/AxiosConfig";
 
 interface Project {
   _id: string;
@@ -13,12 +14,14 @@ interface Project {
 
 interface ProjectState {
   projects: Project[];
+  homeProjects: Project[];
   loading: boolean;
   error: string | null;
 }
 
 const initialState: ProjectState = {
   projects: [],
+  homeProjects: [],
   loading: false,
   error: null,
 };
@@ -32,6 +35,20 @@ export const fetchProjects = createAsyncThunk(
     } catch (error: any) {
       return rejectWithValue(
         error.response?.data?.message || "Failed to fetch projects",
+      );
+    }
+  },
+);
+
+export const fetchHomeProjects = createAsyncThunk(
+  "project/fetchHomeProjects",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await getHomeData();
+      return response.data.data;
+    } catch (error: any) {
+      return rejectWithValue(
+        error.response?.data?.message || "Failed to fetch home projects",
       );
     }
   },
@@ -52,6 +69,18 @@ const projectSlice = createSlice({
         state.projects = action.payload;
       })
       .addCase(fetchProjects.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload as string;
+      })
+      .addCase(fetchHomeProjects.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchHomeProjects.fulfilled, (state, action) => {
+        state.loading = false;
+        state.homeProjects = action.payload;
+      })
+      .addCase(fetchHomeProjects.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload as string;
       });

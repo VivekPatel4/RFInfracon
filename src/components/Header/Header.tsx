@@ -1,13 +1,11 @@
 
 'use client';
 
-import React, { useState } from 'react';
-import { Phone, Mail, Facebook, Youtube, Linkedin, Instagram, Menu, X, MailCheck, MailIcon, ChevronDown } from 'lucide-react';
+import { useState } from 'react';
+import { Phone, Menu, X, ChevronDown } from 'lucide-react';
 import Image from 'next/image';
-
-import { faFacebookF, faYoutube, faLinkedinIn, faInstagram, faFacebook, faSquareLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { faInstagram, faFacebook } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useAppSelector } from '@/store/hooks';
@@ -95,7 +93,7 @@ const Header = () => {
                                 // { icon: faSquareLinkedin, label: 'Linkedin', Link:"https://www.linkedin.com/company/ridhishfactoryinfracon/" },
                                 { icon: faInstagram, label: 'Instagram', Link: "https://www.instagram.com/ridhishfactoryinfracon/" }
                             ].map((item, index) => (
-                                <Link key={index} target="_blank" href={item.Link} >
+                                <Link key={index} suppressHydrationWarning target="_blank" href={item.Link} >
                                     <div
 
                                         className="w-8 h-8 bg-(--primary-foreground) rounded-full flex items-center justify-center shadow-[0px_13px_18px_0px_#11132314] cursor-pointer hover:bg-gray-200 transition-colors"
@@ -113,7 +111,7 @@ const Header = () => {
                     <div className="px-4 md:px-8 py-4 flex flex-row justify-between items-center gap-2 md:gap-6">
                         <div className="relative shrink-0">
                             <div className="md:p-2 flex items-center justify-start">
-                                <Link href={"/"}>
+                                <Link suppressHydrationWarning href={"/"}>
                                     <Image
                                         src="/logo.png"
                                         alt="RF Infracon"

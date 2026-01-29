@@ -1,11 +1,13 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { IoIosArrowBack, IoIosArrowForward, IoMdArrowForward } from "react-icons/io";
 import Button from '@/components/ui/Button';
 import Link from "next/link";
 import Badge from "../ui/Badge";
-
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { fetchHomeProjects } from "@/store/Slice/projectSlice";
+import { getImages } from "@/utils/utils";
 
 interface ProjectImage {
     id: string;
@@ -16,52 +18,20 @@ interface ProjectImage {
 }
 
 export default function ProjectsSection() {
+    const dispatch = useAppDispatch();
+    const { homeProjects } = useAppSelector((state) => state.projects);
     const [currentSlide, setCurrentSlide] = useState<number>(2);
 
-    const projectImages: ProjectImage[] = [
-        {
-            id: "1",
-            src: "/home/Featured-Projects.jpg",
-            alt: "Industrial Project 1",
-            title: "Industrial Project 1",
-            location: "Ahmedabad, Gujarat",
-        },
-        {
-            id: "2",
-            src: "/home/Featured-Projects.jpg",
-            alt: "Warehouse Project",
-            title: "Warehouse Project",
-            location: "Ahmedabad, Gujarat",
-        },
-        {
-            id: "3",
-            src: "/home/Featured-Projects.jpg",
-            alt: "Cold Storage Facility",
-            title: "Cold Storage Facility",
-            location: "Ahmedabad, Gujarat",
-        },
-        {
-            id: "4",
-            src: "/home/Featured-Projects.jpg",
-            alt: "Industrial Shed",
-            title: "Industrial Shed",
-            location: "Ahmedabad, Gujarat",
-        },
-        {
-            id: "5",
-            src: "/home/Featured-Projects.jpg",
-            alt: "Factory Construction",
-            title: "Factory Construction",
-            location: "Ahmedabad, Gujarat",
-        },
-    ];
+    useEffect(() => {
+        dispatch(fetchHomeProjects());
+    }, [dispatch]);
 
     const handlePrevious = (): void => {
-        setCurrentSlide((prev) => (prev - 1 + projectImages.length) % projectImages.length);
+        setCurrentSlide((prev) => (prev - 1 + homeProjects.length) % homeProjects.length);
     };
 
     const handleNext = (): void => {
-        setCurrentSlide((prev) => (prev + 1) % projectImages.length);
+        setCurrentSlide((prev) => (prev + 1) % homeProjects.length);
     };
 
     const handleViewAllProjects = (): void => {
@@ -94,8 +64,8 @@ export default function ProjectsSection() {
                 {/* Projects Carousel */}
                 <div className="relative mb-12 lg:mb-20">
                     <div className="relative h-[350px] sm:h-[450px] md:h-[500px] lg:h-[550px] w-full perspective-1000">
-                        {projectImages.map((project, index) => {
-                            const len = projectImages.length;
+                        {homeProjects.map((project, index) => {
+                            const len = homeProjects.length;
                             let offset = (index - currentSlide + len) % len;
                             if (offset > len / 2) offset -= len;
 
@@ -144,14 +114,15 @@ export default function ProjectsSection() {
 
                             return (
                                 <div
-                                    key={project.id}
+                                    key={project._id}
                                     onClick={() => setCurrentSlide(index)}
                                     className={`absolute transform -translate-x-1/2 transition-all duration-500 ease-out bg-gray-200 overflow-hidden border-[0.5px] border-(--border-primary) shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full ${sizeClasses} ${grayscale} ${zIndexClass} ${positionClasses} ${opacityClass} ${cursorClass}`}
                                 >
                                     <Image
-                                        src={project.src}
-                                        alt={project.alt}
+                                        src={getImages(project.projectImages[0])}
+                                        alt={project.title}
                                         fill
+                                        unoptimized
                                         className="object-cover"
                                     />
 
@@ -195,17 +166,17 @@ export default function ProjectsSection() {
 
                 <div className="text-center animate-fadeInUp duration-300">
                     {/* <Link suppressHydrationWarning href="/projects"> */}
-                        <Button
-                            text_font_size="text-base lg:text-lg"
-                            text_color="text-white"
-                            fill_background_color="bg-black"
-                            border_border_radius="rounded-lg"
-                            className="group w-96 h-12 bg-black border border-(--border-primary) hover:bg-(--primary-background) hover:scale-105"
-                            onClick={handleViewAllProjects}
-                            endIcon={<IoMdArrowForward color="white" size={18} className="transition-transform duration-300 group-hover:translate-x-1" />}
-                        >
-                            Your Trusted Partner in Industrial Construction Excellence
-                        </Button>
+                    <Button
+                        text_font_size="text-base lg:text-lg"
+                        text_color="text-white"
+                        fill_background_color="bg-black"
+                        border_border_radius="rounded-lg"
+                        className="group w-96 h-12 bg-black border border-(--border-primary) hover:bg-(--primary-background) hover:scale-105"
+                        onClick={handleViewAllProjects}
+                        endIcon={<IoMdArrowForward color="white" size={18} className="transition-transform duration-300 group-hover:translate-x-1" />}
+                    >
+                        Your Trusted Partner in Industrial Construction Excellence
+                    </Button>
                     {/* </Link> */}
                 </div>
             </div>
