@@ -81,13 +81,15 @@ const HeroSection = () => {
                     ) : (
                         <SwiperSlide>
                             <div className="relative w-full h-full">
-                                <Image
-                                    src="/home/hero-bg-construction.jpg"
-                                    alt="Hero Background"
-                                    fill
+                                <video
+                                    autoPlay
+                                    loop
+                                    muted
+                                    playsInline
                                     className="w-full h-full object-cover"
-                                    unoptimized
-                                />
+                                >
+                                    <source src="/home/herovideo3.mp4" type="video/mp4" />
+                                </video>
                                 <div className="absolute inset-0 bg-black/60"></div>
                             </div>
                         </SwiperSlide>
@@ -95,42 +97,43 @@ const HeroSection = () => {
                 </Swiper>
             </div>
 
-            <div className="container mx-auto px-4 md:px-10 xl:pl-40 xl:pr-10 pt-20 xl:pt-28 pb-10 relative z-20 flex flex-col xl:flex-row items-start justify-between gap-10 xl:gap-0">
+            <div className="container mx-auto relative z-20 flex flex-col xl:flex-row items-start justify-between gap-10 xl:gap-0">
                 <div className="w-full xl:w-auto flex flex-col gap-6 text-left">
-                    <div className="flex items-center relative animate-slideInLeft">
-                        <div className="absolute right-full w-screen mb-1 mr-1 h-0.5 bg-(--primary-background)"></div>
-                        <span className=" text-(--text-brand) text-lg sm:text-xl xl:text-2xl leading-relaxed xl:leading-9 tracking-wide font-play uppercase">
-                            Welcome to RF Infracon
-                        </span>
+                    <div className="flex items-baseline gap-1">
+                        <div className="w-20 sm:w-24 md:w-40 h-px bg-(--primary-background) border border-(--text-brand)" />
+                        <h2 className="text-sm sm:text-base md:text-lg font-bold leading-relaxed text-(--text-brand) -ml-0.5">
+                            WELCOME TO RF INFRACON
+                        </h2>
                     </div>
 
-                    {/* Main Headline */}
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-bold uppercase leading-none xl:leading-16 tracking-wide text-(--text-white) font-play animate-fadeInUp delay-100">
-                        PEB STRUCTURE <br />
-                        <span className=" text-(--text-brand)">Factory</span> <br />
-                        <span className=" text-(--text-brand)">Infracon</span>
-                    </h1>
+                    <div className="ml-20 sm:ml-24 md:ml-40">
+                        <h1 className="text-2xl sm:text-4xl md:text-5xl max-w-[90%] md:max-w-[80%] lg:max-w-[60%] font-bold text-(--text-white) mb-4 md:mb-5">
+                            <span className="text-(--text-white)">PEB STRUCTURE</span><br />
+                            <span className="text-(--text-brand)">Factory</span><br />
+                            <span className="text-(--text-brand)">Infracon</span>
+                        </h1>
 
-                    {/* Description */}
-                    <p className="text-[#DBDBDB] text-justify font-opensans text-lg leading-8 tracking-wider max-w-2xl animate-fadeInUp delay-200">
-                        Ridhish Factory Infracon can provide stop-to-cease PEB steel buildings, industrial sheds, warehouses, and turnkey industrial EPC projects across Ahmedabad and Gujarat.
-                        From design and engineering to fabrication, civil works, and erection, we build commercial infrastructure that is sturdy, compliant, rapid to execute, and future-prepared.
-                        Serving Ahmedabad, Changodar, Sanand, Vatva GIDC, Naroda GIDC, Bavla, Dahej SEZ, Vapi & Gujarat statewide.
-                    </p>
+                        {/* Description */}
+                        <p className="text-[#DBDBDB] text-justify font-opensans text-lg leading-8 tracking-wider max-w-2xl delay-200">
+                            Ridhish Factory Infracon can provide stop-to-cease PEB steel buildings, industrial sheds, warehouses, and turnkey industrial EPC projects across Ahmedabad and Gujarat.
+                            From design and engineering to fabrication, civil works, and erection, we build commercial infrastructure that is sturdy, compliant, rapid to execute, and future-prepared.
+                            Serving Ahmedabad, Changodar, Sanand, Vatva GIDC, Naroda GIDC, Bavla, Dahej SEZ, Vapi & Gujarat statewide.
+                        </p>
 
-                    {/* Buttons */}
-                    <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 w-full sm:w-auto animate-fadeInUp delay-300">
-                        <button className="cursor-pointer w-full sm:w-64 xl:w-64 h-14 bg-(--primary-background) hover:bg-[#901f23] text-(--text-white) font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide hover:scale-105 duration-300">
-                            Learn More <ArrowRight className="w-5 h-5" />
-                        </button>
-                        <button className="cursor-pointer w-full sm:w-64 xl:w-64 h-14 border border-(--border-light) text-(--text-white) hover:bg-white/10 font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide hover:scale-105 duration-300">
-                            <PlayCircle className="w-5 h-5" /> Watch Video
-                        </button>
+                        {/* Buttons */}
+                        <div className="flex flex-col sm:flex-row items-center gap-4 mt-4 w-full sm:w-auto delay-300">
+                            <button className="cursor-pointer w-full sm:w-64 xl:w-64 h-14 bg-(--primary-background) hover:bg-[#901f23] text-(--text-white) font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide hover:scale-105 duration-300">
+                                Learn More <ArrowRight className="w-5 h-5" />
+                            </button>
+                            <button className="cursor-pointer w-full sm:w-64 xl:w-64 h-14 border border-(--border-light) text-(--text-white) hover:bg-white/10 font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide hover:scale-105 duration-300">
+                                <PlayCircle className="w-5 h-5" /> Watch Video
+                            </button>
+                        </div>
                     </div>
                 </div>
 
                 <div className="w-full xl:w-1/2 flex justify-center xl:justify-end mt-10 xl:mt-32">
-                    <div className="grid grid-cols-2 gap-4 md:gap-6 w-full max-w-lg xl:w-fit xl:max-w-none animate-zoomIn delay-300">
+                    <div className="grid grid-cols-2 gap-4 md:gap-6 w-full max-w-lg xl:w-fit xl:max-w-none delay-300">
                         {/* Stat Box 1 */}
                         <div
                             className="w-full xl:w-52 h-24 backdrop-blur-sm bg-[#00000052] flex flex-col items-center justify-center text-center group transition-colors"

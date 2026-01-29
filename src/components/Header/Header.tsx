@@ -71,7 +71,7 @@ const Header = () => {
         { name: 'Capabilities', href: '/capabilities', active: isActive('/capabilities') },
         { name: 'Service Location', href: '/service-location', active: isActive('/service-location') },
         { name: 'Blog', href: '/blog', active: isActive('/blog') },
-        { name: 'Contact Us', href: '/contactUs', active: isActive('/contactUs') },
+        { name: 'Contact Us', href: '/contact-us', active: isActive('/contact-us') },
     ];
 
     return (
@@ -79,7 +79,7 @@ const Header = () => {
             <header className="w-full bg-[#FBFBFB]/80 backdrop-blur-md">
                 {/* Top Bar */}
                 <div className="w-full bg-(--secondary-background) text-(--text-white) h-12 flex items-center">
-                    <div className="container mx-auto px-4 md:px-10 flex justify-between items-center h-full">
+                    <div className="w-full flex px-4 md:px-10 justify-between items-center h-full">
                         {/* Left Text */}
                         <div className="text-sm truncate hidden sm:block">
                             Better Factory Solutions
@@ -157,7 +157,7 @@ const Header = () => {
                             </div>
                             {/* Button */}
                             <div>
-                                <Link href="/contactUs" suppressHydrationWarning>
+                                <Link href="/contact-us" suppressHydrationWarning>
                                     <button
                                         className="w-20 h-9 md:w-44 md:h-11 rounded-full bg-(--primary-background) text-(--text-white) font-bold text-xs md:text-lg border border-(--border-light) shadow-md hover:bg-[#a02227] transition-all duration-300 hover:scale-105 cursor-pointer flex items-center justify-center gap-2.5"
                                     >

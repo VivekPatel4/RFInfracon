@@ -46,19 +46,15 @@ const Footer = () => {
                   className="object-contain"
                 />
               </Link>
-              <p className="max-w-2xl mx-auto text-(--text-white) md:text-base text-lg leading-relaxed font-opensans">
-                At Ridhish Factory Infracon, we are committed to transforming
-                visions into reality by providing world-class PEB Structures and
-                Turnkey projects. With a legacy of trust and innovation, we
-                specialize in delivering projects that redefine industry
-                standards.
+              <p className="max-w-2xl mx-auto text-justify text-(--text-white) md:text-base text-lg leading-relaxed font-opensans">
+                Ridhish Factory Infracon is a professionally controlled business infrastructure organisation delivering better manufacturing unit answers through engineered PEB structures, industrial production, and turnkey execution.
               </p>
               <div className="flex gap-4 pt-2 justify-center lg:justify-start">
                 {[
-                  { icon: faFacebook, label: 'Facebook', Link:"https://www.facebook.com/ridhishfactoryinfracon/" },
+                  { icon: faFacebook, label: 'Facebook', Link: "https://www.facebook.com/ridhishfactoryinfracon/" },
                   // { icon: faYoutube, label: 'Youtube', Link:"https://www.youtube.com/@ridhishfactoryinfracon" },
                   // { icon: faSquareLinkedin, label: 'Linkedin', Link:"https://www.linkedin.com/company/ridhishfactoryinfracon/" },
-                  { icon: faInstagram, label: 'Instagram', Link:"https://www.instagram.com/ridhishfactoryinfracon/" }
+                  { icon: faInstagram, label: 'Instagram', Link: "https://www.instagram.com/ridhishfactoryinfracon/" }
                 ].map((item, i) => (
                   <Link
                     key={i}
@@ -145,7 +141,7 @@ const Footer = () => {
                     rel="noopener noreferrer"
                     className="text-(--text-light) hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed"
                   >
-                    {info?.address || "A-28-29, Swastik Ind Park, Village: Kuha, Kuha Dascroi Ahmedabad, Gujarat - 382433"}
+                    {info?.address || "A-28-29, Swastik Ind Park, Kuha Dascroi Ahmedabad, Gujarat - 382433"}
                   </Link>
                 </div>
                 <div className="flex gap-3 items-center justify-center lg:justify-start">

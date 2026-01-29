@@ -328,7 +328,7 @@ const Page = () => {
                                             rel="noopener noreferrer"
                                             className={`text-(--text-muted) text-sm hover:text-(--text-brand) duration-300 font-opensans transition-colors`}
                                         >
-                                            {info?.address || "A-28-29, Swastik Ind Park, Village: Kuha, Kuha Dascroi Ahmedabad, Gujarat - 382433"}
+                                            {info?.address || "A-28-29, Swastik Ind Park, Kuha Dascroi Ahmedabad, Gujarat - 382433"}
                                         </Link>
                                     </div>
                                 </div>

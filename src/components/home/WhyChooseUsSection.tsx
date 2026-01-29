@@ -56,13 +56,13 @@ export default function WhyChooseUsSection() {
                 />
             </div>
 
-            <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-14 relative z-10">
+            <div className="container mx-auto px-4 md:px-10 relative z-10">
 
                 {/* Section Header */}
                 <div className="text-center space-y-4 mb-16 animate-fadeInUp">
                     <Badge text="Why Choose Us" />
                     <h2 className="text-5xl font-bold font-play text-(--text-primary)">
-                        Why Choose <span className="text-(--text-brand)">Ridhish Factory Infracon</span>
+                        Why Choose <span className="text-(--text-brand)">Ridhish Factory Infracon?</span>
                     </h2>
                 </div>
 
@@ -92,11 +92,11 @@ export default function WhyChooseUsSection() {
                                             height={18}
                                         />
                                     </div>
-                                    <h3 className="text-lg font-bold text-(--text-secondary) font-play">
+                                    <h3 className="text-lg font-bold xl:text-xl text-(--text-secondary) font-play">
                                         {feature.title}
                                     </h3>
                                 </div>
-                                <p className="text-(--text-secondary) font-opensans text-lg leading-relaxed text-left pl-10 md:pl-0 xl:pl-10">
+                                <p className="text-(--text-secondary) font-opensans leading-relaxed text-left pl-10 md:pl-0 xl:pl-10">
                                     {feature.description}
                                 </p>
                             </div>

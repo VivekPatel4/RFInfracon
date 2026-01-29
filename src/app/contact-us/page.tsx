@@ -3,7 +3,7 @@ import ContactClient from './ContactClient'
 import { GetSeoByPage } from '@/axios/AxiosConfig'
 
 export async function generateMetadata(): Promise<Metadata> {
-    const seo = await GetSeoByPage('contactUs')
+    const seo = await GetSeoByPage('contact-us')
 
     if (!seo) {
         return {

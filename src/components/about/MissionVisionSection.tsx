@@ -2,8 +2,8 @@ import React from 'react';
 
 export default function MissionVisionSection() {
     return (
-        <section className="w-full bg-[#EFEDED] py-12 sm:py-16 md:py-16 px-4 sm:px-6 md:px-8 lg:px-32">
-            <div className="max-w-screen-2xl mx-auto">
+        <section className="w-full bg-[#EFEDED] py-12 sm:py-16 md:py-16 px-4 sm:px-6 md:px-8 lg:px-20 xl:px-0">
+            <div className="container mx-auto px-4 md:px-10">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
                     {/* Our Mission - White Card with Red Corner Brackets */}
                     <div className="relative bg-(--primary-foreground) p-6 sm:p-8 lg:p-10 w-full shadow-[0px_0px_10.3px_-1px_#00000082] min-w-0">

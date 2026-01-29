@@ -27,7 +27,7 @@ export default function ServicesSection({ title, services }: { title?: string, s
                 }}
             ></div>
 
-            <div className="container mx-auto px-4 md:px-10 xl:px-36 relative z-10">
+            <div className="container mx-auto px-4 md:px-10 relative z-10">
 
                 {/* Header */}
                 <div className="text-center mb-16 space-y-4 animate-fadeInUp">
@@ -36,7 +36,8 @@ export default function ServicesSection({ title, services }: { title?: string, s
                         {title} <span className="text-(--primary-background)">Services</span>
                     </h2>
                     <p className="max-w-5xl font-opensans mx-auto text-(--text-secondary) text-lg">
-                        Lorem iRpsum dolor sit amet, consectetur adipiscing elit. Lorem iRpsum dolor sit amet, consectetur adipiscing elit.                    </p>
+                        We provide comprehensive industrial infrastructure solutions, specializing in PEB steel buildings, smart warehousing, and heavy engineering fabrication with turnkey execution.
+                    </p>
                 </div>
 
                 {/* Grid */}
@@ -50,9 +51,12 @@ export default function ServicesSection({ title, services }: { title?: string, s
                         bg-(--primary-foreground) 
                         rounded-sm
                         border transition-all duration-300 group
+                        overflow-hidden isolate
+                        before:absolute before:inset-0 before:bg-[#ba2028] before:origin-left before:scale-x-0 before:transition-transform before:duration-500 before:ease-out before:z-[-1]
+                        hover:before:scale-x-100
                         animate-fadeInUp
                         ${service.isActive
-                                    ? 'border-(--border-brand) shadow-[0_4px_20px_rgba(186,32,40,0.15)]'
+                                    ? 'border-(--border-brand) shadow-[0_4px_20px_rgba(186,32,40,0.15)] text-(--text-white)'
                                     : 'border-transparent shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0px_0px_5.9px_-1px_#B5272C] hover:backdrop-blur-[15px]'
                                 }
                     `}
@@ -80,11 +84,11 @@ export default function ServicesSection({ title, services }: { title?: string, s
                                 />
                             </div>
 
-                            <h3 className={`text-xl font-bold font-play mb-3 ${service.isActive ? 'text-(--text-primary)' : 'text-(--text-secondary) group-hover:text-(--primary-background)'}`}>
+                            <h3 className={`text-xl font-bold font-play mb-3 ${service.isActive ? 'text-(--text-white)' : 'text-(--text-secondary) group-hover:text-white'}`}>
                                 {service.title}
                             </h3>
 
-                            <p className="text-(--text-muted) line-clamp-2 font-opensans leading-relaxed text-sm">
+                            <p className={`text-justify line-clamp-2 font-opensans leading-relaxed text-sm ${service.isActive ? 'text-white' : 'text-(--text-muted) group-hover:text-white'}`}>
                                 {service.description}
                             </p>
                         </div>

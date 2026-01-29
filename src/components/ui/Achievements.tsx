@@ -30,7 +30,7 @@ const Achievements: React.FC<AchievementsProps> = ({
         <section
             className={`py-16 bg-linear-to-r from-[#8A0109] via-[#BA2028] to-(--primary-background) ${className} overflow-hidden`}
         >
-            <div className="w-full max-w-screen-2xl mx-auto px-4 md:px-8 items-center">
+            <div className="container mx-auto px-4 md:px-10 items-center">
                 {(title || subtitle) && (
                     <div className="text-center mb-10 space-y-4">
                         {title && (

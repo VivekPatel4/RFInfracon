@@ -19,7 +19,7 @@ export default function AboutUsPage() {
                     </h1>
                 }
                 backgroundImage='/About/about-hero-bg.png'
-                breadcrumbText='About Us' />
+                breadcrumbText='ABOUT US' />
             <AboutInfraconSection />
             <MissionVisionSection />
             <Achievements

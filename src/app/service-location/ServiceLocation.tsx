@@ -71,7 +71,7 @@ const ServiceLocation = () => {
                   <div>
                     <h4 className="font-bold text-(--text-primary) text-base">RF Infracon Pvt. Ltd.</h4>
                     <p className="text-(--text-secondary) font-opensans mt-1 leading-relaxed">
-                      A-28-29, Swastik Ind Park, Village: Kuha,<br />
+                      A-28-29, Swastik Ind Park,<br />
                       Kuha Dascroi Ahmedabad, Gujarat - 382433
                     </p>
                   </div>

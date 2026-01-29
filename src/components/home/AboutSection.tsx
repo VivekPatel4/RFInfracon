@@ -1,4 +1,3 @@
-import React from 'react';
 import Image from 'next/image';
 
 const AboutSection = () => {
@@ -14,7 +13,7 @@ const AboutSection = () => {
                 />
             </div>
 
-            <div className="container mx-auto px-4 md:px-10 xl:pl-36 xl:pr-22 relative z-10 flex flex-col xl:flex-row items-center gap-10 xl:gap-0">
+            <div className="container mx-auto px-4 md:px-10 relative z-10 flex flex-col xl:flex-row items-center gap-10 xl:gap-20">
 
                 {/* Left Side: Title */}
                 <div className="w-full xl:w-4/11">
@@ -24,10 +23,16 @@ const AboutSection = () => {
                 </div>
 
                 {/* Right Side: Description */}
-                <div className="w-full xl:w-7/12">
-                    <p className="text-gray-600 font-opensans text-base md:text-xl xl:text-2xl leading-relaxed xl:leading-9 tracking-wide text-justify animate-fadeInUp delay-200">
-                        Ridhish Factory Infracon is a trusted PEB structure manufacturer and industrial construction company in Ahmedabad, specializing in factory setup, industrial shed construction, warehouse development, and turnkey EPC execution.<br />
+                <div className="w-full">
+                    <p className="text-gray-600 font-opensans text-base md:text-lg leading-relaxed xl:leading-9 tracking-wide text-justify animate-fadeInUp delay-200">
+                        Ridhish Factory Infracon is a trusted PEB structure manufacturer and industrial construction company in Ahmedabad, specializing in factory setup, industrial shed construction, warehouse development, and turnkey EPC execution.
+                    </p>
+                    <br />
+                    <p className="text-gray-600 font-opensans text-base md:text-lg leading-relaxed xl:leading-9 tracking-wide text-justify animate-fadeInUp delay-200">
                         Unlike established shed contractors, we perform with a machine-driven approach combining structural metal fabrication, PEB layout, and on-site execution under a single responsibility model. This guarantees faster approvals, controlled charges, and predictable shipping timelines.<br />
+                    </p>
+                    <br />
+                    <p className="text-gray-600 font-opensans text-base md:text-lg leading-relaxed xl:leading-9 tracking-wide text-justify animate-fadeInUp delay-200">
                         Our crew supports manufacturing units, logistics companies, pharma plants, food processing facilities, and engineering industries with systems designed for overall load performance, workflow efficiency, and long-term durability.
                     </p>
                 </div>
