@@ -11,7 +11,7 @@ interface ImageBannerProps {
 
 const ImageBanner: React.FC<ImageBannerProps> = ({
   backgroundImage,
-  height = "38rem",
+  height = "100vh",
   breadcrumbText,
   children,
   description,
@@ -27,7 +27,7 @@ const ImageBanner: React.FC<ImageBannerProps> = ({
         style={{ background: gradient }}
       />
       <div
-        className="relative w-full py-16"
+        className="relative w-full pt-48 py-16"
         style={{ height }}
       >
         <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-0">

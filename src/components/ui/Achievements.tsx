@@ -51,7 +51,7 @@ const Achievements: React.FC<AchievementsProps> = ({
                     {stats?.map((stat, index) => (
                         <div
                             key={index}
-                            className={`group relative w-66 h-32 ${height} ${width} bg-[#00000052] border border-x-white/50 rounded-md p-6 flex flex-col items-center justify-center text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white/10 hover:shadow-[0_8px_30px_rgb(0,0,0,0.3)]`}
+                            className={`group relative w-66 h-32 ${height} ${width} bg-[#ffffff20] border border-x-white/50 rounded-md p-6 flex flex-col items-center justify-center text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white/10 hover:shadow-[0_8px_30px_rgb(0,0,0,0.3)]`}
                             style={style}
                         >
                             <div className="text-4xl md:text-5xl font-extrabold text-(--text-white) tracking-tight group-hover:scale-110 transition-transform duration-300">

@@ -6,10 +6,10 @@ export default function TrustedPartnerSection() {
             {/* Background Image */}
             <div className="absolute inset-0 z-0 bg-[url('/home/trusted-partner-bg.png')] bg-cover bg-center bg-no-repeat"></div>
 
-            <div className="container mx-auto z-10 relative">
-                <div className="flex flex-col lg:flex-row items-center min-h-[600px]">
+            <div className="container mx-auto z-10 relative px-4 md:px-10">
+                <div className="flex flex-col xl:flex-row items-center min-h-[600px] py-12 xl:py-24">
                     {/* Left Content */}
-                    <div className="w-full lg:w-1/2 px-6 sm:px-12 lg:pl-16 lg:pr-8 py-12 lg:py-24 space-y-8">
+                    <div className="w-full xl:w-4/5 space-y-8">
                         {/* Heading */}
                         <div className="space-y-4 animate-fadeInUp">
                             {/* Pill Label */}
@@ -21,9 +21,9 @@ export default function TrustedPartnerSection() {
 
                             {/* Heading */}
                             <h2 className="text-3xl sm:text-4xl lg:text-3xl xl:text-5xl font-bold font-play leading-tight">
-                                <span className="text-[#EFEDED] lg:whitespace-nowrap">Your Trusted Partner in </span>
+                                <span className="text-[#EFEDED] xl:whitespace-nowrap">Your Trusted Partner in </span>
                                 <br />
-                                <span className=" text-(--text-brand)">Construction <br className="hidden lg:block" /> Excellence</span>
+                                <span className=" text-(--text-brand)">Construction <br className="hidden xl:block" /> Excellence</span>
                             </h2>
                         </div>
 
@@ -55,25 +55,28 @@ export default function TrustedPartnerSection() {
                         </div>
                     </div>
 
-                    {/* Right Side - Image Grid Layout */}
-                    <div className="w-full lg:w-1/2 px-6 lg:px-8 py-8">
-                        <div className="w-full max-w-[520px] mx-auto">
-                            {/* Top Large Image */}
-                            <div className="relative w-full h-40 sm:h-44 xl:h-48 rounded-2xl overflow-hidden mb-4">
-                                <img src="/home/Grid1.png" alt="Industrial Construction" className="w-full h-full object-cover" />
+                    {/* Right Side - Stats Grid */}
+                    <div className="w-full xl:w-2/5 mt-12 xl:mt-0 flex justify-center">
+                        <div className="grid grid-cols-2 gap-4 md:gap-6">
+                            {/* Stat Item 1 */}
+                            <div className="w-36 h-36 md:w-48 md:h-48 bg-[#EFEDED0D] backdrop-blur-md border border-[#EFEDED33] rounded-2xl flex flex-col items-center justify-center p-4 hover:bg-[#EFEDED1A] transition-all duration-300 group cursor-default">
+                                <span className="text-3xl md:text-4xl xl:text-5xl font-bold text-(--text-brand) mb-2 group-hover:scale-110 transition-transform">15+</span>
+                                <span className="text-xs md:text-sm uppercase tracking-wider text-center text-[#EFEDED]">Years of Excellence</span>
                             </div>
-                            <div className="flex gap-4 h-64 sm:h-72 xl:h-80">
-                                <div className="relative w-1/2 h-full rounded-2xl overflow-hidden">
-                                    <img src="/home/Grid2.png" alt="Steel Structure" className="w-full h-full object-cover" />
-                                </div>
-                                <div className="relative w-1/2 h-full flex flex-col gap-4">
-                                    <div className="relative h-1/2 rounded-2xl overflow-hidden">
-                                        <img src="/home/Grid3.png" alt="Factory Interior" className="w-full h-full object-cover" />
-                                    </div>
-                                    <div className="relative h-1/2 rounded-2xl overflow-hidden">
-                                        <img src="/home/Grid4.png" alt="Industrial Equipment" className="w-full h-full object-cover" />
-                                    </div>
-                                </div>
+                            {/* Stat Item 2 */}
+                            <div className="w-36 h-36 md:w-48 md:h-48 bg-[#EFEDED0D] backdrop-blur-md border border-[#EFEDED33] rounded-2xl flex flex-col items-center justify-center p-4 hover:bg-[#EFEDED1A] transition-all duration-300 xl:mt-12 group cursor-default">
+                                <span className="text-3xl md:text-4xl xl:text-5xl font-bold text-(--text-brand) mb-2 group-hover:scale-110 transition-transform">35+</span>
+                                <span className="text-xs md:text-sm uppercase tracking-wider text-center text-[#EFEDED]">Facilities supported</span>
+                            </div>
+                            {/* Stat Item 3 */}
+                            <div className="w-36 h-36 md:w-48 md:h-48 bg-[#EFEDED0D] backdrop-blur-md border border-[#EFEDED33] rounded-2xl flex flex-col items-center justify-center p-4 hover:bg-[#EFEDED1A] transition-all duration-300 xl:-mt-12 group cursor-default">
+                                <span className="text-3xl md:text-4xl xl:text-5xl font-bold text-(--text-brand) mb-2 group-hover:scale-110 transition-transform">105+</span>
+                                <span className="text-xs md:text-sm uppercase tracking-wider text-center text-[#EFEDED]">Projects carried out</span>
+                            </div>
+                            {/* Stat Item 4 */}
+                            <div className="w-36 h-36 md:w-48 md:h-48 bg-[#EFEDED0D] backdrop-blur-md border border-[#EFEDED33] rounded-2xl flex flex-col items-center justify-center p-4 hover:bg-[#EFEDED1A] transition-all duration-300 group cursor-default">
+                                <span className="text-3xl md:text-4xl xl:text-5xl font-bold text-(--text-brand) mb-2 group-hover:scale-110 transition-transform">85+</span>
+                                <span className="text-xs md:text-sm uppercase tracking-wider text-center text-[#EFEDED]">Happy Clients</span>
                             </div>
                         </div>
                     </div>
