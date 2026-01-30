@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import Link from 'next/link';
+import { IoMdArrowForward } from 'react-icons/io';
 
 const AboutSection = () => {
     return (
@@ -6,7 +8,7 @@ const AboutSection = () => {
             {/* Background Image */}
             <div className="absolute left-0 bottom-0 w-full h-full pointer-events-none">
                 <Image
-                    src="/home/Abbout-bg1.png"
+                    src="/home/About-bg.png"
                     alt="Background"
                     fill
                     className="object-cover"
@@ -35,6 +37,14 @@ const AboutSection = () => {
                     <p className="text-gray-600 font-opensans text-base md:text-lg leading-relaxed xl:leading-9 tracking-wide text-justify animate-fadeInUp delay-200">
                         Our crew supports manufacturing units, logistics companies, pharma plants, food processing facilities, and engineering industries with systems designed for overall load performance, workflow efficiency, and long-term durability.
                     </p>
+
+                    {/* Learn More Button */}
+                    <div className="mt-8 animate-fadeInUp delay-300">
+                        <Link href="/about-us" className="group inline-flex items-center gap-2 px-6 py-3 bg-(--primary-background) text-white font-opensans font-semibold rounded-md hover:bg-(--text-brand) transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105">
+                            Learn More
+                            <IoMdArrowForward size={18} />
+                        </Link>
+                    </div>
                 </div>
             </div>
         </section>

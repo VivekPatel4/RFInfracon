@@ -7,10 +7,9 @@ export default function TrustedPartnerSection() {
             <div className="absolute inset-0 z-0 bg-[url('/home/trusted-partner-bg.png')] bg-cover bg-center bg-no-repeat"></div>
 
             <div className="container mx-auto z-10 relative">
-                <div className="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 z-0 md:w-[480px] md:h-[460px] lg:w-[600px] lg:h-[580px] xl:w-[725px] xl:h-[701px] 2xl:w-[850px] 2xl:h-[820px] bg-[url('/home/Construction.png')] bg-contain bg-center bg-no-repeat"></div>
                 <div className="flex flex-col lg:flex-row items-center min-h-[600px]">
                     {/* Left Content */}
-                    <div className="w-full px-6 sm:px-12 lg:pl-52 lg:pr-8 py-12 lg:py-24 space-y-8">
+                    <div className="w-full lg:w-1/2 px-6 sm:px-12 lg:pl-16 lg:pr-8 py-12 lg:py-24 space-y-8">
                         {/* Heading */}
                         <div className="space-y-4 animate-fadeInUp">
                             {/* Pill Label */}
@@ -53,6 +52,29 @@ export default function TrustedPartnerSection() {
                                     </div>
                                 </div>
                             </button>
+                        </div>
+                    </div>
+
+                    {/* Right Side - Image Grid Layout */}
+                    <div className="w-full lg:w-1/2 px-6 lg:px-8 py-8">
+                        <div className="w-full max-w-[520px] mx-auto">
+                            {/* Top Large Image */}
+                            <div className="relative w-full h-40 sm:h-44 xl:h-48 rounded-2xl overflow-hidden mb-4">
+                                <img src="/home/Grid1.png" alt="Industrial Construction" className="w-full h-full object-cover" />
+                            </div>
+                            <div className="flex gap-4 h-64 sm:h-72 xl:h-80">
+                                <div className="relative w-1/2 h-full rounded-2xl overflow-hidden">
+                                    <img src="/home/Grid2.png" alt="Steel Structure" className="w-full h-full object-cover" />
+                                </div>
+                                <div className="relative w-1/2 h-full flex flex-col gap-4">
+                                    <div className="relative h-1/2 rounded-2xl overflow-hidden">
+                                        <img src="/home/Grid3.png" alt="Factory Interior" className="w-full h-full object-cover" />
+                                    </div>
+                                    <div className="relative h-1/2 rounded-2xl overflow-hidden">
+                                        <img src="/home/Grid4.png" alt="Industrial Equipment" className="w-full h-full object-cover" />
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
