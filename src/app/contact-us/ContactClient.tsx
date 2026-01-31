@@ -1,8 +1,8 @@
 'use client'
 
 import ImageBanner from '@/components/ui/ImageBanner'
-import { useActionState, useRef, useEffect, useState } from 'react'
-import { Phone, Mail, MapPin, Headset, CheckCircle, X } from 'lucide-react'
+import { useRef, useEffect, useState } from 'react'
+import { Phone, Mail, MapPin, Headset, CheckCircle, X, Loader2 } from 'lucide-react'
 import InputField from '@/components/ui/InputField'
 import SelectField from '@/components/ui/SelectField'
 import TextArea from '@/components/ui/TextArea'
@@ -24,28 +24,7 @@ const initialState: ActionState = {
     error: null
 };
 
-const submitContactForm = async (prevState: ActionState, formData: FormData): Promise<ActionState> => {
-    try {
-        const data = {
-            fullName: formData.get('fullName') as string,
-            phoneNumber: formData.get('phoneNumber') as string,
-            email: formData.get('email') as string,
-            serviceRequired: formData.get('serviceRequired') as string,
-            projectDetails: formData.get('projectDetails') as string
-        };
 
-        const response = await CreateContact(data);
-        if (response.status === 201) {
-            return { success: true, error: null };
-        }
-        return { success: false, error: 'Something went wrong. Please try again.' };
-    } catch (err: any) {
-        return {
-            success: false,
-            error: err.response?.data?.message || 'Something went wrong. Please try again.'
-        };
-    }
-};
 
 const getMapEmbedUrl = (url: string | undefined) => {
     if (!url) return "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.5300250785976!2d72.7791275!3d23.004303500000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6791a3f822bde7e9%3A0x962ef8183fdf49cf!2sRidhish%20Factory%20Infracon%20–%20PEB%20Manufacturer%2C%20Steel%20Structures%20%26%20Industrial%20Sheds%20Ahmedabad!5e0!3m2!1sen!2sin!4v1769692203512!5m2!1sen!2sin";
@@ -102,7 +81,42 @@ const SuccessModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
 };
 
 const Page = () => {
-    const [state, formAction, isPending] = useActionState(submitContactForm, initialState);
+    const [state, setState] = useState<ActionState>(initialState);
+    const [isPending, setIsPending] = useState(false);
+    const [formDataToSubmit, setFormDataToSubmit] = useState<FormData | null>(null);
+
+    useEffect(() => {
+        const submitForm = async () => {
+            if (formDataToSubmit) {
+                setIsPending(true);
+                try {
+                    const data = {
+                        fullName: formDataToSubmit.get('fullName') as string,
+                        phoneNumber: formDataToSubmit.get('phoneNumber') as string,
+                        email: formDataToSubmit.get('email') as string,
+                        serviceRequired: formDataToSubmit.get('serviceRequired') as string,
+                        projectDetails: formDataToSubmit.get('projectDetails') as string,
+                        source: 'Contact Us'
+                    };
+                    const response = await CreateContact(data);
+                    if (response.status === 201) {
+                        setState({ success: true, error: null });
+                    } else {
+                        setState({ success: false, error: 'Something went wrong. Please try again.' });
+                    }
+                } catch (err: any) {
+                    setState({
+                        success: false,
+                        error: err.response?.data?.message || 'Something went wrong. Please try again.'
+                    });
+                } finally {
+                    setIsPending(false);
+                    setFormDataToSubmit(null);
+                }
+            }
+        };
+        submitForm();
+    }, [formDataToSubmit]);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const formRef = useRef<HTMLFormElement>(null);
     const { contactInfo, loading } = useAppSelector((state) => state.contactInfo);
@@ -155,7 +169,7 @@ const Page = () => {
         }
 
         setErrors({});
-        formAction(formData);
+        setFormDataToSubmit(formData);
     };
 
     const handleInputChange = (field: string) => {
@@ -279,7 +293,12 @@ const Page = () => {
                                 {errors.projectDetails && <p className="text-red-500 text-sm mt-1">{errors.projectDetails}</p>}
                             </div>
                             <Button variant={"primary"} type="submit" disabled={isPending}>
-                                {isPending ? 'Sending...' : 'Send Message'}
+                                {isPending ? (
+                                    <div className="flex items-center gap-2">
+                                        <Loader2 className="animate-spin" size={20} />
+                                        <span>Sending...</span>
+                                    </div>
+                                ) : 'Send Message'}
                             </Button>
                         </form>
                     </div>

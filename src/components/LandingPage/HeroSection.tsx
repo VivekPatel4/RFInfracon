@@ -89,7 +89,7 @@ const HeroSection = () => {
         setStatus({ type: '', message: '' });
 
         try {
-            const response = await requestQuote(formData);
+            const response = await requestQuote({ ...formData, source: 'Landing Page' });
 
             if (response.status === 201) {
                 setStatus({ type: 'success', message: 'Quote request sent successfully!' });
