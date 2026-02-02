@@ -9,8 +9,7 @@ interface Service {
     title: string;
     description: string;
     isActive?: boolean;
-    White_img: string
-    Red_img: string
+    icon: string
 }
 
 export default function ServicesSection({ title, services }: { title?: string, services: Service[] }) {
@@ -55,32 +54,20 @@ export default function ServicesSection({ title, services }: { title?: string, s
                         before:absolute before:inset-0 before:bg-[#ba2028] before:origin-left before:scale-x-0 before:transition-transform before:duration-500 before:ease-out before:z-[-1]
                         hover:before:scale-x-100
                         animate-fadeInUp
-                        ${service.isActive
-                                    ? 'border-(--border-brand) shadow-[0_4px_20px_rgba(186,32,40,0.15)] text-(--text-white)'
-                                    : 'border-transparent shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0px_0px_5.9px_-1px_#B5272C] hover:backdrop-blur-[15px]'
-                                }
-                    `}
+                        border-transparent shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0px_0px_5.9px_-1px_#B5272C] hover:backdrop-blur-[15px]`
+                            }
                         >
                             {/* Icon Container */}
                             <div className={`
                         w-16 h-16 mb-6 flex items-center justify-center rounded-lg transition-colors relative border border-transparent
                         ${service.isActive ? 'bg-(--primary-background)' : 'bg-[#BA202826] group-hover:bg-(--primary-background) group-hover:border-white'}
                     `}>
-                                {/* Default Icon (Red) - Hidden on Hover/Active */}
                                 <Image
-                                    src={service.Red_img}
-                                    alt="Service Icon"
-                                    width={32}
-                                    height={32}
-                                    className={`transition-opacity duration-300 absolute ${service.isActive ? 'opacity-0' : 'opacity-100 group-hover:opacity-0'}`}
-                                />
-                                {/* White Icon - Visible on Hover/Active */}
-                                <Image
-                                    src={service.White_img}
-                                    alt="Service Icon White"
-                                    width={32}
-                                    height={32}
-                                    className={`transition-opacity duration-300 absolute ${service.isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}
+                                    src={service.icon}
+                                    alt={`${service.title} icon`}
+                                    width={37}
+                                    height={47}
+                                    className="w-6 h-6 sm:w-8 sm:h-8 transition-all duration-300 group-hover:brightness-0 group-hover:invert"
                                 />
                             </div>
 

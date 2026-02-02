@@ -6,6 +6,7 @@ import ServicesSection from '@/components/Layout/ServicesSection';
 import TestimonialsSection from '@/components/Layout/TestimonialsSection';
 import ImageBanner from '@/components/ui/ImageBanner';
 import { Aboutservices } from "@/Constant/Data";
+import CertificationsSection from "@/components/about/CertificationsSection";
 
 export default function AboutUsPage() {
     return (
@@ -30,11 +31,12 @@ export default function AboutUsPage() {
                     { value: 15, label: "Years of industry experience" },
                     { value: 35, label: "Facilities supported" },
                     { value: 105, label: "Projects carried out" },
-                    { value: 85, label: "Happy Clients" },
+                    { value: 100, label: "Happy Clients" },
                 ]} />
             <ServicesSection title="Comprehensive" services={Aboutservices} />
             <TestimonialsSection />
             <CallToActionSection title="Ready to Start your Next Project?" description="Get a Free Quote nowadays and construct with confidence." ButtonName="Get a Free Quote" />
+            <CertificationsSection />
         </main>
     );
 }

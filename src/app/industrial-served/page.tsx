@@ -26,7 +26,7 @@ export default function IndustrialServedPage() {
     const achievementStats = [
         { value: 8, label: 'Industries Served' },
         { value: 35, label: 'Projects Delivered' },
-        { value: 85, label: 'Client Satisfaction' }
+        { value: 100, label: 'Happy Clients' }
     ];
 
     return (

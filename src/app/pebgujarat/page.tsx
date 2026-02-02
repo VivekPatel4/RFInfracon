@@ -13,7 +13,7 @@ const page = () => {
     { value: 15, label: 'Years Experience' },
     { value: 35, label: 'Manufacturing Capacity' },
     { value: 105, label: 'Industrial Projects' },
-    { value: 85, label: 'Happy Clients' },
+    { value: 100, label: 'Happy Clients' },
   ];
 
   const faqs = [

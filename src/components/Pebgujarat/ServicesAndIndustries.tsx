@@ -79,12 +79,12 @@ const ServicesAndIndustries = () => {
                 <h2 className="text-center text-3xl font-bold mb-10 font-play">Industries We Serve</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {industries.map((industry, index) => (
-                        <div key={index} className="bg-(--bg-primary) rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                            <div className="mb-4 bg-(--bg-brand-soft) p-3 rounded-lg w-fit">
+                        <div key={index} className="relative bg-(--bg-primary) rounded-xl p-6 shadow-sm hover:shadow-[0px_0px_5.9px_-1px_#B5272C] transition-all duration-300 group overflow-hidden isolate before:absolute before:inset-0 before:bg-[#ba2028] before:origin-left before:scale-x-0 before:transition-transform before:duration-500 before:ease-out before:z-[-1] hover:before:scale-x-100">
+                            <div className="mb-4 bg-(--bg-brand-soft) p-3 rounded-lg w-fit group-hover:bg-white transition-colors duration-300">
                                 {industry.icon}
                             </div>
-                            <h3 className="font-bold text-lg mb-3 font-play">{industry.title}</h3>
-                            <p className="text-sm text-(--text-muted) leading-relaxed">
+                            <h3 className="font-bold text-lg mb-3 font-play text-(--text-secondary) group-hover:text-white transition-colors duration-300">{industry.title}</h3>
+                            <p className="text-sm text-(--text-muted) leading-relaxed group-hover:text-white transition-colors duration-300">
                                 {industry.description}
                             </p>
                         </div>

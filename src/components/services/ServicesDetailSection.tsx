@@ -2,147 +2,15 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Check } from 'lucide-react';
-
-interface ServiceDetail {
-    id: number;
-    title: string;
-    description: string;
-    features: string[];
-    image: string;
-    icon: string;
-    slug: string;
-}
+import { serviceData } from '@/Constant/Data';
 
 export default function ServicesDetailSection() {
-
-    const services: ServiceDetail[] = [
-        {
-            id: 1,
-            title: 'PEB Steel Buildings',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            features: [
-                'Custom design and engineering',
-                'High-grade steel materials',
-                'Quick installation',
-                'Weather-resistant coatings',
-                'Long service life'
-            ],
-            image: '/Service/service-1.png',
-            icon: '/home/Services-icon.svg',
-            slug: 'peb-steel-buildings'
-        },
-        {
-            id: 2,
-            title: 'Industrial Shed Construction',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            features: [
-                'Heavy-duty structure',
-                'Clear span options',
-                'Clear span options',
-                'Ventilation systems',
-                'Crane runway support'
-            ],
-            image: '/Service/service-2.png',
-            icon: '/home/Services-icon.svg',
-            slug: 'industrial-shed-construction'
-        },
-        {
-            id: 3,
-            title: 'Warehouse Construction',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            features: [
-                'Custom design and engineering',
-                'High-grade steel materials',
-                'Quick installation',
-                'Weather-resistant coatings',
-                'Long service life'
-            ],
-            image: '/Service/service-3.png',
-            icon: '/home/Services-icon.svg',
-            slug: 'warehouse-construction'
-        },
-        {
-            id: 4,
-            title: 'Civil Construction & RCC Works',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            features: [
-                'Heavy-duty structure',
-                'Clear span options',
-                'Clear span options',
-                'Ventilation systems',
-                'Crane runway support'
-            ],
-            image: '/Service/service-4.png',
-            icon: '/home/Services-icon.svg',
-            slug: 'civil-construction-rcc-works'
-        },
-        {
-            id: 5,
-            title: 'Turnkey Industrial EPC Projects',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            features: [
-                'Custom design and engineering',
-                'High-grade steel materials',
-                'Quick installation',
-                'Weather-resistant coatings',
-                'Long service life'
-            ],
-            image: '/Service/service-5.jpg',
-            icon: '/home/Services-icon.svg',
-            slug: 'turnkey-industrial-epc-projects'
-        },
-        {
-            id: 6,
-            title: 'Structural Steel Fabrication',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            features: [
-                'Heavy-duty structure',
-                'Clear span options',
-                'Clear span options',
-                'Ventilation systems',
-                'Crane runway support'
-            ],
-            image: '/Service/service-6.png',
-            icon: '/home/Services-icon.svg',
-            slug: 'structural-steel-fabrication'
-        },
-        {
-            id: 7,
-            title: 'Precast Boundary Walls',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            features: [
-                'Custom design and engineering',
-                'High-grade steel materials',
-                'Quick installation',
-                'Weather-resistant coatings',
-                'Long service life'
-            ],
-            image: '/Service/service-7.png',
-            icon: '/home/Services-icon.svg',
-            slug: 'precast-boundary-walls'
-        },
-        {
-            id: 8,
-            title: 'Prefab Building Solutions',
-            description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti consectetur adipiscing.',
-            features: [
-                'Heavy-duty structure',
-                'Clear span options',
-                'Clear span options',
-                'Ventilation systems',
-                'Crane runway support'
-            ],
-            image: '/Service/service-8.png',
-            icon: '/home/Services-icon.svg',
-            slug: 'prefab-building-solutions'
-        }
-    ];
 
     return (
         <section className="w-full bg-cover bg-center bg-no-repeat py-12 sm:py-16 lg:py-20" style={{ backgroundImage: "url('/Service/Services-main-bg.png')" }}>
             <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="space-y-16 sm:space-y-20 lg:space-y-24">
-                    {services.map((service, index) => {
+                    {serviceData.map((service, index) => {
                         const isEven = index % 2 === 0;
 
                         return (
@@ -183,7 +51,7 @@ export default function ServicesDetailSection() {
                                     </div>
 
                                     {/* Description */}
-                                    <p className="text-sm font-opensans sm:text-base lg:text-lg text-(--text-muted) leading-relaxed">
+                                    <p className="text-sm text-justify font-opensans sm:text-base lg:text-lg text-(--text-muted) leading-relaxed">
                                         {service.description}
                                     </p>
 
