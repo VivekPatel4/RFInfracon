@@ -83,10 +83,12 @@ const Header = () => {
         { name: 'Contact Us', href: '/contact-us', active: isActive('/contact-us') },
     ];
 
+    const isWhiteHeaderPage = isActive('/projects') || isActive('/services') || isActive('/products') || isActive('/industrial-served') || isActive('/capabilities') || isActive('/service-location') || isActive('/blog');
+
     return (
         <>
             <header className="fixed top-0 left-0 right-0 w-full z-50">
-                <div className={`w-full px-4 md:px-8 py-4 backdrop-blur-xs border-b transition-all duration-300 ${isScrolled ? 'bg-white border-gray-200 shadow-md' : 'bg-white/10 border-white/10'}`}>
+                <div className={`w-full px-4 md:px-8 py-4 backdrop-blur-xs border-b transition-all duration-300 ${isScrolled || isWhiteHeaderPage ? 'bg-white border-gray-200 shadow-md' : 'bg-white/10 border-white/10'}`}>
                     <div className=" flex flex-row justify-between items-center gap-2 md:gap-6">
                         <div className="relative shrink-0">
                             <div className="md:p-2 flex flex-col gap-2 items-center justify-start">
@@ -96,11 +98,11 @@ const Header = () => {
                                         alt="RF Infracon"
                                         width={200}
                                         height={200}
-                                        className="object-contain w-44 md:w-48 3xl:w-96 h-auto"
+                                        className="object-contain w-44 md:w-48 3xl:w-96 h-auto transition-all duration-500 ease-in-out transform hover:scale-110 hover:-rotate-2 hover:drop-shadow-2xl cursor-pointer"
                                         priority
                                     />
                                 </Link>
-                                <div className={`text-sm truncate hidden sm:block font-semibold ${isScrolled ? 'text-gray-800' : 'text-(--text-white)'}`}>
+                                <div className={`text-sm truncate hidden sm:block font-semibold ${isScrolled || isWhiteHeaderPage ? 'text-gray-800' : 'text-(--text-white)'}`}>
                                     Better Factory Solutions
                                 </div>
                             </div>
@@ -118,7 +120,7 @@ const Header = () => {
                                         <div className="w-5 h-5 rounded-full bg-(--secondary-background) flex items-center justify-center">
                                             <Phone className="w-3 h-3 text-(--text-white) fill-white" />
                                         </div>
-                                        <span className={`font-semibold lg:text-lg text-sm md:text-base hidden md:block ${isScrolled ? 'text-gray-800' : 'text-white'}`}>{info?.phoneNumber || "+91 88662 01010"}</span>
+                                        <span className={`font-semibold lg:text-lg text-sm md:text-base hidden md:block ${isScrolled || isWhiteHeaderPage ? 'text-gray-800' : 'text-white'}`}>{info?.phoneNumber || "+91 88662 01010"}</span>
                                     </div>
                                 </Link>
                                 {/* Mail */}
@@ -133,7 +135,7 @@ const Header = () => {
                                         <div className="w-5 h-5 rounded-full bg-(--secondary-background) flex items-center justify-center">
                                             <Image src="/mail.svg" alt="Mail" width={12} height={10} className="w-3 h-3" />
                                         </div>
-                                        <span className={`font-semibold lg:text-lg text-sm md:text-base hidden md:block ${isScrolled ? 'text-gray-800' : 'text-white'}`}>{info?.email || "ridhishfactory@gmail.com"}</span>
+                                        <span className={`font-semibold lg:text-lg text-sm md:text-base hidden md:block ${isScrolled || isWhiteHeaderPage ? 'text-gray-800' : 'text-white'}`}>{info?.email || "ridhishfactory@gmail.com"}</span>
                                     </div>
                                 </Link>
                             </div>
@@ -167,7 +169,7 @@ const Header = () => {
                                             <Link
                                                 href={link.href}
                                                 suppressHydrationWarning
-                                                className={`text-sm lg:text-lg font-semibold 3xl:text-xl transition-colors hover:text-(--text-brand) whitespace-nowrap flex items-center gap-1 p-1 3xl:p-3 ${link.active ? 'text-(--text-brand) font-bold border-b-2 border-(--text-brand)' : isScrolled ? 'text-gray-800' : 'text-white'}`}>
+                                                className={`text-sm lg:text-lg font-semibold 3xl:text-xl transition-colors hover:text-(--text-brand) whitespace-nowrap flex items-center gap-1 p-1 3xl:p-3 ${link.active ? 'text-(--text-brand) font-bold border-b-2 border-(--text-brand)' : isScrolled || isWhiteHeaderPage ? 'text-gray-800' : 'text-white'}`}>
                                                 {link.active && <span className="text-lg leading-none">•</span>}
                                                 {link.name}
                                                 {link.dropdown && <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />}
@@ -194,7 +196,7 @@ const Header = () => {
 
                             {/* Mobile Menu Button */}
                             <div className="xl:hidden w-full flex justify-end">
-                                <button onClick={() => setIsMenuOpen(!isMenuOpen)} className={`p-2 cursor-pointer ${isScrolled ? 'text-gray-800' : 'text-white'}`}>
+                                <button onClick={() => setIsMenuOpen(!isMenuOpen)} className={`p-2 cursor-pointer ${isScrolled || isWhiteHeaderPage ? 'text-gray-800' : 'text-white'}`}>
                                     {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
                                 </button>
                             </div>

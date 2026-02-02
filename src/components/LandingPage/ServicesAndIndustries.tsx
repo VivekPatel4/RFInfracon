@@ -1,16 +1,28 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Building2, Warehouse, Factory, Ruler, Hammer } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { fetchContactInfo } from "@/store/Slice/contactInfoSlice";
 
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Navigation, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
 const ServicesAndIndustries = () => {
     const dispatch = useAppDispatch();
     const { contactInfo } = useAppSelector((state) => state.contactInfo);
     const contactData = contactInfo?.[0];
+
+    const [prevEl1, setPrevEl1] = useState<HTMLButtonElement | null>(null);
+    const [nextEl1, setNextEl1] = useState<HTMLButtonElement | null>(null);
+    const [prevEl2, setPrevEl2] = useState<HTMLButtonElement | null>(null);
+    const [nextEl2, setNextEl2] = useState<HTMLButtonElement | null>(null);
 
     useEffect(() => {
         dispatch(fetchContactInfo());
@@ -87,25 +99,96 @@ const ServicesAndIndustries = () => {
                 <div className="col-span-2 border border-(--border-gray) rounded-2xl p-6 md:p-8">
                     <h3 className="text-2xl font-bold mb-6 font-play">Visual Proof of Execution</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        {/* Carousel 1 */}
                         <div className="space-y-2">
-                            <div className="aspect-4/3 relative rounded-lg overflow-hidden bg-(--bg-base)">
-                                <Image
-                                    src="/landing-page/image2.png"
-                                    alt="Real project"
-                                    fill
-                                    className="object-cover hover:scale-105 transition-transform duration-500"
-                                />
+                            <div className="aspect-4/3 relative rounded-lg overflow-hidden bg-(--bg-base) group">
+                                <Swiper
+                                    modules={[Autoplay, Pagination, Navigation]}
+                                    spaceBetween={10}
+                                    slidesPerView={1}
+                                    navigation={{
+                                        prevEl: prevEl1,
+                                        nextEl: nextEl1,
+                                    }}
+                                    pagination={{ clickable: true }}
+                                    autoplay={{ delay: 3000, disableOnInteraction: false }}
+                                    className="w-full h-full"
+                                >
+                                    <SwiperSlide>
+                                        <div className="relative w-full h-full">
+                                            <Image
+                                                src="/landing-page/image2.png"
+                                                alt="Real project - Image 1"
+                                                fill
+                                                className="object-cover hover:scale-105 transition-transform duration-500"
+                                            />
+                                        </div>
+                                    </SwiperSlide>
+                                    <SwiperSlide>
+                                        <div className="relative w-full h-full">
+                                            <Image
+                                                src="/landing-page/banner.jpg"
+                                                alt="Real project - Image 2"
+                                                fill
+                                                className="object-cover hover:scale-105 transition-transform duration-500"
+                                            />
+                                        </div>
+                                    </SwiperSlide>
+                                </Swiper>
+                                {/* Custom Arrows for Carousel 1 */}
+                                <button ref={setPrevEl1} className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center bg-black rounded-full text-white hover:bg-black/80 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <ChevronLeft size={16} />
+                                </button>
+                                <button ref={setNextEl1} className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center bg-black rounded-full text-white hover:bg-black/80 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <ChevronRight size={16} />
+                                </button>
                             </div>
                             <p className="text-center text-sm font-medium">Real factory shed projects</p>
                         </div>
+
+                        {/* Carousel 2 */}
                         <div className="space-y-2">
-                            <div className="aspect-4/3 relative rounded-lg overflow-hidden bg-(--bg-base)">
-                                <Image
-                                    src="/landing-page/image1.jpg"
-                                    alt="Manufacturing unit"
-                                    fill
-                                    className="object-cover hover:scale-105 transition-transform duration-500"
-                                />
+                            <div className="aspect-4/3 relative rounded-lg overflow-hidden bg-(--bg-base) group">
+                                <Swiper
+                                    modules={[Autoplay, Pagination, Navigation]}
+                                    spaceBetween={10}
+                                    slidesPerView={1}
+                                    navigation={{
+                                        prevEl: prevEl2,
+                                        nextEl: nextEl2,
+                                    }}
+                                    pagination={{ clickable: true }}
+                                    autoplay={{ delay: 4000, disableOnInteraction: false }}
+                                    className="w-full h-full"
+                                >
+                                    <SwiperSlide>
+                                        <div className="relative w-full h-full">
+                                            <Image
+                                                src="/landing-page/image1.jpg"
+                                                alt="Manufacturing unit - Image 1"
+                                                fill
+                                                className="object-cover hover:scale-105 transition-transform duration-500"
+                                            />
+                                        </div>
+                                    </SwiperSlide>
+                                    <SwiperSlide>
+                                        <div className="relative w-full h-full">
+                                            <Image
+                                                src="/landing-page/image2.png"
+                                                alt="Manufacturing unit - Image 2"
+                                                fill
+                                                className="object-cover hover:scale-105 transition-transform duration-500"
+                                            />
+                                        </div>
+                                    </SwiperSlide>
+                                </Swiper>
+                                {/* Custom Arrows for Carousel 2 */}
+                                <button ref={setPrevEl2} className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center bg-black rounded-full text-white hover:bg-black/80 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <ChevronLeft size={16} />
+                                </button>
+                                <button ref={setNextEl2} className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-9 h-9 flex items-center justify-center bg-black rounded-full text-white hover:bg-black/80 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                    <ChevronRight size={16} />
+                                </button>
                             </div>
                             <p className="text-center text-sm font-medium">Warehouse and manufacturing unit images</p>
                         </div>

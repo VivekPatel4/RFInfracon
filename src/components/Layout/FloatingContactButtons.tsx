@@ -23,7 +23,7 @@ const FloatingContactButtons = () => {
             </Link>
             {/* Call Button */}
             <Link
-                href={`tel:+${info?.phoneNumber || '+91 88662 01010'}`}
+                href={`tel:${info?.phoneNumber || '+91 88662 01010'}`}
                 className="bg-(--primary-background) border border-white text-white p-3.5 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 flex items-center justify-center w-14 h-14 hover:shadow-xl"
                 aria-label="Call Us"
             >
