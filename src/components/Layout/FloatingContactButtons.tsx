@@ -13,7 +13,7 @@ const FloatingContactButtons = () => {
         <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
             {/* WhatsApp Button */}
             <Link
-                href={`https://web.whatsapp.com/send?phone=${info?.phoneNumber || '+91 88662 01010'}`}
+                href={`https://wa.me/8866201010`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#25D366] text-white p-3.5 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 flex items-center justify-center w-14 h-14 hover:shadow-xl"
