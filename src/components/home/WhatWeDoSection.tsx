@@ -36,6 +36,14 @@ export default function WhatWeDoSection() {
             image: "/home/What-We-Do3.jpg",
             number: "03",
         },
+        {
+            id: "4",
+            title: "PEB Precast",
+            description:
+                "PEB Precast integrates pre-engineered steel structures with factory-made concrete components. This hybrid system ensures quick installation, superior strength, and cost efficiency. Perfect for warehouses, factories, and large-scale commercial projects.",
+            image: "/home/What-We-Do3.jpg",
+            number: "04",
+        },
     ];
 
     return (
@@ -74,7 +82,7 @@ export default function WhatWeDoSection() {
 
                 {/* What We Do Grid */}
                 <div className="w-full max-w-screen-2xl mx-auto">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 xl:gap-10 px-2">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8 xl:gap-10 px-2">
                         {whatWeDoItems.map((item, index) => (
                             <div key={item.id} className="group w-full max-w-md h-full mx-auto">
                                 <div
@@ -121,7 +129,7 @@ export default function WhatWeDoSection() {
                                             <h3 className="text-sm lg:text-xl font-bold text-(--text-primary) font-play leading-tight">
                                                 {item.title}
                                             </h3>
-                                            <p className="xl:text-base md:text-xs text-sm text-(--text-muted) font-opensans leading-relaxed">
+                                            <p className="xl:text-base md:text-xs text-sm text-(--text-muted) font-opensans line-clamp-4 leading-relaxed">
                                                 {item.description}
                                             </p>
                                         </div>

@@ -5,15 +5,15 @@ import FAQSection from "@/components/Layout/FAQSection";
 import HeroSection from "@/components/Pebgujarat/HeroSection";
 import ServicesAndIndustries from "@/components/Pebgujarat/ServicesAndIndustries";
 import Achievements from "@/components/ui/Achievements";
+import FloatingContactButtons from "@/components/Layout/FloatingContactButtons";
 
 const page = () => {
 
   const achievementStats = [
-    { value: 8, label: 'Industries Served' },
-    { value: 8, label: 'Industries Served' },
-    { value: 8, label: 'Industries Served' },
-    { value: 35, label: 'Projects Delivered' },
-    { value: 85, label: 'Client Satisfaction' }
+    { value: 15, label: 'Years Experience' },
+    { value: 35, label: 'Manufacturing Capacity' },
+    { value: 105, label: 'Industrial Projects' },
+    { value: 85, label: 'Happy Clients' },
   ];
 
   const faqs = [
@@ -63,7 +63,7 @@ const page = () => {
       <HeroSection />
       <Achievements
         stats={achievementStats}
-        className="[&_div.flex-wrap]:!grid [&_div.flex-wrap]:grid-cols-1 [&_div.flex-wrap]:md:grid-cols-3 [&_div.flex-wrap]:lg:grid-cols-5 [&_div.flex-wrap]:!gap-6 m-4 md:m-8 rounded-2xl"
+        className="[&_div.flex-wrap]:!grid [&_div.flex-wrap]:grid-cols-1 [&_div.flex-wrap]:md:grid-cols-3 [&_div.flex-wrap]:lg:grid-cols-4 [&_div.flex-wrap]:!gap-8 m-4 md:m-8 rounded-2xl"
         width="!w-full !rounded-xl"
       />
       <ServicesAndIndustries />
@@ -75,6 +75,7 @@ const page = () => {
         ButtonName="Get Free PEB Consultation"
         onQuoteClick={handleScrollToQuote}
       />
+      <FloatingContactButtons />
     </main>
   )
 }

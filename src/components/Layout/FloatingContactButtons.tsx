@@ -1,0 +1,36 @@
+'use client';
+import { FaWhatsapp } from 'react-icons/fa';
+import Link from 'next/link';
+import { IoMdCall } from 'react-icons/io';
+import { useAppSelector } from '@/store/hooks';
+
+const FloatingContactButtons = () => {
+
+    const { contactInfo } = useAppSelector((state) => state.contactInfo);
+    const info = contactInfo && contactInfo.length > 0 ? contactInfo[0] : null;
+
+    return (
+        <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+            {/* WhatsApp Button */}
+            <Link
+                href={`https://web.whatsapp.com/send?phone=${info?.phoneNumber || '+91 88662 01010'}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-[#25D366] text-white p-3.5 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 flex items-center justify-center w-14 h-14 hover:shadow-xl"
+                aria-label="Chat on WhatsApp"
+            >
+                <FaWhatsapp size={28} />
+            </Link>
+            {/* Call Button */}
+            <Link
+                href={`tel:+${info?.phoneNumber || '+91 88662 01010'}`}
+                className="bg-(--primary-background) border border-white text-white p-3.5 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 flex items-center justify-center w-14 h-14 hover:shadow-xl"
+                aria-label="Call Us"
+            >
+                <IoMdCall size={28} />
+            </Link>
+        </div>
+    );
+};
+
+export default FloatingContactButtons;

@@ -28,9 +28,9 @@ export const Homeservices = [
   },
   {
     id: "4",
-    title: "Civil Construction & RCC Works",
+    title: "PEB Precast",
     description:
-      "Foundations, pedestals, plinth beams, flooring, and RCC structures integrated seamlessly with steel systems.",
+      "PEB Precast integrates pre-engineered steel structures with factory-made concrete components. This hybrid system ensures quick installation, superior strength, and cost efficiency. Perfect for warehouses, factories, and large-scale commercial projects.",
     isActive: false,
     White_img: "/home/serviceIcons/white_icon4.png",
     Red_img: "/home/serviceIcons/icon4.png",
@@ -103,9 +103,9 @@ export const Aboutservices = [
   },
   {
     id: "4",
-    title: "Civil Construction & RCC Works",
+    title: "PEB Precast",
     description:
-      "Strong foundations, flooring, and RCC structures are integrated seamlessly with metal homes.",
+      "PEB Precast integrates pre-engineered steel structures with factory-made concrete components. This hybrid system ensures quick installation, superior strength, and cost efficiency. Perfect for warehouses, factories, and large-scale commercial projects.",
     isActive: false,
     White_img: "/home/serviceIcons/white_icon4.png",
     Red_img: "/home/serviceIcons/icon4.png",

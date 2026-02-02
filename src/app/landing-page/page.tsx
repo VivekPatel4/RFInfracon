@@ -6,6 +6,7 @@ import Achievements from '@/components/ui/Achievements'
 import CallToActionSection from '@/components/Layout/CallToActionSection';
 import FAQSection from '@/components/Layout/FAQSection';
 import ServicesAndIndustries from '@/components/LandingPage/ServicesAndIndustries';
+import FloatingContactButtons from '@/components/Layout/FloatingContactButtons';
 
 const page = () => {
 
@@ -14,7 +15,7 @@ const page = () => {
     { value: 35, label: 'Manufacturing Capacity' },
     { value: 105, label: 'Industrial Projects' },
     { value: 85, label: 'Happy Clients' },
-    { value: 85, label: 'Certifications & Compliance Standards' }
+    // { value: 85, label: 'Certifications & Compliance Standards' }
   ];
 
   const faqs = [
@@ -52,7 +53,7 @@ const page = () => {
       <HeroSection />
       <Achievements
         stats={achievementStats}
-        className="[&_div.flex-wrap]:!grid [&_div.flex-wrap]:grid-cols-1 [&_div.flex-wrap]:md:grid-cols-3 [&_div.flex-wrap]:lg:grid-cols-5 [&_div.flex-wrap]:!gap-6 m-4 md:m-8 rounded-2xl"
+        className="[&_div.flex-wrap]:!grid [&_div.flex-wrap]:grid-cols-1 [&_div.flex-wrap]:md:grid-cols-3 [&_div.flex-wrap]:lg:grid-cols-4 [&_div.flex-wrap]:!gap-8 m-4 md:m-8 rounded-2xl"
         width="!w-full !rounded-xl"
       />
       <ServicesAndIndustries />
@@ -64,6 +65,7 @@ const page = () => {
         ButtonName='Get a Free Quote Today'
         onQuoteClick={handleScrollToQuote}
       />
+      <FloatingContactButtons />
     </main>
   )
 }

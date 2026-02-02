@@ -145,16 +145,16 @@ const HeroSection = () => {
                         <span className="text-(--text-brand) block">in Ahmedabad & Gujarat</span>
                     </h1>
                     <p className="font-opensans text-(--text-light) text-lg leading-relaxed max-w-2xl mb-10 text-justify">
-                        Ridhish Factory Infracon is a trusted PEB structure manufacturer in Ahmedabad, delivering PEB steel buildings, industrial sheds, warehouses, and turnkey industrial EPC projects across Gujarat. <br />
-                        From design & engineering to fabrication, civil construction, and erection, we build industrial infrastructure that is fast to execute, structurally compliant, and future-ready.
-                        Serving Ahmedabad, Changodar, Sanand, Vatva GIDC, Naroda GIDC, Bavla, Dahej SEZ, Vapi & Gujarat statewide.
+                        Pre-Engineered Buildings for Factories, Warehouses & Industrial Units
+                        Ridhish Factory Infracon delivers custom PEB structures for industrial production across Ahmedabad and Gujarat.<br />
+                        From layout & fabrication to erection, we construct fast, strong, and scalable steel buildings for developing Gujarat
                     </p>
                     <div className="flex gap-4 flex-col sm:flex-row max-lg:justify-center">
                         <button
                             onClick={handleGetFreeQuote}
                             className="px-8 py-3 text-base font-opensans font-semibold rounded uppercase border-2 border-(--button-bg-primary) bg-(--button-bg-primary) text-(--button-text-primary) transition-all hover:bg-[#d32f2f] hover:border-[#d32f2f] cursor-pointer"
                         >
-                            Get Free Quote
+                            Get PEB Quote
                         </button>
                         <Link
                             suppressHydrationWarning
@@ -162,7 +162,7 @@ const HeroSection = () => {
                             className="text-(--text-light) hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed "
                         >
                             <button className="px-10 py-3 text-base font-opensans font-semibold rounded uppercase border-2 border-white bg-transparent text-(--text-white) transition-all cursor-pointer">
-                                Call Now
+                                Speak to PEB Expert
                             </button>
                         </Link>
                     </div>
