@@ -41,7 +41,7 @@ export default function WhatWeDoSection() {
             title: "PEB Precast",
             description:
                 "PEB Precast integrates pre-engineered steel structures with factory-made concrete components. This hybrid system ensures quick installation, superior strength, and cost efficiency. Perfect for warehouses, factories, and large-scale commercial projects.",
-            image: "/home/What-We-Do3.jpg",
+            image: "/home/What-we-do-4.jpg",
             number: "04",
         },
     ];
