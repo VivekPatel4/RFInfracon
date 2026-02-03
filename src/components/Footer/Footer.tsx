@@ -8,18 +8,23 @@ import { faFacebook, faYoutube, faSquareLinkedin, faInstagram } from '@fortaweso
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
 import { useAppSelector } from "@/store/hooks";
+import { usePathname } from "next/navigation";
 
 const Footer = () => {
   const { contactInfo } = useAppSelector((state) => state.contactInfo);
 
   const info = contactInfo && contactInfo.length > 0 ? contactInfo[0] : null;
 
+  const pathname = usePathname();
+
+  const handleSamePageScroll = (href: string) => {
+    if (pathname === href) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <footer className={`relative w-full`}>
-      {/* Newsletter Section - Overlapping Box */}
-
-
-      {/* Main Footer Content */}
       <div className="w-full relative">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
@@ -90,6 +95,7 @@ const Footer = () => {
                     <Link
                       href={link.href}
                       suppressHydrationWarning
+                      onClick={() => handleSamePageScroll(link.href)}
                       className="text-(--text-light) hover:text-(--text-brand) text-md font-play transition-all duration-300 hover:translate-x-2 inline-block"
                     >
                       {link.name}
@@ -135,7 +141,10 @@ const Footer = () => {
                     <MdLocationOn className="w-6 h-6 text-(--text-light)" />
                   </div>
                   <Link
-                    href={info?.mapLink || "#"}
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                      info?.address ||
+                      "A-28-29, Swastik Ind Park, Kuha Dascroi Ahmedabad, Gujarat - 382433"
+                    )}`}
                     target="_blank"
                     suppressHydrationWarning
                     rel="noopener noreferrer"

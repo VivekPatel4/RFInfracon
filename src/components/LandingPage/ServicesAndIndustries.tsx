@@ -206,7 +206,10 @@ const ServicesAndIndustries = () => {
 
                     <div className="mb-8 space-y-2">
                         <Link
-                            href={contactData?.mapLink || "#"}
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                                contactData?.address ||
+                                "A-28-29, Swastik Ind Park, Kuha Dascroi Ahmedabad, Gujarat - 382433"
+                            )}`}
                             target="_blank"
                             suppressHydrationWarning
                             rel="noopener noreferrer"

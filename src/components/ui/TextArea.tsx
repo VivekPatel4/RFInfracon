@@ -21,7 +21,7 @@ const TextArea: React.FC<TextAreaProps> = ({
                 </label>
             )}
             <textarea
-                className={`w-full p-3 rounded-lg border bg-(--bg-primary) border-gray-300 focus:outline-none focus:border-(--border-brand) ${className}`}
+                className={`w-full p-3 rounded-lg border bg-(--bg-primary) border-gray-300 focus:outline-none focus:border-(--border-brand) placeholder:text-gray-400 ${className}`}
                 required={required}
                 rows={rows}
                 {...props}

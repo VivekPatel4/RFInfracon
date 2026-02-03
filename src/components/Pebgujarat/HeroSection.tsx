@@ -4,6 +4,7 @@ import React, { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import ReCAPTCHA from "react-google-recaptcha";
+import InputField from "@/components/ui/InputField";
 import { requestQuote } from "@/axios/AxiosConfig";
 import { useAppSelector } from "@/store/hooks";
 
@@ -190,7 +191,7 @@ const HeroSection = () => {
                         <h2 className="text-(--text-secondary) font-play text-2xl font-bold mb-6">Request a Project Quote</h2>
                         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                             <div>
-                                <input
+                                <InputField
                                     ref={nameInputRef}
                                     type="text"
                                     name="fullName"
@@ -202,19 +203,20 @@ const HeroSection = () => {
                                 {errors.fullName && <p className="text-left text-red-500 text-sm mt-1">{errors.fullName}</p>}
                             </div>
                             <div>
-                                <input
+                                <InputField
                                     type="number"
                                     name="phoneNumber"
                                     value={formData.phoneNumber}
                                     onChange={handleChange}
+                                    maxLength={15}
                                     onWheel={(e) => (e.target as HTMLInputElement).blur()}
                                     placeholder="Phone No."
-                                    className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary) [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                    className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary)"
                                 />
                                 {errors.phoneNumber && <p className="text-left text-red-500 text-sm mt-1">{errors.phoneNumber}</p>}
                             </div>
                             <div>
-                                <input
+                                <InputField
                                     type="email"
                                     name="email"
                                     value={formData.email}

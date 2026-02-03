@@ -126,11 +126,13 @@ const Page = () => {
             setIsDialogOpen(true);
             if (formRef.current) {
                 formRef.current.reset();
+                setIsServiceSelected(false);
             }
         }
     }, [state.success]);
 
     const [errors, setErrors] = useState<{ [key: string]: string }>({});
+    const [isServiceSelected, setIsServiceSelected] = useState(false);
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -261,6 +263,7 @@ const Page = () => {
                                         type="number"
                                         name="phoneNumber"
                                         placeholder="+91 88662 01010"
+                                        maxLength={15}
                                         onChange={() => handleInputChange('phoneNumber')}
                                     />
                                     {errors.phoneNumber && <p className="text-red-500 text-sm mt-1">{errors.phoneNumber}</p>}
@@ -293,8 +296,11 @@ const Page = () => {
                                         'Precast Boundary Walls',
                                         'Prefab Building Solutions'
                                     ]}
-                                    className="text-gray-500"
-                                    onChange={() => handleInputChange('serviceRequired')}
+                                    className={isServiceSelected ? "" : "text-gray-400"}
+                                    onChange={(e) => {
+                                        setIsServiceSelected(!!e.target.value);
+                                        handleInputChange('serviceRequired');
+                                    }}
                                 />
                                 {errors.serviceRequired && <p className="text-red-500 text-sm mt-1">{errors.serviceRequired}</p>}
                             </div>
@@ -376,7 +382,10 @@ const Page = () => {
                                         <p className="font-bold text-(--text-secondary)">Address</p>
                                         <Link
                                             suppressHydrationWarning
-                                            href={info?.mapLink || "#"}
+                                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                                                info?.address ||
+                                                "A-28-29, Swastik Ind Park, Kuha Dascroi Ahmedabad, Gujarat - 382433"
+                                            )}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className={`text-(--text-muted) text-sm hover:text-(--text-brand) duration-300 font-opensans transition-colors`}

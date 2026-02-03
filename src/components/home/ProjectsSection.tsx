@@ -26,6 +26,14 @@ export default function ProjectsSection() {
         dispatch(fetchHomeProjects());
     }, [dispatch]);
 
+    useEffect(() => {
+        if (homeProjects.length === 0) return;
+        const interval = setInterval(() => {
+            setCurrentSlide((prev) => (prev + 1) % homeProjects.length);
+        }, 3000);
+        return () => clearInterval(interval);
+    }, [homeProjects.length]);
+
     const handlePrevious = (): void => {
         setCurrentSlide((prev) => (prev - 1 + homeProjects.length) % homeProjects.length);
     };
