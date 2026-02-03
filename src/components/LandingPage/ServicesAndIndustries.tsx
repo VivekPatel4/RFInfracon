@@ -113,6 +113,9 @@ const ServicesAndIndustries = () => {
                                     pagination={{ clickable: true }}
                                     autoplay={{ delay: 3000, disableOnInteraction: false }}
                                     className="w-full h-full"
+                                    style={{
+                                        '--swiper-pagination-color': '#ba2028',
+                                    } as React.CSSProperties}
                                 >
                                     <SwiperSlide>
                                         <div className="relative w-full h-full">
@@ -160,6 +163,9 @@ const ServicesAndIndustries = () => {
                                     pagination={{ clickable: true }}
                                     autoplay={{ delay: 4000, disableOnInteraction: false }}
                                     className="w-full h-full"
+                                    style={{
+                                        '--swiper-pagination-color': '#ba2028',
+                                    } as React.CSSProperties}
                                 >
                                     <SwiperSlide>
                                         <div className="relative w-full h-full">

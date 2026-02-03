@@ -136,9 +136,9 @@ const Footer = () => {
                 Contact
               </h3>
               <div className="space-y-5">
-                <div className="flex gap-3 justify-center lg:justify-start">
+                <div className="flex gap-3 justify-center lg:justify-start group">
                   <div className="mt-1 shrink-0">
-                    <MdLocationOn className="w-6 h-6 text-(--text-light)" />
+                    <MdLocationOn className="w-6 h-6 text-(--text-light) group-hover:text-(--text-brand) transition-colors duration-300" />
                   </div>
                   <Link
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -148,33 +148,33 @@ const Footer = () => {
                     target="_blank"
                     suppressHydrationWarning
                     rel="noopener noreferrer"
-                    className="text-(--text-light) hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed"
+                    className="text-(--text-light) hover:text-(--text-brand) group-hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed"
                   >
                     {info?.address || "A-28-29, Swastik Ind Park, Kuha Dascroi Ahmedabad, Gujarat - 382433"}
                   </Link>
                 </div>
-                <div className="flex gap-3 items-center justify-center lg:justify-start">
+                <div className="flex gap-3 items-center justify-center lg:justify-start group">
                   <div className="shrink-0">
-                    <Mail className="w-6 h-6 text-(--text-light)" />
+                    <Mail className="w-6 h-6 text-(--text-light) group-hover:text-(--text-brand) transition-colors duration-300" />
                   </div>
                   <Link
                     href={`https://mail.google.com/mail/?view=cm&fs=1&to=${info?.email || "ridhishfactory@gmail.com"}`}
                     target="_blank"
                     suppressHydrationWarning
                     rel="noopener noreferrer"
-                    className="text-(--text-light) hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed "
+                    className="text-(--text-light) hover:text-(--text-brand) group-hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed "
                   >
                     {info?.email || "ridhishfactory@gmail.com"}
                   </Link>
                 </div>
-                <div className="flex gap-3 items-center justify-center lg:justify-start">
+                <div className="flex gap-3 items-center justify-center lg:justify-start group">
                   <div className="shrink-0">
-                    <MdPhoneInTalk className="w-6 h-6 text-(--text-light)" />
+                    <MdPhoneInTalk className="w-6 h-6 text-(--text-light) group-hover:text-(--text-brand) transition-colors duration-300" />
                   </div>
                   <Link
                     suppressHydrationWarning
                     href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
-                    className="text-(--text-light) hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed "
+                    className="text-(--text-light) hover:text-(--text-brand) group-hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed "
                   >
                     {info?.phoneNumber || "+91 88662 01010"}
                   </Link>

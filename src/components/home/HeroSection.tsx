@@ -71,6 +71,9 @@ const HeroSection = () => {
                     navigation={false}
                     modules={[Autoplay, Pagination, Navigation]}
                     className="w-full h-full"
+                    style={{
+                        '--swiper-pagination-color': '#ba2028',
+                    } as React.CSSProperties}
                 >
                     {banners && banners.length > 0 ? (
                         banners.map((banner, index) => (

@@ -8,9 +8,7 @@ const TermsConditionsClient = () => {
 
     return (
         <main className="bg-white">
-            <Banner backgroundImage='/Blog/Banner2.svg' breadcrumb="TERMS & CONDITIONS">
-                Terms & Conditions
-            </Banner>
+            <Banner backgroundImage='/Blog/Banner2.svg' breadcrumb="TERMS & CONDITIONS" children={<h2>Terms & Conditions</h2>} />
 
             <section className="py-16 md:py-20">
                 <div className="container mx-auto px-4 md:px-10 max-w-screen-2xl">
