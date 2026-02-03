@@ -16,18 +16,18 @@ const FloatingContactButtons = () => {
                 href={`https://wa.me/8866201010`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#25D366] text-white p-3.5 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 flex items-center justify-center w-14 h-14 hover:shadow-xl"
+                className="bg-[#25D366] text-white p-3.5 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 xl:w-20 xl:h-20 hover:shadow-xl"
                 aria-label="Chat on WhatsApp"
             >
-                <FaWhatsapp size={28} />
+                <FaWhatsapp className='w-8 h-8 md:w-9 md:h-9 xl:w-10 xl:h-10' />
             </Link>
             {/* Call Button */}
             <Link
                 href={`tel:${info?.phoneNumber || '+91 88662 01010'}`}
-                className="bg-(--primary-background) border border-white text-white p-3.5 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 flex items-center justify-center w-14 h-14 hover:shadow-xl"
+                className="bg-(--primary-background) border border-white text-white p-3.5 rounded-full shadow-lg hover:scale-110 transition-transform duration-300 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 xl:w-20 xl:h-20 hover:shadow-xl"
                 aria-label="Call Us"
             >
-                <IoMdCall size={28} />
+                <IoMdCall className='w-8 h-8 md:w-9 md:h-9 xl:w-10 xl:h-10' />
             </Link>
         </div>
     );
