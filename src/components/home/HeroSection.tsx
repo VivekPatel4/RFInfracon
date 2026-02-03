@@ -9,7 +9,6 @@ import { RootState } from '../../store/store';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
-import Link from 'next/link';
 
 const VideoSlide = ({ desktopSrc, mobileSrc }: { desktopSrc?: string; mobileSrc?: string }) => {
     const videoRef = React.useRef<HTMLVideoElement>(null);
@@ -57,26 +56,44 @@ const HeroSection = () => {
     const { banners } = useSelector((state: RootState) => state.banner);
     return (
         <section className="relative w-full h-auto min-h-[600px] xl:h-[800px] flex items-center overflow-hidden">
+            {/* Default Video Background - Always present to prevent white flash */}
             <div className="absolute inset-0 z-0">
-                <Swiper
-                    spaceBetween={0}
-                    centeredSlides={true}
-                    autoplay={{
-                        delay: 5000,
-                        disableOnInteraction: false,
-                    }}
-                    pagination={{
-                        clickable: true,
-                    }}
-                    navigation={false}
-                    modules={[Autoplay, Pagination, Navigation]}
-                    className="w-full h-full"
-                    style={{
-                        '--swiper-pagination-color': '#ba2028',
-                    } as React.CSSProperties}
-                >
-                    {banners && banners.length > 0 ? (
-                        banners.map((banner, index) => (
+                <div className="relative w-full h-full">
+                    <video
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        preload="auto"
+                        className="w-full h-full object-cover"
+                    >
+                        <source src="/home/herovideo3.mp4" type="video/mp4" />
+                    </video>
+                    {/* <div className="absolute inset-0 bg-black/60"></div> */}
+                </div>
+            </div>
+
+            {/* Swiper Overlay - Only rendered when API data is available */}
+            {banners && banners.length > 0 && (
+                <div className="absolute inset-0 z-0">
+                    <Swiper
+                        spaceBetween={0}
+                        centeredSlides={true}
+                        autoplay={{
+                            delay: 5000,
+                            disableOnInteraction: false,
+                        }}
+                        pagination={{
+                            clickable: true,
+                        }}
+                        navigation={false}
+                        modules={[Autoplay, Pagination, Navigation]}
+                        className="w-full h-full"
+                        style={{
+                            '--swiper-pagination-color': '#ba2028',
+                        } as React.CSSProperties}
+                    >
+                        {banners.map((banner, index) => (
                             <SwiperSlide key={banner._id || index}>
                                 <div className="relative w-full h-full">
                                     {(banner.desktopImage?.toLowerCase().endsWith('.mp4') || banner.mobileImage?.toLowerCase().endsWith('.mp4')) ? (
@@ -105,26 +122,10 @@ const HeroSection = () => {
                                     {/* <div className="absolute inset-0 bg-black/60"></div> */}
                                 </div>
                             </SwiperSlide>
-                        ))
-                    ) : (
-                        <SwiperSlide>
-                            <div className="relative w-full h-full">
-                                <video
-                                    autoPlay
-                                    loop
-                                    muted
-                                    playsInline
-                                    preload="auto"
-                                    className="w-full h-full object-cover"
-                                >
-                                    <source src="/home/herovideo3.mp4" type="video/mp4" />
-                                </video>
-                                <div className="absolute inset-0 bg-black/60"></div>
-                            </div>
-                        </SwiperSlide>
-                    )}
-                </Swiper>
-            </div>
+                        ))}
+                    </Swiper>
+                </div>
+            )}
 
             {/* <div className="container mx-auto px-4 sm:px-0 py-12 xl:py-0 relative z-20 flex flex-col xl:flex-row items-start justify-between gap-10 xl:gap-0">
                 <div className="w-full xl:w-auto flex flex-col gap-6 text-left">
