@@ -187,8 +187,8 @@ const HeroSection = () => {
                         className={`bg-(--bg-primary) p-6 md:p-10 rounded-xl shadow-2xl max-sm:p-6 ${isBouncing ? 'animate-bounce-once' : ''}`}
                     >
                         <h2 className="text-(--text-secondary) font-play text-2xl font-bold mb-6">Request a Project Quote</h2>
-                        <form onSubmit={handleSubmit}>
-                            <div className="mb-4">
+                        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                            <div>
                                 <input
                                     ref={nameInputRef}
                                     type="text"
@@ -198,9 +198,9 @@ const HeroSection = () => {
                                     placeholder="Name"
                                     className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary)"
                                 />
-                                {errors.fullName && <p className="text-red-500 text-sm mt-1">{errors.fullName}</p>}
+                                {errors.fullName && <p className="text-left text-red-500 text-sm mt-1">{errors.fullName}</p>}
                             </div>
-                            <div className="mb-4">
+                            <div>
                                 <input
                                     type="number"
                                     name="phoneNumber"
@@ -210,9 +210,9 @@ const HeroSection = () => {
                                     placeholder="Phone No."
                                     className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary) [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                 />
-                                {errors.phoneNumber && <p className="text-red-500 text-sm mt-1">{errors.phoneNumber}</p>}
+                                {errors.phoneNumber && <p className="text-left text-red-500 text-sm mt-1">{errors.phoneNumber}</p>}
                             </div>
-                            <div className="mb-4">
+                            <div>
                                 <input
                                     type="email"
                                     name="email"
@@ -221,9 +221,9 @@ const HeroSection = () => {
                                     placeholder="Email"
                                     className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary)"
                                 />
-                                {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
+                                {errors.email && <p className="text-left text-red-500 text-sm mt-1">{errors.email}</p>}
                             </div>
-                            <div className="mb-4">
+                            <div>
                                 <textarea
                                     name="projectDetails"
                                     value={formData.projectDetails}
@@ -232,17 +232,17 @@ const HeroSection = () => {
                                     className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary) resize-y"
                                     rows={3}
                                 ></textarea>
-                                {errors.projectDetails && <p className="text-red-500 text-sm mt-1">{errors.projectDetails}</p>}
+                                {errors.projectDetails && <p className="text-left text-red-500 text-sm mt-1">{errors.projectDetails}</p>}
                             </div>
 
-                            <div className="mb-2">
+                            <div>
                                 <div className="transform origin-top-left scale-[0.77] sm:scale-100">
                                     <ReCAPTCHA
                                         sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
                                         onChange={handleRecaptchaChange}
                                     />
+                                    {errors.captcha && <p className="text-left text-red-500 text-sm mt-1">{errors.captcha}</p>}
                                 </div>
-                                {errors.captcha && <p className="text-red-500 text-sm mt-1">{errors.captcha}</p>}
                             </div>
 
                             <button
