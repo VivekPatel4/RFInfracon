@@ -21,6 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function Page() {
-    return <ComingSoon />
-    // <ServiceClient />
+    return <ServiceClient />
+    // <ComingSoon />
 }

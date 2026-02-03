@@ -12,7 +12,6 @@ export default function ServicesDetailSection() {
                 <div className="space-y-16 sm:space-y-20 lg:space-y-24">
                     {serviceData.map((service, index) => {
                         const isEven = index % 2 === 0;
-
                         return (
                             <div
                                 key={service.id}

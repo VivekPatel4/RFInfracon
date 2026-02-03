@@ -353,4 +353,36 @@ export const serviceData = [
     image: "/Service/service-8.png",
     slug: "prefab-building-solutions",
   },
+  {
+    id: "9",
+    title: "Industrial Epc Projects",
+    description:
+      "Fast-deploy prefabricated solutions for industrial offices, utility blocks, and expansion facilities.",
+    icon: "/home/serviceIcons/icon8.png",
+    features: [
+      "Heavy-duty structure",
+      "Clear span options",
+      "Clear span options",
+      "Ventilation systems",
+      "Crane runway support",
+    ],
+    image: "/Service/service-8.png",
+    slug: "industrial-epc-projects",
+  },
+  {
+    id: "10",
+    title: "PEB plus",
+    description:
+      "Fast-deploy prefabricated solutions for industrial offices, utility blocks, and expansion facilities.",
+    icon: "/home/serviceIcons/icon8.png",
+    features: [
+      "Heavy-duty structure",
+      "Clear span options",
+      "Clear span options",
+      "Ventilation systems",
+      "Crane runway support",
+    ],
+    image: "/Service/service-8.png",
+    slug: "peb-plus",
+  },
 ];
