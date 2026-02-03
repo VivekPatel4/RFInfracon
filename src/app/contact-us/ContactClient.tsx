@@ -231,7 +231,7 @@ const Page = () => {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
                     {/* Left Column: Get in Touch Form */}
-                    <div ref={formContainerRef} className="lg:col-span-2 bg-(--bg-tertiary) p-8 rounded-2xl">
+                    <div ref={formContainerRef} className="lg:col-span-2 bg-(--bg-tertiary) p-4 md:p-8 rounded-2xl">
                         <h3 className="text-xl font-bold uppercase text-(--text-secondary) mb-4">Get In Touch</h3>
                         <div className="h-px bg-gray-300 w-full mb-6"></div>
                         <p className="text-(--text-muted) font-opensans mb-8">
@@ -311,11 +311,13 @@ const Page = () => {
                             </div>
 
                             <div>
-                                <ReCAPTCHA
-                                    sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
-                                    onChange={handleRecaptchaChange}
-                                />
-                                {errors.captcha && <p className="text-red-500 text-sm mt-1">{errors.captcha}</p>}
+                                <div className="transform origin-top-left scale-[0.77] sm:scale-100">
+                                    <ReCAPTCHA
+                                        sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
+                                        onChange={handleRecaptchaChange}
+                                    />
+                                    {errors.captcha && <p className="text-red-500 text-sm mt-1">{errors.captcha}</p>}
+                                </div>
                             </div>
                             <Button variant={"primary"} type="submit" disabled={isPending}>
                                 {isPending ? (

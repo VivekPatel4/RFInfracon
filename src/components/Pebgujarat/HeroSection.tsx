@@ -122,7 +122,7 @@ const HeroSection = () => {
     };
 
     return (
-        <section className="relative w-full bg-[url('/landing-page/banner.jpg')] bg-cover bg-center flex flex-col justify-center p-12 text-(--text-white) overflow-hidden isolate">
+        <section className="relative w-full bg-[url('/landing-page/banner.jpg')] bg-cover bg-center flex flex-col justify-center p-6 md:p-12 text-(--text-white) overflow-hidden isolate">
             {/* Dark Gradient Overlay */}
             <div
                 className="absolute inset-0 -z-10 opacity-90"
@@ -163,21 +163,19 @@ const HeroSection = () => {
                         Ridhish Factory Infracon delivers custom PEB structures for industrial production across Ahmedabad and Gujarat.<br />
                         From layout & fabrication to erection, we construct fast, strong, and scalable steel buildings for developing Gujarat
                     </p>
-                    <div className="flex gap-4 flex-col sm:flex-row max-lg:justify-center">
+                    <div className="flex gap-4 flex-col sm:flex-row max-lg:justify-center w-full">
                         <button
                             onClick={handleGetFreeQuote}
-                            className="px-8 py-3 text-base font-opensans font-semibold rounded uppercase border-2 border-(--button-bg-primary) bg-(--button-bg-primary) text-(--button-text-primary) transition-all hover:bg-[#d32f2f] hover:border-[#d32f2f] cursor-pointer"
+                            className="px-8 py-3 text-base font-opensans font-semibold rounded uppercase border-2 border-(--button-bg-primary) bg-(--button-bg-primary) text-(--button-text-primary) transition-all hover:bg-[#d32f2f] hover:border-[#d32f2f] cursor-pointer w-full sm:w-auto"
                         >
                             Get PEB Quote
                         </button>
                         <Link
                             suppressHydrationWarning
                             href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
-                            className="text-(--text-light) hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed "
+                            className="px-10 py-3 text-base font-opensans font-semibold rounded uppercase border-2 border-white bg-transparent text-(--text-white) transition-all cursor-pointer w-full sm:w-auto text-center hover:bg-white hover:text-black"
                         >
-                            <button className="px-10 py-3 text-base font-opensans font-semibold rounded uppercase border-2 border-white bg-transparent text-(--text-white) transition-all cursor-pointer">
-                                Speak to PEB Expert
-                            </button>
+                            Speak to PEB Expert
                         </Link>
                     </div>
                 </div>
@@ -187,11 +185,11 @@ const HeroSection = () => {
                     <div
                         id="quote-form-section"
                         ref={formRef}
-                        className={`bg-(--bg-primary) p-10 rounded-xl shadow-2xl max-sm:p-6 ${isBouncing ? 'animate-bounce-once' : ''}`}
+                        className={`bg-(--bg-primary) p-6 md:p-10 rounded-xl shadow-2xl max-sm:p-6 ${isBouncing ? 'animate-bounce-once' : ''}`}
                     >
                         <h2 className="text-(--text-secondary) font-play text-2xl font-bold mb-6">Request a Project Quote</h2>
-                        <form onSubmit={handleSubmit}>
-                            <div className="mb-4">
+                        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                            <div>
                                 <input
                                     ref={nameInputRef}
                                     type="text"
@@ -201,9 +199,9 @@ const HeroSection = () => {
                                     placeholder="Name"
                                     className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary)"
                                 />
-                                {errors.fullName && <p className="text-red-500 text-sm mt-1">{errors.fullName}</p>}
+                                {errors.fullName && <p className="text-left text-red-500 text-sm mt-1">{errors.fullName}</p>}
                             </div>
-                            <div className="mb-4">
+                            <div>
                                 <input
                                     type="number"
                                     name="phoneNumber"
@@ -213,9 +211,9 @@ const HeroSection = () => {
                                     placeholder="Phone No."
                                     className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary) [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                 />
-                                {errors.phoneNumber && <p className="text-red-500 text-sm mt-1">{errors.phoneNumber}</p>}
+                                {errors.phoneNumber && <p className="text-left text-red-500 text-sm mt-1">{errors.phoneNumber}</p>}
                             </div>
-                            <div className="mb-4">
+                            <div>
                                 <input
                                     type="email"
                                     name="email"
@@ -224,9 +222,9 @@ const HeroSection = () => {
                                     placeholder="Email"
                                     className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary)"
                                 />
-                                {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
+                                {errors.email && <p className="text-left text-red-500 text-sm mt-1">{errors.email}</p>}
                             </div>
-                            <div className="mb-4">
+                            <div>
                                 <textarea
                                     name="projectDetails"
                                     value={formData.projectDetails}
@@ -235,15 +233,17 @@ const HeroSection = () => {
                                     className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary) resize-y"
                                     rows={3}
                                 ></textarea>
-                                {errors.projectDetails && <p className="text-red-500 text-sm mt-1">{errors.projectDetails}</p>}
+                                {errors.projectDetails && <p className="text-left text-red-500 text-sm mt-1">{errors.projectDetails}</p>}
                             </div>
 
-                            <div className="mb-4">
-                                <ReCAPTCHA
-                                    sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
-                                    onChange={handleRecaptchaChange}
-                                />
-                                {errors.captcha && <p className="text-red-500 text-sm mt-1">{errors.captcha}</p>}
+                            <div className="mb-2">
+                                <div className="transform origin-top-left scale-[0.77] sm:scale-100">
+                                    <ReCAPTCHA
+                                        sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
+                                        onChange={handleRecaptchaChange}
+                                    />
+                                    {errors.captcha && <p className="text-left text-red-500 text-sm mt-1">{errors.captcha}</p>}
+                                </div>
                             </div>
 
                             <button
