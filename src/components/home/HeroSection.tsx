@@ -11,6 +11,48 @@ import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import Link from 'next/link';
 
+const VideoSlide = ({ desktopSrc, mobileSrc }: { desktopSrc?: string; mobileSrc?: string }) => {
+    const videoRef = React.useRef<HTMLVideoElement>(null);
+
+    React.useEffect(() => {
+        if (videoRef.current) {
+            videoRef.current.load(); // Force reload to ensure sources are picked up
+            const playPromise = videoRef.current.play();
+            if (playPromise !== undefined) {
+                playPromise.catch((error) => {
+                    console.log("Auto-play was prevented:", error);
+                });
+            }
+        }
+    }, [desktopSrc, mobileSrc]);
+
+    return (
+        <video
+            ref={videoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="w-full h-full object-cover"
+        >
+            {mobileSrc && (
+                <source
+                    src={`${process.env.NEXT_PUBLIC_BASE_URL}${mobileSrc}`}
+                    type="video/mp4"
+                    media="(max-width: 768px)"
+                />
+            )}
+            {desktopSrc && (
+                <source
+                    src={`${process.env.NEXT_PUBLIC_BASE_URL}${desktopSrc}`}
+                    type="video/mp4"
+                />
+            )}
+        </video>
+    );
+};
+
 const HeroSection = () => {
     const { banners } = useSelector((state: RootState) => state.banner);
     return (
@@ -35,28 +77,10 @@ const HeroSection = () => {
                             <SwiperSlide key={banner._id || index}>
                                 <div className="relative w-full h-full">
                                     {(banner.desktopImage?.toLowerCase().endsWith('.mp4') || banner.mobileImage?.toLowerCase().endsWith('.mp4')) ? (
-                                        <video
-                                            key={banner._id}
-                                            autoPlay
-                                            loop
-                                            muted
-                                            playsInline
-                                            className="w-full h-full object-cover"
-                                        >
-                                            {banner.mobileImage && (
-                                                <source
-                                                    src={`${process.env.NEXT_PUBLIC_BASE_URL}${banner.mobileImage}`}
-                                                    type="video/mp4"
-                                                    media="(max-width: 768px)"
-                                                />
-                                            )}
-                                            {banner.desktopImage && (
-                                                <source
-                                                    src={`${process.env.NEXT_PUBLIC_BASE_URL}${banner.desktopImage}`}
-                                                    type="video/mp4"
-                                                />
-                                            )}
-                                        </video>
+                                        <VideoSlide
+                                            desktopSrc={banner.desktopImage}
+                                            mobileSrc={banner.mobileImage}
+                                        />
                                     ) : (
                                         <div className="w-full h-full relative">
                                             <Image
@@ -87,6 +111,7 @@ const HeroSection = () => {
                                     loop
                                     muted
                                     playsInline
+                                    preload="auto"
                                     className="w-full h-full object-cover"
                                 >
                                     <source src="/home/herovideo3.mp4" type="video/mp4" />

@@ -3,6 +3,7 @@
 import React, { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import ReCAPTCHA from "react-google-recaptcha";
 import { requestQuote } from "@/axios/AxiosConfig";
 import { useAppSelector } from "@/store/hooks";
 
@@ -19,16 +20,25 @@ const HeroSection = () => {
     const { contactInfo } = useAppSelector((state) => state.contactInfo);
     const info = contactInfo && contactInfo.length > 0 ? contactInfo[0] : null;
 
-    const [errors, setErrors] = useState({
+    const [errors, setErrors] = useState<{ [key: string]: string }>({
         fullName: "",
         phoneNumber: "",
         email: "",
-        projectDetails: ""
+        projectDetails: "",
+        captcha: ""
     });
+    const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 
     const formRef = useRef<HTMLDivElement>(null);
     const nameInputRef = useRef<HTMLInputElement>(null);
     const [isBouncing, setIsBouncing] = useState(false);
+
+    const handleRecaptchaChange = (token: string | null) => {
+        setCaptchaToken(token);
+        if (token) {
+            setErrors(prev => ({ ...prev, captcha: "" }));
+        }
+    };
 
     const handleGetFreeQuote = (e: React.MouseEvent) => {
         e.preventDefault();
@@ -52,7 +62,7 @@ const HeroSection = () => {
     };
 
     const validate = () => {
-        let tempErrors = { fullName: "", phoneNumber: "", email: "", projectDetails: "" };
+        let tempErrors = { fullName: "", phoneNumber: "", email: "", projectDetails: "", captcha: "" };
         let isValid = true;
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -73,6 +83,11 @@ const HeroSection = () => {
         }
         if (!formData.projectDetails.trim()) {
             tempErrors.projectDetails = "Requirement is required";
+            isValid = false;
+        }
+
+        if (!captchaToken) {
+            tempErrors.captcha = "Please complete the reCAPTCHA";
             isValid = false;
         }
 
@@ -107,7 +122,7 @@ const HeroSection = () => {
     };
 
     return (
-        <section className="relative w-full min-h-screen bg-[url('/landing-page/banner.jpg')] bg-cover bg-center flex flex-col justify-center p-8 text-(--text-white) overflow-hidden isolate">
+        <section className="relative w-full bg-[url('/landing-page/banner.jpg')] bg-cover bg-center flex flex-col justify-center p-12 text-(--text-white) overflow-hidden isolate">
             {/* Dark Gradient Overlay */}
             <div
                 className="absolute inset-0 -z-10 opacity-90"
@@ -126,20 +141,19 @@ const HeroSection = () => {
           `
                 }}
             ></div>
-
+            <Link suppressHydrationWarning href="https://rfinfra.com/">
+                <Image
+                    src="/landing-page/white-logo.png"
+                    alt="RF Infracon Logo"
+                    width={200}
+                    height={50}
+                    className="object-cover"
+                    priority
+                />
+            </Link>
             <div className="flex justify-between items-center max-w-7xl w-full mx-auto gap-16 max-lg:flex-col max-lg:text-center max-lg:gap-12">
                 {/* Left Content */}
                 <div className="flex-1 max-lg:flex-none">
-                    <Link suppressHydrationWarning href="https://rfinfra.com/">
-                        <Image
-                            src="/landing-page/white-logo.png"
-                            alt="RF Infracon Logo"
-                            width={200}
-                            height={50}
-                            className="object-cover"
-                            priority
-                        />
-                    </Link>
                     <h1 className="font-play text-[3rem] leading-[1.1] font-bold uppercase my-6 max-lg:text-[2rem] max-sm:text-[2rem]">
                         <span className="text-(--text-white) block">PEB Structure Manufacturer</span>
                         <span className="text-(--text-brand) block">in Ahmedabad & Gujarat</span>
@@ -222,6 +236,14 @@ const HeroSection = () => {
                                     rows={3}
                                 ></textarea>
                                 {errors.projectDetails && <p className="text-red-500 text-sm mt-1">{errors.projectDetails}</p>}
+                            </div>
+
+                            <div className="mb-4">
+                                <ReCAPTCHA
+                                    sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
+                                    onChange={handleRecaptchaChange}
+                                />
+                                {errors.captcha && <p className="text-red-500 text-sm mt-1">{errors.captcha}</p>}
                             </div>
 
                             <button

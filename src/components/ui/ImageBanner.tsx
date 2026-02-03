@@ -19,7 +19,7 @@ const ImageBanner: React.FC<ImageBannerProps> = ({
 }) => {
   return (
     <section
-      className="w-full bg-cover bg-center bg-no-repeat relative"
+      className="w-full max-h-[750px] bg-cover bg-center bg-no-repeat relative"
       style={{ backgroundImage: `url(${backgroundImage})` }}
     >
       <div

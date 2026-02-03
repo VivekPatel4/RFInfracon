@@ -20,7 +20,8 @@ const InputField: React.FC<InputFieldProps> = ({
                 </label>
             )}
             <input
-                className={`w-full p-3 bg-(--bg-primary) rounded-lg border border-gray-300 focus:outline-none focus:border-(--border-brand) ${className}`}
+                className={`w-full p-3 bg-(--bg-primary) rounded-lg border border-gray-300 focus:outline-none focus:border-(--border-brand) [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [appearance:textfield] ${className}`}
+                onWheel={(e) => e.currentTarget.blur()}
                 required={required}
                 {...props}
             />

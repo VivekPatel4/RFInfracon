@@ -13,6 +13,7 @@ import { CreateContact } from '@/axios/AxiosConfig'
 import { useAppSelector } from '@/store/hooks'
 import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
 import CallToActionSection from '@/components/Layout/CallToActionSection'
+import ReCAPTCHA from "react-google-recaptcha";
 
 interface ActionState {
     success: boolean;
@@ -23,8 +24,6 @@ const initialState: ActionState = {
     success: false,
     error: null
 };
-
-
 
 const getMapEmbedUrl = (url: string | undefined) => {
     if (!url) return "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3672.5300250785976!2d72.7791275!3d23.004303500000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6791a3f822bde7e9%3A0x962ef8183fdf49cf!2sRidhish%20Factory%20Infracon%20–%20PEB%20Manufacturer%2C%20Steel%20Structures%20%26%20Industrial%20Sheds%20Ahmedabad!5e0!3m2!1sen!2sin!4v1769692203512!5m2!1sen!2sin";
@@ -84,6 +83,7 @@ const Page = () => {
     const [state, setState] = useState<ActionState>(initialState);
     const [isPending, setIsPending] = useState(false);
     const [formDataToSubmit, setFormDataToSubmit] = useState<FormData | null>(null);
+    const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 
     useEffect(() => {
         const submitForm = async () => {
@@ -163,6 +163,10 @@ const Page = () => {
             newErrors.projectDetails = 'Please enter Project Details';
         }
 
+        if (!captchaToken) {
+            newErrors.captcha = "Please complete the reCAPTCHA";
+        }
+
         if (Object.keys(newErrors).length > 0) {
             setErrors(newErrors);
             return;
@@ -177,6 +181,18 @@ const Page = () => {
             setErrors((prev) => {
                 const newErrors = { ...prev };
                 delete newErrors[field];
+                return newErrors;
+            });
+        }
+    };
+
+    const handleRecaptchaChange = (token: string | null) => {
+        setCaptchaToken(token);
+        console.log(token);
+        if (token) {
+            setErrors((prev) => {
+                const newErrors = { ...prev };
+                delete newErrors['captcha'];
                 return newErrors;
             });
         }
@@ -242,6 +258,7 @@ const Page = () => {
                                 <div>
                                     <InputField
                                         label="Phone Number*"
+                                        type="number"
                                         name="phoneNumber"
                                         placeholder="+91 88662 01010"
                                         onChange={() => handleInputChange('phoneNumber')}
@@ -291,6 +308,14 @@ const Page = () => {
                                     onChange={() => handleInputChange('projectDetails')}
                                 />
                                 {errors.projectDetails && <p className="text-red-500 text-sm mt-1">{errors.projectDetails}</p>}
+                            </div>
+
+                            <div>
+                                <ReCAPTCHA
+                                    sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
+                                    onChange={handleRecaptchaChange}
+                                />
+                                {errors.captcha && <p className="text-red-500 text-sm mt-1">{errors.captcha}</p>}
                             </div>
                             <Button variant={"primary"} type="submit" disabled={isPending}>
                                 {isPending ? (
