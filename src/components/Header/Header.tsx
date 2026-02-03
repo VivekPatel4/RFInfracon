@@ -43,7 +43,7 @@ const Header = () => {
             //     { name: 'Industrial Shed Construction', href: '/services/industrial-shed-construction' },
             //     { name: 'Warehouse Construction', href: '/services/warehouse-construction' },
             //     { name: 'Turnkey Industrial EPC Projects', href: '/services/turnkey-industrial-epc-projects' },
-            //     { name: 'Civil Construction & RCC Works', href: '/services/civil-construction-rcc-works' },
+            //     { name: 'PEB Precast', href: '/services/peb-precast' },
             //     { name: 'Structural Steel Fabrication', href: '/services/structural-steel-fabrication' },
             //     { name: 'Precast Boundary Walls', href: '/services/precast-boundary-walls' },
             //     { name: 'Prefab Building Solutions', href: '/services/prefab-building-solutions' },

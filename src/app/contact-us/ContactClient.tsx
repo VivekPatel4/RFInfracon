@@ -302,7 +302,7 @@ const Page = () => {
                                         'Industrial Shed Construction',
                                         'Warehouse Construction',
                                         'Turnkey Industrial EPC Projects',
-                                        'Civil Construction & RCC Works',
+                                        'PEB Precast',
                                         'Structural Steel Fabrication',
                                         'Precast Boundary Walls',
                                         'Prefab Building Solutions'
