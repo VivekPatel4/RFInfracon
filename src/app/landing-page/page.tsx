@@ -1,22 +1,14 @@
 "use client";
 
-import React from 'react'
 import HeroSection from '@/components/LandingPage/HeroSection'
 import Achievements from '@/components/ui/Achievements'
 import CallToActionSection from '@/components/Layout/CallToActionSection';
 import FAQSection from '@/components/Layout/FAQSection';
 import ServicesAndIndustries from '@/components/LandingPage/ServicesAndIndustries';
 import FloatingContactButtons from '@/components/Layout/FloatingContactButtons';
+import { statsData } from '@/Constant/Data';
 
 const page = () => {
-
-  const achievementStats = [
-    { value: 15, label: 'Years Experience' },
-    { value: 35, label: 'Manufacturing Capacity' },
-    { value: 105, label: 'Industrial Projects' },
-    { value: 100, label: 'Happy Clients' },
-  ];
-
   const faqs = [
     {
       question: 'What is the cost of PEB structure construction in Ahmedabad?',
@@ -51,7 +43,7 @@ const page = () => {
     <main>
       <HeroSection />
       <Achievements
-        stats={achievementStats}
+        stats={statsData}
         className="[&_div.flex-wrap]:!grid [&_div.flex-wrap]:grid-cols-1 [&_div.flex-wrap]:md:grid-cols-3 [&_div.flex-wrap]:lg:grid-cols-4 [&_div.flex-wrap]:!gap-8 m-4 md:m-8 rounded-2xl"
         width="!w-full !rounded-xl"
       />

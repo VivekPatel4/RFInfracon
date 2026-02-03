@@ -1,3 +1,10 @@
+export const statsData = [
+  { value: 10, label: "Years of industry experience", className: "" },
+  { value: 35, label: "Facilities supported", className: "xl:mt-12" },
+  { value: 105, label: "Projects carried out", className: "xl:-mt-12" },
+  { value: 100, label: "Happy Clients", className: "" },
+];
+
 export const Homeservices = [
   {
     id: "1",
