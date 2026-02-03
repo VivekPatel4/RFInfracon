@@ -9,7 +9,7 @@ const PrivacyPolicyClient = () => {
     return (
         <main className="bg-white">
             {/* <Banner backgroundImage='/Blog/Banner2.svg' breadcrumb="PRIVACY POLICY" children={<h2>Privacy Policy</h2>} /> */}
-            <section className="py-16 md:py-20">
+            <section className="py-16 md:py-20 mt-28">
                 <div className="container mx-auto px-4 md:px-10 max-w-screen-2xl">
                     <div className="max-w-4xl mx-auto">
                         <p className="text-(--text-muted) mb-8 leading-relaxed">

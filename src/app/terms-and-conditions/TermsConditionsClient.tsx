@@ -9,8 +9,8 @@ const TermsConditionsClient = () => {
     return (
         <main className="bg-white">
             {/* <Banner backgroundImage='/Blog/Banner2.svg' breadcrumb="TERMS & CONDITIONS" children={<h2>Terms & Conditions</h2>} /> */}
-            <section className="py-16 md:py-20">
-                <div className="container mx-auto px-4 md:px-10 max-w-screen-2xl">
+            <section className="py-16 md:py-20 mt-28">
+                <div className="container mx-auto px-4 md:px-10 max-w-screen-2xl ">
                     <div className="max-w-4xl mx-auto">
                         <p className="text-(--text-muted) mb-8 leading-relaxed">
                             These Terms & Conditions govern your access to and use of the internet site and services presented by Ridhish Factory Infracon ("Company", "we", "our", "us"). By having access to this website or engaging in our services related to PEB steel buildings, industrial shed construction, warehouse construction, or turnkey industrial EPC projects, you agree to be bound by those terms.
