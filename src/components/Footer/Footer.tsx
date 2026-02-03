@@ -113,10 +113,9 @@ const Footer = () => {
                   "PEB Steel Buildings",
                   "Industrial Shed Construction",
                   "Warehouse Construction",
-                  "Turnkey Industrial EPC Projects",
                   "PEB Precast",
+                  "Turnkey Industrial EPC Projects",
                   "Structural Steel Fabrication",
-                  "Precast Boundary Walls",
                   "Prefab Building Solutions",
                 ].map((service) => (
                   <li key={service}>

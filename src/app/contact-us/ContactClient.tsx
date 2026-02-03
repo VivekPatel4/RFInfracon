@@ -304,7 +304,6 @@ const Page = () => {
                                         'Turnkey Industrial EPC Projects',
                                         'PEB Precast',
                                         'Structural Steel Fabrication',
-                                        'Precast Boundary Walls',
                                         'Prefab Building Solutions'
                                     ]}
                                     className={isServiceSelected ? "" : "text-gray-400"}

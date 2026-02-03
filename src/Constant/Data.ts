@@ -54,14 +54,6 @@ export const Homeservices = [
     isActive: false,
     icon: "/home/serviceIcons/icon6.png",
   },
-  // {
-  //   id: "7",
-  //   title: "Precast Boundary Walls",
-  //   description:
-  //     "Precast boundary walls are prefabricated concrete panels manufactured under controlled conditions and installed on-site. These panels are securely placed between precast or RCC columns, eliminating the need for conventional brickwork and enabling faster, cleaner construction.",
-  //   isActive: false,
-  //   icon: "/home/serviceIcons/icon7.png",
-  // },
   {
     id: "8",
     title: "Prefab Building Solutions",
@@ -121,14 +113,6 @@ export const Aboutservices = [
     isActive: false,
     icon: "/home/serviceIcons/icon6.png",
   },
-  // {
-  //   id: "7",
-  //   title: "Precast Boundary Walls",
-  //   description:
-  //     "Precast boundary walls are prefabricated concrete panels manufactured under controlled conditions and installed on-site. These panels are securely placed between precast or RCC columns, eliminating the need for conventional brickwork and enabling faster, cleaner construction.",
-  //   isActive: false,
-  //   icon: "/home/serviceIcons/icon7.png",
-  // },
   {
     id: "8",
     title: "Prefab Building Solutions",
