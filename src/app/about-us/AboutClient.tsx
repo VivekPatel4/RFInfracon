@@ -26,6 +26,7 @@ export default function AboutUsPage() {
             <Achievements
                 title="Our Achievements"
                 className="w-full"
+                height={"!w-62"}
                 subtitle="We offer comprehensive pre-engineered building solutions tailored to your specific needs"
                 stats={statsData} />
             <ServicesSection title="Comprehensive" services={Aboutservices} />

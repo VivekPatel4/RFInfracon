@@ -199,12 +199,15 @@ const HeroSection = () => {
                                     onChange={handleChange}
                                     placeholder="Name"
                                     className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary)"
+                                    onInput={(e: any) => {
+                                        e.target.value = e.target.value.replace(/[^a-zA-Z\s]/g, '');
+                                    }}
                                 />
                                 {errors.fullName && <p className="text-left text-red-500 text-sm mt-1">{errors.fullName}</p>}
                             </div>
                             <div>
                                 <InputField
-                                    type="number"
+                                    type="tel"
                                     name="phoneNumber"
                                     value={formData.phoneNumber}
                                     onChange={handleChange}
@@ -212,6 +215,13 @@ const HeroSection = () => {
                                     onWheel={(e) => (e.target as HTMLInputElement).blur()}
                                     placeholder="Phone No."
                                     className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary)"
+                                    onInput={(e: any) => {
+                                        const target = e.target as HTMLInputElement;
+                                        target.value = target.value.replace(/[^0-9+]/g, '');
+                                        if ((target.value.match(/\+/g) || []).length > 1) {
+                                            target.value = target.value.replace(/\+/g, (match, offset) => offset === target.value.indexOf('+') ? '+' : '');
+                                        }
+                                    }}
                                 />
                                 {errors.phoneNumber && <p className="text-left text-red-500 text-sm mt-1">{errors.phoneNumber}</p>}
                             </div>

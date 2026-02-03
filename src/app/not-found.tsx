@@ -3,10 +3,8 @@ import { FaExclamationTriangle, FaHome, FaEnvelope } from 'react-icons/fa';
 
 export default function NotFound() {
     return (
-        <div className="min-h-[70vh] flex flex-col items-center justify-center p-4 bg-(--bg-primary)">
+        <div className="min-h-[70vh] mt-40 flex flex-col items-center justify-center p-4 bg-(--bg-primary)">
             <div className="text-center space-y-6 max-w-2xl mx-auto animate-fadeInUp">
-
-                {/* Large 404 Text with styling */}
                 <div className="relative flex justify-center items-center">
                     <h1 className="text-[120px] sm:text-[180px] leading-none font-bold text-(--primary-background) opacity-5 select-none font-play">
                         404

@@ -58,7 +58,7 @@ const page = () => {
       <Achievements
         stats={statsData}
         className="[&_div.flex-wrap]:!grid [&_div.flex-wrap]:grid-cols-1 [&_div.flex-wrap]:md:grid-cols-3 [&_div.flex-wrap]:lg:grid-cols-4 [&_div.flex-wrap]:!gap-8 m-4 md:m-8 rounded-2xl"
-        width="!w-full !rounded-xl"
+        width="!w-full"
       />
       <ServicesAndIndustries />
       <FAQSection faqs={faqs} />

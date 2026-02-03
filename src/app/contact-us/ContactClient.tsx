@@ -252,19 +252,30 @@ const Page = () => {
                                     <InputField
                                         label="Full Name*"
                                         name="fullName"
+                                        type='text'
                                         placeholder="your name"
                                         onChange={() => handleInputChange('fullName')}
+                                        onInput={(e: any) => {
+                                            e.target.value = e.target.value.replace(/[^a-zA-Z\s]/g, '');
+                                        }}
                                     />
                                     {errors.fullName && <p className="text-red-500 text-sm mt-1">{errors.fullName}</p>}
                                 </div>
                                 <div>
                                     <InputField
                                         label="Phone Number*"
-                                        type="number"
+                                        type="tel"
                                         name="phoneNumber"
                                         placeholder="+91 88662 01010"
                                         maxLength={15}
                                         onChange={() => handleInputChange('phoneNumber')}
+                                        onInput={(e: any) => {
+                                            const target = e.target as HTMLInputElement;
+                                            target.value = target.value.replace(/[^0-9+]/g, '');
+                                            if ((target.value.match(/\+/g) || []).length > 1) {
+                                                target.value = target.value.replace(/\+/g, (match, offset) => offset === target.value.indexOf('+') ? '+' : '');
+                                            }
+                                        }}
                                     />
                                     {errors.phoneNumber && <p className="text-red-500 text-sm mt-1">{errors.phoneNumber}</p>}
                                 </div>

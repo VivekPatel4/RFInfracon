@@ -83,7 +83,9 @@ const Header = () => {
         { name: 'Contact Us', href: '/contact-us', active: isActive('/contact-us') },
     ];
 
-    const isWhiteHeaderPage = isActive('/projects') || isActive('/services') || isActive('/products') || isActive('/industrial-served') || isActive('/capabilities') || isActive('/service-location') || isActive('/blog');
+    const isTransparentHeaderPage = pathname === '/' || isActive('/about-us') || isActive('/contact-us') || isActive('/pebgujarat') || isActive('/landing-page');
+
+    const isWhiteHeaderPage = !isTransparentHeaderPage;
 
     return (
         <>

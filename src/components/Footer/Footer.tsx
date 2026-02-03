@@ -213,7 +213,7 @@ const Footer = () => {
               Privacy Policy
             </Link>
             <Link
-              href="/terms-&-conditions"
+              href="/terms-and-conditions"
               suppressHydrationWarning
               className="text-(--text-white) duration-300 text-md hover:text-(--text-brand) font-play"
             >
