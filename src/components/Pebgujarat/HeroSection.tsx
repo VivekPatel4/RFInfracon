@@ -174,7 +174,7 @@ const HeroSection = () => {
                         <Link
                             suppressHydrationWarning
                             href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
-                            className="px-10 py-3 text-base font-opensans font-semibold rounded uppercase border-2 border-white bg-transparent text-(--text-white) transition-all cursor-pointer w-full sm:w-auto text-center hover:bg-white hover:text-black"
+                            className="px-10 py-3 text-base font-opensans duration-500 font-semibold rounded uppercase border-2 border-white bg-transparent text-(--text-white) transition-all cursor-pointer w-full sm:w-auto text-center hover:bg-white hover:text-black"
                         >
                             Speak to PEB Expert
                         </Link>

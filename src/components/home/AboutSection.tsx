@@ -20,7 +20,7 @@ const AboutSection = () => {
                 {/* Left Side: Title */}
                 <div className="w-full xl:w-4/11">
                     <h2 className="text-(--text-secondary) font-bold text-3xl md:text-4xl xl:text-5xl leading-tight tracking-wide font-play animate-slideInLeft">
-                        About Ridhish <br />Factory Infracon
+                        About <span className="text-(--text-brand)">Ridhish</span> <br /> <span className="text-(--text-brand)">Factory Infracon</span>
                     </h2>
                 </div>
 
