@@ -188,7 +188,7 @@ const HeroSection = () => {
                         className={`bg-(--bg-primary) p-6 md:p-10 rounded-xl shadow-2xl max-sm:p-6 ${isBouncing ? 'animate-bounce-once' : ''}`}
                     >
                         <h2 className="text-(--text-secondary) font-play text-2xl font-bold mb-6">Request a Project Quote</h2>
-                        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                        <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
                             <div>
                                 <InputField
                                     ref={nameInputRef}

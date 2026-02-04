@@ -9,6 +9,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
 import { useAppSelector } from "@/store/hooks";
 import { usePathname } from "next/navigation";
+import { serviceData } from "@/Constant/Data";
 
 const Footer = () => {
   const { contactInfo } = useAppSelector((state) => state.contactInfo);
@@ -87,7 +88,7 @@ const Footer = () => {
                   { name: "Products", href: "/products" },
                   { name: "Industries Served", href: "/industrial-served" },
                   { name: "Capabilities", href: "/capabilities" },
-                  { name: "Service Locations", href: "/service-locations" },
+                  { name: "Service Location", href: "/service-location" },
                   { name: "Blog", href: "/blog" },
                   { name: "Contact Us", href: "/contact-us" },
                 ].map((link) => (
@@ -109,22 +110,15 @@ const Footer = () => {
                 Our Services
               </h3>
               <ul className="space-y-3">
-                {[
-                  "PEB Steel Buildings",
-                  "Industrial Shed Construction",
-                  "Warehouse Construction",
-                  "PEB Precast",
-                  "Turnkey Industrial EPC Projects",
-                  "Structural Steel Fabrication",
-                  "Prefab Building Solutions",
-                ].map((service) => (
+                {serviceData.map((service: any) => (
                   <li key={service}>
                     <Link
-                      href="#"
+                      href={`/services/${service.slug}`}
                       suppressHydrationWarning
+                      onClick={() => handleSamePageScroll(`/services/${service.slug}`)}
                       className="text-(--text-light) hover:text-(--text-brand) text-md font-play transition-all duration-300 hover:translate-x-2 inline-block"
                     >
-                      {service}
+                      {service.title}
                     </Link>
                   </li>
                 ))}
@@ -142,14 +136,14 @@ const Footer = () => {
                   <Link
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                       info?.address ||
-                      "A-28-29, Swastik Ind Park, Kuha Dascroi Ahmedabad, Gujarat - 382433"
+                      "A-28-29, Swastik Ind Park, Kuha Daskroi Ahmedabad, Gujarat - 382433"
                     )}`}
                     target="_blank"
                     suppressHydrationWarning
                     rel="noopener noreferrer"
                     className="text-(--text-light) hover:text-(--text-brand) group-hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed"
                   >
-                    {info?.address || "A-28-29, Swastik Ind Park, Kuha Dascroi Ahmedabad, Gujarat - 382433"}
+                    {info?.address || "A-28-29, Swastik Ind Park, Kuha Daskroi Ahmedabad, Gujarat - 382433"}
                   </Link>
                 </div>
                 <div className="flex gap-3 items-center justify-center lg:justify-start group">

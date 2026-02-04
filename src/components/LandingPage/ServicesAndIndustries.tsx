@@ -214,7 +214,7 @@ const ServicesAndIndustries = () => {
                         <Link
                             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                                 contactData?.address ||
-                                "A-28-29, Swastik Ind Park, Kuha Dascroi Ahmedabad, Gujarat - 382433"
+                                "A-28-29, Swastik Ind Park, Kuha Daskroi Ahmedabad, Gujarat - 382433"
                             )}`}
                             target="_blank"
                             suppressHydrationWarning
@@ -222,7 +222,7 @@ const ServicesAndIndustries = () => {
                         >
                             <h4 className="text-xl font-bold font-play text-(--text-secondary)">RF Infracon Pvt. Ltd.</h4>
                             <p className="text-(--text-muted) hover:text-(--text-brand) max-w-xs mx-auto leading-relaxed">
-                                {contactData?.address || "A-28-29, Swastik Ind Park, Kuha Dascroi Ahmedabad, Gujarat - 382433"}
+                                {contactData?.address || "A-28-29, Swastik Ind Park, Kuha Daskroi Ahmedabad, Gujarat - 382433"}
                             </p>
                         </Link>
                     </div>

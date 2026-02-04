@@ -14,6 +14,7 @@ import { useAppSelector } from '@/store/hooks'
 import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
 import CallToActionSection from '@/components/Layout/CallToActionSection'
 import ReCAPTCHA from "react-google-recaptcha";
+import { serviceData } from '@/Constant/Data'
 
 interface ActionState {
     success: boolean;
@@ -220,7 +221,7 @@ const Page = () => {
  We deliver reliable, execution-ready industrial solutions across Gujarat."
             />
 
-            <div className="px-6 py-10 lg:px-12 lg:py-12 xl:px-24 xl:py-16">
+            <div className="px-6 py-10 lg:px-12 lg:py-12 xl:px-24 xl:py-16 container mx-auto">
                 {/* Header Section */}
                 <div className="flex flex-col justify-between mb-8 gap-8">
                     <h2 className="text-4xl font-bold uppercase text-(--text-secondary)">Contact Us</h2>
@@ -246,7 +247,7 @@ const Page = () => {
                             </div>
                         )}
 
-                        <form className="space-y-6" onSubmit={handleSubmit} ref={formRef}>
+                        <form className="space-y-6" onSubmit={handleSubmit} ref={formRef} noValidate>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <InputField
@@ -297,15 +298,7 @@ const Page = () => {
                                     label="Select Services Required*"
                                     name="serviceRequired"
                                     placeholder="Select Services Required"
-                                    options={[
-                                        'PEB Steel Buildings',
-                                        'Industrial Shed Construction',
-                                        'Warehouse Construction',
-                                        'Turnkey Industrial EPC Projects',
-                                        'PEB Precast',
-                                        'Structural Steel Fabrication',
-                                        'Prefab Building Solutions'
-                                    ]}
+                                    options={serviceData.map((service: any) => service.title)}
                                     className={isServiceSelected ? "" : "text-gray-400"}
                                     onChange={(e) => {
                                         setIsServiceSelected(!!e.target.value);
@@ -394,13 +387,13 @@ const Page = () => {
                                             suppressHydrationWarning
                                             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                                                 info?.address ||
-                                                "A-28-29, Swastik Ind Park, Kuha Dascroi Ahmedabad, Gujarat - 382433"
+                                                "A-28-29, Swastik Ind Park, Kuha Daskroi Ahmedabad, Gujarat - 382433"
                                             )}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className={`text-(--text-muted) text-sm hover:text-(--text-brand) duration-300 font-opensans transition-colors`}
                                         >
-                                            {info?.address || "A-28-29, Swastik Ind Park, Kuha Dascroi Ahmedabad, Gujarat - 382433"}
+                                            {info?.address || "A-28-29, Swastik Ind Park, Kuha Daskroi Ahmedabad, Gujarat - 382433"}
                                         </Link>
                                     </div>
                                 </div>
@@ -425,7 +418,7 @@ const Page = () => {
                 </div>
             </div >
 
-            <div className="px-6 lg:px-12 xl:px-24 pb-12 lg:pb-16">
+            <div className="container mx-auto px-6 lg:px-12 pb-12 lg:pb-16">
                 {loading ? (
                     <div className="h-80 w-full rounded-2xl bg-gray-200 animate-pulse" />
                 ) : (

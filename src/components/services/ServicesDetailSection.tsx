@@ -22,7 +22,7 @@ export default function ServicesDetailSection() {
                                     <div className="hidden xl:block absolute -bottom-5 left-5 w-130 h-100 border-2 border-(--border-brand) rounded-lg z-0"></div>
                                     <div className="relative w-full h-76 sm:h-88 lg:h-100 xl:w-130 xl:h-100 rounded-lg border-2 border-(--border-brand) overflow-hidden z-10">
                                         <Image
-                                            src={service.image}
+                                            src={service.image[0]}
                                             alt={service.title}
                                             fill
                                             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -50,7 +50,7 @@ export default function ServicesDetailSection() {
                                     </div>
 
                                     {/* Description */}
-                                    <p className="text-sm text-justify font-opensans sm:text-base lg:text-lg text-(--text-muted) leading-relaxed">
+                                    <p className="text-sm text-justify font-opensans sm:text-base lg:text-lg text-(--text-muted) line-clamp-3 leading-relaxed">
                                         {service.description}
                                     </p>
 

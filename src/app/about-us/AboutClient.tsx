@@ -5,7 +5,7 @@ import MissionVisionSection from '@/components/about/MissionVisionSection';
 import ServicesSection from '@/components/Layout/ServicesSection';
 import TestimonialsSection from '@/components/Layout/TestimonialsSection';
 import ImageBanner from '@/components/ui/ImageBanner';
-import { Aboutservices, statsData } from "@/Constant/Data";
+import { serviceData, statsData } from "@/Constant/Data";
 import CertificationsSection from "@/components/about/CertificationsSection";
 
 export default function AboutUsPage() {
@@ -29,7 +29,7 @@ export default function AboutUsPage() {
                 height={"!w-62"}
                 subtitle="We offer comprehensive pre-engineered building solutions tailored to your specific needs"
                 stats={statsData} />
-            <ServicesSection title="Comprehensive" services={Aboutservices} />
+            <ServicesSection title="Comprehensive" services={serviceData} />
             <TestimonialsSection />
             <CallToActionSection title="Ready to Start your Next Project?" description="Get a Free Quote nowadays and construct with confidence." ButtonName="Get a Free Quote" />
             <CertificationsSection />

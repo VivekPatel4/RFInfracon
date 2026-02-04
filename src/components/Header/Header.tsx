@@ -9,6 +9,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useAppSelector } from '@/store/hooks';
+import { serviceData } from '@/Constant/Data';
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -38,15 +39,10 @@ const Header = () => {
             name: 'Services',
             href: '/services',
             active: isActive('/services'),
-            // dropdown: [
-            //     { name: 'PEB Steel Buildings', href: '/services/peb-steel-buildings' },
-            //     { name: 'Industrial Shed Construction', href: '/services/industrial-shed-construction' },
-            //     { name: 'Warehouse Construction', href: '/services/warehouse-construction' },
-            //     { name: 'Turnkey Industrial EPC Projects', href: '/services/turnkey-industrial-epc-projects' },
-            //     { name: 'PEB Precast', href: '/services/peb-precast' },
-            //     { name: 'Structural Steel Fabrication', href: '/services/structural-steel-fabrication' },
-            //     { name: 'Prefab Building Solutions', href: '/services/prefab-building-solutions' },
-            // ]
+            // dropdown: serviceData.map((service: any) => ({
+            //     name: service.title,
+            //     href: `/services/${service.slug}`,
+            // }))
         },
         {
             name: 'Products',
@@ -82,7 +78,7 @@ const Header = () => {
         { name: 'Contact Us', href: '/contact-us', active: isActive('/contact-us') },
     ];
 
-    const isTransparentHeaderPage = pathname === '/' || isActive('/about-us') || isActive('/contact-us') || isActive('/pebgujarat') || isActive('/landing-page');
+    const isTransparentHeaderPage = pathname === '/' || isActive('/about-us') || isActive('/contact-us') || isActive('/pebgujarat') || isActive('/landing-page') || pathname === '/services';
 
     const isWhiteHeaderPage = !isTransparentHeaderPage;
 

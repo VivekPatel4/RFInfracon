@@ -22,7 +22,7 @@ export default function ServiceDetailPage() {
         );
     }
 
-    const images = service.image ? [service.image] : [];
+    const images = service.image || [];
     const benefits = service.features || [];
 
     return (
@@ -35,7 +35,7 @@ export default function ServiceDetailPage() {
 
             <ServiceDetailContentSection
                 serviceName={service.title}
-                subTitle={service.subTitle}
+                // subTitle={service.subTitle}
                 description={service.description}
                 textDescription={service.textDescription}
                 images={images}

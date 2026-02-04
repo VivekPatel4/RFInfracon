@@ -7,7 +7,7 @@ import TestimonialsSection from "@/components/Layout/TestimonialsSection";
 import CallToActionSection from "@/components/Layout/CallToActionSection";
 import WhyChooseUsSection from "@/components/home/WhyChooseUsSection";
 import TrustedPartnerSection from "@/components/home/TrustedPartnerSection";
-import { Homeservices } from "@/Constant/Data";
+import { serviceData } from "@/Constant/Data";
 
 export default function Home() {
 
@@ -15,7 +15,7 @@ export default function Home() {
     <main>
       <HeroSection />
       <AboutSection />
-      <ServicesSection title="Our Industrial Construction" services={Homeservices} />
+      <ServicesSection title="Our Industrial Construction" services={serviceData} />
       <WhyChooseUsSection />
       <TrustedPartnerSection />
       <ProjectsSection />
