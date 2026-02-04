@@ -28,9 +28,11 @@ export default function ServiceDetailPage() {
     return (
         <main className="flex min-h-screen flex-col items-center justify-between">
             <Banner breadcrumb='OUR SERVICES'
-                children={<h1 className="text-2xl sm:text-4xl md:text-5xl max-w-[90%] md:max-w-[80%] lg:max-w-[60%] font-bold leading-tight mb-4 md:mb-5">
-                    <span className="text-(--text-white)">{service.title}</span>
-                </h1>}
+                children={
+                    <h1 className="text-2xl sm:text-4xl md:text-5xl max-w-[90%] md:max-w-[80%] font-bold leading-tight mb-4 md:mb-5">
+                        <span className="text-(--text-white)">{service.subTitle}</span>
+                    </h1>
+                }
                 backgroundImage="/Service/service-detail-hero-bg.png" />
 
             <ServiceDetailContentSection
@@ -41,15 +43,11 @@ export default function ServiceDetailPage() {
                 images={images}
                 content={service.content}
             />
-
-            {/* Why Choose Section */}
             {/* <WhyChooseSection
                 serviceName={service.title}
                 benefits={benefits}
             /> */}
-
             <FAQSection faqs={service.faq || []} />
-
             <CallToActionSection />
         </main>
     );

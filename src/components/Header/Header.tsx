@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -14,6 +13,7 @@ import { serviceData } from '@/Constant/Data';
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const [openDropdown, setOpenDropdown] = useState<number | null>(null);
     const pathname = usePathname();
 
     useEffect(() => {
@@ -39,10 +39,10 @@ const Header = () => {
             name: 'Services',
             href: '/services',
             active: isActive('/services'),
-            // dropdown: serviceData.map((service: any) => ({
-            //     name: service.title,
-            //     href: `/services/${service.slug}`,
-            // }))
+            dropdown: serviceData.map((service: any) => ({
+                name: service.title,
+                href: `/services/${service.slug}`,
+            }))
         },
         {
             name: 'Products',
@@ -153,14 +153,19 @@ const Header = () => {
                             {/* Desktop Menu */}
                             <nav className="hidden xl:flex w-full justify-evenly items-center">
                                 {navLinks.map((link: any, idx) => (
-                                    <div key={idx} className="relative group h-full flex items-center">
+                                    <div
+                                        key={idx}
+                                        className="relative h-full flex items-center"
+                                        onMouseEnter={() => setOpenDropdown(idx)}
+                                        onMouseLeave={() => setOpenDropdown(null)}
+                                    >
                                         {link.disabled ? (
                                             <span
                                                 className={`text-sm 3xl:text-xl whitespace-nowrap flex items-center gap-1 p-1 3xl:p-3 xl: text-gray-400 cursor-not-allowed ${link.active ? 'font-bold' : ''
                                                     }`}>
                                                 {link.active && <span className="text-lg leading-none">•</span>}
                                                 {link.name}
-                                                {link.dropdown && <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />}
+                                                {link.dropdown && <ChevronDown size={14} className={`transition-transform duration-300 ${openDropdown === idx ? 'rotate-180' : ''}`} />}
                                             </span>
                                         ) : (
                                             <Link
@@ -169,16 +174,18 @@ const Header = () => {
                                                 className={`text-sm lg:text-lg font-semibold 3xl:text-xl transition-colors hover:text-(--text-brand) whitespace-nowrap flex items-center gap-1 p-1 3xl:p-3 ${link.active ? 'text-(--text-brand) font-bold border-b-2 border-(--text-brand)' : isScrolled || isWhiteHeaderPage || isMenuOpen ? 'text-gray-800' : 'text-white'}`}>
                                                 {link.active && <span className="text-lg leading-none">•</span>}
                                                 {link.name}
-                                                {link.dropdown && <ChevronDown size={14} className="group-hover:rotate-180 transition-transform duration-300" />}
+                                                {link.dropdown && <ChevronDown size={14} className={`transition-transform duration-300 ${openDropdown === idx ? 'rotate-180' : ''}`} />}
                                             </Link>
                                         )}
                                         {link.dropdown && (
-                                            <div className="absolute top-full left-0 pt-2 w-72 invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-300 z-50">
+                                            <div className={`absolute top-full left-0 pt-2 w-72 transition-all duration-300 z-50 ${openDropdown === idx ? 'visible opacity-100' : 'invisible opacity-0'}`}>
                                                 <div className="bg-white shadow-xl rounded-md overflow-hidden flex flex-col py-2 border border-gray-100/50">
                                                     {link.dropdown.map((subItem: any, subIdx: number) => (
                                                         <Link
                                                             key={subIdx}
                                                             href={subItem.href}
+                                                            suppressHydrationWarning
+                                                            onClick={() => setOpenDropdown(null)}
                                                             className="px-5 py-3 text-sm text-(--text-secondary) hover:bg-gray-50 hover:text-(--primary-background) hover:pl-7 transition-all duration-300 border-b border-gray-50 last:border-0 block text-left"
                                                         >
                                                             {subItem.name}

@@ -69,9 +69,10 @@ export default function ServicesDetailSection() {
                                     {/* Learn More Link */}
                                     <Link
                                         href={`/services/${service.slug}`}
-                                        className="inline-flex items-center gap-2 text-(--text-brand) font-semibold text-sm sm:text-lg decoration-2 underline-offset-4"
+                                        className="inline-flex items-center gap-2 text-(--text-brand) font-semibold text-sm sm:text-lg decoration-2 underline-offset-4 group/learn transition-all duration-300"
                                     >
-                                        Learn More →
+                                        Learn More
+                                        <span className="transition-transform duration-300 group-hover/learn:translate-x-1.5">→</span>
                                     </Link>
                                 </div>
                             </div>

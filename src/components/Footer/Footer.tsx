@@ -110,8 +110,8 @@ const Footer = () => {
                 Our Services
               </h3>
               <ul className="space-y-3">
-                {serviceData.map((service: any) => (
-                  <li key={service}>
+                {serviceData.map((service: any,index) => (
+                  <li key={index}>
                     <Link
                       href={`/services/${service.slug}`}
                       suppressHydrationWarning

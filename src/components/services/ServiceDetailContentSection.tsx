@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import ReCAPTCHA from "react-google-recaptcha";
 import InputField from "@/components/ui/InputField";
 import { requestQuote } from "@/axios/AxiosConfig";
+import Link from 'next/link';
 
 interface ContentSection {
     title: string;
@@ -206,12 +207,13 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                                     ))}
                                     {section.btn && (
                                         <div className="pt-2">
-                                            <a
+                                            <Link
                                                 href="/contact-us"
+                                                suppressHydrationWarning
                                                 className="inline-block px-8 py-3 bg-(--button-bg-primary) text-white font-semibold rounded hover:bg-[#a02227] transition-all duration-300"
                                             >
                                                 {section.btn}
-                                            </a>
+                                            </Link>
                                         </div>
                                     )}
                                 </div>
