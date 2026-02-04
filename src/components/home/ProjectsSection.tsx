@@ -179,7 +179,7 @@ export default function ProjectsSection() {
                         text_color="text-white"
                         fill_background_color="bg-black"
                         border_border_radius="rounded-lg"
-                        className="group w-96 h-12 bg-black border border-(--border-primary) hover:bg-(--primary-background) hover:scale-105"
+                        className="group w-full max-w-[90vw] sm:w-auto h-auto min-h-12 py-3 px-6 bg-black border border-(--border-primary) hover:bg-(--primary-background) hover:scale-105 whitespace-normal"
                         onClick={handleViewAllProjects}
                         endIcon={<IoMdArrowForward color="white" size={18} className="transition-transform duration-300 group-hover:translate-x-1" />}
                     >
