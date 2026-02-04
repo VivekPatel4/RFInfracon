@@ -9,6 +9,9 @@ export async function generateMetadata(): Promise<Metadata> {
         return {
             title: 'RFInfracon',
             description: 'RFInfracon Construction',
+            verification: {
+                google: "E26q2F39wN-nFVpICI74ZWsfgAuSyhnKWWoh0Q9_XwI"
+            }
         }
     }
 
@@ -16,6 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
         title: seo.title,
         description: seo.description,
         keywords: seo.keywords,
+        verification: {
+            google: "E26q2F39wN-nFVpICI74ZWsfgAuSyhnKWWoh0Q9_XwI"
+        }
     }
 }
 
