@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { IoPlaySharp } from "react-icons/io5";
 import Badge from '../ui/Badge';
 
@@ -9,7 +10,8 @@ interface Service {
     title: string;
     description: string;
     isActive?: boolean;
-    icon: string
+    icon: string;
+    slug?: string;
 }
 
 export default function ServicesSection({ title, services }: { title?: string, services: Service[] }) {
@@ -42,7 +44,8 @@ export default function ServicesSection({ title, services }: { title?: string, s
                 {/* Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
                     {services.map((service, index) => (
-                        <div
+                        <Link
+                            href={`/services/${service.slug}`}
                             key={service.id}
                             style={{ animationDelay: `${index * 100}ms` }}
                             className={`
@@ -78,7 +81,7 @@ export default function ServicesSection({ title, services }: { title?: string, s
                             <p className={`text-justify line-clamp-2 font-opensans leading-relaxed text-sm ${service.isActive ? 'text-white' : 'text-(--text-muted) group-hover:text-white'}`}>
                                 {service.description}
                             </p>
-                        </div>
+                        </Link>
                     ))}
                 </div>
 
