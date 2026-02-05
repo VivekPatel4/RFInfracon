@@ -59,6 +59,7 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
     const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 
     const nameInputRef = useRef<HTMLInputElement>(null);
+    const recaptchaRef = useRef<ReCAPTCHA>(null);
 
     const handleRecaptchaChange = (token: string | null) => {
         setCaptchaToken(token);
@@ -115,11 +116,13 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
         setStatus({ type: '', message: '' });
 
         try {
-            const response = await requestQuote({ ...formData, source: 'Service Page' });
+            const response = await requestQuote({ ...formData, source: `Service - ${serviceName}` });
 
             if (response.status === 201) {
                 setStatus({ type: 'success', message: 'Request sent successfully!' });
                 setFormData({ fullName: "", phoneNumber: "", email: "", projectDetails: "" });
+                setCaptchaToken(null);
+                recaptchaRef.current?.reset();
             } else {
                 setStatus({ type: 'error', message: response.data?.message || 'Something went wrong.' });
             }
@@ -285,6 +288,7 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                                 <div>
                                     <div className="transform origin-top-left scale-[0.77] sm:scale-100">
                                         <ReCAPTCHA
+                                            ref={recaptchaRef}
                                             sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
                                             onChange={handleRecaptchaChange}
                                         />
