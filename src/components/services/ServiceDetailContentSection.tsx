@@ -180,12 +180,12 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                         <div className="space-y-3 sm:space-y-4">
                             {textDescription && textDescription.length > 0 ? (
                                 textDescription.map((desc, index) => (
-                                    <p key={index} className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full sm:max-w-[560px] mx-auto whitespace-pre-wrap mb-4">
+                                    <p key={index} className="text-sm text-justify sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full sm:max-w-[560px] mx-auto whitespace-pre-wrap mb-4">
                                         {desc}
                                     </p>
                                 ))
                             ) : (
-                                <p className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full sm:max-w-[560px] mx-auto whitespace-pre-wrap">
+                                <p className="text-sm text-justify sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full sm:max-w-[560px] mx-auto whitespace-pre-wrap">
                                     {description}
                                 </p>
                             )}
@@ -204,7 +204,7 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                                 </h2>
                                 <div className="space-y-4">
                                     {section.description.map((para, pIdx) => (
-                                        <p key={pIdx} className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full lg:max-w-5xl">
+                                        <p key={pIdx} className="text-sm text-justify sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full lg:max-w-5xl">
                                             {para}
                                         </p>
                                     ))}
