@@ -193,7 +193,7 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                         <div className="sm:max-w-2xl mx-auto flex items-center mt-4 sm:mt-6 ">
                             <Link
                                 href="/contact-us"
-                                className="px-8 py-3 bg-(--button-bg-primary) text-white font-semibold rounded hover:bg-[#a02227] transition-all duration-300"
+                                className="group inline-flex items-center gap-2 px-6 py-3 bg-(--primary-background) text-white font-opensans font-semibold rounded-md hover:bg-(--text-brand) transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105"
                             >
                                 Contact Us
                             </Link>
@@ -221,7 +221,7 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                                             <Link
                                                 href="/contact-us"
                                                 suppressHydrationWarning
-                                                className="inline-block px-8 py-3 bg-(--button-bg-primary) text-white font-semibold rounded hover:bg-[#a02227] transition-all duration-300"
+                                                className="group inline-flex items-center gap-2 px-6 py-3 bg-(--primary-background) text-white font-opensans font-semibold rounded-md hover:bg-(--text-brand) transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105"
                                             >
                                                 {section.btn}
                                             </Link>
@@ -307,7 +307,7 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className={`w-full p-3.5 bg-(--button-bg-primary) text-(--button-text-primary) border-none rounded text-base font-bold uppercase cursor-pointer transition-colors hover:bg-[#d32f2f] mt-2 ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
+                                    className={`group inline-flex justify-center items-center gap-2 px-6 py-3 bg-(--primary-background) text-white font-opensans font-semibold rounded-md hover:bg-(--text-brand) transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105 ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
                                 >
                                     {loading ? 'Sending...' : 'Get Detailed Estimate'}
                                 </button>

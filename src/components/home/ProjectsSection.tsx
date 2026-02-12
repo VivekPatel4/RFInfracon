@@ -159,12 +159,10 @@ export default function ProjectsSection() {
 
                                         {/* Back Face */}
                                         <div className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-white overflow-hidden border-[0.5px] border-(--border-primary) shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full flex flex-col items-center justify-center p-6 text-center`}>
-                                            <h3 className="text-black font-play font-bold text-lg lg:text-xl mb-2">
-                                                {project.title}
-                                            </h3>
-                                            <p className="text-black/80 font-opensans text-xs sm:text-sm line-clamp-5">
-                                                {project.description}
-                                            </p>
+                                            <div
+                                                className="text-black/80 font-opensans text-xs sm:text-sm line-clamp-5"
+                                                dangerouslySetInnerHTML={{ __html: project.description }}
+                                            />
                                         </div>
                                     </div>
                                 </div>
