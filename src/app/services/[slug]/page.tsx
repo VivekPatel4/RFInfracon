@@ -29,7 +29,7 @@ export default function ServiceDetailPage() {
         <main className="flex min-h-screen flex-col items-center justify-between">
             <Banner breadcrumb='OUR SERVICES'
                 children={
-                    <h1 className="text-2xl sm:text-4xl md:text-5xl max-w-[90%] md:max-w-[80%] font-bold leading-tight mb-4 md:mb-5">
+                    <h1 className="text-2xl sm:text-4xl xl:text-5xl max-w-[90%] font-bold leading-tight mb-4 md:mb-5">
                         <span className="text-(--text-white)">{service.subTitle}</span>
                     </h1>
                 }

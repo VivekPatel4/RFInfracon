@@ -15,6 +15,7 @@ import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
 import CallToActionSection from '@/components/Layout/CallToActionSection'
 import ReCAPTCHA from "react-google-recaptcha";
 import { serviceData } from '@/Constant/Data'
+import { formatPhoneNumber } from '@/utils/utils'
 
 interface ActionState {
     success: boolean;
@@ -356,7 +357,7 @@ const Page = () => {
                                             href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
                                             className="text-(--text-muted) font-opensans hover:text-(--text-brand) duration-300"
                                         >
-                                            {info?.phoneNumber || "+91 88662 01010"}
+                                            {formatPhoneNumber(info?.phoneNumber || "+91 8866 201 010")}
                                         </Link>
                                     </div>
                                 </div>
@@ -410,7 +411,7 @@ const Page = () => {
                                     href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
                                     className="text-lg"
                                 >
-                                    {info?.phoneNumber || "+91 88662 01010"}
+                                    {formatPhoneNumber(info?.phoneNumber || "+91 8866 201 010")}
                                 </Link>
                             </div>
                         </div>

@@ -1,6 +1,7 @@
 'use client';
 import Banner from '@/components/ui/Banner'
 import { useAppSelector } from '@/store/hooks'
+import { formatPhoneNumber } from '@/utils/utils';
 
 const TermsConditionsClient = () => {
     const { contactInfo } = useAppSelector((state) => state.contactInfo);
@@ -117,7 +118,7 @@ const TermsConditionsClient = () => {
                                     <p>Ridhish Factory Infracon</p>
                                     <p>{info?.address || "Ahmedabad, Gujarat"}</p>
                                     <p>Email: {info?.email || "ridhishfactory@gmail.com"}</p>
-                                    <p>Phone: {info?.phoneNumber || "+91 88662 01010"}</p>
+                                    <p>Phone: {formatPhoneNumber(info?.phoneNumber || "+91 8866 201 010")}</p>
                                 </div>
                             </div>
                         </div>

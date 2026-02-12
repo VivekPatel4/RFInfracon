@@ -32,7 +32,7 @@ export default function ProjectsSection() {
             setCurrentSlide((prev) => (prev + 1) % homeProjects.length);
         }, 3000);
         return () => clearInterval(interval);
-    }, [homeProjects.length]);
+    }, [homeProjects.length, currentSlide]);
 
     const handlePrevious = (): void => {
         setCurrentSlide((prev) => (prev - 1 + homeProjects.length) % homeProjects.length);
@@ -120,35 +120,53 @@ export default function ProjectsSection() {
                                 cursorClass = "";
                             }
 
+                            const isCenter = offset === 0;
+
                             return (
                                 <div
                                     key={project._id}
                                     onClick={() => setCurrentSlide(index)}
-                                    className={`absolute transform -translate-x-1/2 transition-all duration-500 ease-out bg-gray-200 overflow-hidden border-[0.5px] border-(--border-primary) shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full ${sizeClasses} ${grayscale} ${zIndexClass} ${positionClasses} ${opacityClass} ${cursorClass}`}
+                                    className={`absolute transform -translate-x-1/2 transition-all duration-500 ease-out ${sizeClasses} ${zIndexClass} ${positionClasses} ${opacityClass} ${cursorClass} ${isCenter ? 'group [perspective:1000px]' : ''}`}
                                 >
-                                    <Image
-                                        src={getImages(project.projectImages[0])}
-                                        alt={project.title}
-                                        fill
-                                        unoptimized
-                                        className="object-cover"
-                                    />
+                                    <div className={`relative w-full h-full transition-all duration-700 [transform-style:preserve-3d] ${isCenter ? 'group-hover:[transform:rotateY(180deg)]' : ''}`}>
 
-                                    {/* Overlay for Center Slide */}
-                                    {offset === 0 && (
-                                        <div className="absolute inset-0 bg-black/20 flex flex-col justify-end items-center pb-8 p-4 text-center animate-fadeIn">
-                                            {project.title && (
-                                                <h3 className="text-(--text-white) font-play font-bold text-lg lg:text-2xl mb-1 drop-shadow-md">
-                                                    {project.title}
-                                                </h3>
-                                            )}
-                                            {project.location && (
-                                                <p className="text-white/90 font-play text-sm lg:text-base drop-shadow-md">
-                                                    {project.location}
-                                                </p>
+                                        {/* Front Face */}
+                                        <div className={`absolute inset-0 w-full h-full [backface-visibility:hidden] bg-gray-200 overflow-hidden border-[0.5px] border-(--border-primary) shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full ${grayscale}`}>
+                                            <Image
+                                                src={getImages(project.projectImages[0])}
+                                                alt={project.title}
+                                                fill
+                                                unoptimized
+                                                className="object-cover"
+                                            />
+
+                                            {/* Overlay for Center Slide */}
+                                            {isCenter && (
+                                                <div className="absolute inset-0 bg-black/20 flex flex-col justify-end items-center pb-8 p-4 text-center animate-fadeIn">
+                                                    {project.title && (
+                                                        <h3 className="text-(--text-white) font-play font-bold text-lg lg:text-2xl mb-1 drop-shadow-md">
+                                                            {project.title}
+                                                        </h3>
+                                                    )}
+                                                    {project.location && (
+                                                        <p className="text-white/90 font-play text-sm lg:text-base drop-shadow-md">
+                                                            {project.location}
+                                                        </p>
+                                                    )}
+                                                </div>
                                             )}
                                         </div>
-                                    )}
+
+                                        {/* Back Face */}
+                                        <div className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-white overflow-hidden border-[0.5px] border-(--border-primary) shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full flex flex-col items-center justify-center p-6 text-center`}>
+                                            <h3 className="text-black font-play font-bold text-lg lg:text-xl mb-2">
+                                                {project.title}
+                                            </h3>
+                                            <p className="text-black/80 font-opensans text-xs sm:text-sm line-clamp-5">
+                                                {project.description}
+                                            </p>
+                                        </div>
+                                    </div>
                                 </div>
                             );
                         })}

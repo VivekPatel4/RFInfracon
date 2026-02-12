@@ -13,6 +13,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { formatPhoneNumber } from "@/utils/utils";
 
 const ServicesAndIndustries = () => {
     const dispatch = useAppDispatch();
@@ -233,7 +234,7 @@ const ServicesAndIndustries = () => {
                             href={`tel:${contactData?.phoneNumber || "+91 88662 01010"}`}
                         >
                             <h4 className="text-xl font-bold font-play text-(--text-secondary)">Call Us</h4>
-                            <p className="text-(--text-muted) hover:text-(--text-brand) duration-300 font-medium">{contactData?.phoneNumber || "+91 88662 01010"}</p>
+                            <p className="text-(--text-muted) hover:text-(--text-brand) duration-300 font-medium">{formatPhoneNumber(contactData?.phoneNumber || "+91 88662 01010")}</p>
                         </Link>
                     </div>
 

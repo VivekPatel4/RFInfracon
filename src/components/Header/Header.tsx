@@ -9,6 +9,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useAppSelector } from '@/store/hooks';
 import { serviceData } from '@/Constant/Data';
+import { formatPhoneNumber } from '@/utils/utils';
 
 const Header = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -117,7 +118,7 @@ const Header = () => {
                                         <div className="w-5 h-5 rounded-full bg-(--secondary-background) flex items-center justify-center">
                                             <Phone className="w-3 h-3 text-(--text-white) fill-white" />
                                         </div>
-                                        <span className={`font-semibold lg:text-lg text-sm md:text-base hidden md:block ${isScrolled || isWhiteHeaderPage || isMenuOpen ? 'text-gray-800' : 'text-white'}`}>{info?.phoneNumber || "+91 88662 01010"}</span>
+                                        <span className={`font-semibold lg:text-lg text-sm md:text-base hidden md:block ${isScrolled || isWhiteHeaderPage || isMenuOpen ? 'text-gray-800' : 'text-white'}`}>{formatPhoneNumber(info?.phoneNumber || "+91 88662 01010")}</span>
                                     </div>
                                 </Link>
                                 {/* Mail */}

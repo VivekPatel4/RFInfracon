@@ -180,15 +180,23 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                         <div className="space-y-3 sm:space-y-4">
                             {textDescription && textDescription.length > 0 ? (
                                 textDescription.map((desc, index) => (
-                                    <p key={index} className="text-sm text-justify sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full sm:max-w-[560px] mx-auto whitespace-pre-wrap mb-4">
+                                    <p key={index} className="text-sm text-justify sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full sm:max-w-2xl mx-auto whitespace-pre-wrap mb-4">
                                         {desc}
                                     </p>
                                 ))
                             ) : (
-                                <p className="text-sm text-justify sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full sm:max-w-[560px] mx-auto whitespace-pre-wrap">
+                                <p className="text-sm text-justify sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full sm:max-w-2xl mx-auto whitespace-pre-wrap">
                                     {description}
                                 </p>
                             )}
+                        </div>
+                        <div className="sm:max-w-2xl mx-auto flex items-center mt-4 sm:mt-6 ">
+                            <Link
+                                href="/contact-us"
+                                className="px-8 py-3 bg-(--button-bg-primary) text-white font-semibold rounded hover:bg-[#a02227] transition-all duration-300"
+                            >
+                                Contact Us
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -285,7 +293,7 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                                     {errors.projectDetails && <p className="text-left text-red-500 text-sm mt-1">{errors.projectDetails}</p>}
                                 </div>
 
-                                <div>
+                                {/* <div>
                                     <div className="transform origin-top-left scale-[0.77] sm:scale-100">
                                         <ReCAPTCHA
                                             ref={recaptchaRef}
@@ -294,7 +302,7 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                                         />
                                         {errors.captcha && <p className="text-left text-red-500 text-sm mt-1">{errors.captcha}</p>}
                                     </div>
-                                </div>
+                                </div> */}
 
                                 <button
                                     type="submit"

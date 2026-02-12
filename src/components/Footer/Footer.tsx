@@ -10,6 +10,7 @@ import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
 import { useAppSelector } from "@/store/hooks";
 import { usePathname } from "next/navigation";
 import { serviceData } from "@/Constant/Data";
+import { formatPhoneNumber } from "@/utils/utils";
 
 const Footer = () => {
   const { contactInfo } = useAppSelector((state) => state.contactInfo);
@@ -169,7 +170,7 @@ const Footer = () => {
                     href={`tel:${info?.phoneNumber || "+91 88662 01010"}`}
                     className="text-(--text-light) hover:text-(--text-brand) group-hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed "
                   >
-                    {info?.phoneNumber || "+91 88662 01010"}
+                    {formatPhoneNumber(info?.phoneNumber || "+91 88662 01010")}
                   </Link>
                 </div>
               </div>
