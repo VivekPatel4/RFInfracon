@@ -209,28 +209,59 @@ const Header = () => {
 
                         {/* Mobile Dropdown */}
                         {isMenuOpen && (
-                            <div className="xl:hidden flex flex-col gap-2 pb-4">
-                                {navLinks.map((link: any, idx) => (
-                                    link.disabled ? (
-                                        <span
-                                            key={idx}
-                                            className={`text-lg font-medium py-2 px-6 rounded text-gray-400 cursor-not-allowed ${link.active ? 'text-gray-500' : ''
-                                                }`}
-                                        >
-                                            {link.name}
-                                        </span>
-                                    ) : (
-                                        <Link
-                                            key={idx}
-                                            href={link.href}
-                                            suppressHydrationWarning
-                                            onClick={() => setIsMenuOpen(false)}
-                                            className={`text-lg font-medium py-2 px-6 rounded hover:bg-gray-50 text-(--text-secondary) ${link.active ? 'text-(--primary-background)' : ''
-                                                }`}
-                                        >
-                                            {link.name}
-                                        </Link>
-                                    )
+                            <div className="xl:hidden flex flex-col gap-2 pb-4 max-h-[85vh] overflow-y-auto">
+                                {navLinks.map((link: any, idx: number) => (
+                                    <div key={idx} className="flex flex-col">
+                                        <div className="flex items-center justify-between">
+                                            {link.disabled ? (
+                                                <span
+                                                    className={`text-lg font-medium py-2 px-6 rounded text-gray-400 cursor-not-allowed ${link.active ? 'text-gray-500' : ''}`}
+                                                >
+                                                    {link.name}
+                                                </span>
+                                            ) : (
+                                                <Link
+                                                    href={link.href}
+                                                    suppressHydrationWarning
+                                                    onClick={() => setIsMenuOpen(false)}
+                                                    className={`text-lg font-medium py-2 px-6 rounded hover:bg-gray-50 text-(--text-secondary) flex-1 ${link.active ? 'text-(--primary-background)' : ''}`}
+                                                >
+                                                    {link.name}
+                                                </Link>
+                                            )}
+                                            {link.dropdown && (
+                                                <button
+                                                    onClick={(e) => {
+                                                        e.preventDefault();
+                                                        e.stopPropagation();
+                                                        setOpenDropdown(openDropdown === idx ? null : idx);
+                                                    }}
+                                                    className="px-6 py-2 text-gray-600 focus:outline-none"
+                                                >
+                                                    <ChevronDown
+                                                        size={20}
+                                                        className={`transition-transform duration-300 ${openDropdown === idx ? 'rotate-180' : ''}`}
+                                                    />
+                                                </button>
+                                            )}
+                                        </div>
+                                        {/* Dropdown Items */}
+                                        {link.dropdown && openDropdown === idx && (
+                                            <div className="flex flex-col bg-gray-50">
+                                                {link.dropdown.map((subItem: any, subIdx: number) => (
+                                                    <Link
+                                                        key={subIdx}
+                                                        href={subItem.href}
+                                                        suppressHydrationWarning
+                                                        onClick={() => setIsMenuOpen(false)}
+                                                        className="pl-12 pr-6 py-3 text-base text-gray-600 hover:text-(--text-brand) hover:bg-gray-100 transition-colors duration-200"
+                                                    >
+                                                        {subItem.name}
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
                                 ))}
                             </div>
                         )}

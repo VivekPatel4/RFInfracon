@@ -49,22 +49,24 @@ export default function ServicesSection({ title, services }: { title?: string, s
                             key={service.id}
                             style={{ animationDelay: `${index * 100}ms` }}
                             className={`
-                        relative p-8 
-                        bg-(--primary-foreground) 
-                        rounded-sm
-                        border transition-all duration-300 group
-                        overflow-hidden isolate
-                        before:absolute before:inset-0 before:bg-[#ba2028] before:origin-left before:scale-x-0 before:transition-transform before:duration-500 before:ease-out before:z-[-1]
-                        hover:before:scale-x-100
-                        animate-fadeInUp
-                        border-transparent shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0px_0px_5.9px_-1px_#B5272C] hover:backdrop-blur-[15px]`
-                            }
+                                relative p-8 
+                                bg-(--primary-foreground) 
+                                rounded-sm
+                                border transition-all duration-300 group
+                                overflow-hidden isolate
+                                before:absolute before:inset-0 before:bg-[#ba2028] before:origin-left before:scale-x-0 before:transition-transform before:duration-500 before:ease-out before:z-[-1]
+                                hover:before:scale-x-100
+                                animate-fadeInUp
+                                border-transparent shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0px_0px_5.9px_-1px_#B5272C] hover:backdrop-blur-[15px]
+                            `}
                         >
                             {/* Icon Container */}
                             <div className={`
-                        w-16 h-16 mb-6 flex items-center justify-center rounded-lg transition-colors relative border border-transparent
-                        ${service.isActive ? 'bg-(--primary-background)' : 'bg-[#BA202826] group-hover:bg-(--primary-background) group-hover:border-white'}
-                    `}>
+                                w-16 h-16 mb-6 flex items-center justify-center rounded-lg transition-colors relative border border-transparent
+                                ${service.isActive
+                                    ? 'bg-(--primary-background)'
+                                    : 'bg-[#BA202826] group-hover:bg-(--primary-background) group-hover:border-white'}
+                            `}>
                                 <Image
                                     src={service.icon}
                                     alt={`${service.title} icon`}
@@ -85,8 +87,12 @@ export default function ServicesSection({ title, services }: { title?: string, s
                     ))}
                 </div>
 
-                {/* Decorative 'Watch Video' Element (Bottom Right) */}
-                <div className="absolute bottom-4 right-64 hidden xl:flex items-center justify-center pointer-events-none">
+                {/* Watch Video Button (FIXED) */}
+                <div className="
+                    relative mt-12 flex justify-center
+                    xl:absolute xl:bottom-4 xl:right-64
+                    pointer-events-none
+                ">
                     <div className="relative w-40 h-40 flex items-center justify-center">
                         {/* Rotating Text */}
                         <div className="absolute inset-0 animate-spin-slow">
@@ -102,17 +108,16 @@ export default function ServicesSection({ title, services }: { title?: string, s
                             </svg>
                         </div>
 
-                        {/* Center Play Button with Outer Glow */}
-                        <div className="relative z-10 flex items-center justify-center ">
-                            {/* Outer Pulse/Glow */}
+                        {/* Center Play Button */}
+                        <div className="relative z-10 flex items-center justify-center">
                             <div className="absolute w-25 h-25 bg-(--primary-background) opacity-20 rounded-full"></div>
-                            {/* Main Button */}
-                            <div className="w-20  h-20 bg-(--primary-background) rounded-full flex items-center justify-center text-(--text-white) shadow-lg relative z-20">
+                            <div className="w-20 h-20 bg-(--primary-background) rounded-full flex items-center justify-center text-(--text-white) shadow-lg relative z-20">
                                 <IoPlaySharp size={30} fill="currentColor" className="ml-1" />
                             </div>
                         </div>
                     </div>
                 </div>
+
             </div>
         </section>
     );

@@ -166,8 +166,8 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                                     key={index}
                                     onClick={() => setCurrentImageIndex(index)}
                                     className={`hover:cursor-pointer rounded-full transition-all duration-300 ${index === currentImageIndex
-                                        ? 'bg-(--primary-background) w-4 h-4 sm:w-5 sm:h-5'
-                                        : 'bg-[#D9D9D9] w-3 h-3 sm:w-4 sm:h-4'
+                                        ? 'bg-(--primary-background) w-2 h-2'
+                                        : 'bg-[#D9D9D9] w-2 h-2'
                                         }`}
                                     aria-label={`Go to image ${index + 1}`}
                                 />

@@ -65,6 +65,33 @@ export default function TestimonialsSection() {
         );
     };
 
+    const [touchStart, setTouchStart] = useState<number | null>(null);
+    const [touchEnd, setTouchEnd] = useState<number | null>(null);
+
+    const minSwipeDistance = 50;
+
+    const onTouchStart = (e: React.TouchEvent) => {
+        setTouchEnd(null);
+        setTouchStart(e.targetTouches[0].clientX);
+    };
+
+    const onTouchMove = (e: React.TouchEvent) => {
+        setTouchEnd(e.targetTouches[0].clientX);
+    };
+
+    const onTouchEnd = () => {
+        if (!touchStart || !touchEnd) return;
+        const distance = touchStart - touchEnd;
+        const isLeftSwipe = distance > minSwipeDistance;
+        const isRightSwipe = distance < -minSwipeDistance;
+        if (isLeftSwipe) {
+            handleNext();
+        }
+        if (isRightSwipe) {
+            handlePrevious();
+        }
+    };
+
     return (
         <section className="w-full bg-[#EFEDED]">
             <div className="container mx-auto px-4 md:px-10 py-16 lg:py-24">
@@ -102,7 +129,12 @@ export default function TestimonialsSection() {
                         </div>
 
                         <div className="relative">
-                            <div className="bg-(--primary-foreground) shadow-[0px_0px_10.3px_-1px_#00000082] p-6 lg:p-8 relative overflow-hidden w-full lg:w-[800px] h-auto lg:h-[297px] flex flex-col justify-center z-15 mx-auto transition-all duration-500 hover:shadow-2xl hover:-translate-y-2">
+                            <div 
+                                className="bg-(--primary-foreground) shadow-[0px_0px_10.3px_-1px_#00000082] p-6 lg:p-8 relative overflow-hidden w-full lg:w-[800px] h-auto lg:h-[297px] flex flex-col justify-center z-15 mx-auto transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 touch-pan-y"
+                                onTouchStart={onTouchStart}
+                                onTouchMove={onTouchMove}
+                                onTouchEnd={onTouchEnd}
+                            >
                                 <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-(--border-brand) z-20"></div>
                                 <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-(--border-brand) z-20"></div>
                                 <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-(--border-brand) z-20"></div>
@@ -115,7 +147,7 @@ export default function TestimonialsSection() {
                                     />
                                 </div>
                                 {/* Message */}
-                                <p className="text-base sm:text-lg lg:text-xl text-(--text-secondary) font-opensans leading-relaxed mb-6 lg:mb-8 text-center relative z-10 animate-fadeIn">
+                                <p className="text-base sm:text-lg lg:text-xl text-(--text-secondary) font-opensans leading-relaxed mb-6 lg:mb-8 text-center relative z-10 animate-fadeIn min-h-[5rem] flex items-center justify-center select-none">
                                     {testimonials[currentTestimonial]?.message}
                                 </p>
                                 {/* Client Name */}
