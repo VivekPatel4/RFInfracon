@@ -59,8 +59,8 @@ const Footer = () => {
               <div className="flex gap-4 pt-2 justify-center lg:justify-start">
                 {[
                   { icon: faFacebook, label: 'Facebook', Link: "https://www.facebook.com/ridhishfactoryinfracon/" },
-                  // { icon: faYoutube, label: 'Youtube', Link:"https://www.youtube.com/@ridhishfactoryinfracon" },
-                  // { icon: faSquareLinkedin, label: 'Linkedin', Link:"https://www.linkedin.com/company/ridhishfactoryinfracon/" },
+                  { icon: faYoutube, label: 'Youtube', Link: "https://www.youtube.com/@PEBFactoryGuru" },
+                  { icon: faSquareLinkedin, label: 'Linkedin', Link: "https://www.linkedin.com/in/rf-infra-pvt-ltd-688099350/" },
                   { icon: faInstagram, label: 'Instagram', Link: "https://www.instagram.com/ridhishfactoryinfracon/" }
                 ].map((item, i) => (
                   <Link
@@ -90,7 +90,7 @@ const Footer = () => {
                   { name: "Industries Served", href: "/industrial-served" },
                   { name: "Capabilities", href: "/capabilities" },
                   // { name: "Service Location", href: "/service-location" },
-                  // { name: "Blog", href: "/blog" },
+                  { name: "Blog", href: "/blog" },
                   { name: "Contact Us", href: "/contact-us" },
                 ].map((link) => (
                   <li key={link.name}>
@@ -111,7 +111,7 @@ const Footer = () => {
                 Our Services
               </h3>
               <ul className="space-y-3">
-                {serviceData.map((service: any,index) => (
+                {serviceData.map((service: any, index) => (
                   <li key={index}>
                     <Link
                       href={`/services/${service.slug}`}

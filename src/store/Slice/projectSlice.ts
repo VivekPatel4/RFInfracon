@@ -9,6 +9,8 @@ interface Project {
   location: string;
   projectImages: string[];
   description: string;
+  duration?: string;
+  features?: string[];
   [key: string]: any;
 }
 

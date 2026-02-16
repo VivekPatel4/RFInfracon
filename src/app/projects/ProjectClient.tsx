@@ -141,6 +141,18 @@ const page = () => {
                                 />
                             ))}
 
+                            {/* Overlay: Category & Duration */}
+                            <div className="absolute top-6 left-6 z-20 flex  gap-2 items-start">
+                                <span className="bg-(--primary-background) text-(--text-white) px-4 py-1.5 text-xs font-semibold rounded-full uppercase tracking-wider shadow-sm backdrop-blur-sm">
+                                    {currentProject.category}
+                                </span>
+                                {currentProject.duration && (
+                                    <span className="bg-white/90 text-gray-800 px-4 py-1.5 text-xs font-semibold rounded-full uppercase tracking-wider shadow-sm backdrop-blur-sm">
+                                        {currentProject.duration}
+                                    </span>
+                                )}
+                            </div>
+
                             {/* Carousel Arrows */}
                             <button
                                 onClick={(e) => {

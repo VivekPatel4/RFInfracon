@@ -159,10 +159,22 @@ export default function ProjectsSection() {
 
                                         {/* Back Face */}
                                         <div className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-white overflow-hidden border-[0.5px] border-(--border-primary) shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full flex flex-col items-center justify-center p-6 text-center`}>
-                                            <div
-                                                className="text-black/80 font-opensans text-xs sm:text-sm line-clamp-5"
-                                                dangerouslySetInnerHTML={{ __html: project.description }}
-                                            />
+                                            <div className="flex flex-col items-center justify-center h-full w-full p-6">
+                                                {project.features && project.features.length > 0 ? (
+                                                    <div className="overflow-y-auto max-h-full w-full no-scrollbar flex flex-col items-center justify-center h-full">
+                                                        <ul className="text-black/80 font-opensans text-xs sm:text-sm space-y-2 text-left bg-transparent w-fit">
+                                                            {project.features.map((feature: string, idx: number) => (
+                                                                <li key={idx} className="flex items-start gap-2.5">
+                                                                    <span className="shrink-0 mt-[0.4rem] w-1.5 h-1.5 rounded-full bg-black/70 ring-1 ring-black/10" />
+                                                                    <span className="line-clamp-2 leading-snug">{feature}</span>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
+                                                    </div>
+                                                ) : (
+                                                    <p className="text-black/50 text-xs text-center">View details</p>
+                                                )}
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

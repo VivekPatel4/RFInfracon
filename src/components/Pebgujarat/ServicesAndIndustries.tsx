@@ -246,7 +246,8 @@ const ServicesAndIndustries = () => {
                             rel="noopener noreferrer"
                             className="text-(--text-muted) hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed "
                         >
-                            {contactData?.email || "ridhishfactory@gmail.com"}
+                            {/* {contactData?.email || "ridhishfactory@gmail.com"} */}
+                            {"ridhishfactory@gmail.com"}
                         </Link>
                     </div>
                 </div>

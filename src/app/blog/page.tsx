@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Page() {
     return (
-        <ComingSoon />
-        // <BlogClient />
+        // <ComingSoon />
+        <BlogClient />
     )
 }

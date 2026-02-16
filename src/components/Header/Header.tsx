@@ -75,7 +75,7 @@ const Header = () => {
         },
         { name: 'Capabilities', href: '/capabilities', active: isActive('/capabilities') },
         // { name: 'Service Location', href: '/service-location', active: isActive('/service-location') },
-        // { name: 'Blog', href: '/blog', active: isActive('/blog') },
+        { name: 'Blog', href: '/blog', active: isActive('/blog') },
         { name: 'Contact Us', href: '/contact-us', active: isActive('/contact-us') },
     ];
 
