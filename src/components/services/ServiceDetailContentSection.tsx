@@ -136,7 +136,7 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
     };
 
     return (
-        <section className="w-full bg-cover bg-center bg-no-repeat py-8 sm:py-12 md:py-16 lg:py-17.5" style={{ backgroundImage: "url('/Service/Service-details-bg.png')" }}>
+        <section className="w-full bg-fill bg-center bg-no-repeat py-8 sm:py-12 md:py-16 lg:py-17.5" style={{ backgroundImage: "url('/Service/Service-details-bg1.png')" }}>
             <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col xl:flex-row gap-6 sm:gap-8 xl:gap-17.5 items-start mb-12 sm:mb-16">
                     <div className="w-full xl:w-1/2 relative">
