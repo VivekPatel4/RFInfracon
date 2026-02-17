@@ -55,6 +55,7 @@ const VideoSlide = ({ desktopSrc, mobileSrc }: { desktopSrc?: string; mobileSrc?
 
 const HeroSection = () => {
     const { banners } = useSelector((state: RootState) => state.banner);
+    const [swiperInstance, setSwiperInstance] = React.useState<any>(null);
     return (
         <section className="relative w-full h-auto min-h-[600px] xl:h-[800px] flex items-center overflow-hidden">
             {/* Default Video Background - Only show when no banners are available */}
@@ -80,6 +81,7 @@ const HeroSection = () => {
             {banners && banners.length > 0 && (
                 <div className="absolute inset-0 z-0 group">
                     <Swiper
+                        onSwiper={setSwiperInstance}
                         key={banners.length}
                         spaceBetween={0}
                         centeredSlides={true}
@@ -120,7 +122,14 @@ const HeroSection = () => {
                     >
                         {banners.map((banner, index) => (
                             <SwiperSlide key={banner._id || index}>
-                                <div className="relative w-full h-full">
+                                <div
+                                    className="relative w-full h-full"
+                                    onClick={() => {
+                                        if (window.innerWidth < 1024 && swiperInstance) {
+                                            swiperInstance.slideNext();
+                                        }
+                                    }}
+                                >
                                     {(banner.desktopImage?.toLowerCase().endsWith('.mp4') || banner.mobileImage?.toLowerCase().endsWith('.mp4')) ? (
                                         <VideoSlide
                                             desktopSrc={banner.desktopImage}
