@@ -384,7 +384,7 @@ const Page = () => {
                                         <p className="font-bold text-(--text-secondary)">Email</p>
                                         <Link
                                             suppressHydrationWarning
-                                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${info?.email || "ridhishfactory@gmail.com"}`}
+                                            href={`mailto:${info?.email || "ridhishfactory@gmail.com"}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="text-(--text-muted) font-opensans hover:text-(--text-brand) duration-300 transition-colors"

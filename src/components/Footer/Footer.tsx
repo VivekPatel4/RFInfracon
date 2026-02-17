@@ -32,7 +32,7 @@ const Footer = () => {
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/footer/Footer.png"
+            src="/footer/footer1.png"
             alt="Footer Background"
             fill
             className="object-cover"
@@ -158,7 +158,7 @@ const Footer = () => {
                     <Mail className="w-6 h-6 text-(--text-light) group-hover:text-(--text-brand) transition-colors duration-300" />
                   </div>
                   <Link
-                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${info?.email || "ridhishfactory@gmail.com"}`}
+                    href={`mailto:${info?.email || "ridhishfactory@gmail.com"}`}
                     target="_blank"
                     suppressHydrationWarning
                     rel="noopener noreferrer"
