@@ -11,6 +11,7 @@ import { useAppSelector } from "@/store/hooks";
 import { usePathname } from "next/navigation";
 import { serviceData } from "@/Constant/Data";
 import { formatPhoneNumber } from "@/utils/utils";
+import { RiInstagramFill } from "react-icons/ri";
 
 const Footer = () => {
   const { contactInfo } = useAppSelector((state) => state.contactInfo);
@@ -61,7 +62,7 @@ const Footer = () => {
                   { icon: faFacebook, label: 'Facebook', Link: "https://www.facebook.com/ridhishfactoryinfracon/" },
                   { icon: faYoutube, label: 'Youtube', Link: "https://www.youtube.com/@PEBFactoryGuru" },
                   { icon: faSquareLinkedin, label: 'Linkedin', Link: "https://www.linkedin.com/in/rf-infra-pvt-ltd-688099350/" },
-                  { icon: faInstagram, label: 'Instagram', Link: "https://www.instagram.com/ridhishfactoryinfracon/" }
+                  { icon: RiInstagramFill, label: 'Instagram', Link: "https://www.instagram.com/ridhishfactoryinfracon/" }
                 ].map((item, i) => (
                   <Link
                     key={i}
@@ -71,7 +72,12 @@ const Footer = () => {
                     aria-label={item.label}
                     className="w-10 h-10 bg-(--primary-foreground) rounded-full flex items-center justify-center hover:bg-(--primary-background) transition-all duration-300 group hover:scale-110 hover:-translate-y-1"
                   >
-                    <FontAwesomeIcon icon={item.icon} size={"xl"} className="text-(--text-secondary) group-hover:text-(--text-white) transition-colors" />
+                    {typeof item.icon === 'function' ? (
+                      <item.icon className="text-(--text-secondary) group-hover:text-(--text-white) transition-colors w-6 h-6" />
+                    ) : (
+                      // @ts-ignore
+                      <FontAwesomeIcon icon={item.icon} size={"xl"} className="text-(--text-secondary) group-hover:text-(--text-white) transition-colors" />
+                    )}
                   </Link>
                 ))}
               </div>
