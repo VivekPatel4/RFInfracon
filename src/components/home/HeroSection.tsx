@@ -1,14 +1,15 @@
 'use client';
 import React from 'react';
-import { ArrowRight, PlayCircle } from 'lucide-react';
+import { ArrowRight, PlayCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Pagination, Navigation } from 'swiper/modules';
+import { Autoplay, Pagination, Navigation, EffectCreative } from 'swiper/modules';
 import Image from 'next/image';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../store/store';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
+import 'swiper/css/effect-creative';
 
 const VideoSlide = ({ desktopSrc, mobileSrc }: { desktopSrc?: string; mobileSrc?: string }) => {
     const videoRef = React.useRef<HTMLVideoElement>(null);
@@ -56,39 +57,62 @@ const HeroSection = () => {
     const { banners } = useSelector((state: RootState) => state.banner);
     return (
         <section className="relative w-full h-auto min-h-[600px] xl:h-[800px] flex items-center overflow-hidden">
-            {/* Default Video Background - Always present to prevent white flash */}
-            <div className="absolute inset-0 z-0">
-                <div className="relative w-full h-full">
-                    <video
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        preload="auto"
-                        className="w-full h-full object-cover"
-                    >
-                        <source src="/home/herovideo3.mp4" type="video/mp4" />
-                    </video>
-                    {/* <div className="absolute inset-0 bg-black/60"></div> */}
+            {/* Default Video Background - Only show when no banners are available */}
+            {(!banners || banners.length === 0) && (
+                <div className="absolute inset-0 z-0">
+                    <div className="relative w-full h-full">
+                        <video
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="auto"
+                            className="w-full h-full object-cover"
+                        >
+                            <source src="/home/herovideo3.mp4" type="video/mp4" />
+                        </video>
+                        {/* <div className="absolute inset-0 bg-black/60"></div> */}
+                    </div>
                 </div>
-            </div>
+            )}
 
             {/* Swiper Overlay - Only rendered when API data is available */}
             {banners && banners.length > 0 && (
-                <div className="absolute inset-0 z-0">
+                <div className="absolute inset-0 z-0 group">
                     <Swiper
+                        key={banners.length}
                         spaceBetween={0}
                         centeredSlides={true}
+                        allowTouchMove={false}
+                        simulateTouch={false}
+                        noSwiping={true}
+                        observer={true}
+                        observeParents={true}
                         loop={true}
+                        speed={1000}
                         autoplay={{
                             delay: 5000,
                             disableOnInteraction: false,
+                            pauseOnMouseEnter: false,
                         }}
                         pagination={{
                             clickable: true,
                         }}
-                        navigation={false}
-                        modules={[Autoplay, Pagination, Navigation]}
+                        navigation={{
+                            prevEl: '.prev-slide',
+                            nextEl: '.next-slide',
+                        }}
+                        effect={'creative'}
+                        creativeEffect={{
+                            prev: {
+                                shadow: false,
+                                translate: [0, 0, -1],
+                            },
+                            next: {
+                                translate: ['100%', 0, 0],
+                            },
+                        }}
+                        modules={[Autoplay, Pagination, Navigation, EffectCreative]}
                         className="w-full h-full"
                         style={{
                             '--swiper-pagination-color': '#ba2028',
@@ -125,6 +149,14 @@ const HeroSection = () => {
                             </SwiperSlide>
                         ))}
                     </Swiper>
+
+                    {/* Navigation Buttons */}
+                    <button className="prev-slide opacity-0 group-hover:opacity-100 absolute left-4 md:left-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/50 hover:bg-black/70 text-white transition-all duration-300 cursor-pointer backdrop-blur-sm border border-white/10 group">
+                        <ChevronLeft className="w-6 h-6 group-hover:-translate-x-0.5 transition-transform" />
+                    </button>
+                    <button className="next-slide opacity-0 group-hover:opacity-100 absolute right-4 md:right-8 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/50 hover:bg-black/70 text-white transition-all duration-300 cursor-pointer backdrop-blur-sm border border-white/10 group">
+                        <ChevronRight className="w-6 h-6 group-hover:translate-x-0.5 transition-transform" />
+                    </button>
                 </div>
             )}
 

@@ -90,14 +90,14 @@ export default function ProjectsSection() {
                                 // Center
                                 zIndexClass = "z-50";
                                 grayscale = "grayscale-0";
-                                sizeClasses = "w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96";
+                                sizeClasses = "w-72 h-72 md:w-80 md:h-80 lg:w-96 lg:h-96";
                                 positionClasses = "left-1/2 bottom-[20px] md:bottom-[50px] lg:bottom-[80px]";
                                 transformScale = "scale-100";
                                 cursorClass = "cursor-default"; // Center image might not need pointer if clicking it does nothing, or keep it for consistency
                             } else if (Math.abs(offset) === 1) {
                                 // Neighbors
                                 zIndexClass = "z-40";
-                                sizeClasses = "w-40 h-40 md:w-56 md:h-56 lg:w-64 lg:h-64";
+                                sizeClasses = "w-48 h-48 md:w-56 md:h-56 lg:w-64 lg:h-64";
 
                                 transformScale = "scale-90";
 
@@ -126,9 +126,9 @@ export default function ProjectsSection() {
                                 <div
                                     key={project._id}
                                     onClick={() => setCurrentSlide(index)}
-                                    className={`absolute transform -translate-x-1/2 transition-all duration-500 ease-out ${sizeClasses} ${zIndexClass} ${positionClasses} ${opacityClass} ${cursorClass} ${isCenter ? 'group [perspective:1000px]' : ''}`}
+                                    className={`absolute transform -translate-x-1/2 transition-all duration-700 ease-in-out ${sizeClasses} ${zIndexClass} ${positionClasses} ${opacityClass} ${cursorClass} ${isCenter ? 'group [perspective:1000px]' : ''}`}
                                 >
-                                    <div className={`relative w-full h-full transition-all duration-700 [transform-style:preserve-3d] ${isCenter ? 'group-hover:[transform:rotateY(180deg)]' : ''}`}>
+                                    <div className={`relative w-full h-full transition-all duration-700 [transform-style:preserve-3d] ${isCenter ? 'lg:group-hover:[transform:rotateY(180deg)]' : ''}`}>
 
                                         {/* Front Face */}
                                         <div className={`absolute inset-0 w-full h-full [backface-visibility:hidden] bg-gray-200 overflow-hidden border-[0.5px] border-(--border-primary) shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full ${grayscale}`}>

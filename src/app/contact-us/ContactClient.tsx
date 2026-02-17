@@ -121,6 +121,7 @@ const Page = () => {
     }, [formDataToSubmit]);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const formRef = useRef<HTMLFormElement>(null);
+    const recaptchaRef = useRef<any>(null); // Ref for ReCAPTCHA
     const { contactInfo, loading } = useAppSelector((state) => state.contactInfo);
 
     useEffect(() => {
@@ -130,6 +131,11 @@ const Page = () => {
                 formRef.current.reset();
                 setIsServiceSelected(false);
             }
+            // Reset Captcha on Success
+            if (recaptchaRef.current) {
+                recaptchaRef.current.reset();
+            }
+            setCaptchaToken(null);
         }
     }, [state.success]);
 
@@ -149,6 +155,8 @@ const Page = () => {
         const phoneNumber = formData.get('phoneNumber') as string;
         if (!phoneNumber || phoneNumber.trim() === '') {
             newErrors.phoneNumber = 'Please enter Phone Number';
+        } else if (!/^\d{10}$/.test(phoneNumber.trim())) {
+            newErrors.phoneNumber = 'Number is not valid';
         }
 
         const email = formData.get('email') as string;
@@ -173,6 +181,11 @@ const Page = () => {
 
         if (Object.keys(newErrors).length > 0) {
             setErrors(newErrors);
+            // Reset captcha if there are errors (user request to refresh/reset on click)
+            if (recaptchaRef.current) {
+                recaptchaRef.current.reset();
+            }
+            setCaptchaToken(null);
             return;
         }
 
@@ -270,6 +283,7 @@ const Page = () => {
                                         name="phoneNumber"
                                         placeholder="+91 88662 01010"
                                         maxLength={15}
+                                        minLength={10}
                                         onChange={() => handleInputChange('phoneNumber')}
                                         onInput={(e: any) => {
                                             const target = e.target as HTMLInputElement;
@@ -323,6 +337,7 @@ const Page = () => {
                             <div>
                                 <div className="transform origin-top-left scale-[0.77] sm:scale-100">
                                     <ReCAPTCHA
+                                        ref={recaptchaRef}
                                         sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
                                         onChange={handleRecaptchaChange}
                                     />

@@ -123,10 +123,8 @@ const Header = () => {
                                 </Link>
                                 {/* Mail */}
                                 <Link
-                                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${info?.email || "ridhishfactory@gmail.com"}`}
-                                    target="_blank"
+                                    href={`mailto:${info?.email || "ridhishfactory@gmail.com"}`}
                                     suppressHydrationWarning
-                                    rel="noopener noreferrer"
                                     className="text-(--text-light) hover:text-(--text-brand) duration-300 text-md leading-relaxed "
                                 >
                                     <div className="flex items-center gap-3">
