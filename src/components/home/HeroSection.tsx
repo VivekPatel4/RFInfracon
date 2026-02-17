@@ -54,6 +54,9 @@ const VideoSlide = ({ desktopSrc, mobileSrc }: { desktopSrc?: string; mobileSrc?
 
 const HeroSection = () => {
     const { banners } = useSelector((state: RootState) => state.banner);
+    const [prevEl, setPrevEl] = React.useState<HTMLElement | null>(null);
+    const [nextEl, setNextEl] = React.useState<HTMLElement | null>(null);
+
     return (
         <section className="relative w-full h-auto min-h-[600px] xl:h-[800px] flex items-center overflow-hidden">
             {/* Default Video Background - Always present to prevent white flash */}
@@ -75,10 +78,11 @@ const HeroSection = () => {
 
             {/* Swiper Overlay - Only rendered when API data is available */}
             {banners && banners.length > 0 && (
-                <div className="absolute inset-0 z-0">
+                <div className="absolute inset-0 z-0 group">
                     <Swiper
                         spaceBetween={0}
                         centeredSlides={true}
+                        slidesPerView={1}
                         loop={true}
                         autoplay={{
                             delay: 5000,
@@ -88,13 +92,17 @@ const HeroSection = () => {
                             clickable: true,
                         }}
                         navigation={{
-                            nextEl: '.swiper-custom-next',
-                            prevEl: '.swiper-custom-prev',
+                            prevEl,
+                            nextEl,
                         }}
                         allowTouchMove={true}
+                        preventInteractionOnTransition={true}
+                        observer={true}
+                        observeParents={true}
                         breakpoints={{
                             768: {
                                 allowTouchMove: false,
+                                simulateTouch: false,
                             },
                         }}
                         modules={[Autoplay, Pagination, Navigation]}
@@ -134,10 +142,10 @@ const HeroSection = () => {
                             </SwiperSlide>
                         ))}
                     </Swiper>
-                    <div className="swiper-custom-prev absolute left-4 top-1/2 z-10 -translate-y-1/2 cursor-pointer hidden md:flex items-center justify-center w-12 h-12 rounded-full border border-white/30 bg-black/20 text-white backdrop-blur-sm hover:bg-black/40 transition-all group">
+                    <div ref={setPrevEl} className="swiper-custom-prev absolute left-4 top-1/2 z-10 -translate-y-1/2 cursor-pointer hidden md:flex items-center justify-center w-12 h-12 rounded-full border border-white/30 bg-black/20 text-white backdrop-blur-sm hover:bg-black/40 transition-all opacity-0 group-hover:opacity-100 duration-300">
                         <ChevronRight className="w-6 h-6 rotate-180" />
                     </div>
-                    <div className="swiper-custom-next absolute right-4 top-1/2 z-10 -translate-y-1/2 cursor-pointer hidden md:flex items-center justify-center w-12 h-12 rounded-full border border-white/30 bg-black/20 text-white backdrop-blur-sm hover:bg-black/40 transition-all group">
+                    <div ref={setNextEl} className="swiper-custom-next absolute right-4 top-1/2 z-10 -translate-y-1/2 cursor-pointer hidden md:flex items-center justify-center w-12 h-12 rounded-full border border-white/30 bg-black/20 text-white backdrop-blur-sm hover:bg-black/40 transition-all opacity-0 group-hover:opacity-100 duration-300">
                         <ChevronRight className="w-6 h-6" />
                     </div>
                 </div>
