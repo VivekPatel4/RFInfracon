@@ -39,12 +39,6 @@ const Header = () => {
             name: 'Projects',
             href: '/projects',
             active: isActive('/projects'),
-            dropdown: [
-                { name: 'PEB Projects', href: '/projects?category=PEB%20BUILDING' },
-                { name: 'Industrial Sheds', href: '/projects?category=INDUSTRIAL%20SHED' },
-                { name: 'Warehouses', href: '/projects?category=WAREHOUSE' },
-                { name: 'Turnkey EPC', href: '/projects?category=Turnkey%20EPC' },
-            ]
         },
         {
             name: 'Services',
