@@ -6,14 +6,32 @@ import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { useAppDispatch, useAppSelector } from '@/store/hooks'
 import { fetchProjects } from '@/store/Slice/projectSlice'
+import { useRouter, useSearchParams } from 'next/navigation'
 
 const page = () => {
     const dispatch = useAppDispatch();
+    const router = useRouter();
+    const searchParams = useSearchParams();
     const { projects, loading } = useAppSelector((state) => state.projects);
     const [activeCategory, setActiveCategory] = useState("ALL");
     const [selectedProject, setSelectedProject] = useState<string | null>(null);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const categories = ["ALL", "PEB BUILDING", "INDUSTRIAL SHED", "WAREHOUSE", "Turnkey EPC"];
+
+    useEffect(() => {
+        const category = searchParams.get('category');
+        if (category) {
+            // Find the matching category (case-insensitive)
+            const matchedCategory = categories.find(c =>
+                c.toLowerCase().replace(/[^a-z0-9]/g, "") === category.toLowerCase().replace(/[^a-z0-9]/g, "")
+            );
+            if (matchedCategory) {
+                setActiveCategory(matchedCategory);
+            }
+        } else {
+            setActiveCategory("ALL");
+        }
+    }, [searchParams]);
 
     useEffect(() => {
         dispatch(fetchProjects());
@@ -53,7 +71,14 @@ const page = () => {
             <div className="w-full mx-auto px-4 sm:px-6 lg:px-14 py-8 border-b">
                 <div className="flex flex-wrap justify-start items-center gap-3 md:gap-4 lg:gap-5 w-full">
                     {categories.map((category) => (
-                        <div key={category} onClick={() => setActiveCategory(category)}>
+                        <div key={category} onClick={() => {
+                            setActiveCategory(category);
+                            if (category === "ALL") {
+                                router.push('/projects', { scroll: false });
+                            } else {
+                                router.push(`/projects?category=${encodeURIComponent(category)}`, { scroll: false });
+                            }
+                        }}>
                             <Button
                                 text={category}
                                 text_font_size="text-sm md:text-base font-bold"

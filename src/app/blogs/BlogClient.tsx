@@ -5,6 +5,7 @@ import Pagination from '@/components/ui/Pagination'
 import { getAllBlogs } from '@/axios/AxiosConfig'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useRouter, useSearchParams } from 'next/navigation' // Added hooks
 import { useEffect, useState } from 'react'
 import { FiCalendar } from 'react-icons/fi'
 import { IoIosArrowRoundForward } from 'react-icons/io'
@@ -53,11 +54,25 @@ const BlogSkeleton = () => {
 }
 
 const page = () => {
+  const router = useRouter()
+  const searchParams = useSearchParams()
 
   const [selectedCategory, setSelectedCategory] = useState<CategoryType>('All')
   const [currentPage, setCurrentPage] = useState(1)
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
   const [loading, setLoading] = useState(true)
+
+  const categories: CategoryType[] = ['All', 'PEB', 'Industrial Sheds', 'Warehouse', 'Turnkey EPC']
+
+  // Sync state with URL query parameters
+  useEffect(() => {
+    const category = searchParams.get('category')
+    if (category && categories.includes(category as CategoryType)) {
+      setSelectedCategory(category as CategoryType)
+    } else {
+      setSelectedCategory('All')
+    }
+  }, [searchParams])
 
   useEffect(() => {
     const fetchBlogs = async () => {
@@ -100,7 +115,8 @@ const page = () => {
             image: (post.items && post.items.length > 0 && post.items[0].image)
               ? post.items[0].image
               : (post.blogImages?.[0] || '/Blog/BlogHeroImage.png'),
-            slug: post._id
+            // Generate slug from title
+            slug: post.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
           }
         })
 
@@ -115,7 +131,6 @@ const page = () => {
     fetchBlogs()
   }, [])
 
-  const categories: CategoryType[] = ['All', 'PEB', 'Industrial Sheds', 'Warehouse', 'Turnkey EPC']
 
   // Filter posts based on selected category
   const filteredPosts = selectedCategory === 'All'
@@ -131,6 +146,13 @@ const page = () => {
   const handleCategoryChange = (category: CategoryType) => {
     setSelectedCategory(category)
     setCurrentPage(1)
+
+    // Update URL query parameter
+    if (category === 'All') {
+      router.push('/blogs', { scroll: false })
+    } else {
+      router.push(`/blogs?category=${encodeURIComponent(category)}`, { scroll: false })
+    }
   }
 
   const handlePageChange = (page: number) => {
@@ -247,7 +269,7 @@ const page = () => {
                           dangerouslySetInnerHTML={{ __html: post.description }}
                         />
 
-                        <Link suppressHydrationWarning href={`/blog/${post.id}`}>
+                        <Link suppressHydrationWarning href={`/blogs/${post.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/${post.slug}`}>
                           <Button
                             onClick={() => handleReadMore(post.slug)}
                             className="mt-4 rounded-lg px-10 cursor-pointer"

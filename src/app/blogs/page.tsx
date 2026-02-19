@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
     if (!seo) {
         return {
-            title: 'Blog | RFInfracon',
+            title: 'Blogs | RFInfracon',
             description: 'Insights & Industry Knowledge',
         }
     }

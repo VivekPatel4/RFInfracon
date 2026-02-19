@@ -96,7 +96,7 @@ const Footer = () => {
                   { name: "Industries Served", href: "/industrial-served" },
                   { name: "Capabilities", href: "/capabilities" },
                   // { name: "Service Location", href: "/service-location" },
-                  { name: "Blog", href: "/blog" },
+                  { name: "Blog", href: "/blogs" },
                   { name: "Contact Us", href: "/contact-us" },
                 ].map((link) => (
                   <li key={link.name}>

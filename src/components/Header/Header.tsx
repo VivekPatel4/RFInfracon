@@ -35,7 +35,17 @@ const Header = () => {
     const navLinks = [
         { name: 'Home', href: '/', active: pathname === '/' },
         { name: 'About Us', href: '/about-us', active: isActive('/about-us'), },
-        { name: 'Projects', href: '/projects', active: isActive('/projects'), },
+        {
+            name: 'Projects',
+            href: '/projects',
+            active: isActive('/projects'),
+            dropdown: [
+                { name: 'PEB Projects', href: '/projects?category=PEB%20BUILDING' },
+                { name: 'Industrial Sheds', href: '/projects?category=INDUSTRIAL%20SHED' },
+                { name: 'Warehouses', href: '/projects?category=WAREHOUSE' },
+                { name: 'Turnkey EPC', href: '/projects?category=Turnkey%20EPC' },
+            ]
+        },
         {
             name: 'Services',
             href: '/services',
@@ -75,7 +85,7 @@ const Header = () => {
         },
         { name: 'Capabilities', href: '/capabilities', active: isActive('/capabilities') },
         // { name: 'Service Location', href: '/service-location', active: isActive('/service-location') },
-        { name: 'Blog', href: '/blog', active: isActive('/blog') },
+        { name: 'Blog', href: '/blogs', active: isActive('/blogs') },
         { name: 'Contact Us', href: '/contact-us', active: isActive('/contact-us') },
     ];
 
