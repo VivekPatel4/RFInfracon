@@ -27,7 +27,7 @@ const GlobalLoader = () => {
 
     return (
         <div className={`fixed inset-0 z-[99999] bg-white flex justify-center items-center transition-opacity duration-500 ${isRemoving ? 'opacity-0' : 'opacity-100'}`}>
-            <div className="w-10 h-10 border-[3px] border-[#EBCDCF] border-t-[#ba2028] rounded-full animate-spin"></div>
+            {/* <div className="w-10 h-10 border-[3px] border-[#EBCDCF] border-t-[#ba2028] rounded-full animate-spin"></div> */}
         </div>
     );
 };
