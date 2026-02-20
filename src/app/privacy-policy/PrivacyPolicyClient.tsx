@@ -126,7 +126,7 @@ const PrivacyPolicyClient = () => {
                                 <div className="text-(--text-secondary) font-medium">
                                     <p>Ridhish Factory Infracon</p>
                                     <p>{info?.address || "Ahmedabad, Gujarat"}</p>
-                                    <p>Email: {info?.email || "ridhishfactory@gmail.com"}</p>
+                                    <p>Email: {info?.email || "info@rfinfra.com"}</p>
                                     <p>Phone: {formatPhoneNumber(info?.phoneNumber || "+91 8866 201 010")}</p>
                                 </div>
                             </div>

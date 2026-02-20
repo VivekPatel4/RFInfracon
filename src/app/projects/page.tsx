@@ -20,7 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
     }
 }
 
+import { Suspense } from 'react'
+
 export default function Page() {
     // return <ComingSoon />
-   return <ProjectClient />
+    return (
+        <Suspense fallback={<div>Loading...</div>}>
+            <ProjectClient />
+        </Suspense>
+    )
 }

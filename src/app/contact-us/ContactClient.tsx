@@ -302,7 +302,7 @@ const Page = () => {
                                     label="Email Address*"
                                     name="email"
                                     type="email"
-                                    placeholder="ridhishfactory@gmail.com"
+                                    placeholder="info@rfinfra.com"
                                     onChange={() => handleInputChange('email')}
                                 />
                                 {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
@@ -384,12 +384,12 @@ const Page = () => {
                                         <p className="font-bold text-(--text-secondary)">Email</p>
                                         <Link
                                             suppressHydrationWarning
-                                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${info?.email || "ridhishfactory@gmail.com"}`}
+                                            href={`mailto:${info?.email || "info@rfinfra.com"}`}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="text-(--text-muted) font-opensans hover:text-(--text-brand) duration-300 transition-colors"
                                         >
-                                            {info?.email || "ridhishfactory@gmail.com"}
+                                            {info?.email || "info@rfinfra.com"}
                                         </Link>
                                     </div>
                                 </div>

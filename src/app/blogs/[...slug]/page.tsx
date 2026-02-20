@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { getBlogById } from "@/axios/AxiosConfig";
+import { getBlogById, getAllBlogs } from "@/axios/AxiosConfig";
 import Banner from "@/components/ui/Banner";
 import Image from "next/image";
 import { useParams, useSearchParams } from "next/navigation";
@@ -11,17 +11,62 @@ import { IoIosArrowRoundForward } from "react-icons/io";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const Page = () => {
-  const { id } = useParams();
+  const params = useParams();
+  const slugParam = params?.slug;
   const [blog, setBlog] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
     const fetchBlog = async () => {
-      if (!id) return;
+      if (!slugParam) return;
+
+      const identifier = Array.isArray(slugParam)
+        ? slugParam[slugParam.length - 1]
+        : slugParam;
+
       try {
-        const response = await getBlogById(id as string);
-        setBlog(response.data?.data || response.data);
+        setLoading(true);
+        // Try fetching as ID first if it looks like one
+        const isId = /^[0-9a-fA-F]{24}$/.test(identifier);
+
+        if (isId) {
+          try {
+            const response = await getBlogById(identifier);
+            if (response.data?.data || response.data) {
+              setBlog(response.data?.data || response.data);
+              return;
+            }
+          } catch (e) {
+            // Fallback to searching by slug if ID fetch fails
+            console.warn("Direct ID fetch failed, trying slug match...", e);
+          }
+        }
+
+        // If not ID or ID fetch failed, look it up in all blogs
+        const response = await getAllBlogs();
+        const allBlogs = response.data?.data || [];
+
+        // Find blog where title slug matches identifier
+        const found = allBlogs.find((b: any) => {
+          const slug = b.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+          return slug === identifier;
+        });
+
+        if (found) {
+          // We might need full details, so we can try to fetch by ID using the found blog's ID
+          // But if getAllBlogs returns enough data, we can just use 'found'
+          // Let's try fetching full details to be safe about 'items' and other fields
+          try {
+            const detailResponse = await getBlogById(found._id);
+            setBlog(detailResponse.data?.data || detailResponse.data);
+          } catch {
+            setBlog(found);
+          }
+        } else {
+          setBlog(null);
+        }
+
       } catch (error) {
         console.error("Error fetching blog:", error);
       } finally {
@@ -30,7 +75,7 @@ const Page = () => {
     };
 
     fetchBlog();
-  }, [id]);
+  }, [slugParam]);
 
   if (loading) {
     return (
@@ -203,18 +248,21 @@ const Page = () => {
               <h3 className="text-xl font-bold mb-6">Recent Articles</h3>
               <ul className="space-y-4">
                 {blog.recentArticles && blog.recentArticles.length > 0 ? (
-                  blog.recentArticles.map((item: any, i: number) => (
-                    <Link key={i} href={`/blog/${item._id}`}>
-                      <li className="flex font-opensans items-center gap-3 group cursor-pointer transition-colors hover:text-(--text-brand)">
-                        <span>
-                          <IoIosArrowRoundForward size={20} />
-                        </span>
-                        <span className="text-gray-600 font-medium group-hover:text-(--text-brand) transition-colors line-clamp-1">
-                          {item.title}
-                        </span>
-                      </li>
-                    </Link>
-                  ))
+                  blog.recentArticles.map((item: any, i: number) => {
+                    const itemSlug = item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+                    return (
+                      <Link key={i} href={`/blogs/${item.category?.toLowerCase() || 'all'}/${itemSlug}`}>
+                        <li className="flex font-opensans items-center gap-3 group cursor-pointer transition-colors hover:text-(--text-brand)">
+                          <span>
+                            <IoIosArrowRoundForward size={20} />
+                          </span>
+                          <span className="text-gray-600 font-medium group-hover:text-(--text-brand) transition-colors line-clamp-1">
+                            {item.title}
+                          </span>
+                        </li>
+                      </Link>
+                    )
+                  })
                 ) : (
                   <p className="text-gray-500 text-sm">No recent articles found.</p>
                 )}

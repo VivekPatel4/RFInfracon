@@ -241,14 +241,14 @@ const ServicesAndIndustries = () => {
                     <div className="space-y-2">
                         <h4 className="text-xl font-bold font-play text-(--text-secondary)">Email</h4>
                         <Link
-                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${contactData?.email || "ridhishfactory@gmail.com"}`}
+                            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${contactData?.email || "info@rfinfra.com"}`}
                             target="_blank"
                             suppressHydrationWarning
                             rel="noopener noreferrer"
                             className="text-(--text-muted) hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed "
                         >
-                            {/* {contactData?.email || "ridhishfactory@gmail.com"} */}
-                            {"ridhishfactory@gmail.com"}
+                            {contactData?.email || "info@rfinfra.com"}
+                            {/* {"info@rfinfra.com"} */}
                         </Link>
                     </div>
                 </div>

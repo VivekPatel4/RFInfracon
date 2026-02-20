@@ -35,7 +35,11 @@ const Header = () => {
     const navLinks = [
         { name: 'Home', href: '/', active: pathname === '/' },
         { name: 'About Us', href: '/about-us', active: isActive('/about-us'), },
-        { name: 'Projects', href: '/projects', active: isActive('/projects'), },
+        {
+            name: 'Projects',
+            href: '/projects',
+            active: isActive('/projects'),
+        },
         {
             name: 'Services',
             href: '/services',
@@ -75,7 +79,7 @@ const Header = () => {
         },
         { name: 'Capabilities', href: '/capabilities', active: isActive('/capabilities') },
         // { name: 'Service Location', href: '/service-location', active: isActive('/service-location') },
-        { name: 'Blog', href: '/blog', active: isActive('/blog') },
+        { name: 'Blog', href: '/blogs', active: isActive('/blogs') },
         { name: 'Contact Us', href: '/contact-us', active: isActive('/contact-us') },
     ];
 
@@ -123,7 +127,7 @@ const Header = () => {
                                 </Link>
                                 {/* Mail */}
                                 <Link
-                                    href={`mailto:${info?.email || "ridhishfactory@gmail.com"}`}
+                                    href={`mailto:${info?.email || "info@rfinfra.com"}`}
                                     suppressHydrationWarning
                                     className="text-(--text-light) hover:text-(--text-brand) duration-300 text-md leading-relaxed "
                                 >
@@ -131,7 +135,7 @@ const Header = () => {
                                         <div className="w-5 h-5 rounded-full bg-(--secondary-background) flex items-center justify-center">
                                             <Image src="/mail.svg" alt="Mail" width={12} height={10} className="w-3 h-3" />
                                         </div>
-                                        <span className={`font-semibold lg:text-lg text-sm md:text-base hidden md:block ${isScrolled || isWhiteHeaderPage || isMenuOpen ? 'text-gray-800' : 'text-white'}`}>{info?.email || "ridhishfactory@gmail.com"}</span>
+                                        <span className={`font-semibold lg:text-lg text-sm md:text-base hidden md:block ${isScrolled || isWhiteHeaderPage || isMenuOpen ? 'text-gray-800' : 'text-white'}`}>{info?.email || "info@rfinfra.com"}</span>
                                     </div>
                                 </Link>
                             </div>
