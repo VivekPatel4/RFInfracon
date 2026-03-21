@@ -1,26 +1,31 @@
-"use client"
-import Button from '@/components/ui/Button'
-import ImageBanner from '@/components/ui/ImageBanner'
-import Pagination from '@/components/ui/Pagination'
-import { getAllBlogs } from '@/axios/AxiosConfig'
-import Image from 'next/image'
-import Link from 'next/link'
-import { useRouter, useSearchParams } from 'next/navigation' // Added hooks
-import { useEffect, useState } from 'react'
-import { FiCalendar } from 'react-icons/fi'
-import { IoIosArrowRoundForward } from 'react-icons/io'
+"use client";
+import Button from "@/components/ui/Button";
+import ImageBanner from "@/components/ui/ImageBanner";
+import Pagination from "@/components/ui/Pagination";
+import { getAllBlogs } from "@/axios/AxiosConfig";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation"; // Added hooks
+import { useEffect, useState } from "react";
+import { FiCalendar } from "react-icons/fi";
+import { IoIosArrowRoundForward } from "react-icons/io";
 
 interface BlogPost {
-  id: string
-  title: string
-  description: string
-  date: string
-  category: string
-  image: string
-  slug: string
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  category: string;
+  image: string;
+  slug: string;
 }
 
-type CategoryType = 'All' | 'PEB' | 'Industrial Sheds' | 'Warehouse' | 'Turnkey EPC'
+type CategoryType =
+  | "All"
+  | "PEB"
+  | "Industrial Sheds"
+  | "Warehouse"
+  | "Turnkey EPC";
 
 const BlogSkeleton = () => {
   return (
@@ -50,50 +55,65 @@ const BlogSkeleton = () => {
         <div className="w-16 h-8 bg-gray-200 rounded-lg mt-4 mb-2"></div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 const page = () => {
-  const router = useRouter()
-  const searchParams = useSearchParams()
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
-  const [selectedCategory, setSelectedCategory] = useState<CategoryType>('All')
-  const [currentPage, setCurrentPage] = useState(1)
-  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
-  const [loading, setLoading] = useState(true)
+  const [selectedCategory, setSelectedCategory] = useState<CategoryType>("All");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
+  const [loading, setLoading] = useState(true);
 
-  const categories: CategoryType[] = ['All', 'PEB', 'Industrial Sheds', 'Warehouse', 'Turnkey EPC']
+  const categories: CategoryType[] = [
+    "All",
+    "PEB",
+    "Industrial Sheds",
+    "Warehouse",
+    "Turnkey EPC",
+  ];
 
   // Sync state with URL query parameters
   useEffect(() => {
-    const category = searchParams.get('category')
+    const category = searchParams.get("category");
     if (category && categories.includes(category as CategoryType)) {
-      setSelectedCategory(category as CategoryType)
+      setSelectedCategory(category as CategoryType);
     } else {
-      setSelectedCategory('All')
+      setSelectedCategory("All");
     }
-  }, [searchParams])
+  }, [searchParams]);
 
   useEffect(() => {
     const fetchBlogs = async () => {
       try {
-        setLoading(true)
-        const response = await getAllBlogs()
-        const posts = response.data.data || []
+        setLoading(true);
+        const response = await getAllBlogs();
+        const posts = response.data.data || [];
         const mappedPosts: BlogPost[] = posts.map((post: any) => {
-          let descriptionHtml = post.description || '';
+          let descriptionHtml = post.description || "";
 
           // Check if items array exists and has content
-          if (post.items && Array.isArray(post.items) && post.items.length > 0) {
+          if (
+            post.items &&
+            Array.isArray(post.items) &&
+            post.items.length > 0
+          ) {
             descriptionHtml = post.items[0].content;
           }
           // Fallback: Try to parse description if it looks like a JSON array string
-          else if (typeof descriptionHtml === 'string' && descriptionHtml.trim().startsWith('[')) {
+          else if (
+            typeof descriptionHtml === "string" &&
+            descriptionHtml.trim().startsWith("[")
+          ) {
             try {
               const parsed = JSON.parse(descriptionHtml);
               if (Array.isArray(parsed) && parsed.length > 0) {
                 // Join all content parts or just take the first one
-                descriptionHtml = parsed.map((item: any) => item.content).join('');
+                descriptionHtml = parsed
+                  .map((item: any) => item.content)
+                  .join("");
               }
             } catch (e) {
               // If parsing fails, use original string
@@ -105,79 +125,91 @@ const page = () => {
             id: post._id,
             title: post.title,
             description: descriptionHtml,
-            date: new Date(post.createdAt).toLocaleDateString('en-GB', {
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric'
+            date: new Date(post.createdAt).toLocaleDateString("en-GB", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
             }),
             category: post.category,
             // Use image from items if available, otherwise fallback to blogImages or default
-            image: (post.items && post.items.length > 0 && post.items[0].image)
-              ? post.items[0].image
-              : (post.blogImages?.[0] || '/Blog/BlogHeroImage.png'),
+            image:
+              post.items && post.items.length > 0 && post.items[0].image
+                ? post.items[0].image
+                : post.blogImages?.[0] || "/Blog/BlogHeroImage.png",
             // Generate slug from title
-            slug: post.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
-          }
-        })
+            slug: post.title
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/(^-|-$)+/g, ""),
+          };
+        });
 
-        setBlogPosts(mappedPosts)
+        setBlogPosts(mappedPosts);
       } catch (error) {
-        console.error("Error fetching blogs:", error)
+        console.error("Error fetching blogs:", error);
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
-    }
+    };
 
-    fetchBlogs()
-  }, [])
-
+    fetchBlogs();
+  }, []);
 
   // Filter posts based on selected category
-  const filteredPosts = selectedCategory === 'All'
-    ? blogPosts
-    : blogPosts.filter(post => post.category === selectedCategory ||
-      (selectedCategory === 'Industrial Sheds' && post.category === 'Industrial Sheds') || // Exact match
-      (selectedCategory === 'Warehouse' && post.category === 'WAREHOUSE') // Handle potential case mismatch
-    )
+  const filteredPosts =
+    selectedCategory === "All"
+      ? blogPosts
+      : blogPosts.filter(
+          (post) =>
+            post.category === selectedCategory ||
+            (selectedCategory === "Industrial Sheds" &&
+              post.category === "Industrial Sheds") || // Exact match
+            (selectedCategory === "Warehouse" && post.category === "WAREHOUSE"), // Handle potential case mismatch
+        );
 
-  const postsPerPage = 6
-  const totalPages = Math.ceil(filteredPosts.length / postsPerPage)
+  const postsPerPage = 6;
+  const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
 
   const handleCategoryChange = (category: CategoryType) => {
-    setSelectedCategory(category)
-    setCurrentPage(1)
+    setSelectedCategory(category);
+    setCurrentPage(1);
 
     // Update URL query parameter
-    if (category === 'All') {
-      router.push('/blogs', { scroll: false })
+    if (category === "All") {
+      router.push("/blogs", { scroll: false });
     } else {
-      router.push(`/blogs?category=${encodeURIComponent(category)}`, { scroll: false })
+      router.push(`/blogs?category=${encodeURIComponent(category)}`, {
+        scroll: false,
+      });
     }
-  }
+  };
 
   const handlePageChange = (page: number) => {
-    setCurrentPage(page)
-  }
+    setCurrentPage(page);
+  };
 
   const handleReadMore = (slug: string) => {
-    console.log('Navigate to:', slug)
-  }
+    console.log("Navigate to:", slug);
+  };
 
   const currentPosts = filteredPosts.slice(
     (currentPage - 1) * postsPerPage,
-    currentPage * postsPerPage
-  )
+    currentPage * postsPerPage,
+  );
 
   return (
     <div className="flex flex-col items-center justify-start w-full bg-(--bg-primary)">
       <ImageBanner
         backgroundImage="/Blog/BlogHeroImage.png"
         breadcrumbText="KNOWLEDGE HUB"
-        children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-(--text-white) mb-4 md:mb-6">
-          <span className="text-(--text-white)">Insights & Industry </span><br />
-          <span className="text-(--text-brand)">Knowledge</span>
-        </h1>}
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        children={
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-(--text-white) mb-4 md:mb-6">
+            <span className="text-(--text-white)">Insights & Industry </span>
+            <br />
+            <span className="text-(--text-brand)">Knowledge</span>
+          </h1>
+        }
+        description="Expert insights, industry trends, and practical guidance on PEB buildings, industrial sheds, warehouse construction, and factory infrastructure."
       />
 
       <section className="w-full bg-(--bg-primary) relative">
@@ -194,7 +226,6 @@ const page = () => {
 
         <div className="relative z-10 w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-14 py-16 md:py-20">
           <div className="flex flex-col gap-6 md:gap-8 lg:gap-9 items-center">
-
             {/* Title and Category Filters */}
             <div className="flex flex-col gap-6 md:gap-8 lg:gap-9 items-center w-full max-w-[92%]">
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.2] text-text-primary text-center">
@@ -208,10 +239,11 @@ const page = () => {
                     key={category}
                     onClick={() => handleCategoryChange(category)}
                     text={category}
-                    className={`transition-all font-opensans text-lg rounded-3xl duration-300 py-1 px-4 md:px-7 uppercase tracking-wide ${selectedCategory === category
-                      ? "bg-(--primary-background) text-(--text-white) hover:bg-(--primary-background) hover:text-(--text-white)"
-                      : "text-(--text-secondary) hover:bg-(--primary-background) hover:text-(--text-white)"
-                      }`}
+                    className={`transition-all font-opensans text-lg rounded-3xl duration-300 py-1 px-4 md:px-7 uppercase tracking-wide ${
+                      selectedCategory === category
+                        ? "bg-(--primary-background) text-(--text-white) hover:bg-(--primary-background) hover:text-(--text-white)"
+                        : "text-(--text-secondary) hover:bg-(--primary-background) hover:text-(--text-white)"
+                    }`}
                   />
                 ))}
               </div>
@@ -269,7 +301,10 @@ const page = () => {
                           dangerouslySetInnerHTML={{ __html: post.description }}
                         />
 
-                        <Link suppressHydrationWarning href={`/blogs/${post.category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/${post.slug}`}>
+                        <Link
+                          suppressHydrationWarning
+                          href={`/blogs/${post.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/${post.slug}`}
+                        >
                           <Button
                             onClick={() => handleReadMore(post.slug)}
                             className="mt-4 rounded-lg px-10 cursor-pointer"
@@ -304,8 +339,8 @@ const page = () => {
           </div>
         </div>
       </section>
-    </div >
-  )
-}
+    </div>
+  );
+};
 
-export default page
+export default page;

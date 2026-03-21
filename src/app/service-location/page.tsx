@@ -22,8 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const page = () => {
   return (
-    <ComingSoon />
-    // <ServiceLocation />
+    // <ComingSoon />
+    <ServiceLocation />
   )
 }
 

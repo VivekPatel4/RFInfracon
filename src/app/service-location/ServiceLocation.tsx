@@ -1,77 +1,104 @@
-import Image from 'next/image';
-import ImageBanner from '@/components/ui/ImageBanner';
-import { Check } from 'lucide-react';
-import { MdLocationOn } from 'react-icons/md';
+"use client";
+
+import Image from "next/image";
+import ImageBanner from "@/components/ui/ImageBanner";
+import { Check } from "lucide-react";
+import { MdLocationOn } from "react-icons/md";
+import { useRouter } from "next/navigation";
+import { SERVICE_LOCATION, SERVICES } from "@/Constant/Data";
 
 const ServiceLocation = () => {
-  const locations = [
-    "PEB Structure Manufacturer in Ahmedabad",
-    "Industrial Shed Manufacturer in Ahmedabad",
-    "Warehouse Construction in Ahmedabad",
-    "Ahmedabad Industrial Belt",
-    "PEB Buildings in Changodar",
-    "PEB Structures in Sanand",
-    "PEB Construction in Vatva GIDC",
-    "Factory Shed Construction in Naroda GIDC",
-    "PEB Structure in Odhav GIDC",
-    "PEB Construction in Kathwada GIDC",
-    "Industrial Construction in Aslali",
-    "Warehouse Construction in Bavla"
-  ];
+  const router = useRouter();
 
-  const services = [
-    "Manufacturing Plants",
-    "Warehouse & Goddowns",
-    "Industrial Sheds",
-    "Factory Buildings",
-    "Cold Storage Facilities",
-    "Commercial Buildings"
-  ];
+  // const locations = [
+  //   "PEB Structure Manufacturer in Ahmedabad",
+  //   "Industrial Shed Manufacturer in Ahmedabad",
+  //   "Warehouse Construction in Ahmedabad",
+  //   "Ahmedabad Industrial Belt",
+  //   "PEB Buildings in Changodar",
+  //   "PEB Structures in Sanand",
+  //   "PEB Construction in Vatva GIDC",
+  //   "Factory Shed Construction in Naroda GIDC",
+  //   "PEB Structure in Odhav GIDC",
+  //   "PEB Construction in Kathwada GIDC",
+  //   "Industrial Construction in Aslali",
+  //   "Warehouse Construction in Bavla",
+  // ];
+
 
   return (
     <>
       <ImageBanner
         backgroundImage="/service-location/banner.png"
-        breadcrumbText='SERVICE LOCATION'
-        children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-(--text-white) mb-4 md:mb-6">
-          <span className="text-(--text-white)">Building Gujarat's</span><br /><span>Industrial Infrastructure </span>
-        </h1>}
-        description='Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium.'
+        breadcrumbText="SERVICE LOCATION"
+        children={
+          <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-(--text-white) mb-4 md:mb-6">
+            <span className="text-(--text-white)">Building Gujarat's</span>
+            <br />
+            <span>Industrial Infrastructure </span>
+          </h1>
+        }
+        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium."
       />
-
       <section className="relative p-12 md:py-16 px-8 sm:px-12 lg:px-20 bg-(--primary-foreground) overflow-hidden">
         <div className="relative z-10">
           <div className="flex flex-col lg:flex-row gap-6">
             {/* Left Content */}
             <div className="w-full lg:w-2/3">
-              <h4 className="text-(--primary-background) font-bold uppercase tracking-wider mb-2 text-sm md:text-base">Headquarters</h4>
-              <h2 className="text-3xl md:text-4xl font-bold text-(--text-primary) mb-6">Ahmedabad Industrial Presence</h2>
+              <h4 className="text-(--primary-background) font-bold uppercase tracking-wider mb-2 text-sm md:text-base">
+                Headquarters
+              </h4>
+              <h2 className="text-3xl md:text-4xl font-bold text-(--text-primary) mb-6">
+                Ahmedabad Industrial Presence
+              </h2>
               <p className="text-(--text-secondary) font-opensans mb-8 leading-relaxed max-w-2xl text-sm md:text-base">
-                As Gujarat's commercial capital, Ahmedabad and its surrounding industrial areas form the core of our operations.
-                We serve all major industrial estates and GIDC zones in the Ahmedabad region.
+                As Gujarat's commercial capital, Ahmedabad and its surrounding
+                industrial areas form the core of our operations. We serve all
+                major industrial estates and GIDC zones in the Ahmedabad region.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {locations.map((item, index) => (
-                  <div key={index} className="flex items-start gap-3 bg-(--bg-quinary) p-4 rounded-md border border-gray-100 hover:shadow-sm transition-shadow group">
-                    <Image src="/service/service-true-icon.png" alt="Check" width={20} height={20} className="w-5 h-5" />
-                    <span className="text-(--text-secondary) font-opensans font-medium text-sm md:text-base">{item}</span>
-                  </div>
-                ))}
+                {SERVICE_LOCATION.map((item, index) => {
+                  return (
+                    <div
+                      key={index}
+                      className="flex items-start gap-3 bg-(--bg-quinary) p-4 rounded-md border border-gray-100 hover:shadow-sm transition-shadow group cursor-pointer"
+                      onClick={() =>
+                        router.push(`/service-location/${item.location}/${item.slug}`)
+                      }
+                    >
+                      <Image
+                        src="/service/service-true-icon.png"
+                        alt="Check"
+                        width={20}
+                        height={20}
+                        className="w-5 h-5"
+                      />
+                      <span className="text-(--text-secondary) font-opensans font-medium text-sm md:text-base">
+                        {item.hero.title}
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
             {/* Right Content - Head Office Card */}
             <div className="w-full lg:w-1/3">
               <div className="bg-(--bg-quinary) p-6 md:p-8 rounded-md relative z-20">
-                <h3 className="text-xl font-bold text-(--text-primary) mb-6">Head Office</h3>
+                <h3 className="text-xl font-bold text-(--text-primary) mb-6">
+                  Head Office
+                </h3>
 
                 <div className="flex items-start gap-4 mb-8">
                   <MdLocationOn className="text-(--text-brand) shrink-0 mt-1 w-6 h-6" />
                   <div>
-                    <h4 className="font-bold text-(--text-primary) text-base">RF Infracon Pvt. Ltd.</h4>
+                    <h4 className="font-bold text-(--text-primary) text-base">
+                      RF Infracon Pvt. Ltd.
+                    </h4>
                     <p className="text-(--text-secondary) font-opensans mt-1 leading-relaxed">
-                      A-28-29, Swastik Ind Park,<br />
+                      A-28-29, Swastik Ind Park,
+                      <br />
                       Kuha Daskroi Ahmedabad, Gujarat - 382433
                     </p>
                   </div>
@@ -79,14 +106,19 @@ const ServiceLocation = () => {
 
                 <div className="border-t border-gray-200 my-6"></div>
 
-                <h4 className="font-bold text-(--text-primary) mb-4 text-sm md:text-base">Services We Provide</h4>
+                <h4 className="font-bold text-(--text-primary) mb-4 text-sm md:text-base">
+                  Services We Provide
+                </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-4 gap-y-2">
-                  {services.map((service, idx) => (
-                    <div key={idx} className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-(--text-secondary)"></span>
-                      <span className="text-(--text-secondary) font-opensans text-sm">{service}</span>
-                    </div>
-                  ))}
+                  {SERVICES.length > 0 &&
+                    SERVICES.map((service, idx) => (
+                      <div key={idx} className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-(--text-secondary)"></span>
+                        <span className="text-(--text-secondary) font-opensans text-sm">
+                          {service}
+                        </span>
+                      </div>
+                    ))}
                 </div>
               </div>
             </div>
@@ -113,15 +145,19 @@ const ServiceLocation = () => {
           />
         </div>
       </section>
-
       <section className="py-12 md:py-16 bg-[#F9F9F9] px-4 md:px-8 lg:px-20">
         <div className="container mx-auto">
           {/* Header */}
           <div className="text-center mb-12 md:mb-16">
-            <h4 className="text-(--text-brand) font-medium text-lg md:text-xl mb-3">Statewide Coverage</h4>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-(--text-secondary) mb-6">Gujarat Industrial Corridors</h2>
+            <h4 className="text-(--text-brand) font-medium text-lg md:text-xl mb-3">
+              Statewide Coverage
+            </h4>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-(--text-secondary) mb-6">
+              Gujarat Industrial Corridors
+            </h2>
             <p className="text-(--text-secondary) font-opensans max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
-              Our presence extends across Gujarat's major industrial zones, ensuring timely project execution and local support.
+              Our presence extends across Gujarat's major industrial zones,
+              ensuring timely project execution and local support.
             </p>
           </div>
 
@@ -133,33 +169,45 @@ const ServiceLocation = () => {
               { title: "Vapi Industrial Estate" },
               { title: "Rajkot (Shapar-Veraval)" },
               { title: "Vadodara (Makarpura/Savli)" },
-              { title: "Mehsana Industrial Area" }
+              { title: "Mehsana Industrial Area" },
             ].map((item, index) => (
-              <div key={index} className="bg-(--primary-foreground) p-6 md:p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+              <div
+                key={index}
+                className="bg-(--primary-foreground) p-6 md:p-8 rounded-lg shadow-sm hover:shadow-md transition-shadow"
+              >
                 <div className="flex justify-between items-start mb-6">
                   <div className="w-10 h-10 md:w-12 md:h-12 bg-(--primary-light) rounded-md flex items-center justify-center">
                     <MdLocationOn className="text-(--text-brand) w-5 h-5 md:w-6 md:h-6" />
                   </div>
-                  <span className="text-xs font-semibold text-(--text-brand)">25+ Projects</span>
+                  <span className="text-xs font-semibold text-(--text-brand)">
+                    25+ Projects
+                  </span>
                 </div>
-                <h3 className="text-lg md:text-xl font-bold text-(--text-secondary) mb-3">{item.title}</h3>
+                <h3 className="text-lg md:text-xl font-bold text-(--text-secondary) mb-3">
+                  {item.title}
+                </h3>
                 <p className="text-[#666666] font-opensans text-xs md:text-sm leading-relaxed">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti.
+                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla
+                  facilisi. Suspendisse potenti.
                 </p>
               </div>
             ))}
           </div>
         </div>
       </section>
-
       <section className="py-12 md:py-16 bg-(--primary-foreground) px-4 md:px-8 lg:px-20">
         <div className="container mx-auto">
           {/* Header */}
           <div className="text-center mb-10 md:mb-14">
-            <h4 className="text-(--text-brand) font-medium text-lg md:text-xl mb-3">Coverage Area</h4>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-(--text-secondary) mb-6">Our Gujarat Footprint</h2>
+            <h4 className="text-(--text-brand) font-medium text-lg md:text-xl mb-3">
+              Coverage Area
+            </h4>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-(--text-secondary) mb-6">
+              Our Gujarat Footprint
+            </h2>
             <p className="text-(--text-secondary) font-opensans max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
-              With projects completed across the state, we understand the unique requirements of each industrial region.
+              With projects completed across the state, we understand the unique
+              requirements of each industrial region.
             </p>
           </div>
 
@@ -173,17 +221,26 @@ const ServiceLocation = () => {
             </div>
 
             {/* Content */}
-            <h3 className="text-2xl md:text-3xl font-bold text-(--text-secondary) mb-4">Pan-Gujarat Service Coverage</h3>
+            <h3 className="text-2xl md:text-3xl font-bold text-(--text-secondary) mb-4">
+              Pan-Gujarat Service Coverage
+            </h3>
             <p className="text-(--text-secondary) font-opensans max-w-3xl mx-auto text-sm md:text-base leading-relaxed mb-10 md:mb-12">
-              From the Kutch region in the west to the tribal belt in the east, from Mehsana in the north to
-              Valsad in the south – RF Infracon serves industries across all of Gujarat's major industrial zones.
+              From the Kutch region in the west to the tribal belt in the east,
+              from Mehsana in the north to Valsad in the south – RF Infracon
+              serves industries across all of Gujarat's major industrial zones.
             </p>
 
             {/* City Tags */}
             <div className="flex flex-wrap justify-center gap-3 md:gap-5 max-w-4xl mx-auto">
               {[
-                "Ahmedabad", "Vadodara", "Rajkot", "Surat", "Mehsana",
-                "Vapi", "Dahej", "Morbi"
+                "Ahmedabad",
+                "Vadodara",
+                "Rajkot",
+                "Surat",
+                "Mehsana",
+                "Vapi",
+                "Dahej",
+                "Morbi",
               ].map((city, index) => (
                 <span
                   key={index}
@@ -195,8 +252,9 @@ const ServiceLocation = () => {
             </div>
           </div>
         </div>
-      </section>    </>
-  )
-}
+      </section>{" "}
+    </>
+  );
+};
 
-export default ServiceLocation
+export default ServiceLocation;
