@@ -59,7 +59,7 @@ export default function ProjectsSection() {
                 <div className="text-center space-y-4 lg:space-y-4">
                     <Badge text="Projects" />
 
-                    <h2 className="text-5xl font-bold font-play leading-tight">
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-play leading-tight wrap-anywhere">
                         <span className="text-(--text-secondary)">Featured Industrial </span>
                         <span className="text-(--primary-background) ">Projects</span>
                     </h2>
@@ -142,14 +142,14 @@ export default function ProjectsSection() {
 
                                             {/* Overlay for Center Slide */}
                                             {isCenter && (
-                                                <div className="absolute inset-0 bg-black/20 flex flex-col justify-end items-center pb-8 p-4 text-center animate-fadeIn">
+                                                <div className="absolute inset-0 bg-black/20 flex flex-col justify-end items-center pb-12 lg:pb-16 px-6 sm:px-10 lg:px-12 text-center animate-fadeIn">
                                                     {project.title && (
-                                                        <h3 className="text-(--text-white) font-play font-bold text-lg lg:text-2xl mb-1 drop-shadow-md">
+                                                        <h3 className="text-(--text-white) font-play font-bold text-lg lg:text-2xl mb-1 drop-shadow-md whitespace-normal wrap-break-word max-w-[85%] mx-auto">
                                                             {project.title}
                                                         </h3>
                                                     )}
                                                     {project.location && (
-                                                        <p className="text-white/90 font-play text-sm lg:text-base drop-shadow-md">
+                                                        <p className="text-white/90 font-play text-sm lg:text-base drop-shadow-md whitespace-normal wrap-break-word max-w-[80%] mx-auto">
                                                             {project.location}
                                                         </p>
                                                     )}
@@ -158,15 +158,15 @@ export default function ProjectsSection() {
                                         </div>
 
                                         {/* Back Face */}
-                                        <div className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-white overflow-hidden border-[0.5px] border-(--border-primary) shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full flex flex-col items-center justify-center p-6 text-center`}>
-                                            <div className="flex flex-col items-center justify-center h-full w-full p-6">
+                                        <div className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-white overflow-hidden border-[0.5px] border-(--border-primary) shadow-[0px_0px_4.8px_1px_#9D9D9D] rounded-full flex flex-col items-center justify-center p-8 lg:p-10 text-center`}>
+                                            <div className="flex flex-col items-center justify-center h-full w-full">
                                                 {project.features && project.features.length > 0 ? (
                                                     <div className="overflow-y-auto max-h-full w-full no-scrollbar flex flex-col items-center justify-center h-full">
-                                                        <ul className="text-black/80 font-opensans text-xs sm:text-sm space-y-2 text-left bg-transparent w-fit">
+                                                        <ul className="text-black/80 font-opensans text-[10px] sm:text-xs lg:text-[13px] space-y-2 text-left bg-transparent w-full px-4 sm:px-6">
                                                             {project.features.map((feature: string, idx: number) => (
                                                                 <li key={idx} className="flex items-start gap-2.5">
-                                                                    <span className="shrink-0 mt-[0.4rem] w-1.5 h-1.5 rounded-full bg-black/70 ring-1 ring-black/10" />
-                                                                    <span className="line-clamp-2 leading-snug">{feature}</span>
+                                                                    <span className="shrink-0 mt-[0.4rem] w-1 h-1 lg:w-1.5 lg:h-1.5 rounded-full bg-black/70 ring-1 ring-black/10" />
+                                                                    <span className="whitespace-normal wrap-break-word leading-snug">{feature}</span>
                                                                 </li>
                                                             ))}
                                                         </ul>

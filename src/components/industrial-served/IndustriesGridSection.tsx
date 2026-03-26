@@ -297,10 +297,10 @@ const IndustriesGridSection: React.FC = () => {
       <div className="relative z-10 w-full bg-(--primary-foreground) mx-auto px-4 sm:px-6 lg:px-14 pt-16 md:pt-16 lg:pt-20">
         <div className="flex flex-col gap-6 md:gap-8 lg:gap-9 items-center">
           <div className="flex flex-col gap-6 md:gap-8 lg:gap-9 items-center w-full max-w-[92%]">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.2] text-text-primary text-center">
+            <h2 className="w-full lg:w-[80%] text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.2] text-text-primary text-left">
               Build the Right Infrastructure for Your Industry
             </h2>
-            <p className="w-full lg:w-[80%] font-opensans text-center text-sm sm:text-base md:text-lg leading-relaxed text-text-primary">
+            <p className="w-full lg:w-[80%] font-opensans text-left text-sm sm:text-base md:text-lg leading-relaxed text-text-primary">
               Each industry faces its own particular operational challenges. the
               proper infrastructure is crucial in the long-term viability. Here
               at Ridhish Factory in Infracon we have a wealth of experience in

@@ -15,6 +15,8 @@ const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<number | null>(null);
+  const [openSubDropdown, setOpenSubDropdown] = useState<number | null>(null);
+  const [dropdownSide, setDropdownSide] = useState<"left" | "right">("right");
   const pathname = usePathname();
 
   useEffect(() => {
@@ -31,6 +33,21 @@ const Header = () => {
 
   const isActive = (path: string) =>
     pathname === path || pathname?.startsWith(`${path}/`);
+
+  // Group SERVICE_LOCATION by location
+  const groupedServiceLocations = SERVICE_LOCATION.reduce(
+    (acc: any, item: any) => {
+      const loc =
+        item.location.charAt(0).toUpperCase() + item.location.slice(1);
+      if (!acc[loc]) acc[loc] = [];
+      acc[loc].push({
+        name: item.hero.title,
+        href: `/service-location/${item.location}/${item.slug}`,
+      });
+      return acc;
+    },
+    {},
+  );
 
   // Navigation Links
   const navLinks = [
@@ -87,10 +104,14 @@ const Header = () => {
       name: "Service Location",
       href: "/service-location",
       active: isActive("/service-location"),
-      dropdown: SERVICE_LOCATION.map((location: any) => ({
-        name: location.hero.title,
-        href: `/service-location/${location.location}/${location.slug}`,
-      })),
+      dropdown: Object.entries(groupedServiceLocations).map(
+        ([location, items]: [any, any]) => ({
+          name: location,
+          href: "#",
+          isGroup: true,
+          subItems: items,
+        }),
+      ),
     },
     { name: "Blog", href: "/blogs", active: isActive("/blogs") },
     {
@@ -103,10 +124,16 @@ const Header = () => {
   const isTransparentHeaderPage =
     pathname === "/" ||
     isActive("/about-us") ||
+    isActive("/projects") ||
+    isActive("/products") ||
+    isActive("/industrial-served") ||
+    isActive("/capabilities") ||
+    isActive("/blogs") ||
     isActive("/contact-us") ||
     isActive("/pebgujarat") ||
     isActive("/landing-page") ||
-    pathname === "/services";
+    pathname === "/services" ||
+    pathname === "/service-location";
 
   const isWhiteHeaderPage = !isTransparentHeaderPage;
 
@@ -200,8 +227,22 @@ const Header = () => {
                   <div
                     key={idx}
                     className="relative h-full flex items-center"
-                    onMouseEnter={() => setOpenDropdown(idx)}
-                    onMouseLeave={() => setOpenDropdown(null)}
+                    onMouseEnter={(e) => {
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      const windowWidth = window.innerWidth;
+                      // Threshold: main dropdown (288px) + potential sub-dropdown (288px) + safety buffer
+                      if (rect.left + 600 > windowWidth) {
+                        setDropdownSide("left");
+                      } else {
+                        setDropdownSide("right");
+                      }
+                      setOpenDropdown(idx);
+                      setOpenSubDropdown(null);
+                    }}
+                    onMouseLeave={() => {
+                      setOpenDropdown(null);
+                      setOpenSubDropdown(null);
+                    }}
                   >
                     {link.disabled ? (
                       <span
@@ -240,24 +281,82 @@ const Header = () => {
                     )}
                     {link.dropdown && (
                       <div
-                        className={`absolute top-full left-0 pt-2 w-72 transition-all duration-300 z-50 ${openDropdown === idx ? "visible opacity-100" : "invisible opacity-0"}`}
+                        className={`absolute top-full pt-2 w-72 transition-all duration-300 z-50 ${openDropdown === idx ? "visible opacity-100" : "invisible opacity-0"} ${dropdownSide === "left" ? "right-0" : "left-0"}`}
                       >
-                        <div className="bg-white shadow-xl rounded-md overflow-hidden flex flex-col py-2 border border-gray-100/50">
-                          {link.dropdown.map((subItem: any, subIdx: number) => (
-                            <Link
-                              key={subIdx}
-                              href={subItem.href}
-                              suppressHydrationWarning
-                              onClick={() => setOpenDropdown(null)}
-                              className={`px-5 py-3 text-sm transition-all duration-300 border-b border-gray-50 last:border-0 block text-left ${
-                                pathname === subItem.href
-                                  ? "text-(--primary-background) font-bold bg-gray-50 pl-7"
-                                  : "text-(--text-secondary) hover:bg-gray-50 hover:text-(--primary-background) hover:pl-7"
-                              }`}
-                            >
-                              {subItem.name}
-                            </Link>
-                          ))}
+                        <div className="bg-white shadow-xl flex flex-col py-2 border border-gray-100/50 rounded-md">
+                          {link.dropdown.map((subItem: any, subIdx: number) => {
+                            const hasSubItems =
+                              subItem.subItems && subItem.subItems.length > 0;
+                            const isSubActive = hasSubItems
+                              ? subItem.subItems.some(
+                                  (item: any) => pathname === item.href,
+                                )
+                              : pathname === subItem.href;
+
+                            return (
+                              <div key={subIdx} className="relative group">
+                                {hasSubItems ? (
+                                  <div
+                                    className={`px-5 py-3 text-sm transition-all duration-300 border-b border-gray-50 last:border-0 flex items-center justify-between cursor-pointer ${
+                                      isSubActive
+                                        ? "text-(--primary-background) font-bold bg-gray-50"
+                                        : "text-(--text-secondary) hover:bg-gray-50 hover:text-(--primary-background)"
+                                    }`}
+                                  >
+                                    <span>{subItem.name}</span>
+                                    <ChevronDown
+                                      size={14}
+                                      className="-rotate-90 transition-transform duration-300"
+                                    />
+                                  </div>
+                                ) : (
+                                  <Link
+                                    href={subItem.href}
+                                    suppressHydrationWarning
+                                    onClick={() => setOpenDropdown(null)}
+                                    className={`px-5 py-3 text-sm transition-all duration-300 border-b border-gray-50 last:border-0 block text-left ${
+                                      isSubActive
+                                        ? "text-(--primary-background) font-bold bg-gray-50 pl-7"
+                                        : "text-(--text-secondary) hover:bg-gray-50 hover:text-(--primary-background) hover:pl-7"
+                                    }`}
+                                  >
+                                    {subItem.name}
+                                  </Link>
+                                )}
+
+                                {hasSubItems && (
+                                  <div
+                                    className={`absolute top-0 w-72 transition-all duration-300 z-50 hidden group-hover:block ${dropdownSide === "left" ? "right-full pr-1" : "left-full pl-1"}`}
+                                  >
+                                    <div className="bg-white shadow-xl rounded-md flex flex-col py-2 border border-gray-100/50 max-h-[60vh] overflow-y-auto custom-scrollbar">
+                                      {subItem.subItems.map(
+                                        (
+                                          nestedItem: any,
+                                          nestedIdx: number,
+                                        ) => (
+                                          <Link
+                                            key={nestedIdx}
+                                            href={nestedItem.href}
+                                            suppressHydrationWarning
+                                            onClick={() => {
+                                              setOpenDropdown(null);
+                                            }}
+                                            className={`px-5 py-3 text-sm transition-all duration-300 border-b border-gray-50 last:border-0 block text-left ${
+                                              pathname === nestedItem.href
+                                                ? "text-(--primary-background) font-bold bg-gray-50 pl-7"
+                                                : "text-(--text-secondary) hover:bg-gray-50 hover:text-(--primary-background) hover:pl-7"
+                                            }`}
+                                          >
+                                            {nestedItem.name}
+                                          </Link>
+                                        ),
+                                      )}
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
                         </div>
                       </div>
                     )}
@@ -317,21 +416,77 @@ const Header = () => {
                     {/* Dropdown Items */}
                     {link.dropdown && openDropdown === idx && (
                       <div className="flex flex-col bg-gray-50">
-                        {link.dropdown.map((subItem: any, subIdx: number) => (
-                          <Link
-                            key={subIdx}
-                            href={subItem.href}
-                            suppressHydrationWarning
-                            onClick={() => setIsMenuOpen(false)}
-                            className={`pl-12 pr-6 py-3 text-base transition-colors duration-200 ${
-                              pathname === subItem.href
-                                ? "text-(--text-brand) font-bold bg-gray-100"
-                                : "text-gray-600 hover:text-(--text-brand) hover:bg-gray-100"
-                            }`}
-                          >
-                            {subItem.name}
-                          </Link>
-                        ))}
+                        {link.dropdown.map((subItem: any, subIdx: number) => {
+                          const hasSubItems =
+                            subItem.subItems && subItem.subItems.length > 0;
+                          const isSubActive = hasSubItems
+                            ? subItem.subItems.some(
+                                (item: any) => pathname === item.href,
+                              )
+                            : pathname === subItem.href;
+
+                          return (
+                            <div key={subIdx} className="flex flex-col">
+                              {hasSubItems ? (
+                                <button
+                                  onClick={() =>
+                                    setOpenSubDropdown(
+                                      openSubDropdown === subIdx
+                                        ? null
+                                        : subIdx,
+                                    )
+                                  }
+                                  className={`pl-12 pr-6 py-3 text-base flex items-center justify-between transition-colors duration-200 w-full text-left ${
+                                    isSubActive
+                                      ? "text-(--text-brand) font-bold bg-gray-100"
+                                      : "text-gray-600 hover:text-(--text-brand)"
+                                  }`}
+                                >
+                                  <span>{subItem.name}</span>
+                                  <ChevronDown
+                                    size={18}
+                                    className={`transition-transform duration-300 ${openSubDropdown === subIdx ? "rotate-180" : ""}`}
+                                  />
+                                </button>
+                              ) : (
+                                <Link
+                                  href={subItem.href}
+                                  suppressHydrationWarning
+                                  onClick={() => setIsMenuOpen(false)}
+                                  className={`pl-12 pr-6 py-3 text-base transition-colors duration-200 ${
+                                    isSubActive
+                                      ? "text-(--text-brand) font-bold bg-gray-100"
+                                      : "text-gray-600 hover:text-(--text-brand) hover:bg-gray-100"
+                                  }`}
+                                >
+                                  {subItem.name}
+                                </Link>
+                              )}
+
+                              {hasSubItems && openSubDropdown === subIdx && (
+                                <div className="flex flex-col bg-gray-200/30">
+                                  {subItem.subItems.map(
+                                    (nestedItem: any, nestedIdx: number) => (
+                                      <Link
+                                        key={nestedIdx}
+                                        href={nestedItem.href}
+                                        suppressHydrationWarning
+                                        onClick={() => setIsMenuOpen(false)}
+                                        className={`pl-20 pr-6 py-3 text-sm transition-colors duration-200 ${
+                                          pathname === nestedItem.href
+                                            ? "text-(--text-brand) font-bold bg-gray-200/50"
+                                            : "text-gray-600 hover:text-(--text-brand) hover:bg-gray-200/50"
+                                        }`}
+                                      >
+                                        {nestedItem.name}
+                                      </Link>
+                                    ),
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
                       </div>
                     )}
                   </div>

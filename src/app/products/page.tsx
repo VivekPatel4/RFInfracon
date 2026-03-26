@@ -325,21 +325,21 @@ const page = () => {
           <div className="relative z-10 w-full bg-(--primary-foreground) mx-auto px-6 md:px-10 pt-8 sm:pt-12 md:pt-16 lg:pt-20">
             <div className="flex flex-col gap-6 md:gap-8 lg:gap-9 items-center">
               <div className="flex flex-col gap-6 md:gap-8 lg:gap-9 items-center w-full max-w-[92%]">
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.2] text-text-primary text-center">
+                <h2 className="w-full lg:w-[80%] text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.2] text-text-primary text-left">
                   Build Reliable Industrial Structures with the Right Components
                 </h2>
-                <p className="w-full lg:w-[80%] font-opensans text-center text-sm sm:text-base md:text-lg leading-relaxed text-text-primary">
+                <p className="w-full lg:w-[80%] font-opensans text-left text-sm sm:text-base md:text-lg leading-relaxed text-text-primary">
                   Strong industrial buildings start with strong structural
                   components. The performance of PEB steel buildings,
                   warehouses, and industrial sheds depends on the accuracy,
                   durability, and engineering quality of the components used.
                 </p>
-                <p className="w-full lg:w-[80%] font-opensans text-center text-sm sm:text-base md:text-lg leading-relaxed text-text-primary">
+                <p className="w-full lg:w-[80%] font-opensans text-left text-sm sm:text-base md:text-lg leading-relaxed text-text-primary">
                   At Ridhish Factory Infracon, our PEB products are designed to
                   support efficient construction, reliable performance, and
                   scalable industrial growth
                 </p>
-                <p className="w-full lg:w-[80%] font-opensans text-center text-sm sm:text-base md:text-lg leading-relaxed text-text-primary">
+                <p className="w-full lg:w-[80%] font-opensans text-left text-sm sm:text-base md:text-lg leading-relaxed text-text-primary">
                   If you are planning a factory building, warehouse project, or
                   industrial expansion, our engineering team can help you select
                   the right structural components for your project.
