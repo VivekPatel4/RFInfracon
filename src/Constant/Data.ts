@@ -1137,7 +1137,7 @@ export const SERVICES = [
 
 export const SERVICE_LOCATION = [
   {
-    slug: "peb-structure-manufacturer-in-ahmedabad",
+    slug: "peb-structure-manufacturer",
     location: "ahmedabad",
 
     hero: {
@@ -1328,7 +1328,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "industrial-shed-manufacturer-in-ahmedabad",
+    slug: "industrial-shed-manufacturer",
     location: "ahmedabad",
 
     hero: {
@@ -1530,7 +1530,7 @@ export const SERVICE_LOCATION = [
     footer: "",
   },
   {
-    slug: "warehouse-construction-in-ahmedabad",
+    slug: "warehouse-construction",
     location: "ahmedabad",
 
     hero: {
@@ -2306,7 +2306,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "factory-shed-construction-in-naroda-gidc",
+    slug: "factory-shed-construction",
     location: "ahmedabad",
 
     hero: {
@@ -2442,7 +2442,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "peb-structure-in-odhav-gidc",
+    slug: "peb-structure",
     location: "ahmedabad",
 
     hero: {
@@ -2454,7 +2454,7 @@ export const SERVICE_LOCATION = [
         "This is why PEB Structure in Odhav GIDC isn't always about building a shed; it’s about integrating a shape into a working industrial machine.",
         "At Ridhish Factory Infracon, we approach PEB creation with a clear knowledge of how industries feature on-site. Whether it's miles of a new factory shed, a production enlargement, or a structural upgrade, the goal is to deliver a PEB building that works seamlessly with your operations.",
       ],
-      image: "/service-location/Built-for-Real-Manufacturing.png",
+      image: "/service-location/Industrial-Steel-Buildings-Designed.jpg",
     },
 
     sections: [
@@ -2580,7 +2580,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "peb-construction-in-kathwada-gidc",
+    slug: "peb-construction",
     location: "ahmedabad",
 
     hero: {
@@ -2592,7 +2592,7 @@ export const SERVICE_LOCATION = [
         "This is wherein PEB construction in Kathwada GIDC becomes a strategic choice instead of just a construction method.",
         "At Ridhish Factory Infracon, we work with industries that need structures constructed not only for fast use but also for scalability, efficiency, and long-term industrial performance.",
       ],
-      image: "/service-location/Built-for-Real-Manufacturing.png",
+      image: "/service-location/Practical-Industrial-Building-Solutions.jpg",
     },
 
     sections: [
@@ -2705,7 +2705,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "industrial-construction-in-aslali",
+    slug: "industrial-construction",
     location: "ahmedabad",
 
     hero: {
@@ -2718,7 +2718,7 @@ export const SERVICE_LOCATION = [
         "This is why industrial construction in Aslali requires a one-of-a-kind mindset. The consciousness isn't simply on constructing structures, but on developing infrastructure that supports production efficiency, scalability, and long-term operations.",
         "At Ridhish Factory Infracon, we approach industrial tasks with this readability—aligning production with how industries truely characteristic.",
       ],
-      image: "/service-location/Built-for-Real-Manufacturing.png",
+      image: "/service-location/Building-Industrial-Infrastructure-for-Expansion-Driven-Growth.avif",
     },
 
     sections: [
@@ -2869,7 +2869,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "warehouse-construction-in-bavla",
+    slug: "warehouse-construction",
     location: "ahmedabad",
 
     hero: {
@@ -3031,7 +3031,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "factory-setup-in-gujarat",
+    slug: "factory-setup",
     location: "gujarat",
 
     hero: {
@@ -3043,7 +3043,7 @@ export const SERVICE_LOCATION = [
         "Factory setup involves multiple elements such as land readiness, approvals, civil work, steel structures, fabrication, and execution timelines. When these are not aligned, projects face delays and increased costs.",
         "At Ridhish Factory Infracon, we provide structured, end-to-end factory setup services in Gujarat, ensuring smooth execution from planning to production without unnecessary complexity.",
       ],
-      image: "/service-location/factory-setup-gujarat.jpg",
+      image: "/service-location/End-to-End-Industrial-Setup-for-Faster-Operational-Readiness.jpg",
     },
 
     sections: [
@@ -3199,7 +3199,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "peb-structure-services-in-dahej-sez",
+    slug: "peb-structure-services",
     location: "gujarat",
 
     hero: {
@@ -3211,7 +3211,7 @@ export const SERVICE_LOCATION = [
         "In such surroundings, creation isn't always just about pace; it's miles about precision, planning, and reliability.",
         "At Ridhish Factory Infracon, we provide PEB structure services in Dahej SEZ designed for large-scale industrial operations, where structural overall performance and execution manipulate are equally important.",
       ],
-      image: "/service-location/factory-setup-gujarat.jpg",
+      image: "/service-location/Industrial-Steel-Buildings-for-Large-Scale-&-Compliance-Driven-Projects.jpg",
     },
 
     sections: [
@@ -3364,7 +3364,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "industrial-shed-construction-in-vapi",
+    slug: "industrial-shed-construction",
     location: "gujarat",
 
     hero: {
@@ -3375,7 +3375,7 @@ export const SERVICE_LOCATION = [
         "In such situations, commercial shed construction in Vapi isn't just about building space; it's about delivering structures that assist operations without disruption.",
         "At Ridhish Factory Infracon, we design and execute commercial sheds that align with actual production needs, making sure that the shape contributes to efficiency instead of growing boundaries.",
       ],
-      image: "/service-location/factory-setup-gujarat.jpg",
+      image: "/service-location/Engineered-Sheds-for-High-Density-Industrial-Operations.webp",
     },
 
     sections: [
@@ -3510,7 +3510,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "peb-contractor-in-rajkot",
+    slug: "peb-contractor",
     location: "gujarat",
 
     hero: {
@@ -3522,7 +3522,7 @@ export const SERVICE_LOCATION = [
         "This is why deciding on the right PEB contractor in Rajkot (Shapar–Veraval) will become critical.",
         "At Ridhish Factory Infracon, we work with industries that need more than only a structure. We supply PEB production solutions designed to aid production, optimise area, and permit destiny expansion without operational obstacles.",
       ],
-      image: "/service-location/peb-contractor-rajkot.jpg",
+      image: "/service-location/Industrial-Steel-Buildings-for-Engineering-&-Manufacturing-Growth.jpg",
     },
 
     sections: [
@@ -3649,7 +3649,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "industrial-shed-in-vadodara",
+    slug: "industrial-shed",
     location: "gujarat",
 
     hero: {
@@ -3661,7 +3661,7 @@ export const SERVICE_LOCATION = [
         "But building a commercial shed in this region isn't just about developing space. It is setting up a structure that can aid process-driven operations, heavy equipment, and long-term industrial use.",
         "At Ridhish Factory Infracon, we deliver industrial sheds in Vadodara (Makarpura / Savli) that are engineered to carry out under actual operating situations, ensuring reliability, efficiency, and scalability.",
       ],
-      image: "/service-location/industrial-shed-vadodara.jpg",
+      image: "/service-location/Engineered-Industrial-Sheds-for-Manufacturing-&-Process-Industries.jpg",
     },
 
     sections: [
@@ -3798,7 +3798,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "industrial-shed-in-mehsana",
+    slug: "industrial-shed-services",
     location: "gujarat",
 
     hero: {
@@ -3810,7 +3810,7 @@ export const SERVICE_LOCATION = [
         "Industrial gadgets in Mehsana frequently operate on tight timelines and fee-sensitive budgets. This makes it critical to select construction answers that aren't only structurally reliable but also green in execution.",
         "At Ridhish Factory Infracon, we deliver industrial shed services in Mehsana designed to meet real commercial needs, combining engineered metallic systems, sensible layouts, and execution clarity.",
       ],
-      image: "/service-location/industrial-shed-mehsana.jpg",
+      image: "/service-location/Reliable-Industrial-Shed-Construction-for-Growing-Manufacturing-Zones.jpg",
     },
 
     sections: [

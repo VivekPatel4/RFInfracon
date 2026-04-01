@@ -25,7 +25,6 @@ const ServiceLocation = () => {
   //   "Warehouse Construction in Bavla",
   // ];
 
-
   return (
     <>
       <ImageBanner
@@ -38,7 +37,7 @@ const ServiceLocation = () => {
             <span>Industrial Infrastructure </span>
           </h1>
         }
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla facilisi. Suspendisse potenti. Sed id sapien nec turpis accumsan tempus vel a urna. Vivamus ac justo id sapien fermentum pretium."
+        description=""
       />
       <section className="relative p-12 md:py-16 px-8 sm:px-12 lg:px-20 bg-(--primary-foreground) overflow-hidden">
         <div className="relative z-10">
@@ -64,11 +63,13 @@ const ServiceLocation = () => {
                       key={index}
                       className="flex items-start gap-3 bg-(--bg-quinary) p-4 rounded-md border border-gray-100 hover:shadow-sm transition-shadow group cursor-pointer"
                       onClick={() =>
-                        router.push(`/service-location/${item.location}/${item.slug}`)
+                        router.push(
+                          `/service-location/${item.location}/${item.slug}`,
+                        )
                       }
                     >
                       <Image
-                        src="/service/service-true-icon.png"
+                        src="/Service/service-true-icon.png"
                         alt="Check"
                         width={20}
                         height={20}

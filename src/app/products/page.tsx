@@ -260,7 +260,7 @@ const page = () => {
                     <div key={index} className="flex items-start gap-4">
                       <div className="shrink-0 mt-1">
                         <Image
-                          src="/service/service-true-icon.png"
+                          src="/Service/service-true-icon.png"
                           alt="Background Pattern"
                           width={24}
                           height={24}

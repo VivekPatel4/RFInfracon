@@ -105,7 +105,7 @@ const page = () => {
                                 ].map((item, index) => (
                                     <div key={index} className='flex items-start gap-4'>
                                         <div className='shrink-0 mt-1'>
-                                            <Image src="/service/service-true-icon.png" alt="Background Pattern" width={24} height={24} className="object-cover" />
+                                            <Image src="/Service/service-true-icon.png" alt="Background Pattern" width={24} height={24} className="object-cover" />
                                         </div>
                                         <p className='text-base md:text-lg font-opensans text-gray-800 font-medium leading-relaxed'>{item}</p>
                                     </div>
@@ -163,7 +163,7 @@ const page = () => {
                                 ].map((feature, idx) => (
                                     <div key={idx} className='flex items-center gap-4'>
                                         <div className='shrink-0'>
-                                            <Image src="/service/service-true-icon.png" alt="Check" width={24} height={24} />
+                                            <Image src="/Service/service-true-icon.png" alt="Check" width={24} height={24} />
                                         </div>
                                         <span className='text-lg md:text-xl font-medium font-opensans text-gray-800'>{feature}</span>
                                     </div>
