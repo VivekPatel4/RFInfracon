@@ -25,7 +25,7 @@ const page = () => {
         "Crane systems",
         "Multi-bay industrial structures",
       ],
-      image: "/industrial-served/manufacturing.png",
+      image: "/Products/Primary-Frames.png",
     },
     {
       id: 2,
@@ -38,7 +38,7 @@ const page = () => {
         "Faster installation during erection",
         "Improved durability in industrial environments",
       ],
-      image: "/industrial-served/manufacturing.png",
+      image: "/Products/Purlins-Girts.png",
     },
     {
       id: 3,
@@ -51,7 +51,7 @@ const page = () => {
         "Logistics storage facilities",
         "Manufacturing plants",
       ],
-      image: "/industrial-served/manufacturing.png",
+      image: "/Products/Roofing-Sheets.png",
     },
     {
       id: 4,
@@ -64,7 +64,7 @@ const page = () => {
         "Structural stability for large spans",
         "Efficient integration with PEB steel frames",
       ],
-      image: "/industrial-served/manufacturing.png",
+      image: "/Products/Wall-Cladding-Panels.png",
     },
     {
       id: 5,
@@ -77,7 +77,7 @@ const page = () => {
         "Office floors inside factories",
         "Warehouse inventory management",
       ],
-      image: "/industrial-served/manufacturing.png",
+      image: "/Products/Mezzanine-Floors.png",
     },
     {
       id: 6,
@@ -90,7 +90,7 @@ const page = () => {
         "Mezzanine access systems",
         "Warehouse inspection platforms",
       ],
-      image: "/industrial-served/manufacturing.png",
+      image: "/Products/Steel-Staircases-Platforms.png",
     },
     {
       id: 7,
@@ -107,7 +107,7 @@ const page = () => {
         "Engineering workshops",
         "Automotive production facilities",
       ],
-      image: "/industrial-served/manufacturing.png",
+      image: "/Products/Applications-of-Our-PEB-Products.png",
     },
   ];
 

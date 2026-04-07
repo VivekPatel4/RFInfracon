@@ -225,7 +225,7 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
                           className="flex items-baseline gap-2 text-sm sm:text-base text-(--text-secondary) font-opensans"
                         >
                           <span className="w-1.5 h-1.5 shrink-0 bg-(--primary-background) rounded-full transform translate-y-[-2px]"></span>
-                          <span>{item}</span>
+                          <span className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line">{item}</span>
                         </li>
                       ))}
                     </ul>
@@ -236,12 +236,12 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
                       {section.items.map((item: any, i: number) => (
                         <div
                           key={i}
-                          className="bg-white p-6 rounded-lg border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300"
+                          className="bg-white p-6 rounded-lg border border-gray-100 shadow-[0_0_10px_#0000001e] hover:shadow-[0_0_10px_#00000046] transition-all duration-300"
                         >
-                          <h4 className="font-bold text-(--text-primary) mb-2">
+                          <h4 className="text-xl sm:text-2xl font-bold text-(--text-primary) mb-2">
                             {item.title}
                           </h4>
-                          <p className="text-sm text-(--text-secondary) font-opensans leading-relaxed whitespace-pre-line">
+                          <p className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line">
                             {item.description}
                           </p>
                         </div>
@@ -261,8 +261,8 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
           </div>
 
           {/* Sticky Sidebar Form */}
-          <div className="w-full lg:w-1/3 lg:sticky lg:top-36 max-h-[calc(100vh-8rem)] overflow-y-auto no-scrollbar">
-            <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+          <div className="w-full lg:w-1/3 lg:sticky lg:top-39 max-h-[calc(100vh-8rem)] overflow-y-auto no-scrollbar">
+            <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
               <h2 className="text-(--text-secondary) font-play text-center text-2xl font-bold mb-4">
                 Have A Service in Mind?
               </h2>

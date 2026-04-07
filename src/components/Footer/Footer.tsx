@@ -84,7 +84,8 @@ const Footer = () => {
                   {
                     icon: faSquareLinkedin,
                     label: "Linkedin",
-                    Link: "https://www.linkedin.com/in/rf-infra-pvt-ltd-688099350/",
+                    // Link: "https://www.linkedin.com/in/rf-infra-pvt-ltd-688099350/",
+                    Link: "https://www.linkedin.com/company/rfinfracon/",
                   },
                   {
                     icon: RiInstagramFill,

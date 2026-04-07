@@ -1530,7 +1530,7 @@ export const SERVICE_LOCATION = [
     footer: "",
   },
   {
-    slug: "warehouse-construction",
+    slug: "warehouse-constructions",
     location: "ahmedabad",
 
     hero: {

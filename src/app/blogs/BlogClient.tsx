@@ -85,6 +85,20 @@ const page = () => {
     }
   }, [searchParams]);
 
+  // Smooth scroll to blog section when navigated from blog detail page
+  useEffect(() => {
+    if (searchParams.get("scroll") === "true") {
+      // Small delay to ensure DOM is ready
+      const timer = setTimeout(() => {
+        const section = document.getElementById("blog-section");
+        if (section) {
+          section.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 300);
+      return () => clearTimeout(timer);
+    }
+  }, [searchParams]);
+
   useEffect(() => {
     const fetchBlogs = async () => {
       try {
@@ -212,7 +226,7 @@ const page = () => {
         description="Expert insights, industry trends, and practical guidance on PEB buildings, industrial sheds, warehouse construction, and factory infrastructure."
       />
 
-      <section className="w-full bg-(--bg-primary) relative">
+      <section id="blog-section" className="w-full bg-(--bg-primary) relative">
         {/* Background Decoration */}
         <div className="absolute right-0 bottom-0 w-70 sm:w-100 md:w-140 h-auto z-0">
           <Image
@@ -260,6 +274,7 @@ const page = () => {
                 currentPosts.map((post) => (
                   <article
                     key={post.id}
+                    onClick={() => handleReadMore(post.slug)}
                     className="flex flex-col gap-5 rounded-xl items-center w-full bg-(--bg-primary) border-0 border-solid border-text-primary shadow-sm hover:shadow-md transition-shadow duration-200"
                   >
                     {/* Blog Post Image */}

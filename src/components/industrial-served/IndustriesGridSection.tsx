@@ -153,7 +153,7 @@ const IndustriesGridSection: React.FC = () => {
         "Machine assembly facilities",
         "Steel processing units",
       ],
-      image: "/industrial-served/fabrication.png",
+      image: "/industrial-served/Fabrication.png",
     },
     {
       id: 9,

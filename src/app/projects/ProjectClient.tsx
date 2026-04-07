@@ -85,7 +85,7 @@ const page = () => {
         description=""
       />
       {/* Category Filter */}
-      <div className="w-full mx-auto px-4 sm:px-6 lg:px-14 py-8 border-b">
+      <div className="relative z-99999 w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-14 py-8 border-b">
         <div className="flex flex-wrap justify-start items-center gap-3 md:gap-4 lg:gap-5 w-full">
           {categories.map((category) => (
             <div

@@ -128,12 +128,12 @@ const Header = () => {
     isActive("/products") ||
     isActive("/industrial-served") ||
     isActive("/capabilities") ||
-    isActive("/blogs") ||
     isActive("/contact-us") ||
     isActive("/pebgujarat") ||
     isActive("/landing-page") ||
     pathname === "/services" ||
-    pathname === "/service-location";
+    pathname === "/service-location" ||
+    pathname === "/blogs";
 
   const isWhiteHeaderPage = !isTransparentHeaderPage;
 

@@ -5,10 +5,14 @@ import ImageBanner from "@/components/ui/ImageBanner";
 import { Check } from "lucide-react";
 import { MdLocationOn } from "react-icons/md";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { useAppSelector } from "@/store/hooks";
 import { SERVICE_LOCATION, SERVICES } from "@/Constant/Data";
 
 const ServiceLocation = () => {
   const router = useRouter();
+  const { contactInfo } = useAppSelector((state) => state.contactInfo);
+  const info = contactInfo && contactInfo.length > 0 ? contactInfo[0] : null;
 
   // const locations = [
   //   "PEB Structure Manufacturer in Ahmedabad",
@@ -43,14 +47,14 @@ const ServiceLocation = () => {
         <div className="relative z-10">
           <div className="flex flex-col lg:flex-row gap-6">
             {/* Left Content */}
-            <div className="w-full lg:w-2/3">
-              <h4 className="text-(--primary-background) font-bold uppercase tracking-wider mb-2 text-sm md:text-base">
+            <div className="w-full lg:w-2/3 space-y-6">
+              <h4 className="text-(--primary-background) font-bold uppercase tracking-wider text-sm md:text-base">
                 Headquarters
               </h4>
-              <h2 className="text-3xl md:text-4xl font-bold text-(--text-primary) mb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-(--text-primary)">
                 Ahmedabad Industrial Presence
               </h2>
-              <p className="text-(--text-secondary) font-opensans mb-8 leading-relaxed max-w-2xl text-sm md:text-base">
+              <p className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line">
                 As Gujarat's commercial capital, Ahmedabad and its surrounding
                 industrial areas form the core of our operations. We serve all
                 major industrial estates and GIDC zones in the Ahmedabad region.
@@ -73,9 +77,9 @@ const ServiceLocation = () => {
                         alt="Check"
                         width={20}
                         height={20}
-                        className="w-5 h-5"
+                        className="w-5 h-5 md:w-6 md:h-6"
                       />
-                      <span className="text-(--text-secondary) font-opensans font-medium text-sm md:text-base">
+                      <span className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line">
                         {item.hero.title}
                       </span>
                     </div>
@@ -94,20 +98,26 @@ const ServiceLocation = () => {
                 <div className="flex items-start gap-4 mb-8">
                   <MdLocationOn className="text-(--text-brand) shrink-0 mt-1 w-6 h-6" />
                   <div>
-                    <h4 className="font-bold text-(--text-primary) text-base">
+                    <h4 className="text-xl font-bold text-(--text-primary)">
                       RF Infracon Pvt. Ltd.
                     </h4>
-                    <p className="text-(--text-secondary) font-opensans mt-1 leading-relaxed">
-                      A-28-29, Swastik Ind Park,
-                      <br />
-                      Kuha Daskroi Ahmedabad, Gujarat - 382433
-                    </p>
+                    <Link
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        info?.address || "",
+                      )}`}
+                      target="_blank"
+                      suppressHydrationWarning
+                      rel="noopener noreferrer"
+                      className="text-(--text-secondary) font-opensans mt-1 leading-relaxed hover:text-(--text-brand) transition-colors duration-300 block"
+                    >
+                      {info?.address || ""}
+                    </Link>
                   </div>
                 </div>
 
                 <div className="border-t border-gray-200 my-6"></div>
 
-                <h4 className="font-bold text-(--text-primary) mb-4 text-sm md:text-base">
+                <h4 className="text-xl font-bold text-(--text-primary) mb-4">
                   Services We Provide
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-4 gap-y-2">
@@ -115,7 +125,7 @@ const ServiceLocation = () => {
                     SERVICES.map((service, idx) => (
                       <div key={idx} className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-(--text-secondary)"></span>
-                        <span className="text-(--text-secondary) font-opensans text-sm">
+                        <span className="text-(--text-secondary) font-opensans">
                           {service}
                         </span>
                       </div>
@@ -156,7 +166,7 @@ const ServiceLocation = () => {
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-(--text-secondary) mb-6">
               Gujarat Industrial Corridors
             </h2>
-            <p className="text-(--text-secondary) font-opensans max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+            <p className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line">
               Our presence extends across Gujarat's major industrial zones,
               ensuring timely project execution and local support.
             </p>
@@ -165,12 +175,36 @@ const ServiceLocation = () => {
           {/* Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {[
-              { title: "Factory Setup in Gujarat" },
-              { title: "Dahej SEZ" },
-              { title: "Vapi Industrial Estate" },
-              { title: "Rajkot (Shapar-Veraval)" },
-              { title: "Vadodara (Makarpura/Savli)" },
-              { title: "Mehsana Industrial Area" },
+              {
+                title: "Factory Setup in Gujarat",
+                description:
+                  "Comprehensive robust infrastructure and PEB factory setups across Gujarat's thriving manufacturing hubs, ensuring reliable industrial environments.",
+              },
+              {
+                title: "Dahej SEZ",
+                description:
+                  "Specialized construction solutions for chemical and manufacturing units in Dahej Special Economic Zone, fully compliant with stringent safety standards.",
+              },
+              {
+                title: "Vapi Industrial Estate",
+                description:
+                  "Expert infrastructure services for one of Asia's largest industrial estates, catering to the diverse needs of chemical and allied manufacturing sectors.",
+              },
+              {
+                title: "Rajkot (Shapar-Veraval)",
+                description:
+                  "Tailored PEB industrial structures supporting Rajkot's vibrant engineering, automobile parts, and machine tool manufacturing ecosystem.",
+              },
+              {
+                title: "Vadodara (Makarpura/Savli)",
+                description:
+                  "End-to-end industrial park and warehouse construction in Vadodara's key nodes, supporting the heavy engineering and pharmaceutical industries.",
+              },
+              {
+                title: "Mehsana Industrial Area",
+                description:
+                  "Developing modern manufacturing infrastructure and factory sheds in Mehsana's rapidly growing automobile and general engineering clusters.",
+              },
             ].map((item, index) => (
               <div
                 key={index}
@@ -180,16 +214,15 @@ const ServiceLocation = () => {
                   <div className="w-10 h-10 md:w-12 md:h-12 bg-(--primary-light) rounded-md flex items-center justify-center">
                     <MdLocationOn className="text-(--text-brand) w-5 h-5 md:w-6 md:h-6" />
                   </div>
-                  <span className="text-xs font-semibold text-(--text-brand)">
+                  {/* <span className="text-xs font-semibold text-(--text-brand)">
                     25+ Projects
-                  </span>
+                  </span> */}
                 </div>
-                <h3 className="text-lg md:text-xl font-bold text-(--text-secondary) mb-3">
+                <h3 className="text-xl sm:text-2xl font-bold text-(--text-primary) mb-3">
                   {item.title}
                 </h3>
-                <p className="text-[#666666] font-opensans text-xs md:text-sm leading-relaxed">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla
-                  facilisi. Suspendisse potenti.
+                <p className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line">
+                  {item.description}
                 </p>
               </div>
             ))}
@@ -206,7 +239,7 @@ const ServiceLocation = () => {
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-(--text-secondary) mb-6">
               Our Gujarat Footprint
             </h2>
-            <p className="text-(--text-secondary) font-opensans max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
+            <p className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line">
               With projects completed across the state, we understand the unique
               requirements of each industrial region.
             </p>
@@ -225,7 +258,7 @@ const ServiceLocation = () => {
             <h3 className="text-2xl md:text-3xl font-bold text-(--text-secondary) mb-4">
               Pan-Gujarat Service Coverage
             </h3>
-            <p className="text-(--text-secondary) font-opensans max-w-3xl mx-auto text-sm md:text-base leading-relaxed mb-10 md:mb-12">
+            <p className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line mb-10 md:mb-12">
               From the Kutch region in the west to the tribal belt in the east,
               from Mehsana in the north to Valsad in the south – RF Infracon
               serves industries across all of Gujarat's major industrial zones.

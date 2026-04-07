@@ -231,8 +231,8 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                             </div>
                         ))}
                     </div>
-                    <div className="w-full lg:w-1/3 lg:sticky lg:top-36 max-h-[calc(100vh-8rem)] overflow-y-auto no-scrollbar">
-                        <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                    <div className="w-full lg:w-1/3 lg:sticky lg:top-39 max-h-[calc(100vh-8rem)] overflow-y-auto no-scrollbar">
+                        <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
                             <h2 className="text-(--text-secondary) font-play text-center text-2xl font-bold mb-4">Have A Service in Mind?</h2>
                             <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
                                 <div>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import React, { ReactNode } from "react";
+import Image from "next/image";
 
 interface CardProps {
   title: string;
@@ -43,8 +44,14 @@ const Card = ({
         <ul className="space-y-2 mb-4 text-sm text-(--text-secondary) grow">
           {items.map((item, idx) => (
             <li key={idx} className="flex items-start gap-2">
-              <span className="w-1 h-1 rounded-full bg-(--bg-brand-alt) mt-2 shrink-0" />
-              <span className="font-opensans text-sm md:text-base opacity-90">
+              <Image
+                src="/Service/service-true-icon.png"
+                alt="Check"
+                width={20}
+                height={20}
+                className="w-5 h-5 md:w-6 md:h-6 mt-0.5 shrink-0"
+              />
+              <span className="text-sm font-opensans sm:text-base lg:text-lg text-(--text-secondary)">
                 {item}
               </span>
             </li>

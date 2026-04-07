@@ -5,13 +5,13 @@ const certifications = [
   {
     title: "EMS Certification",
     subtitle: "ISO 14001:2015",
-    link: "/About/RIDHISH FACTORY INFRACON PRIVATE LIMITED EMS.pdf",
+    link: "/About/RIDHISH%20FACTORY%20INFRACON%20PRIVATE%20LIMITED%20EMS.pdf",
     preview: "/About/RIDHISH_FACTORY_INFRACON_PRIVATE_LIMITED_EMS_page-0001.jpg",
   },
   {
     title: "QMS Certification",
     subtitle: "ISO 9001:2015",
-    link: "/About/RIDHISH FACTORY INFRACON PRIVATE LIMITED QMS.pdf",
+    link: "/About/RIDHISH%20FACTORY%20INFRACON%20PRIVATE%20LIMITED%20QMS.pdf",
     preview: "/About/RIDHISH_FACTORY_INFRACON_PRIVATE_LIMITED_QMS_page-0001.jpg",
   },
 ];
@@ -46,7 +46,7 @@ const CertificationsSection = () => {
                     {item.subtitle}
                   </p>
                 </div>
-                <Link
+                <a
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -54,7 +54,7 @@ const CertificationsSection = () => {
                   title="Open Full PDF"
                 >
                   <ExternalLink className="w-5 h-5" />
-                </Link>
+                </a>
               </div>
 
               <div className="w-full h-[400px] bg-white rounded-xl overflow-hidden border border-(--border-gray) shadow-sm relative group">
@@ -66,7 +66,7 @@ const CertificationsSection = () => {
                   />
                 </div>
                 {/* Click overlay to open in new tab */}
-                <Link
+                <a
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -76,7 +76,7 @@ const CertificationsSection = () => {
                   <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-white/90 p-4 rounded-full shadow-xl">
                     <ExternalLink className="w-6 h-6 text-(--text-brand)" />
                   </div>
-                </Link>
+                </a>
               </div>
 
               {/* <div className="mt-5 flex items-center justify-between px-2">
