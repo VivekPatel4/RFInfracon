@@ -2,29 +2,30 @@ import type { Metadata } from 'next'
 import HomeClient from './HomeClient'
 import { GetSeoByPage } from '@/axios/AxiosConfig'
 
+import { constructMetadata } from '@/utils/seo'
+
 export async function generateMetadata(): Promise<Metadata> {
     const seo = await GetSeoByPage('home')
 
-    if (!seo) {
-        return {
-            title: 'RFInfracon',
-            description: 'RFInfracon Construction',
-            verification: {
-                google: "E26q2F39wN-nFVpICI74ZWsfgAuSyhnKWWoh0Q9_XwI"
-            }
-        }
-    }
-
-    return {
-        title: seo.title,
-        description: seo.description,
-        keywords: seo.keywords,
+    return constructMetadata(seo, {
         verification: {
             google: "E26q2F39wN-nFVpICI74ZWsfgAuSyhnKWWoh0Q9_XwI"
         }
-    }
+    })
 }
 
-export default function Page() {
-    return <HomeClient />
+export default async function Page() {
+    const seo = await GetSeoByPage('home')
+    
+    return (
+        <>
+            {seo?.structuredData && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: seo.structuredData }}
+                />
+            )}
+            <HomeClient />
+        </>
+    )
 }

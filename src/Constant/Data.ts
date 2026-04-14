@@ -1530,7 +1530,7 @@ export const SERVICE_LOCATION = [
     footer: "",
   },
   {
-    slug: "warehouse-constructions",
+    slug: "warehouse-construction-company",
     location: "ahmedabad",
 
     hero: {
@@ -2306,7 +2306,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "factory-shed-construction",
+    slug: "factory-shed-construction-in-naroda-gidc",
     location: "ahmedabad",
 
     hero: {
@@ -2442,7 +2442,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "peb-structure",
+    slug: "peb-structure-in-odhav-gidc",
     location: "ahmedabad",
 
     hero: {
@@ -2580,7 +2580,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "peb-construction",
+    slug: "peb-construction-in-kathwada-gidc",
     location: "ahmedabad",
 
     hero: {
@@ -2705,7 +2705,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "industrial-construction",
+    slug: "industrial-construction-in-aslali",
     location: "ahmedabad",
 
     hero: {
@@ -2869,7 +2869,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "warehouse-construction",
+    slug: "warehouse-construction-in-bavla",
     location: "ahmedabad",
 
     hero: {
@@ -3031,7 +3031,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "factory-setup",
+    slug: "factory-setup-company",
     location: "gujarat",
 
     hero: {
@@ -3199,7 +3199,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "peb-structure-services",
+    slug: "peb-structure-services-in-dahej-sez",
     location: "gujarat",
 
     hero: {
@@ -3364,7 +3364,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "industrial-shed-construction",
+    slug: "industrial-shed-construction-in-vapi",
     location: "gujarat",
 
     hero: {
@@ -3510,7 +3510,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "peb-contractor",
+    slug: "peb-contractor-in-rajkot",
     location: "gujarat",
 
     hero: {
@@ -3649,7 +3649,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "industrial-shed",
+    slug: "industrial-shed-in-vadodara",
     location: "gujarat",
 
     hero: {
@@ -3798,7 +3798,7 @@ export const SERVICE_LOCATION = [
     ],
   },
   {
-    slug: "industrial-shed-services",
+    slug: "industrial-shed-in-mehsana",
     location: "gujarat",
 
     hero: {

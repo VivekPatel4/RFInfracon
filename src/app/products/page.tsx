@@ -1,10 +1,21 @@
-"use client";
-
 import ImageBanner from "@/components/ui/ImageBanner";
 import { Check, MapPin } from "lucide-react";
 import Image from "next/image";
+import type { Metadata } from "next";
+import { GetSeoByPage } from "@/axios/AxiosConfig";
+import { constructMetadata } from "@/utils/seo";
+import SEODataRenderer from "@/components/SEO/SEODataRenderer";
 
-const page = () => {
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await GetSeoByPage("products");
+  return constructMetadata(seo, {
+    title: "Products | RFInfracon",
+    description: "Our Products",
+  });
+}
+
+const Page = async () => {
+  const seo = await GetSeoByPage("products");
   interface ProductCard {
     id: number;
     title: string;
@@ -113,6 +124,7 @@ const page = () => {
 
   return (
     <>
+      <SEODataRenderer seo={seo} />
       <div>
         <div>
           <ImageBanner
@@ -129,13 +141,10 @@ const page = () => {
                 </span>
               </h1>
             }
-            // description='Modern industrial buildings rely on the highest quality structural components. In Ridhish Factory, Infracon produces and sells high-performance Pre-Engineered Building (PEB) components that are designed for warehouses, factories and industrial buildings throughout Ahmedabad as well as Gujarat.'
           />
         </div>
 
-        {/* Products Grid */}
         <section className="w-full py-8 sm:py-12 md:py-16 lg:py-20">
-          {/* Description */}
           <div className="relative z-10 w-ful mx-auto px-4 sm:px-6 lg:px-14">
             <div className="flex flex-col gap-6 md:gap-8 lg:gap-9 items-center">
               <div className="flex flex-col items-center justify-center gap-6 md:gap-8 lg:gap-9 w-full max-w-7xl">
@@ -164,7 +173,6 @@ const page = () => {
             </div>
           </div>
 
-          {/* Products Grid */}
           <div className="w-full max-w-screen-2xl mx-auto px-6 md:px-10 pt-8 sm:pt-12 md:pt-16 lg:pt-20">
             <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:gap-12 xl:gap-14">
               {products.map((product, index) => (
@@ -172,26 +180,20 @@ const page = () => {
                   key={product.id}
                   className="w-full grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6 overflow-hidden"
                 >
-                  {/* Content Section */}
                   <div
                     className={`p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 ${
                       index % 2 === 0 ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
-                    {/* Header */}
                     <div className="space-y-4">
-                      {/* Title */}
                       <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-(--text-secondary)">
                         {product.title}
                       </h3>
-
-                      {/* Description */}
                       <p className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-muted) leading-relaxed">
                         {product.description}
                       </p>
                     </div>
 
-                    {/* Features Grid - One item per line */}
                     <div className="grid grid-cols-1 gap-3 sm:gap-4">
                       {product.features.map((feature, idx) => (
                         <div
@@ -212,7 +214,6 @@ const page = () => {
                     </div>
                   </div>
 
-                  {/* Image Section */}
                   <div
                     className={`w-full h-64 sm:h-80 md:h-96 lg:h-auto relative ${
                       index % 2 === 0
@@ -232,10 +233,8 @@ const page = () => {
             </div>
           </div>
 
-          {/* Why Choose Ridhish Factory Infracon for PEB Components */}
           <div className="px-6 md:px-10 pt-8 sm:pt-12 md:pt-16 lg:pt-20">
             <div className="bg-[#BA202824] rounded-4xl px-6 py-12 md:p-16 relative overflow-hidden">
-              {/* Background Image */}
               <div className="absolute inset-0 z-0 opacity-40">
                 <Image
                   src="/Products/Section2BG.svg"
@@ -277,10 +276,8 @@ const page = () => {
             </div>
           </div>
 
-          {/* Supporting Industrial Infrastructure Across Gujarat */}
           <section className="bg-(--primary-foreground) px-6 md:px-10 pt-8 sm:pt-12 md:pt-16 lg:pt-20 border-y border-gray-100/50">
             <div className="max-w-7xl mx-auto">
-              {/* Header Content */}
               <div className="flex flex-col items-center text-center mb-12">
                 <div className="w-16 h-16 bg-[#BA202815] rounded-2xl flex items-center justify-center mb-6">
                   <MapPin className="text-(--text-brand) w-8 h-8" />
@@ -295,7 +292,6 @@ const page = () => {
               </div>
             </div>
 
-            {/* Locations Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-5">
               {[
                 "Ahmedabad",
@@ -308,6 +304,7 @@ const page = () => {
                 "Vapi",
                 "Rajkot",
                 "Vadodara",
+                "Mehsana",
               ].map((location, index) => (
                 <div
                   key={index}
@@ -321,7 +318,6 @@ const page = () => {
             </div>
           </section>
 
-          {/* Title and Description */}
           <div className="relative z-10 w-full bg-(--primary-foreground) mx-auto px-6 md:px-10 pt-8 sm:pt-12 md:pt-16 lg:pt-20">
             <div className="flex flex-col gap-6 md:gap-8 lg:gap-9 items-center">
               <div className="flex flex-col gap-6 md:gap-8 lg:gap-9 items-center w-full max-w-[92%]">
@@ -353,4 +349,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;

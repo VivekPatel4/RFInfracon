@@ -3,26 +3,19 @@ import IndustriesGridSection from "@/components/industrial-served/IndustriesGrid
 import Achievements from "@/components/ui/Achievements";
 import { GetSeoByPage } from "@/axios/AxiosConfig";
 import ImageBanner from "@/components/ui/ImageBanner";
-import ComingSoon from "@/components/Layout/coming-soon";
+import { constructMetadata } from "@/utils/seo";
+import SEODataRenderer from "@/components/SEO/SEODataRenderer";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const seo = await GetSeoByPage("industrial-served"); // or 'industries-served' depending on what user enters
-
-  if (!seo) {
-    return {
-      title: "Industries Served | RFInfracon",
-      description: "Industries We Serve",
-    };
-  }
-
-  return {
-    title: seo.title,
-    description: seo.description,
-    keywords: seo.keywords,
-  };
+  const seo = await GetSeoByPage("industrial-served");
+  return constructMetadata(seo, {
+    title: "Industries Served | RFInfracon",
+    description: "Industries We Serve",
+  });
 }
 
-export default function IndustrialServedPage() {
+export default async function IndustrialServedPage() {
+  const seo = await GetSeoByPage("industrial-served");
   const achievementStats = [
     { value: 8, label: "Industries Served" },
     { value: 35, label: "Projects Delivered" },
@@ -31,10 +24,10 @@ export default function IndustrialServedPage() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-between">
+      <SEODataRenderer seo={seo} />
       <ImageBanner
         backgroundImage="/industrial-served/hero-bg.png"
         breadcrumbText="INDUSTRIAL SERVED"
-        // description="The requirements for industrial infrastructure vary greatly across industries. Warehouses for logistics, manufacturing units, processing plants, as well as engineering facilities all require structures that are designed to handle specific operational loads as well as safety standards, workflows and the future expansion requirements."
         children={
           <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-(--text-white) mb-4 md:mb-6">
             <span className="text-(--text-brand)">
@@ -50,6 +43,5 @@ export default function IndustrialServedPage() {
       <IndustriesGridSection />
       <Achievements stats={achievementStats} className="mb-16 w-full" />
     </main>
-    // <ComingSoon />
   );
 }

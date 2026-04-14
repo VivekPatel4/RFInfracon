@@ -1,54 +1,43 @@
-"use client"
-import { useParams } from 'next/navigation';
-import ServiceDetailContentSection from '@/components/services/ServiceDetailContentSection';
-import WhyChooseSection from '@/components/services/WhyChooseSection';
-import CallToActionSection from '@/components/Layout/CallToActionSection';
-import Banner from '@/components/ui/Banner';
-import FAQSection from '@/components/Layout/FAQSection';
+import type { Metadata } from 'next';
 import { serviceData } from '@/Constant/Data';
+import { GetSeoByPage } from '@/axios/AxiosConfig';
+import { constructMetadata } from '@/utils/seo';
+import ServiceDetailClient from './ServiceDetailClient';
 
-export default function ServiceDetailPage() {
-    const params = useParams();
-    const slug = params.slug;
-    const currentSlug = Array.isArray(slug) ? slug[0] : slug;
+interface PageProps {
+    params: Promise<{ slug: string }>;
+}
 
-    const service = serviceData.find((item) => item.slug === currentSlug);
-
-    if (!service) {
-        return (
-            <main className="flex min-h-screen flex-col items-center justify-center">
-                <h1 className="text-2xl font-bold">Service Not Found</h1>
-            </main>
-        );
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+    const { slug } = await params;
+    
+    // Check for specific SEO by slug first
+    const seo = await GetSeoByPage(slug);
+    
+    if (seo) {
+        return constructMetadata(seo);
     }
 
-    const images = service.image || [];
-    const benefits = service.features || [];
+    // Fallback to service data
+    const service = serviceData.find((item) => item.slug === slug);
+    
+    return constructMetadata(null, {
+        title: service ? `${service.title} | RFInfracon` : 'Service Detail | RFInfracon',
+        description: service ? service.description : 'Details about our services.',
+    });
+}
+
+import SEODataRenderer from '@/components/SEO/SEODataRenderer';
+
+export default async function Page({ params }: PageProps) {
+    const { slug } = await params;
+    const service = serviceData.find((item) => item.slug === slug);
+    const seo = await GetSeoByPage(slug);
 
     return (
-        <main className="flex min-h-screen flex-col items-center justify-between">
-            <Banner breadcrumb='OUR SERVICES'
-                children={
-                    <h1 className="text-2xl sm:text-4xl xl:text-5xl max-w-[90%] font-bold leading-tight mb-4 md:mb-5">
-                        <span className="text-(--text-white)">{service.subTitle}</span>
-                    </h1>
-                }
-                backgroundImage="/Service/service-detail-hero-bg.png" />
-
-            <ServiceDetailContentSection
-                serviceName={service.title}
-                // subTitle={service.subTitle}
-                description={service.description}
-                textDescription={service.textDescription}
-                images={images}
-                content={service.content}
-            />
-            {/* <WhyChooseSection
-                serviceName={service.title}
-                benefits={benefits}
-            /> */}
-            <FAQSection faqs={service.faq || []} />
-            <CallToActionSection />
-        </main>
+        <>
+            <SEODataRenderer seo={seo} />
+            <ServiceDetailClient service={service} />
+        </>
     );
 }

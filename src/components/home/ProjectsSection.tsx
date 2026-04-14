@@ -181,7 +181,7 @@ export default function ProjectsSection() {
                       <div className="flex flex-col items-center justify-center h-full w-full">
                         {project.features && project.features.length > 0 ? (
                           <div className="overflow-y-auto max-h-full w-full no-scrollbar flex flex-col items-center justify-center h-full">
-                            <ul className="text-black/80 font-opensans text-[10px] sm:text-xs lg:text-[13px] space-y-2 text-left bg-transparent w-full px-4 sm:px-6">
+                            <ul className="text-black/80 font-opensans text-[10px] sm:text-xs lg:text-[12px] space-y-2 text-left bg-transparent w-full px-4 sm:px-6">
                               {project.features.map(
                                 (feature: string, idx: number) => (
                                   <li

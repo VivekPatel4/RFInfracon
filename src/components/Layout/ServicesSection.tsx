@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { IoPlaySharp } from "react-icons/io5";
+import { IoPlaySharp, IoClose } from "react-icons/io5";
 import Badge from '../ui/Badge';
 
 interface Service {
@@ -15,6 +15,10 @@ interface Service {
 }
 
 export default function ServicesSection({ title, services }: { title?: string, services: Service[] }) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    const toggleModal = () => setIsOpen(!isOpen);
+
     return (
         <section className="relative w-full py-20 bg-[#F8F9FA] overflow-hidden">
             {/* Background Image */}
@@ -91,7 +95,6 @@ export default function ServicesSection({ title, services }: { title?: string, s
                 <div className="
                     relative mt-12 flex justify-center
                     xl:absolute xl:bottom-4 xl:right-64
-                    pointer-events-none
                 ">
                     <div className="relative w-40 h-40 flex items-center justify-center">
                         {/* Rotating Text */}
@@ -109,9 +112,12 @@ export default function ServicesSection({ title, services }: { title?: string, s
                         </div>
 
                         {/* Center Play Button */}
-                        <div className="relative z-10 flex items-center justify-center">
-                            <div className="absolute w-25 h-25 bg-(--primary-background) opacity-20 rounded-full"></div>
-                            <div className="w-20 h-20 bg-(--primary-background) rounded-full flex items-center justify-center text-(--text-white) shadow-lg relative z-20">
+                        <div 
+                            className="relative z-10 flex items-center justify-center cursor-pointer group/play"
+                            onClick={toggleModal}
+                        >
+                            <div className="absolute w-25 h-25 bg-(--primary-background) opacity-20 rounded-full group-hover/play:scale-110 transition-transform duration-300"></div>
+                            <div className="w-20 h-20 bg-(--primary-background) rounded-full flex items-center justify-center text-(--text-white) shadow-lg relative z-20 group-hover/play:bg-[#9c1b22] transition-colors duration-300">
                                 <IoPlaySharp size={30} fill="currentColor" className="ml-1" />
                             </div>
                         </div>
@@ -119,6 +125,28 @@ export default function ServicesSection({ title, services }: { title?: string, s
                 </div>
 
             </div>
+
+            {/* Video Modal */}
+            {isOpen && (
+                <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fadeIn">
+                    <div className="relative w-full max-w-4xl aspect-video bg-black rounded-xl overflow-hidden shadow-2xl">
+                        <button 
+                            onClick={toggleModal}
+                            className="absolute top-4 left-4 z-[10000] text-white hover:text-(--primary-background) transition-colors p-2 bg-black/40 hover:bg-black/60 rounded-full"
+                        >
+                            <IoClose size={32} />
+                        </button>
+                        <iframe
+                            className="w-full h-full"
+                            src="https://www.youtube.com/embed/g6SblLv3FA0?autoplay=1"
+                            title="YouTube video player"
+                            frameBorder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowFullScreen
+                        ></iframe>
+                    </div>
+                </div>
+            )}
         </section>
     );
 }

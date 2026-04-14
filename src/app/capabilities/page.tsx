@@ -16,23 +16,15 @@ import ImageBanner from "@/components/ui/ImageBanner";
 
 import type { Metadata } from "next";
 import { GetSeoByPage } from "@/axios/AxiosConfig";
-import ComingSoon from "@/components/Layout/coming-soon";
+import { constructMetadata } from "@/utils/seo";
+import SEODataRenderer from "@/components/SEO/SEODataRenderer";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await GetSeoByPage("capabilities");
-
-  if (!seo) {
-    return {
-      title: "Capabilities | RFInfracon",
-      description: "Our Capabilities",
-    };
-  }
-
-  return {
-    title: seo.title,
-    description: seo.description,
-    keywords: seo.keywords,
-  };
+  return constructMetadata(seo, {
+    title: "Capabilities | RFInfracon",
+    description: "Our Capabilities",
+  });
 }
 
 const data = [
@@ -111,9 +103,12 @@ const data = [
   },
 ];
 
-const page = () => {
+const Page = async () => {
+  const seo = await GetSeoByPage("capabilities");
+
   return (
     <div className="flex flex-col items-center justify-start w-full bg-(--bg-primary)">
+      <SEODataRenderer seo={seo} />
       <ImageBanner
         backgroundImage="/capabilities/banner.png"
         breadcrumbText="KNOWLEDGE HUB"
@@ -127,12 +122,9 @@ const page = () => {
             </span>
           </h1>
         }
-        // description="Industrial construction is more than steel for structural construction and fabrication, and requires precision engineering along with coordinated execution and a stringent standard of quality.
-        // Here at Ridhish Factory Infracon, our capabilities blend design engineering, structural fabrication, quality control and industrial safety standards to provide dependable infrastructure for warehouses, factories and industrial installations."
       />
 
       <div className="relative z-10 w-full bg-(--bg-quinary) mx-auto px-4 sm:px-6 lg:px-14 py-16 md:py-20 lg:py-20">
-        {/* Description */}
         <div className="relative z-10 w-ful mx-auto px-4 sm:px-6 lg:px-14 py-4">
           <div className="flex flex-col gap-6 md:gap-8 lg:gap-9 items-center">
             <div className="flex flex-col items-center justify-center gap-6 md:gap-8 lg:gap-9 w-full max-w-7xl">
@@ -163,15 +155,6 @@ const page = () => {
           </div>
         </div>
         <div className="space-y-10">
-          {/* <div className="absolute inset-0 flex items-center justify-center -z-10 pointer-events-none">
-                        <Image
-                            src="/capabilities/background.png"
-                            alt=""
-                            className="w-full h-full object-contain"
-                            width={1000}
-                            height={1000}
-                        />
-                    </div> */}
           <div className="flex justify-center">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-screen-2xl gap-6 mt-16 relative">
               {data.map((item, i) => (
@@ -189,7 +172,6 @@ const page = () => {
       </div>
 
       <div className="w-full flex flex-col items-center gap-12 md:gap-8 py-16">
-        {/* Header */}
         <div className="flex flex-col items-center gap-4 text-center">
           <Badge
             text="Our Process"
@@ -204,7 +186,6 @@ const page = () => {
           </p>
         </div>
 
-        {/* Timeline Steps */}
         <div className="w-full grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-12 md:gap-x-5 md:gap-y-12 relative px-4 md:px-10">
           <div className="md:hidden absolute top-0 bottom-0 left-1/2 w-0.5 -translate-x-1/2 bg-red-100/50 z-0" />
           {[
@@ -277,8 +258,7 @@ const page = () => {
         </div>
       </div>
     </div>
-    // <ComingSoon />
   );
 };
 
-export default page;
+export default Page;

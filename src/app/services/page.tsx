@@ -1,26 +1,23 @@
 import type { Metadata } from 'next'
 import ServiceClient from './ServiceClient'
 import { GetSeoByPage } from '@/axios/AxiosConfig'
-import ComingSoon from '@/components/Layout/coming-soon'
+import { constructMetadata } from '@/utils/seo'
+import SEODataRenderer from '@/components/SEO/SEODataRenderer'
 
 export async function generateMetadata(): Promise<Metadata> {
     const seo = await GetSeoByPage('services')
-
-    if (!seo) {
-        return {
-            title: 'Services | RFInfracon',
-            description: 'Our Services',
-        }
-    }
-
-    return {
-        title: seo.title,
-        description: seo.description,
-        keywords: seo.keywords,
-    }
+    return constructMetadata(seo, {
+        title: 'Services | RFInfracon',
+        description: 'Our Services',
+    })
 }
 
-export default function Page() {
-    return <ServiceClient />
-    // <ComingSoon />
+export default async function Page() {
+    const seo = await GetSeoByPage('services')
+    return (
+        <>
+            <SEODataRenderer seo={seo} />
+            <ServiceClient />
+        </>
+    )
 }
