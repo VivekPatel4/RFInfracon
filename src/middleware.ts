@@ -14,10 +14,12 @@ export async function middleware(request: NextRequest) {
     const { headers } = request
     const host = headers.get('host')
 
-    // 1. WWW to non-WWW redirect (Point #37)
-    if (host?.startsWith('www.')) {
-        const newHost = host.replace('www.', '')
-        return NextResponse.redirect(`https://${newHost}${pathname}${search}`, 301)
+    // 1. Fix typo redirect (Point #37)
+    // Ensures that 'ww.' typo redirects to 'www.' while allowing both apex and 'www' domains to work.
+    if (host && host.startsWith('ww.')) {
+        const url = request.nextUrl.clone()
+        url.hostname = host.replace(/^ww\./, 'www.')
+        return NextResponse.redirect(url, 301)
     }
 
     // Skip middleware for internal Next.js files and static assets

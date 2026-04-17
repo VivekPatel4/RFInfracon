@@ -3,6 +3,8 @@
 import React, { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
+import FloatingContactButtons from "@/components/Layout/FloatingContactButtons";
+
 interface ClientLayoutProps {
     children: React.ReactNode;
     header: React.ReactNode;
@@ -63,6 +65,7 @@ const ClientLayout: React.FC<ClientLayoutProps> = ({
             {!hideLayout && header}
             {children}
             {!hideLayout && footer}
+            <FloatingContactButtons />
         </>
     );
 };

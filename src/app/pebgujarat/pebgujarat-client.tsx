@@ -5,7 +5,6 @@ import FAQSection from "@/components/Layout/FAQSection";
 import HeroSection from "@/components/Pebgujarat/HeroSection";
 import ServicesAndIndustries from "@/components/Pebgujarat/ServicesAndIndustries";
 import Achievements from "@/components/ui/Achievements";
-import FloatingContactButtons from "@/components/Layout/FloatingContactButtons";
 import { statsData } from "@/Constant/Data";
 
 const PebGujaratClient = () => {
@@ -69,7 +68,6 @@ const PebGujaratClient = () => {
         ButtonName="Get Free PEB Consultation"
         onQuoteClick={handleScrollToQuote}
       />
-      <FloatingContactButtons />
     </main>
   )
 }

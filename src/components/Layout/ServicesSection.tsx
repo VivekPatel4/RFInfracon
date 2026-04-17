@@ -138,7 +138,7 @@ export default function ServicesSection({ title, services }: { title?: string, s
                         </button>
                         <iframe
                             className="w-full h-full"
-                            src="https://www.youtube.com/embed/g6SblLv3FA0?autoplay=1"
+                            src="https://www.youtube.com/embed/g6SblLv3FA0?autoplay=1&mute=0"
                             title="YouTube video player"
                             frameBorder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

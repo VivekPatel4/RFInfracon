@@ -5,7 +5,6 @@ import Achievements from '@/components/ui/Achievements'
 import CallToActionSection from '@/components/Layout/CallToActionSection';
 import FAQSection from '@/components/Layout/FAQSection';
 import ServicesAndIndustries from '@/components/LandingPage/ServicesAndIndustries';
-import FloatingContactButtons from '@/components/Layout/FloatingContactButtons';
 import { statsData } from '@/Constant/Data';
 
 const LandingPageClient = () => {
@@ -56,7 +55,6 @@ const LandingPageClient = () => {
         ButtonName='Get a Free Quote Today'
         onQuoteClick={handleScrollToQuote}
       />
-      <FloatingContactButtons />
     </main>
   )
 }
