@@ -1,13 +1,28 @@
 import type { Metadata } from 'next'
 import TermsConditionsClient from './TermsConditionsClient'
+import { GetSeoByPage } from '@/axios/AxiosConfig'
+import { constructMetadata } from '@/utils/seo'
+import SEODataRenderer from '@/components/SEO/SEODataRenderer'
 
-export const metadata: Metadata = {
-    title: 'Terms & Conditions - Ridhish Factory Infracon',
-    description: 'Terms & Conditions for Ridhish Factory Infracon. Read our usage terms for services related to PEB steel buildings and industrial construction.',
+export async function generateMetadata(): Promise<Metadata> {
+    const seo = await GetSeoByPage('terms-and-conditions')
+
+    if (seo) {
+        return constructMetadata(seo)
+    }
+
+    return constructMetadata(null, {
+        title: 'Terms and Conditions | RFInfracon',
+        description: 'Terms and Conditions for RFInfracon',
+    })
 }
 
-const TermsConditions = () => {
-    return <TermsConditionsClient />
+export default async function Page() {
+    const seo = await GetSeoByPage('terms-and-conditions')
+    return (
+        <>
+            <SEODataRenderer seo={seo} />
+            <TermsConditionsClient />
+        </>
+    )
 }
-
-export default TermsConditions

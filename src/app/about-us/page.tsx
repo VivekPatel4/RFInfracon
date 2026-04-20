@@ -6,7 +6,10 @@ import SEODataRenderer from '@/components/SEO/SEODataRenderer'
 
 export async function generateMetadata(): Promise<Metadata> {
     const seo = await GetSeoByPage('about-us')
-    return constructMetadata(seo, {
+    if (seo) {
+        return constructMetadata(seo)
+    }
+    return constructMetadata(null, {
         title: 'About Us | RFInfracon',
         description: 'About RFInfracon',
     })
