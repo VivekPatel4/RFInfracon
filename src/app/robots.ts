@@ -28,6 +28,6 @@ export default function robots(): MetadataRoute.Robots {
                 ],
             },
         ],
-        sitemap: "https://rfinfra.com/sitemap.xml",
+        sitemap: "https://www.rfinfra.com/sitemap.xml",
     }
 }
