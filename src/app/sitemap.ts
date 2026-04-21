@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import { serviceData, SERVICE_LOCATION } from '@/Constant/Data'
 
-const BASE_URL = 'https://rfinfra.com'
+const BASE_URL = 'https://www.rfinfra.com'
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.rfinfra.com'
 
 async function fetchBlogs() {
