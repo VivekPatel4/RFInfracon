@@ -24,27 +24,30 @@ export function constructMetadata(seo: SeoData | null, defaults: Partial<Metadat
     }
 
     const metadata: Metadata = {
-        metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://rfinfra.com'),
-        title: seo.title,
-        description: seo.description,
-        keywords: seo.keywords,
+        metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://www.rfinfra.com'),
+        ...defaults,
+        title: seo.title || (defaults.title as string),
+        description: seo.description || (defaults.description as string),
+        keywords: seo.keywords || (defaults.keywords as string),
         alternates: {
             canonical: seo.canonicalUrl || undefined,
+            ...defaults.alternates
         },
-        robots: seo.robots || 'index, follow',
+        robots: seo.robots || (defaults.robots as any) || 'index, follow',
         openGraph: {
-            title: seo.ogTitle || seo.title,
-            description: seo.ogDescription || seo.description,
-            images: seo.ogImage ? [{ url: seo.ogImage.startsWith('http') ? seo.ogImage : `${process.env.NEXT_PUBLIC_BASE_URL}${seo.ogImage}` }] : undefined,
+            title: seo.ogTitle || seo.title || (defaults.openGraph?.title as string),
+            description: seo.ogDescription || seo.description || (defaults.openGraph?.description as string),
+            images: seo.ogImage ? [{ url: seo.ogImage.startsWith('http') ? seo.ogImage : `${process.env.NEXT_PUBLIC_BASE_URL}${seo.ogImage}` }] : (defaults.openGraph?.images as any),
             type: 'website',
+            ...defaults.openGraph
         },
         twitter: {
             card: (seo.twitterCard as any) || 'summary_large_image',
-            title: seo.ogTitle || seo.title,
-            description: seo.ogDescription || seo.description,
-            images: seo.ogImage ? [seo.ogImage.startsWith('http') ? seo.ogImage : `${process.env.NEXT_PUBLIC_BASE_URL}${seo.ogImage}`] : undefined,
+            title: seo.ogTitle || seo.title || (defaults.twitter?.title as string),
+            description: seo.ogDescription || seo.description || (defaults.twitter?.description as string),
+            images: seo.ogImage ? [seo.ogImage.startsWith('http') ? seo.ogImage : `${process.env.NEXT_PUBLIC_BASE_URL}${seo.ogImage}`] : (defaults.twitter?.images as any),
+            ...defaults.twitter
         },
-        ...defaults,
     };
 
     // If structured data exists, we can't easily put it in Metadata object
