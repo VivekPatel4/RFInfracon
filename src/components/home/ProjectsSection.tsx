@@ -189,9 +189,10 @@ export default function ProjectsSection() {
                                     className="flex items-start gap-2.5"
                                   >
                                     <span className="shrink-0 mt-[0.4rem] w-1 h-1 lg:w-1.5 lg:h-1.5 rounded-full bg-black/70 ring-1 ring-black/10" />
-                                    <span className="whitespace-normal wrap-break-word leading-snug">
-                                      {feature}
-                                    </span>
+                                    <span 
+                                      className="whitespace-normal wrap-break-word leading-snug prose max-w-none"
+                                      dangerouslySetInnerHTML={{ __html: feature }}
+                                    />
                                   </li>
                                 ),
                               )}

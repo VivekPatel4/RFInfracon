@@ -85,11 +85,12 @@ const page = () => {
         description=""
       />
       {/* Category Filter */}
-      <div className="relative z-99999 w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-14 py-8 border-b">
+      <div className="relative z-9 w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-14 py-8 border-b">
         <div className="flex flex-wrap justify-start items-center gap-3 md:gap-4 lg:gap-5 w-full">
           {categories.map((category) => (
             <div
               key={category}
+              className="shrink-0 w-fit"
               onClick={() => {
                 setActiveCategory(category);
                 if (category === "ALL") {
@@ -108,7 +109,7 @@ const page = () => {
                 border_border_radius="rounded"
                 border_border="none"
                 text_font_family="font-opensans"
-                className={`transition-all duration-300 py-2 px-6 md:px-7 uppercase tracking-wide shadow-sm ${
+                className={`whitespace-nowrap transition-all duration-300 py-2 px-6 md:px-7 uppercase tracking-wide shadow-sm ${
                   activeCategory === category
                     ? "bg-(--primary-background) text-(--text-white) hover:bg-(--primary-background) hover:text-(--text-white)"
                     : "bg-[#F4F4F4] text-(--text-secondary) hover:bg-(--primary-background) hover:text-(--text-white)"
@@ -288,7 +289,7 @@ const page = () => {
               <div className="w-full h-px bg-gray-200 my-2" />
 
               <div
-                className="text-gray-600 font-opensans leading-relaxed text-sm md:text-base text-justify"
+                className="text-gray-600 font-opensans leading-relaxed text-sm md:text-base text-justify prose max-w-none"
                 dangerouslySetInnerHTML={{ __html: currentProject.description }}
               />
             </div>
