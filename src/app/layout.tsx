@@ -27,6 +27,7 @@ const openSans = Open_Sans({
 export const metadata: Metadata = {
   title: "RFInfracon",
   description: "RFInfracon",
+  robots: "index, follow",
   icons: {
     icon: "/favicon.svg"
   }

@@ -50,11 +50,11 @@ const BlogDetailClient = ({ initialBlog, slug: slugParam }: BlogDetailClientProp
         const allBlogs = response.data?.data || [];
 
         const found = allBlogs.find((b: any) => {
-          const slug = b.title
+          const blogSlug = b.slug || b.title
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, "-")
             .replace(/(^-|-$)+/g, "");
-          return slug === identifier;
+          return blogSlug === identifier;
         });
 
         if (found) {
@@ -115,10 +115,10 @@ const BlogDetailClient = ({ initialBlog, slug: slugParam }: BlogDetailClientProp
   const isCarousel = !isAlternative && !isCard && !isCenter;
 
   const mainImage = blog.blogImages?.[0]
-    ? `${process.env.NEXT_PUBLIC_BASE_URL}${blog.blogImages[0]}`
+    ? (typeof blog.blogImages[0] === 'object' ? `${process.env.NEXT_PUBLIC_BASE_URL}${blog.blogImages[0].url}` : `${process.env.NEXT_PUBLIC_BASE_URL}${blog.blogImages[0]}`)
     : "/Blog/BlogHeroImage.png";
 
-  const formattedDate = new Date(blog.createdAt).toLocaleDateString("en-GB", {
+  const formattedDate = new Date(blog?.date).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -142,20 +142,24 @@ const BlogDetailClient = ({ initialBlog, slug: slugParam }: BlogDetailClientProp
             <div className="w-full lg:flex-1 h-76 sm:h-100 md:h-120 rounded-3xl overflow-hidden shadow-sm relative bg-gray-100 group">
               {blog.blogImages && blog.blogImages.length > 0 ? (
                 <>
-                  {blog.blogImages.map((img: string, index: number) => (
-                    <Image
-                      key={index}
-                      src={
-                        img.startsWith("http")
-                          ? img
-                          : `${process.env.NEXT_PUBLIC_BASE_URL}${img}`
-                      }
-                      alt={`Blog Image ${index + 1}`}
-                      fill
-                      className={`object-cover transition-opacity duration-500 ${currentImageIndex === index ? "opacity-100" : "opacity-0"}`}
-                      unoptimized
-                    />
-                  ))}
+                  {blog.blogImages.map((img: any, index: number) => {
+                    const imageUrl = typeof img === 'object' ? img.url : img;
+                    const imageAlt = typeof img === 'object' ? img.imageAlt : `Blog Image ${index + 1}`;
+                    return (
+                      <Image
+                        key={index}
+                        src={
+                          imageUrl.startsWith("http")
+                            ? imageUrl
+                            : `${process.env.NEXT_PUBLIC_BASE_URL}${imageUrl}`
+                        }
+                        alt={imageAlt || blog.title}
+                        fill
+                        className={`object-cover transition-opacity duration-500 ${currentImageIndex === index ? "opacity-100" : "opacity-0"}`}
+                        unoptimized
+                      />
+                    );
+                  })}
 
                   <button
                     onClick={(e) => {
@@ -204,7 +208,7 @@ const BlogDetailClient = ({ initialBlog, slug: slugParam }: BlogDetailClientProp
               ) : (
                 <Image
                   src={mainImage}
-                  alt={blog.title}
+                  alt={blog.blogImages?.[0]?.imageAlt || blog.title}
                   fill
                   className="object-cover"
                   unoptimized
@@ -223,7 +227,7 @@ const BlogDetailClient = ({ initialBlog, slug: slugParam }: BlogDetailClientProp
               <ul className="space-y-4">
                 {blog.recentArticles && blog.recentArticles.length > 0 ? (
                   blog.recentArticles.map((item: any, i: number) => {
-                    const itemSlug = item.title
+                    const itemSlug = item.slug || item.title
                       .toLowerCase()
                       .replace(/[^a-z0-9]+/g, "-")
                       .replace(/(^-|-$)+/g, "");
@@ -307,7 +311,7 @@ const BlogDetailClient = ({ initialBlog, slug: slugParam }: BlogDetailClientProp
                           ? item.image
                           : `${process.env.NEXT_PUBLIC_BASE_URL}${item.image}`
                       }
-                      alt={`Section ${index + 1}`}
+                      alt={item.imageAlt || `Section ${index + 1}`}
                       fill
                       className="object-cover"
                       unoptimized
@@ -338,7 +342,7 @@ const BlogDetailClient = ({ initialBlog, slug: slugParam }: BlogDetailClientProp
                           ? item.image
                           : `${process.env.NEXT_PUBLIC_BASE_URL}${item.image}`
                       }
-                      alt={`Section ${index + 1}`}
+                      alt={item.imageAlt || `Section ${index + 1}`}
                       fill
                       className="object-cover"
                       unoptimized
@@ -367,7 +371,7 @@ const BlogDetailClient = ({ initialBlog, slug: slugParam }: BlogDetailClientProp
                           ? item.image
                           : `${process.env.NEXT_PUBLIC_BASE_URL}${item.image}`
                       }
-                      alt={`Card ${index + 1}`}
+                      alt={item.imageAlt || `Card ${index + 1}`}
                       fill
                       className="object-cover"
                       unoptimized

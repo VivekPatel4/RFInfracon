@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://rfinfra.com'
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.rfinfra.com'
 
 export default function robots(): MetadataRoute.Robots {
     return {
@@ -28,6 +28,6 @@ export default function robots(): MetadataRoute.Robots {
                 ],
             },
         ],
-        sitemap: "https://rfinfra.com/sitemap.xml",
+        sitemap: "https://www.rfinfra.com/sitemap.xml",
     }
 }

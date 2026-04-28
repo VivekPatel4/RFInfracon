@@ -5,12 +5,19 @@ interface SEODataRendererProps {
 }
 
 export default function SEODataRenderer({ seo }: SEODataRendererProps) {
-    if (!seo || !seo.structuredData) return null;
+    if (!seo) return null;
 
     return (
-        <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: seo.structuredData }}
-        />
+        <>
+            {seo.metaDescription && <meta name="description" content={seo.metaDescription} />}
+            {seo.metaKeywords && <meta name="keywords" content={seo.metaKeywords} />}
+            {seo.metaTags && <meta name="tags" content={seo.metaTags} />}
+            {seo.structuredData && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{ __html: seo.structuredData }}
+                />
+            )}
+        </>
     );
 }

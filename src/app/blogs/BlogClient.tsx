@@ -17,6 +17,7 @@ interface BlogPost {
   date: string;
   category: string;
   image: string;
+  imageAlt?: string;
   slug: string;
 }
 
@@ -149,9 +150,13 @@ const page = () => {
             image:
               post.items && post.items.length > 0 && post.items[0].image
                 ? post.items[0].image
-                : post.blogImages?.[0] || "/Blog/BlogHeroImage.png",
-            // Generate slug from title
-            slug: post.title
+                : (typeof post.blogImages?.[0] === 'object' ? post.blogImages[0].url : (post.blogImages?.[0] || "/Blog/BlogHeroImage.png")),
+            imageAlt:
+              post.items && post.items.length > 0 && post.items[0].imageAlt
+                ? post.items[0].imageAlt
+                : (typeof post.blogImages?.[0] === 'object' ? post.blogImages[0].imageAlt : ""),
+            // Use slug from backend if available, otherwise generate from title
+            slug: post.slug || post.title
               .toLowerCase()
               .replace(/[^a-z0-9]+/g, "-")
               .replace(/(^-|-$)+/g, ""),
@@ -281,7 +286,7 @@ const page = () => {
                     <div className="relative w-full aspect-398/260 rounded-t-[20px] overflow-hidden">
                       <Image
                         src={`${process.env.NEXT_PUBLIC_BASE_URL}${post.image}`}
-                        alt={post.title}
+                        alt={post.imageAlt || post.title}
                         fill
                         className="object-cover"
                         unoptimized
@@ -315,17 +320,22 @@ const page = () => {
                           className="font-opensans leading-[1.4] text-text-primary w-full line-clamp-3"
                           dangerouslySetInnerHTML={{ __html: post.description }}
                         />
-
-                        <Link
+                        <span
                           suppressHydrationWarning
-                          href={`/blogs/${post.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}/${post.slug}`}
+                          onClick={() => {
+                            router.push(`/blogs/${post.slug}`);
+                            window.scrollTo({
+                              top: 0,
+                              behavior: "smooth",
+                            });
+                          }}
                         >
                           <Button
                             onClick={() => handleReadMore(post.slug)}
                             className="mt-4 rounded-lg px-10 cursor-pointer"
                             endIcon={<IoIosArrowRoundForward size={18} />}
                           />
-                        </Link>
+                        </span>
                       </div>
                     </div>
                   </article>
