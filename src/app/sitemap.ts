@@ -46,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             .replace(/(^-|-$)+/g, '')
         const category = blog.category?.toLowerCase() || 'all'
         return {
-            url: `${BASE_URL}/blogs/${category}/${slug}`,
+            url: `${BASE_URL}/blogs/${slug}`,
             lastModified: new Date(blog.updatedAt || blog.createdAt),
             changeFrequency: 'weekly' as const,
             priority: 0.6,
