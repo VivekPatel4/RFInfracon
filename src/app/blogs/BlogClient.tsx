@@ -320,7 +320,7 @@ const page = () => {
 
                       {/* Title */}
                       <h3
-                        className="text-lg font-bold leading-normal line-clamp-2 hover:underline hover:text-(--text-brand) cursor-pointer"
+                        className="text-lg font-bold leading-normal line-clamp-2 hover:text-(--text-brand) cursor-pointer"
                         onClick={() => {
                           router.push(`/blogs/${post.slug}`);
                           window.scrollTo({
