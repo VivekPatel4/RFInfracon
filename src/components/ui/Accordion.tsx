@@ -37,9 +37,10 @@ const AccordionItem: React.FC<AccordionItemProps> = ({ question, answer, isOpen,
             >
                 <div className="overflow-hidden">
                     <div className="px-6 pb-6">
-                        <p className="text-sm sm:text-base font-opensans text-(--text-muted) leading-relaxed whitespace-pre-line">
-                            {answer}
-                        </p>
+                        <p 
+                            className="text-sm sm:text-base font-opensans text-(--text-muted) leading-relaxed whitespace-pre-line prose max-w-none"
+                            dangerouslySetInnerHTML={{ __html: answer }}
+                        />
                     </div>
                 </div>
             </div>

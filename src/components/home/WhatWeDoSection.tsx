@@ -145,9 +145,10 @@ export default function WhatWeDoSection() {
                       <h3 className="text-sm lg:text-xl font-bold text-(--text-primary) font-play leading-tight">
                         {item.title}
                       </h3>
-                      <p className="xl:text-base md:text-xs text-sm text-(--text-muted) font-opensans line-clamp-4 leading-relaxed">
-                        {item.description}
-                      </p>
+                      <p 
+                        className="xl:text-base md:text-xs text-sm text-(--text-muted) font-opensans line-clamp-4 leading-relaxed prose max-w-none"
+                        dangerouslySetInnerHTML={{ __html: item.description }}
+                      />
                     </div>
                   </div>
                 </div>

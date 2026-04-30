@@ -16,3 +16,7 @@ export const formatPhoneNumber = (phoneNumber: string) => {
   }
   return cleaned;
 };
+
+export const renderLink = (text: string, url: string) => {
+  return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="text-(--text-brand) underline cursor-pointer font-semibold">${text}</a>`;
+};

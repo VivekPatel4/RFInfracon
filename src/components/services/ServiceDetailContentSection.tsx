@@ -180,14 +180,17 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                         <div className="space-y-3 sm:space-y-4">
                             {textDescription && textDescription.length > 0 ? (
                                 textDescription.map((desc, index) => (
-                                    <p key={index} className="text-sm text-justify sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full sm:max-w-2xl mx-auto whitespace-pre-wrap mb-4">
-                                        {desc}
-                                    </p>
+                                    <p 
+                                        key={index} 
+                                        className="text-sm text-justify sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full sm:max-w-2xl mx-auto whitespace-pre-wrap mb-4 prose max-w-none"
+                                        dangerouslySetInnerHTML={{ __html: desc }}
+                                    />
                                 ))
                             ) : (
-                                <p className="text-sm text-justify sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full sm:max-w-2xl mx-auto whitespace-pre-wrap">
-                                    {description}
-                                </p>
+                                <p 
+                                    className="text-sm text-justify sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full sm:max-w-2xl mx-auto whitespace-pre-wrap prose max-w-none"
+                                    dangerouslySetInnerHTML={{ __html: description }}
+                                />
                             )}
                         </div>
                         <div className="sm:max-w-2xl mx-auto flex items-center mt-4 sm:mt-6 ">
@@ -212,9 +215,11 @@ const ServiceDetailContentSection: React.FC<ServiceDetailContentProps> = ({
                                 </h2>
                                 <div className="space-y-4">
                                     {section.description.map((para, pIdx) => (
-                                        <p key={pIdx} className="text-sm text-justify sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full lg:max-w-5xl">
-                                            {para}
-                                        </p>
+                                        <p 
+                                            key={pIdx} 
+                                            className="text-sm text-justify sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed max-w-full lg:max-w-5xl prose max-w-none"
+                                            dangerouslySetInnerHTML={{ __html: para }}
+                                        />
                                     ))}
                                     {section.btn && (
                                         <div className="pt-2">

@@ -1,3 +1,5 @@
+import { renderLink } from "@/utils/utils";
+
 export const statsData = [
   { value: 10, label: "Years of industry experience", className: "" },
   { value: 35, label: "Facilities supported", className: "xl:mt-12" },
@@ -100,7 +102,7 @@ export const serviceData = [
       {
         title: "Conclusion: PEB Plus is about performance, not just structure",
         description: [
-          "PEB Plus bridges the gap between basic PEB sheds and complete commercial infrastructure. It enables faster execution without sacrificing structural integrity, usability, or future flexibility.",
+          `PEB Plus bridges the gap between basic ${renderLink("PEB sheds", "https://rfinfra.com/services/industrial-shed-construction")} and complete commercial infrastructure. It enables faster execution without sacrificing structural integrity, usability, or future flexibility.`,
           "At Ridhish Factory Infracon, we deliver PEB Plus solutions engineered for execution reliability and overall commercial lifecycle performance.",
           "If you're planning a manufacturing unit, warehouse, or industrial expansion, our team can help determine whether PEB Plus is the right solution. Speak with our team to discuss PEB Plus requirements for your assignment in Ahmedabad or Gujarat.",
         ],
@@ -110,8 +112,7 @@ export const serviceData = [
     faq: [
       {
         question: "What is PEB Plus construction?",
-        answer:
-          "PEB Plus is an advanced PEB construction method that integrates metal structures with civil works, mezzanines, utilities, and expansion-ready design for industrial initiatives.",
+        answer: `PEB Plus is an advanced ${renderLink("PEB construction", "https://rfinfra.com/services/warehouse-construction")} method that integrates metal structures with civil works, mezzanines, utilities, and expansion-ready design for industrial initiatives.`,
       },
       {
         question: "How is PEB Plus different from standard PEB?",
@@ -195,7 +196,7 @@ export const serviceData = [
       {
         title: "Where is PEB Precast suitable?",
         description: [
-          "PEB Precast solutions are particularly suitable for:",
+          `${renderLink("PEB Precast solutions", "https://rfinfra.com/services/prefab-building-solutions")} are particularly suitable for:`,
           "• Factory buildings and production plants",
           "• Warehouses and logistics centers",
           "• Industrial sheds and production units",
@@ -332,9 +333,9 @@ export const serviceData = [
       {
         title: "What makes our PEB steel buildings different?",
         description: [
-          "Many PEB suppliers focus mainly on material supply. Our approach is execution-driven.",
-          "We integrate PEB design, structural steel fabrication, civil construction, and erection under one responsibility model. This reduces coordination gaps, avoids design-execution mismatches, and ensures the building performs exactly as intended once operations begin.",
-          "Each PEB steel building is engineered based on load requirements, machinery placement, ventilation planning, crane systems, and site constraints. This ensures the structure is not only compliant on paper, but efficient in daily industrial use.",
+          `Many PEB suppliers focus mainly on material supply. Our approach is execution-driven.",
+          "We integrate PEB design, ${renderLink("structural steel fabrication", "https://rfinfra.com/services/structural-steel-fabrication")}, civil construction, and erection under one responsibility model. This reduces coordination gaps, avoids design-execution mismatches, and ensures the building performs exactly as intended once operations begin.",
+          "Each PEB steel building is engineered based on load requirements, machinery placement, ventilation planning, crane systems, and site constraints. This ensures the structure is not only compliant on paper, but efficient in daily industrial use.`,
         ],
       },
       {
@@ -354,7 +355,7 @@ export const serviceData = [
       {
         title: "Our role as a PEB structure manufacturer",
         description: [
-          "Ridhish Factory Infracon operates as a PEB structure manufacturer and industrial construction partner, not just a supplier. Our in-house fabrication facility allows better quality control, dimensional accuracy, and delivery timelines.",
+          `Ridhish Factory Infracon operates as a ${renderLink("PEB structure manufacturer", "https://rfinfra.com/service-location/ahmedabad/peb-structure-manufacturer")} and industrial construction partner, not just a supplier. Our in-house fabrication facility allows better quality control, dimensional accuracy, and delivery timelines.`,
           "We work closely with industrial clients to ensure that the PEB steel building supports operational flow, safety norms, and long-term durability, not just structural compliance.",
         ],
       },
@@ -460,8 +461,8 @@ export const serviceData = [
       {
         title: "What defines an appropriately deliberative warehouse?",
         description: [
-          "A purposeful warehouse begins with understanding how goods flow within the area. Column spacing, dock layout, floor potential, airflow, right-of-entry to points, and destiny expansion requirements directly affect warehouse design.",
-          "We approach warehouse creation as a process-driven infrastructure venture, integrating PEB structures, civil works, flooring, and roofing systems into a single execution plan. This guarantees the warehouse supports day-to-day operations, garage performance, and long-term usability.",
+          `A purposeful warehouse begins with understanding how goods flow within the area. Column spacing, dock layout, floor potential, airflow, right-of-entry to points, and destiny expansion requirements directly affect warehouse design.",
+          "We approach warehouse creation as a process-driven infrastructure venture, integrating ${renderLink("PEB structures", "https://rfinfra.com/service-location/Ahmedabad/peb-structures-in-sanand")}, civil works, flooring, and roofing systems into a single execution plan. This guarantees the warehouse supports day-to-day operations, garage performance, and long-term usability.`,
         ],
       },
       {
@@ -503,8 +504,7 @@ export const serviceData = [
     faq: [
       {
         question: "What is warehouse production?",
-        answer:
-          "Warehouse construction includes planning and building commercial garage facilities designed for efficient item handling, racking structures, material movement, and long-term operational use. These systems are usually built using metal or PEB systems for pace and scalability.",
+        answer: `${renderLink("Warehouse construction", "https://rfinfra.com/service-location/Ahmedabad/warehouse-construction-company")} includes planning and building commercial garage facilities designed for efficient item handling, racking structures, material movement, and long-term operational use. These systems are usually built using metal or PEB systems for pace and scalability.`,
       },
       {
         question: "What types of warehouses do you assemble?",
@@ -577,7 +577,7 @@ export const serviceData = [
       {
         title: "What are prefab building solutions?",
         description: [
-          "Prefab buildings are pre-manufactured structural and enclosure systems that can be assembled on-site in a fraction of the time required for traditional production. These homes are engineered for energy efficiency, climate resistance, and practicality, while preserving flexibility for relocation or future expansion.",
+          `Prefab buildings are ${renderLink("pre-manufactured structural", "https://rfinfra.com/services/structural-steel-fabrication")} and enclosure systems that can be assembled on-site in a fraction of the time required for traditional production. These homes are engineered for energy efficiency, climate resistance, and practicality, while preserving flexibility for relocation or future expansion.`,
           "Prefab solutions are typically used when permanent RCC construction is either impractical or time-restrictive.",
         ],
       },
@@ -591,7 +591,7 @@ export const serviceData = [
           "• Security cabins and entry systems",
           "• Temporary or semi-permanent industrial facilities",
           "• Expansion blocks within energetic business sites",
-          "In industrial zones such as Ahmedabad, Changodar, Sanand, Vatva GIDC, Naroda GIDC, Bavla, Dahej SEZ, and Vapi, prefab buildings help organizations create usable spaces quickly without requiring ongoing operations.",
+          `In industrial zones such as Ahmedabad, Changodar, Sanand, Vatva GIDC, Naroda GIDC, Bavla, Dahej SEZ, and Vapi, ${renderLink("prefab buildings", "https://rfinfra.com/services/peb-steel-buildings")} help organizations create usable spaces quickly without requiring ongoing operations.`,
         ],
       },
       {
@@ -755,7 +755,7 @@ export const serviceData = [
       {
         title: "Fabrication for PEB, Industrial Sheds & EPC Projects",
         description: [
-          "Our fabrication supports PEB buildings, industrial sheds, warehouses, and turnkey EPC projects. Because fabrication is coordinated with civil construction and erection, structural decisions are made with complete visibility of downstream execution.",
+          `Our fabrication supports PEB buildings, industrial sheds, warehouses, and ${renderLink("turnkey EPC projects", "https://rfinfra.com/services/turnkey-industrial-epc-projects")}. Because fabrication is coordinated with civil construction and erection, structural decisions are made with complete visibility of downstream execution.`,
           "This integrated technique is particularly treasured for:",
           "• Factory expansions",
           "• Brownfield industrial initiatives",
@@ -901,7 +901,7 @@ export const serviceData = [
         title: "What defines a well-engineered industrial shed?",
         description: [
           "A properly constructed industrial shed starts with understanding how the space will be used. Machine placement, material flow, crane movement, ventilation, and maintenance access all influence structural design.",
-          "We approach industrial shed construction as a functional engineering task, integrating structural steel systems with civil foundations, roofing, and utility planning. This ensures the shed supports daily operations efficiently and remains adaptable as production needs evolve.",
+          `We approach ${renderLink("industrial shed construction", "https://rfinfra.com/service-location/Ahmedabad/industrial-shed-manufacturer")} as a functional engineering task, integrating structural steel systems with civil foundations, roofing, and utility planning. This ensures the shed supports daily operations efficiently and remains adaptable as production needs evolve.`,
         ],
       },
       {
@@ -914,7 +914,7 @@ export const serviceData = [
       {
         title: "Why industries prefer steel-based industrial sheds",
         description: [
-          "Steel-based industrial sheds offer faster construction, better cost control, and design flexibility compared to conventional structures. They allow large clear spans, efficient roofing systems, and easy future extensions, making them ideal for growing industrial businesses.",
+          `${renderLink("Steel-based industrial sheds", "https://rfinfra.com/services/peb-steel-buildings")} offer faster construction, better cost control, and design flexibility compared to conventional structures. They allow large clear spans, efficient roofing systems, and easy future extensions, making them ideal for growing industrial businesses.`,
           "For industrial zones like Ahmedabad, Changodar, Sanand, Vatva GIDC, Naroda GIDC, Bavla, and other Gujarat industrial belts, steel sheds are often the most practical solution due to execution speed and compliance ease.",
         ],
       },
@@ -2718,7 +2718,8 @@ export const SERVICE_LOCATION = [
         "This is why industrial construction in Aslali requires a one-of-a-kind mindset. The consciousness isn't simply on constructing structures, but on developing infrastructure that supports production efficiency, scalability, and long-term operations.",
         "At Ridhish Factory Infracon, we approach industrial tasks with this readability—aligning production with how industries truely characteristic.",
       ],
-      image: "/service-location/Building-Industrial-Infrastructure-for-Expansion-Driven-Growth.avif",
+      image:
+        "/service-location/Building-Industrial-Infrastructure-for-Expansion-Driven-Growth.avif",
     },
 
     sections: [
@@ -3043,7 +3044,8 @@ export const SERVICE_LOCATION = [
         "Factory setup involves multiple elements such as land readiness, approvals, civil work, steel structures, fabrication, and execution timelines. When these are not aligned, projects face delays and increased costs.",
         "At Ridhish Factory Infracon, we provide structured, end-to-end factory setup services in Gujarat, ensuring smooth execution from planning to production without unnecessary complexity.",
       ],
-      image: "/service-location/End-to-End-Industrial-Setup-for-Faster-Operational-Readiness.jpg",
+      image:
+        "/service-location/End-to-End-Industrial-Setup-for-Faster-Operational-Readiness.jpg",
     },
 
     sections: [
@@ -3211,7 +3213,8 @@ export const SERVICE_LOCATION = [
         "In such surroundings, creation isn't always just about pace; it's miles about precision, planning, and reliability.",
         "At Ridhish Factory Infracon, we provide PEB structure services in Dahej SEZ designed for large-scale industrial operations, where structural overall performance and execution manipulate are equally important.",
       ],
-      image: "/service-location/Industrial-Steel-Buildings-for-Large-Scale-&-Compliance-Driven-Projects.jpg",
+      image:
+        "/service-location/Industrial-Steel-Buildings-for-Large-Scale-&-Compliance-Driven-Projects.jpg",
     },
 
     sections: [
@@ -3375,7 +3378,8 @@ export const SERVICE_LOCATION = [
         "In such situations, commercial shed construction in Vapi isn't just about building space; it's about delivering structures that assist operations without disruption.",
         "At Ridhish Factory Infracon, we design and execute commercial sheds that align with actual production needs, making sure that the shape contributes to efficiency instead of growing boundaries.",
       ],
-      image: "/service-location/Engineered-Sheds-for-High-Density-Industrial-Operations.webp",
+      image:
+        "/service-location/Engineered-Sheds-for-High-Density-Industrial-Operations.webp",
     },
 
     sections: [
@@ -3522,7 +3526,8 @@ export const SERVICE_LOCATION = [
         "This is why deciding on the right PEB contractor in Rajkot (Shapar–Veraval) will become critical.",
         "At Ridhish Factory Infracon, we work with industries that need more than only a structure. We supply PEB production solutions designed to aid production, optimise area, and permit destiny expansion without operational obstacles.",
       ],
-      image: "/service-location/Industrial-Steel-Buildings-for-Engineering-&-Manufacturing-Growth.jpg",
+      image:
+        "/service-location/Industrial-Steel-Buildings-for-Engineering-&-Manufacturing-Growth.jpg",
     },
 
     sections: [
@@ -3661,7 +3666,8 @@ export const SERVICE_LOCATION = [
         "But building a commercial shed in this region isn't just about developing space. It is setting up a structure that can aid process-driven operations, heavy equipment, and long-term industrial use.",
         "At Ridhish Factory Infracon, we deliver industrial sheds in Vadodara (Makarpura / Savli) that are engineered to carry out under actual operating situations, ensuring reliability, efficiency, and scalability.",
       ],
-      image: "/service-location/Engineered-Industrial-Sheds-for-Manufacturing-&-Process-Industries.jpg",
+      image:
+        "/service-location/Engineered-Industrial-Sheds-for-Manufacturing-&-Process-Industries.jpg",
     },
 
     sections: [
@@ -3810,7 +3816,8 @@ export const SERVICE_LOCATION = [
         "Industrial gadgets in Mehsana frequently operate on tight timelines and fee-sensitive budgets. This makes it critical to select construction answers that aren't only structurally reliable but also green in execution.",
         "At Ridhish Factory Infracon, we deliver industrial shed services in Mehsana designed to meet real commercial needs, combining engineered metallic systems, sensible layouts, and execution clarity.",
       ],
-      image: "/service-location/Reliable-Industrial-Shed-Construction-for-Growing-Manufacturing-Zones.jpg",
+      image:
+        "/service-location/Reliable-Industrial-Shed-Construction-for-Growing-Manufacturing-Zones.jpg",
     },
 
     sections: [

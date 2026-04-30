@@ -140,26 +140,35 @@ const page = () => {
             id: post._id,
             title: post.title,
             description: descriptionHtml,
-            date: new Date(post.createdAt).toLocaleDateString("en-GB", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-            }),
+            date: new Date(post.date || post.createdAt).toLocaleDateString(
+              "en-GB",
+              {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              },
+            ),
             category: post.category,
             // Use image from items if available, otherwise fallback to blogImages or default
             image:
               post.items && post.items.length > 0 && post.items[0].image
                 ? post.items[0].image
-                : (typeof post.blogImages?.[0] === 'object' ? post.blogImages[0].url : (post.blogImages?.[0] || "/Blog/BlogHeroImage.png")),
+                : typeof post.blogImages?.[0] === "object"
+                  ? post.blogImages[0].url
+                  : post.blogImages?.[0] || "/Blog/BlogHeroImage.png",
             imageAlt:
               post.items && post.items.length > 0 && post.items[0].imageAlt
                 ? post.items[0].imageAlt
-                : (typeof post.blogImages?.[0] === 'object' ? post.blogImages[0].imageAlt : ""),
+                : typeof post.blogImages?.[0] === "object"
+                  ? post.blogImages[0].imageAlt
+                  : "",
             // Use slug from backend if available, otherwise generate from title
-            slug: post.slug || post.title
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, "-")
-              .replace(/(^-|-$)+/g, ""),
+            slug:
+              post.slug ||
+              post.title
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/(^-|-$)+/g, ""),
           };
         });
 
@@ -276,7 +285,7 @@ const page = () => {
                   <BlogSkeleton key={index} />
                 ))
               ) : currentPosts.length > 0 ? (
-                currentPosts.map((post) => (
+                currentPosts.map((post: any) => (
                   <article
                     key={post.id}
                     onClick={() => handleReadMore(post.slug)}
@@ -305,12 +314,21 @@ const page = () => {
                       <div className="flex items-center gap-2">
                         <FiCalendar />
                         <span className="font-opensans leading-relaxed text-text-muted ">
-                          {post.date}
+                          {post.date || post.createdAt}
                         </span>
                       </div>
 
                       {/* Title */}
-                      <h3 className="text-lg font-bold leading-normal line-clamp-2">
+                      <h3
+                        className="text-lg font-bold leading-normal line-clamp-2 hover:underline hover:text-(--text-brand) cursor-pointer"
+                        onClick={() => {
+                          router.push(`/blogs/${post.slug}`);
+                          window.scrollTo({
+                            top: 0,
+                            behavior: "smooth",
+                          });
+                        }}
+                      >
                         {post.title}
                       </h3>
 
@@ -332,7 +350,7 @@ const page = () => {
                         >
                           <Button
                             onClick={() => handleReadMore(post.slug)}
-                            className="mt-4 rounded-lg px-10 cursor-pointer"
+                            className="mt-4 rounded-lg px-10 cursor-pointer hover:bg-(--text-brand) hover:text-(--text-white)"
                             endIcon={<IoIosArrowRoundForward size={18} />}
                           />
                         </span>

@@ -50,9 +50,10 @@ export default function ServicesDetailSection() {
                                     </div>
 
                                     {/* Description */}
-                                    <p className="text-sm text-justify font-opensans sm:text-base lg:text-lg text-(--text-muted) line-clamp-3 leading-relaxed">
-                                        {service.description}
-                                    </p>
+                                    <p 
+                                        className="text-sm text-justify font-opensans sm:text-base lg:text-lg text-(--text-muted) line-clamp-3 leading-relaxed prose max-w-none"
+                                        dangerouslySetInnerHTML={{ __html: service.description }}
+                                    />
 
                                     {/* Features */}
                                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5">

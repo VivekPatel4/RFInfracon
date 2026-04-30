@@ -11,11 +11,14 @@ import Banner from "@/components/ui/Banner";
 import { getBlogById, getAllBlogs } from "@/axios/AxiosConfig";
 
 interface BlogDetailClientProps {
-    initialBlog: any;
-    slug: string | string[];
+  initialBlog: any;
+  slug: string | string[];
 }
 
-const BlogDetailClient = ({ initialBlog, slug: slugParam }: BlogDetailClientProps) => {
+const BlogDetailClient = ({
+  initialBlog,
+  slug: slugParam,
+}: BlogDetailClientProps) => {
   const router = useRouter();
   const [blog, setBlog] = useState<any>(initialBlog);
   const [loading, setLoading] = useState(!initialBlog);
@@ -50,10 +53,12 @@ const BlogDetailClient = ({ initialBlog, slug: slugParam }: BlogDetailClientProp
         const allBlogs = response.data?.data || [];
 
         const found = allBlogs.find((b: any) => {
-          const blogSlug = b.slug || b.title
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, "-")
-            .replace(/(^-|-$)+/g, "");
+          const blogSlug =
+            b.slug ||
+            b.title
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/(^-|-$)+/g, "");
           return blogSlug === identifier;
         });
 
@@ -79,7 +84,7 @@ const BlogDetailClient = ({ initialBlog, slug: slugParam }: BlogDetailClientProp
 
   if (loading) {
     return (
-       <div className="animate-pulse w-full bg-(--bg-primary)">
+      <div className="animate-pulse w-full bg-(--bg-primary)">
         <div className="w-full h-80 md:h-96 bg-gray-200 relative">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-12 bg-gray-300 rounded-lg" />
         </div>
@@ -115,10 +120,14 @@ const BlogDetailClient = ({ initialBlog, slug: slugParam }: BlogDetailClientProp
   const isCarousel = !isAlternative && !isCard && !isCenter;
 
   const mainImage = blog.blogImages?.[0]
-    ? (typeof blog.blogImages[0] === 'object' ? `${process.env.NEXT_PUBLIC_BASE_URL}${blog.blogImages[0].url}` : `${process.env.NEXT_PUBLIC_BASE_URL}${blog.blogImages[0]}`)
+    ? typeof blog.blogImages[0] === "object"
+      ? `${process.env.NEXT_PUBLIC_BASE_URL}${blog.blogImages[0].url}`
+      : `${process.env.NEXT_PUBLIC_BASE_URL}${blog.blogImages[0]}`
     : "/Blog/BlogHeroImage.png";
 
-  const formattedDate = new Date(blog?.date).toLocaleDateString("en-GB", {
+  const formattedDate = new Date(
+    blog?.date || blog?.createdAt,
+  ).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -143,8 +152,11 @@ const BlogDetailClient = ({ initialBlog, slug: slugParam }: BlogDetailClientProp
               {blog.blogImages && blog.blogImages.length > 0 ? (
                 <>
                   {blog.blogImages.map((img: any, index: number) => {
-                    const imageUrl = typeof img === 'object' ? img.url : img;
-                    const imageAlt = typeof img === 'object' ? img.imageAlt : `Blog Image ${index + 1}`;
+                    const imageUrl = typeof img === "object" ? img.url : img;
+                    const imageAlt =
+                      typeof img === "object"
+                        ? img.imageAlt
+                        : `Blog Image ${index + 1}`;
                     return (
                       <Image
                         key={index}
@@ -227,10 +239,12 @@ const BlogDetailClient = ({ initialBlog, slug: slugParam }: BlogDetailClientProp
               <ul className="space-y-4">
                 {blog.recentArticles && blog.recentArticles.length > 0 ? (
                   blog.recentArticles.map((item: any, i: number) => {
-                    const itemSlug = item.slug || item.title
-                      .toLowerCase()
-                      .replace(/[^a-z0-9]+/g, "-")
-                      .replace(/(^-|-$)+/g, "");
+                    const itemSlug =
+                      item.slug ||
+                      item.title
+                        .toLowerCase()
+                        .replace(/[^a-z0-9]+/g, "-")
+                        .replace(/(^-|-$)+/g, "");
                     return (
                       <Link
                         key={i}
