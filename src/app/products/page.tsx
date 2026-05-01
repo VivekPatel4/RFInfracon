@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { GetSeoByPage } from "@/axios/AxiosConfig";
 import { constructMetadata } from "@/utils/seo";
 import SEODataRenderer from "@/components/SEO/SEODataRenderer";
+import Link from "next/link";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await GetSeoByPage("products");
@@ -13,6 +14,53 @@ export async function generateMetadata(): Promise<Metadata> {
     description: "Our Products",
   });
 }
+
+const SERVICE_LOCATIONS = [
+  {
+    name: "Ahmedabad",
+    url: "/service-location/ahmedabad/peb-structure-manufacturer",
+  },
+  {
+    name: "Sanand",
+    url: "/service-location/ahmedabad/peb-structures-in-sanand",
+  },
+  {
+    name: "Changodar",
+    url: "/service-location/ahmedabad/peb-buildings-in-changodar",
+  },
+  {
+    name: "Vatva GIDC",
+    url: "/service-location/ahmedabad/peb-construction-in-vatva-gidc",
+  },
+  {
+    name: "Naroda GIDC",
+    url: "/service-location/ahmedabad/factory-shed-construction-in-naroda-gidc",
+  },
+  {
+    name: "Bavla",
+    url: "/service-location/ahmedabad/warehouse-construction-in-bavla",
+  },
+  {
+    name: "Dahej SEZ",
+    url: "/service-location/gujarat/peb-structure-services-in-dahej-sez",
+  },
+  {
+    name: "Vapi",
+    url: "/service-location/gujarat/industrial-shed-construction-in-vapi",
+  },
+  {
+    name: "Rajkot",
+    url: "/service-location/gujarat/peb-contractor-in-rajkot",
+  },
+  {
+    name: "Vadodara",
+    url: "/service-location/gujarat/industrial-shed-in-vadodara",
+  },
+  {
+    name: "Mehsana",
+    url: "/service-location/gujarat/industrial-shed-in-mehsana",
+  },
+];
 
 const Page = async () => {
   const seo = await GetSeoByPage("products");
@@ -293,27 +341,16 @@ const Page = async () => {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-5">
-              {[
-                "Ahmedabad",
-                "Sanand",
-                "Changodar",
-                "Vatva GIDC",
-                "Naroda GIDC",
-                "Bavla",
-                "Dahej SEZ",
-                "Vapi",
-                "Rajkot",
-                "Vadodara",
-                "Mehsana",
-              ].map((location, index) => (
-                <div
+              {SERVICE_LOCATIONS.map((location, index) => (
+                <Link
                   key={index}
+                  href={location.url}
                   className="flex items-center justify-center p-3 md:p-4 bg-(--bg-primary) border border-(--text-brand) rounded-lg shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
                 >
                   <span className="text-(--text-secondary) font-opensans font-bold text-sm md:text-base whitespace-nowrap">
-                    {location}
+                    {location.name}
                   </span>
-                </div>
+                </Link>
               ))}
             </div>
           </section>
