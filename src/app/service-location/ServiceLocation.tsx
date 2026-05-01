@@ -61,28 +61,24 @@ const ServiceLocation = () => {
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {SERVICE_LOCATION.map((item, index) => {
+                {SERVICE_LOCATION.slice(0, 11).map((item, index) => {
                   return (
-                    <div
+                    <Link
                       key={index}
-                      className="flex items-start gap-3 bg-(--bg-quinary) p-4 rounded-md border border-gray-100 hover:shadow-sm transition-shadow group cursor-pointer"
-                      onClick={() =>
-                        router.push(
-                          `/service-location/${item.location}/${item.slug}`,
-                        )
-                      }
+                      className="group flex items-start gap-3 bg-(--bg-quinary) p-4 rounded-md border border-gray-100 hover:shadow-sm group cursor-pointer hover:bg-(--primary-background) transition-all"
+                      href={`/service-location/${item.location}/${item.slug}`}
                     >
                       <Image
                         src="/Service/service-true-icon.png"
                         alt="Check"
                         width={20}
                         height={20}
-                        className="w-5 h-5 md:w-6 md:h-6"
+                        className="w-5 h-5 md:w-6 md:h-6 group-hover:filter group-hover:invert transition-all"
                       />
-                      <span className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line">
+                      <span className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line group-hover:text-(--text-white) transition-all">
                         {item.hero.title}
                       </span>
-                    </div>
+                    </Link>
                   );
                 })}
               </div>
@@ -179,31 +175,37 @@ const ServiceLocation = () => {
                 title: "Factory Setup in Gujarat",
                 description:
                   "Comprehensive robust infrastructure and PEB factory setups across Gujarat's thriving manufacturing hubs, ensuring reliable industrial environments.",
+                slug: "/service-location/factory-setup-company",
               },
               {
                 title: "Dahej SEZ",
                 description:
                   "Specialized construction solutions for chemical and manufacturing units in Dahej Special Economic Zone, fully compliant with stringent safety standards.",
+                slug: "/service-location/peb-structure-services-in-dahej-sez",
               },
               {
                 title: "Vapi Industrial Estate",
                 description:
                   "Expert infrastructure services for one of Asia's largest industrial estates, catering to the diverse needs of chemical and allied manufacturing sectors.",
+                slug: "/service-location/industrial-shed-construction-in-vapi",
               },
               {
                 title: "Rajkot (Shapar-Veraval)",
                 description:
                   "Tailored PEB industrial structures supporting Rajkot's vibrant engineering, automobile parts, and machine tool manufacturing ecosystem.",
+                 slug: "/service-location/peb-contractor-in-rajkot",
               },
               {
                 title: "Vadodara (Makarpura/Savli)",
                 description:
                   "End-to-end industrial park and warehouse construction in Vadodara's key nodes, supporting the heavy engineering and pharmaceutical industries.",
+                 slug: "/service-location/industrial-shed-in-vadodara",
               },
               {
                 title: "Mehsana Industrial Area",
                 description:
                   "Developing modern manufacturing infrastructure and factory sheds in Mehsana's rapidly growing automobile and general engineering clusters.",
+                 slug: "/service-location/industrial-shed-in-mehsana",
               },
             ].map((item, index) => (
               <div
@@ -218,9 +220,12 @@ const ServiceLocation = () => {
                     25+ Projects
                   </span> */}
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-(--text-primary) mb-3">
-                  {item.title}
+                <h3 className="w-fit text-xl sm:text-2xl cursor-pointer hover:text-(--text-brand) transition-all font-bold text-(--text-primary) mb-3">
+                  <Link href={item.slug} className="inline-block">
+                    {item.title}
+                  </Link>
                 </h3>
+
                 <p className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line">
                   {item.description}
                 </p>
