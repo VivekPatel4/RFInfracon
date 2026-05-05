@@ -13,6 +13,7 @@ import {
   Hammer,
   Cpu,
 } from "lucide-react";
+import { RenderLink } from "@/utils/utils";
 
 interface IndustryCard {
   id: number;
@@ -20,7 +21,7 @@ interface IndustryCard {
   icon: ReactNode;
   projectCount: string;
   title: string;
-  description: string;
+  description: ReactNode;
   features: string[];
   image: string;
 }
@@ -49,8 +50,18 @@ const IndustriesGridSection: React.FC = () => {
       icon: <Warehouse className="w-8 h-8 text-(--bg-brand-alt)" />,
       projectCount: "20+",
       title: "Warehousing & Logistics",
-      description:
-        "The rapid expansion of e-commerce and logistics hubs has increased the demand for modern warehouses and distribution facilities. Our PEB warehouse construction solutions are designed for high-volume storage, efficient goods movement, and scalable expansion for logistics operations.",
+      description: (
+        <>
+          The rapid expansion of e-commerce and logistics hubs has increased the
+          demand for modern warehouses and distribution facilities. Our{" "}
+          <RenderLink
+            text="PEB warehouse construction"
+            url="https://rfinfra.com/services/warehouse-construction"
+          />{" "}
+          solutions are designed for high-volume storage, efficient goods
+          movement, and scalable expansion for logistics operations.
+        </>
+      ),
       features: [
         "Warehouse buildings with large clear spans",
         "High-clearance storage structures",
@@ -81,8 +92,18 @@ const IndustriesGridSection: React.FC = () => {
       icon: <UtensilsCrossed className="w-8 h-8 text-(--bg-brand-alt)" />,
       projectCount: "12+",
       title: "Food Processing Industry",
-      description:
-        "Food processing facilities require infrastructure designed for hygiene, smooth operational flow, and large-scale processing equipment. Our PEB construction solutions provide durable structures with effective ventilation and optimized layouts for food production environments.",
+      description: (
+        <>
+          Food processing facilities require infrastructure designed for hygiene,
+          smooth operational flow, and large-scale processing equipment. Our{" "}
+          <RenderLink
+            text="PEB construction solutions"
+            url="https://rfinfra.com/services/prefab-building-solutions"
+          />{" "}
+          provide durable structures with effective ventilation and optimized
+          layouts for food production environments.
+        </>
+      ),
       features: [
         "Food processing units",
         "Packaging and storage facilities",
@@ -97,8 +118,19 @@ const IndustriesGridSection: React.FC = () => {
       icon: <Sprout className="w-8 h-8 text-(--bg-brand-alt)" />,
       projectCount: "18+",
       title: "Agriculture & Cold Storage",
-      description:
-        "The agriculture and cold storage sector depends on specialized infrastructure to protect perishable products and support large-scale storage. Our steel construction solutions are designed for cold storage warehouses, agricultural storage facilities, and food supply infrastructure.",
+      description: (
+        <>
+          The agriculture and cold storage sector depends on specialized
+          infrastructure to protect perishable products and support large-scale
+          storage. Our{" "}
+          <RenderLink
+            text="steel construction solutions"
+            url="https://rfinfra.com/services/structural-steel-fabrication"
+          />{" "}
+          are designed for cold storage warehouses, agricultural storage
+          facilities, and food supply infrastructure.
+        </>
+      ),
       features: [
         "Temperature-controlled warehouse structures",
         "Agricultural storage facilities",
@@ -191,8 +223,12 @@ const IndustriesGridSection: React.FC = () => {
               requirements.
             </p>
             <p className="w-full lg:w-[80%] font-opensans text-justify text-sm sm:text-base md:text-lg leading-relaxed text-text-primary">
-              We are at Ridhish Factory Infracon. We design and build PEB steel
-              structures, industrial warehouses, sheds, and turnkey industrial
+              We are at Ridhish Factory Infracon. We design and build {" "}
+              <RenderLink
+                text="PEB steel structures"
+                url="https://rfinfra.com/services/peb-steel-buildings"
+              />
+              , industrial warehouses, sheds, and turnkey industrial
               construction projects that are tailored to the specific
               requirements of different industries. Our knowledge of Ahmedabad
               as well as Gujarat industrial corridors permits us to match the
@@ -305,7 +341,11 @@ const IndustriesGridSection: React.FC = () => {
               proper infrastructure is crucial in the long-term viability. Here
               at Ridhish Factory in Infracon we have a wealth of experience in
               PEB steel structures Industrial shed construction Warehouse
-              development, warehouse construction, and turnkey EPC projects
+              development, warehouse construction, and{" "}
+              <RenderLink
+                text="turnkey EPC projects"
+                url="https://www.rfinfra.com/services/turnkey-industrial-epc-projects"
+              />{" "}
               enables us to build infrastructure customized to the needs of
               various industries. If your company is considering an
               establishment of a factory, warehouse project, or an expansion in

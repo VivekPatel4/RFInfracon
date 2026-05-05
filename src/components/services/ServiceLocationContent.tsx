@@ -181,10 +181,9 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
               {data.hero.description.map((desc: string, index: number) => (
                 <p
                   key={index}
-                  className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed mb-4 whitespace-pre-line"
-                >
-                  {desc}
-                </p>
+                  className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed mb-4 whitespace-pre-line prose max-w-none"
+                  dangerouslySetInnerHTML={{ __html: desc }}
+                />
               ))}
             </div>
             <div className="flex items-center mt-4 sm:mt-6">
@@ -207,14 +206,16 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
               .filter((s: any) => s.type !== "faq")
               .map((section: any, idx: number) => (
                 <div key={idx} className="space-y-4.5 group">
-                  <h3 className="text-xl sm:text-2xl font-bold text-(--text-primary)">
-                    {section.title}
-                  </h3>
+                  <h3 
+                    className="text-xl sm:text-2xl font-bold text-(--text-primary) prose max-w-none"
+                    dangerouslySetInnerHTML={{ __html: section.title }}
+                  />
 
                   {section.description && (
-                    <p className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed text-justify whitespace-pre-line">
-                      {section.description}
-                    </p>
+                    <p 
+                      className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed text-justify whitespace-pre-line prose max-w-none"
+                      dangerouslySetInnerHTML={{ __html: section.description }}
+                    />
                   )}
 
                   {section.list && (
@@ -225,7 +226,10 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
                           className="flex items-baseline gap-2 text-sm sm:text-base text-(--text-secondary) font-opensans"
                         >
                           <span className="w-1.5 h-1.5 shrink-0 bg-(--primary-background) rounded-full transform translate-y-[-2px]"></span>
-                          <span className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line">{item}</span>
+                          <span 
+                            className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line prose max-w-none"
+                            dangerouslySetInnerHTML={{ __html: item }}
+                          />
                         </li>
                       ))}
                     </ul>
@@ -238,12 +242,14 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
                           key={i}
                           className="bg-white p-6 rounded-lg border border-gray-100 shadow-[0_0_10px_#0000001e] hover:shadow-[0_0_10px_#00000046] transition-all duration-300"
                         >
-                          <h4 className="text-xl sm:text-2xl font-bold text-(--text-primary) mb-2">
-                            {item.title}
-                          </h4>
-                          <p className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line">
-                            {item.description}
-                          </p>
+                          <h4 
+                            className="text-xl sm:text-2xl font-bold text-(--text-primary) mb-2 prose max-w-none"
+                            dangerouslySetInnerHTML={{ __html: item.title }}
+                          />
+                          <p 
+                            className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line prose max-w-none"
+                            dangerouslySetInnerHTML={{ __html: item.description }}
+                          />
                         </div>
                       ))}
                     </div>

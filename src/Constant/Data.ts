@@ -32,7 +32,7 @@ export const serviceData = [
         title: "What makes PEB Plus different from standard PEB?",
         description: [
           "Standard PEBs focus primarily on the delivery and erection of steel structures. PEB Plus extends beyond that by integrating civil foundations, RCC elements, mezzanines, crane provisions, utilities planning, and expansion logic at the design stage.",
-          "This removes the common gaps between metal contractors, civil groups, and utility companies—resulting in smoother execution and fewer post-handover changes.",
+          "This removes the common gaps between metal contractors, civil groups, and utility companies-resulting in smoother execution and fewer post-handover changes.",
         ],
       },
       {
@@ -349,7 +349,7 @@ export const serviceData = [
         title: "Why industries in Gujarat prefer PEB construction?",
         description: [
           "PEB steel buildings reduce construction timelines significantly because fabrication and site preparation happen simultaneously. Steel usage is optimized through engineering analysis, which improves cost efficiency without compromising safety.",
-          "Another major advantage is adaptability. PEB buildings allow future extensions, mezzanine floors, crane additions, and layout changes with minimal disruption—an important factor for growing manufacturing units.",
+          "Another major advantage is adaptability. PEB buildings allow future extensions, mezzanine floors, crane additions, and layout changes with minimal disruption-an important factor for growing manufacturing units.",
         ],
       },
       {
@@ -598,7 +598,7 @@ export const serviceData = [
         title: "Why industries pick out prefab over conventional construction",
         description: [
           "Prefab buildings offer rapid deployment, controlled manufacturing facility quality, and predictable costs. Because fabrication takes place off-website, venture timelines are notably reduced, and site dependency is minimized.",
-          "Another predominant benefit is adaptability. Prefab buildings may be expanded, modified, relocated, or dismantled with much less effort and distance than RCC systems—making them appropriate for evolving industrial needs.",
+          "Another predominant benefit is adaptability. Prefab buildings may be expanded, modified, relocated, or dismantled with much less effort and distance than RCC systems-making them appropriate for evolving industrial needs.",
         ],
       },
       {
@@ -883,7 +883,7 @@ export const serviceData = [
     subTitle:
       "Industrial Shed Construction for Manufacturing & Storage Facilities in Ahmedabad & Gujarat",
     description:
-      "Industrial shed construction is no longer about putting up a basic steel structure. Modern industrial sheds must support machinery loads, workflow movement, ventilation planning, safety norms, and future expansion—all while being delivered on tight timelines. At Ridhish Factory Infracon, we specialize in industrial shed construction for factories, manufacturing units, warehouses, and processing facilities across Ahmedabad and Gujarat. Our sheds are engineered to perform in real operating conditions, not just on drawings.",
+      "Industrial shed construction is no longer about putting up a basic steel structure. Modern industrial sheds must support machinery loads, workflow movement, ventilation planning, safety norms, and future expansion-all while being delivered on tight timelines. At Ridhish Factory Infracon, we specialize in industrial shed construction for factories, manufacturing units, warehouses, and processing facilities across Ahmedabad and Gujarat. Our sheds are engineered to perform in real operating conditions, not just on drawings.",
     icon: "/home/serviceIcons/icon2.png",
     features: [
       "Heavy-duty structure",
@@ -893,7 +893,7 @@ export const serviceData = [
       "Crane runway support",
     ],
     textDescription: [
-      "Industrial shed construction is no longer about putting up a basic steel structure. Modern industrial sheds must support machinery loads, workflow movement, ventilation planning, safety norms, and future expansion—all while being delivered on tight timelines.",
+      "Industrial shed construction is no longer about putting up a basic steel structure. Modern industrial sheds must support machinery loads, workflow movement, ventilation planning, safety norms, and future expansion-all while being delivered on tight timelines.",
       "At Ridhish Factory Infracon, we specialize in industrial shed construction for factories, manufacturing units, warehouses, and processing facilities across Ahmedabad and Gujarat. Our sheds are engineered to perform in real operating conditions, not just on drawings.",
     ],
     content: [
@@ -922,7 +922,7 @@ export const serviceData = [
         title: "Our execution approach",
         description: [
           "Unlike contractors who focus only on structure supply, we follow a single-responsibility execution model. From planning and fabrication to erection and coordination with civil works, the entire industrial shed construction process is handled under one system.",
-          "This approach reduces site-level confusion, avoids rework, and helps maintain predictable timelines—especially important for projects inside active industrial premises.",
+          "This approach reduces site-level confusion, avoids rework, and helps maintain predictable timelines-especially important for projects inside active industrial premises.",
         ],
       },
       {
@@ -1021,7 +1021,7 @@ export const serviceData = [
       {
         title: "What does a turnkey industrial EPC venture really consist of?",
         description: [
-          "An honest turnkey EPC undertaking approach has the patron work with one accountable execution associate, not more than one contractor. We manage the entire task lifecycle, including design coordination, civil construction, PEB or steel structure execution, procurement planning, erection, and on-site management.",
+          `An honest turnkey EPC undertaking approach has the patron work with one accountable execution associate, not more than one contractor. We manage the entire task lifecycle, including design coordination, civil construction, PEB or ${renderLink("steel structure execution", "https://rfinfra.com/services/peb-steel-buildings")}, procurement planning, erection, and on-site management.`,
           "By integrating all tiers below into a single execution system, we reduce delays, eliminate close scope gaps, and maintain control over timelines and expenses.",
         ],
       },
@@ -1049,7 +1049,7 @@ export const serviceData = [
       {
         title: "Turnkey EPC initiatives throughout Ahmedabad & Gujarat",
         description: [
-          "We actively supply business EPC initiatives throughout Ahmedabad and the main industrial areas of Gujarat, including GIDC and SEZ regions. Our local execution team enjoys facilitating approvals, website constraints, and compliance requirements more effectively.",
+          `We actively supply business EPC initiatives throughout Ahmedabad and the main ${renderLink("industrial areas of Gujarat", "https://rfinfra.com/service-location/gujarat/peb-structure-services-in-dahej-sez")}, including GIDC and SEZ regions. Our local execution team enjoys facilitating approvals, website constraints, and compliance requirements more effectively.`,
         ],
       },
       {
@@ -1162,7 +1162,7 @@ export const SERVICE_LOCATION = [
         list: [
           "Industrial sheds",
           "Factory homes",
-          "Warehouse construction",
+          renderLink("Warehouse construction", "https://rfinfra.com/services/warehouse-construction"),
           "Logistics hubs",
           "Commercial storage centres",
         ],
@@ -1226,7 +1226,7 @@ export const SERVICE_LOCATION = [
         type: "content",
         title: "Applications of PEB Structures",
         description:
-          "Our PEB buildings are widely used throughout industries in Ahmedabad and Gujarat:",
+          `Our ${renderLink("PEB buildings", "https://rfinfra.com/services/peb-steel-buildings")} are widely used throughout industries in Ahmedabad and Gujarat:`,
         list: [
           "Manufacturing factories",
           "Industrial production units",
@@ -1381,7 +1381,7 @@ export const SERVICE_LOCATION = [
         description: "",
         items: [
           {
-            title: "PEB Industrial Sheds",
+            title: renderLink("PEB Industrial Sheds", "https://www.rfinfra.com/services/industrial-shed-construction"),
             description:
               "Pre-engineered steel sheds designed for speedy production, optimised value, and scalability.",
           },
@@ -1391,7 +1391,7 @@ export const SERVICE_LOCATION = [
               "Heavy-duty sheds built for production gadgets, machinery operations, and production workflows.",
           },
           {
-            title: "Warehouse Sheds",
+            title: renderLink("Warehouse Sheds", "https://rfinfra.com/services/warehouse-construction"),
             description:
               "Industrial sheds designed for storage, logistics, and distribution operations.",
           },
@@ -1614,7 +1614,7 @@ export const SERVICE_LOCATION = [
         type: "content",
         title: "Warehouse Construction for Different Industries",
         description:
-          "Our warehouse solutions help multiple industries throughout Ahmedabad and Gujarat:",
+          `Our ${renderLink("warehouse solutions", "https://rfinfra.com/services/warehouse-construction")} help multiple industries throughout Ahmedabad and Gujarat:`,
         list: [
           "Logistics & 3PL agencies",
           "FMCG and retail distribution",
@@ -1652,7 +1652,7 @@ export const SERVICE_LOCATION = [
         type: "content",
         title: "Why Choose Ridhish Factory Infracon?",
         description:
-          "We supply more than just warehouse homes—we supply logistics-prepared infrastructure.",
+          "We supply more than just warehouse homes-we supply logistics-prepared infrastructure.",
         list: [
           "Integrated PEB + Civil + Fabrication execution",
           "Warehouse designs primarily based on actual operational waft",
@@ -1739,7 +1739,7 @@ export const SERVICE_LOCATION = [
       subtitle: "High-Performance Steel Structures for Industrial Growth",
       description: [
         "Looking for dependable PEB Buildings in Changodar for your manufacturing unit, warehouse, or business undertaking?",
-        "Changodar has grown to be one of the fastest-growing industrial zones close to Ahmedabad, attracting production devices, logistics businesses, and massive-scale commercial tendencies. To help this increase, industries are moving in the direction of Pre-Engineered Building (PEB) systems for faster creation, cost efficiency, and scalable infrastructure.",
+        `Changodar has grown to be one of the fastest-growing industrial zones close to Ahmedabad, attracting production devices, logistics businesses, and massive-scale commercial tendencies. To help this increase, industries are moving in the direction of ${renderLink("Pre-Engineered Building (PEB) systems", "https://rfinfra.com/services/peb-steel-buildings")} for faster creation, cost efficiency, and scalable infrastructure.`,
         "At Ridhish Factory Infracon, we design and execute PEB buildings in Changodar tailored for commercial operations, making sure structural strength, optimised layouts, and destiny enlargement functionality.",
       ],
       image: "/service-location/High-Performance-Steel-Structures.png",
@@ -1783,7 +1783,7 @@ export const SERVICE_LOCATION = [
         type: "grid",
         title: "Our PEB Building Services in Changodar",
         description:
-          "As a depended on PEB constructing contractor in Changodar, we provide complete industrial construction services:",
+          `As a depended on ${renderLink("PEB constructing contractor", "https://rfinfra.com/service-location/Ahmedabad/peb-construction-in-vatva-gidc")} in Changodar, we provide complete industrial construction services:`,
         items: [
           {
             title: "PEB Design & Engineering",
@@ -1961,7 +1961,7 @@ export const SERVICE_LOCATION = [
         type: "content",
         title: "Why Industries in Sanand Prefer PEB Structures?",
         description:
-          "Modern industrial tasks in Sanand are transitioning toward PEB construction due to operational and execution benefits.",
+          `Modern industrial tasks in Sanand are transitioning toward ${renderLink("PEB construction", "https://rfinfra.com/service-location/Ahmedabad/peb-construction-in-kathwada-gidc")} due to operational and execution benefits.`,
         list: [
           "Faster creation timelines (30–50% quicker than RCC)",
           "Large clean span structures for production efficiency",
@@ -1986,7 +1986,7 @@ export const SERVICE_LOCATION = [
               "Customised structural design based on commercial hundreds, workflow planning, and expansion necessities.",
           },
           {
-            title: "Steel Fabrication",
+            title: renderLink("Steel Fabrication", "https://rfinfra.com/services/structural-steel-fabrication"),
             description:
               "Precision fabrication of primary frames, purlins, girts, and structural additives for the correct setup.",
           },
@@ -2169,7 +2169,7 @@ export const SERVICE_LOCATION = [
               "Structures are designed primarily based on current format, equipment loads, and enlargement desires.",
           },
           {
-            title: "Steel Fabrication",
+            title: renderLink("Steel Fabrication", "https://rfinfra.com/services/structural-steel-fabrication"),
             description:
               "Precision fabrication ensures geared up-to-install additives, reducing on-site delays.",
           },
@@ -2716,7 +2716,7 @@ export const SERVICE_LOCATION = [
         "Aslali has quietly turned out to be one of the most strategic commercial zones near Ahmedabad. With its connectivity to highways, proximity to logistics routes, and availability of land, it is an increasing number of preferred by using companies planning new factory setups, warehouses, and industrial expansions.",
         "But unlike setting up GIDC zones, production in Aslali isn't confined by using legacy infrastructure; it is described by means of how well the project is planned from the start.",
         "This is why industrial construction in Aslali requires a one-of-a-kind mindset. The consciousness isn't simply on constructing structures, but on developing infrastructure that supports production efficiency, scalability, and long-term operations.",
-        "At Ridhish Factory Infracon, we approach industrial tasks with this readability—aligning production with how industries truely characteristic.",
+        "At Ridhish Factory Infracon, we approach industrial tasks with this readability-aligning production with how industries truely characteristic.",
       ],
       image:
         "/service-location/Building-Industrial-Infrastructure-for-Expansion-Driven-Growth.avif",
@@ -3061,7 +3061,7 @@ export const SERVICE_LOCATION = [
           "Warehouse and logistics infrastructure",
         ],
         footer:
-          "Businesses setting up in Gujarat are not just looking for construction—they are looking for speed, predictability, and scalability.",
+          "Businesses setting up in Gujarat are not just looking for construction-they are looking for speed, predictability, and scalability.",
       },
 
       {
@@ -3069,7 +3069,7 @@ export const SERVICE_LOCATION = [
         title:
           "Factory Setup is Not Just Construction, It’s an Execution Strategy",
         description:
-          "Many industrial projects fail to meet timelines because construction is treated as separate activities—civil work, steel structure, fabrication, and installation handled independently. \nIn reality, factory setup requires integration across all stages. \nOur approach to factory setup in Gujarat aligns:",
+          "Many industrial projects fail to meet timelines because construction is treated as separate activities-civil work, steel structure, fabrication, and installation handled independently. \nIn reality, factory setup requires integration across all stages. \nOur approach to factory setup in Gujarat aligns:",
         list: [
           "Site planning with production workflow",
           "Civil construction with structural design",

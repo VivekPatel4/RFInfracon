@@ -319,18 +319,20 @@ const page = () => {
                       </div>
 
                       {/* Title */}
-                      <h3
-                        className="text-lg font-bold leading-normal line-clamp-2 hover:text-(--text-brand) cursor-pointer"
+                      <Link
+                        href={`/blogs/${post.slug}`}
+                        suppressHydrationWarning
                         onClick={() => {
-                          router.push(`/blogs/${post.slug}`);
                           window.scrollTo({
                             top: 0,
                             behavior: "smooth",
                           });
                         }}
                       >
-                        {post.title}
-                      </h3>
+                        <h3 className="text-lg font-bold leading-normal line-clamp-2 hover:text-(--text-brand) cursor-pointer">
+                          {post.title}
+                        </h3>
+                      </Link>
 
                       {/* Content */}
                       <div className="flex flex-col gap-0 items-start w-full">
@@ -338,10 +340,10 @@ const page = () => {
                           className="font-opensans leading-[1.4] text-text-primary w-full line-clamp-3"
                           dangerouslySetInnerHTML={{ __html: post.description }}
                         />
-                        <span
+                        <Link
+                          href={`/blogs/${post.slug}`}
                           suppressHydrationWarning
                           onClick={() => {
-                            router.push(`/blogs/${post.slug}`);
                             window.scrollTo({
                               top: 0,
                               behavior: "smooth",
@@ -350,10 +352,10 @@ const page = () => {
                         >
                           <Button
                             onClick={() => handleReadMore(post.slug)}
-                            className="mt-4 rounded-lg px-10 cursor-pointer hover:bg-(--text-brand) hover:text-(--text-white)"
+                            className="mt-4 rounded-lg px-10 cursor-pointer hover:bg-(--text-brand) hover:text-(--text-white) outline-none focus:ring-0"
                             endIcon={<IoIosArrowRoundForward size={18} />}
                           />
-                        </span>
+                        </Link>
                       </div>
                     </div>
                   </article>

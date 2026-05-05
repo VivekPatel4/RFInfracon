@@ -6,6 +6,7 @@ import { GetSeoByPage } from "@/axios/AxiosConfig";
 import { constructMetadata } from "@/utils/seo";
 import SEODataRenderer from "@/components/SEO/SEODataRenderer";
 import Link from "next/link";
+import { RenderLink } from "@/utils/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await GetSeoByPage("products");
@@ -67,8 +68,8 @@ const Page = async () => {
   interface ProductCard {
     id: number;
     title: string;
-    description: string;
-    features: string[];
+    description: React.ReactNode;
+    features: React.ReactNode[];
     image: string;
   }
 
@@ -76,8 +77,18 @@ const Page = async () => {
     {
       id: 1,
       title: "Primary Frames (Columns & Rafters)",
-      description:
-        "Primary frames are the main load-bearing structure of a PEB building. These frames include columns and rafters designed to transfer loads safely to the foundation while supporting roof systems and operational loads.",
+      description: (
+        <>
+          Primary frames are the main load-bearing structure of a{" "}
+          <RenderLink
+            text="PEB building"
+            url="https://rfinfra.com/services/peb-steel-buildings"
+          />
+          . These frames include columns and rafters designed to transfer loads
+          safely to the foundation while supporting roof systems and operational
+          loads.
+        </>
+      ),
       features: [
         "Heavy machinery loads",
         "Large clear spans",
@@ -89,8 +100,19 @@ const Page = async () => {
     {
       id: 2,
       title: "Purlins & Girts",
-      description:
-        "Purlins and girts are secondary structural members that support roofing sheets and wall cladding systems in a PEB structure. These components play a critical role in maintaining structural stability and load distribution while reducing the overall weight of the building.",
+      description: (
+        <>
+          Purlins and girts are secondary structural members that support roofing
+          sheets and wall cladding systems in a{" "}
+          <RenderLink
+            text="PEB structure"
+            url="https://rfinfra.com/services/structural-steel-fabrication"
+          />
+          . These components play a critical role in maintaining structural
+          stability and load distribution while reducing the overall weight of the
+          building.
+        </>
+      ),
       features: [
         "High strength-to-weight performance",
         "Efficient roof and wall support",
@@ -106,7 +128,10 @@ const Page = async () => {
         "Roofing systems protect industrial buildings from environmental conditions while maintaining structural efficiency. Our industrial roofing sheets are designed for weather resistance, structural durability, and long service life.",
       features: [
         "Industrial factory sheds",
-        "PEB warehouse buildings",
+        <RenderLink
+          text="PEB warehouse buildings"
+          url="https://rfinfra.com/services/warehouse-construction"
+        />,
         "Logistics storage facilities",
         "Manufacturing plants",
       ],
@@ -213,8 +238,12 @@ const Page = async () => {
                 </p>
                 <p className="w-full lg:w-[80%] text-justify font-opensans text-sm sm:text-base md:text-lg leading-relaxed text-text-primary">
                   These elements form the basis of warehouses, industrial shed
-                  constructions, factories, as well as the turnkey EPC projects,
-                  which allow for rapid project execution and the ability to
+                  constructions, factories, as well as the{" "}
+                  <RenderLink
+                    text="turnkey EPC projects"
+                    url="https://www.rfinfra.com/services/turnkey-industrial-epc-projects"
+                  />
+                  , which allow for rapid project execution and the ability to
                   expand infrastructure to support modern industries.
                 </p>
               </div>

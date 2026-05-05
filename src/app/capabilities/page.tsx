@@ -18,6 +18,7 @@ import type { Metadata } from "next";
 import { GetSeoByPage } from "@/axios/AxiosConfig";
 import { constructMetadata } from "@/utils/seo";
 import SEODataRenderer from "@/components/SEO/SEODataRenderer";
+import { RenderLink } from "@/utils/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await GetSeoByPage("capabilities");
@@ -140,10 +141,13 @@ const Page = async () => {
               </p>
               <p className="w-full lg:w-[80%] font-opensans text-justify text-sm sm:text-base md:text-lg leading-relaxed text-text-primary">
                 Our comprehensive approach guarantees that each PEB steel
-                structure warehouse structure, industrial shed and turnkey EPC
-                construction project can be completed with precision engineering
-                as well as construction efficiency and long-term structural
-                durability.
+                structure warehouse structure, industrial shed and{" "}
+                <RenderLink
+                  text="turnkey EPC construction project"
+                  url="https://www.rfinfra.com/services/turnkey-industrial-epc-projects"
+                />{" "}
+                can be completed with precision engineering as well as
+                construction efficiency and long-term structural durability.
               </p>
               <p className="w-full lg:w-[80%] text-justify font-opensans text-sm sm:text-base md:text-lg leading-relaxed text-text-primary">
                 From the initial design phase to final installation, our

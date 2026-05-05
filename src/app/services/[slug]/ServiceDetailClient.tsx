@@ -3,6 +3,7 @@ import ServiceDetailContentSection from '@/components/services/ServiceDetailCont
 import Banner from '@/components/ui/Banner';
 import FAQSection from '@/components/Layout/FAQSection';
 import CallToActionSection from '@/components/Layout/CallToActionSection';
+import { breadCrumb } from '@/utils/utils';
 
 interface ServiceDetailClientProps {
     service: any;
@@ -23,9 +24,12 @@ export default function ServiceDetailClient({ service }: ServiceDetailClientProp
         <main className="flex min-h-screen flex-col items-center justify-between">
             <Banner breadcrumb='OUR SERVICES'
                 children={
-                    <h1 className="text-2xl sm:text-4xl xl:text-5xl max-w-[90%] font-bold leading-tight mb-4 md:mb-5">
-                        <span className="text-(--text-white)">{service.subTitle}</span>
-                    </h1>
+                    <>
+                        <h1 className="text-2xl sm:text-4xl xl:text-5xl max-w-[90%] font-bold leading-tight mb-4 md:mb-5">
+                            <span className="text-(--text-white)">{service.subTitle}</span>
+                        </h1>
+                        <p className="text-base font-normal">{breadCrumb(service.title)}</p>
+                    </>
                 }
                 backgroundImage="/Service/service-detail-hero-bg.png" />
 
