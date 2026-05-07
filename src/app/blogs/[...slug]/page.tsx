@@ -36,10 +36,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             }
 
             if (blog) {
-                return constructMetadata(null, {
+                return constructMetadata({
+                    page: identifier,
                     title: (blog.metaTitle || blog.title) + " | RF Infra",
                     description: blog.metaDescription || blog.description?.replace(/<[^>]*>/g, '').substring(0, 160),
-                    keywords: blog.metaKeywords || (Array.isArray(blog.focusKeywords) ? blog.focusKeywords.join(', ') : ''),
+                    keywords: (Array.isArray(blog.metaKeywords) ? blog.metaKeywords.join(', ') : blog.metaKeywords) || (Array.isArray(blog.focusKeywords) ? blog.focusKeywords.join(', ') : ''),
+                    canonicalUrl: blog.canonicalUrl || undefined,
+                    ogTitle: blog.ogTitle || undefined,
+                    ogDescription: blog.ogDescription || undefined,
                 });
             }
         } catch (error) {
@@ -97,8 +101,11 @@ const Page = async ({ params }: PageProps) => {
         seo = {
             title: blog.metaTitle || blog.title,
             metaDescription: blog.metaDescription,
-            metaKeywords: blog.metaKeywords || (Array.isArray(blog.focusKeywords) ? blog.focusKeywords.join(', ') : ''),
+            metaKeywords: (Array.isArray(blog.metaKeywords) ? blog.metaKeywords.join(', ') : blog.metaKeywords) || (Array.isArray(blog.focusKeywords) ? blog.focusKeywords.join(', ') : ''),
             metaTags: blog.metaTags,
+            canonicalUrl: blog.canonicalUrl || null,
+            ogTitle: blog.ogTitle || null,
+            ogDescription: blog.ogDescription || null,
             structuredData: blog.structuredData || null,
         };
     }
