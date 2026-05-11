@@ -1162,7 +1162,10 @@ export const SERVICE_LOCATION = [
         list: [
           "Industrial sheds",
           "Factory homes",
-          renderLink("Warehouse construction", "https://rfinfra.com/services/warehouse-construction"),
+          renderLink(
+            "Warehouse construction",
+            "https://rfinfra.com/services/warehouse-construction",
+          ),
           "Logistics hubs",
           "Commercial storage centres",
         ],
@@ -1225,8 +1228,7 @@ export const SERVICE_LOCATION = [
       {
         type: "content",
         title: "Applications of PEB Structures",
-        description:
-          `Our ${renderLink("PEB buildings", "https://rfinfra.com/services/peb-steel-buildings")} are widely used throughout industries in Ahmedabad and Gujarat:`,
+        description: `Our ${renderLink("PEB buildings", "https://rfinfra.com/services/peb-steel-buildings")} are widely used throughout industries in Ahmedabad and Gujarat:`,
         list: [
           "Manufacturing factories",
           "Industrial production units",
@@ -1381,7 +1383,10 @@ export const SERVICE_LOCATION = [
         description: "",
         items: [
           {
-            title: renderLink("PEB Industrial Sheds", "https://www.rfinfra.com/services/industrial-shed-construction"),
+            title: renderLink(
+              "PEB Industrial Sheds",
+              "https://www.rfinfra.com/services/industrial-shed-construction",
+            ),
             description:
               "Pre-engineered steel sheds designed for speedy production, optimised value, and scalability.",
           },
@@ -1391,7 +1396,10 @@ export const SERVICE_LOCATION = [
               "Heavy-duty sheds built for production gadgets, machinery operations, and production workflows.",
           },
           {
-            title: renderLink("Warehouse Sheds", "https://rfinfra.com/services/warehouse-construction"),
+            title: renderLink(
+              "Warehouse Sheds",
+              "https://rfinfra.com/services/warehouse-construction",
+            ),
             description:
               "Industrial sheds designed for storage, logistics, and distribution operations.",
           },
@@ -1613,8 +1621,7 @@ export const SERVICE_LOCATION = [
       {
         type: "content",
         title: "Warehouse Construction for Different Industries",
-        description:
-          `Our ${renderLink("warehouse solutions", "https://rfinfra.com/services/warehouse-construction")} help multiple industries throughout Ahmedabad and Gujarat:`,
+        description: `Our ${renderLink("warehouse solutions", "https://rfinfra.com/services/warehouse-construction")} help multiple industries throughout Ahmedabad and Gujarat:`,
         list: [
           "Logistics & 3PL agencies",
           "FMCG and retail distribution",
@@ -1782,8 +1789,7 @@ export const SERVICE_LOCATION = [
       {
         type: "grid",
         title: "Our PEB Building Services in Changodar",
-        description:
-          `As a depended on ${renderLink("PEB constructing contractor", "https://rfinfra.com/service-location/Ahmedabad/peb-construction-in-vatva-gidc")} in Changodar, we provide complete industrial construction services:`,
+        description: `As a depended on ${renderLink("PEB constructing contractor", "https://rfinfra.com/service-location/Ahmedabad/peb-construction-in-vatva-gidc")} in Changodar, we provide complete industrial construction services:`,
         items: [
           {
             title: "PEB Design & Engineering",
@@ -1960,8 +1966,7 @@ export const SERVICE_LOCATION = [
       {
         type: "content",
         title: "Why Industries in Sanand Prefer PEB Structures?",
-        description:
-          `Modern industrial tasks in Sanand are transitioning toward ${renderLink("PEB construction", "https://rfinfra.com/service-location/Ahmedabad/peb-construction-in-kathwada-gidc")} due to operational and execution benefits.`,
+        description: `Modern industrial tasks in Sanand are transitioning toward ${renderLink("PEB construction", "https://rfinfra.com/service-location/Ahmedabad/peb-construction-in-kathwada-gidc")} due to operational and execution benefits.`,
         list: [
           "Faster creation timelines (30–50% quicker than RCC)",
           "Large clean span structures for production efficiency",
@@ -1986,7 +1991,10 @@ export const SERVICE_LOCATION = [
               "Customised structural design based on commercial hundreds, workflow planning, and expansion necessities.",
           },
           {
-            title: renderLink("Steel Fabrication", "https://rfinfra.com/services/structural-steel-fabrication"),
+            title: renderLink(
+              "Steel Fabrication",
+              "https://rfinfra.com/services/structural-steel-fabrication",
+            ),
             description:
               "Precision fabrication of primary frames, purlins, girts, and structural additives for the correct setup.",
           },
@@ -2169,7 +2177,10 @@ export const SERVICE_LOCATION = [
               "Structures are designed primarily based on current format, equipment loads, and enlargement desires.",
           },
           {
-            title: renderLink("Steel Fabrication", "https://rfinfra.com/services/structural-steel-fabrication"),
+            title: renderLink(
+              "Steel Fabrication",
+              "https://rfinfra.com/services/structural-steel-fabrication",
+            ),
             description:
               "Precision fabrication ensures geared up-to-install additives, reducing on-site delays.",
           },
@@ -2339,8 +2350,7 @@ export const SERVICE_LOCATION = [
       {
         type: "content",
         title: "Why PEB Factory Sheds Are the Practical Choice?",
-        description:
-          "Across Naroda’s business devices, there’s a visible shift in the direction of pre-engineered building (PEB) sheds. This isn't always just a fashion; it’s a reaction to actual demanding situations on the floor. PEB structures permit faster set-up, reduced structural load, and better space utilisation. More importantly, they adapt properly to growth projects, where integration with present homes is vital. For manufacturers, this means much less downtime, better format flexibility, and a shape that supports growth in place of restricting it.",
+        description: `Across Naroda’s business devices, there’s a visible shift in the direction of ${renderLink("pre-engineered building (PEB) sheds", "https://www.rfinfra.com/service-location/Ahmedabad/industrial-shed-manufacturer")}. This isn't always just a fashion; it’s a reaction to actual demanding situations on the floor. PEB structures permit faster set-up, reduced structural load, and better space utilisation. More importantly, they adapt properly to growth projects, where integration with present homes is vital. For manufacturers, this means much less downtime, better format flexibility, and a shape that supports growth in place of restricting it.`,
         list: [],
         footer: "",
       },
@@ -2363,8 +2373,7 @@ export const SERVICE_LOCATION = [
       {
         type: "content",
         title: "Designed for Industrial Performance",
-        description:
-          "A factory shed must no longer create obstacles after of entirety. In Naroda GIDC, where industries evolve speedily, the shape has to adapt to changing needs. \nThat’s why our sheds are planned with long-term usability in mind, whether it entails adding mezzanine tiers, enhancing layouts, or increasing production ability later. \nThe goal is easy: build as soon as, and build in a manner that continues to help the enterprise as it grows.",
+        description: `A ${renderLink("factory shed", "https://rfinfra.com/service-location/gujarat/factory-setup-company")} must no longer create obstacles after of entirety. In Naroda GIDC, where industries evolve speedily, the shape has to adapt to changing needs. \nThat’s why our sheds are planned with long-term usability in mind, whether it entails adding mezzanine tiers, enhancing layouts, or increasing production ability later. \nThe goal is easy: build as soon as, and build in a manner that continues to help the enterprise as it grows.`,
         list: [],
         footer: "",
       },
@@ -2476,7 +2485,7 @@ export const SERVICE_LOCATION = [
         description: "",
         list: [
           "A manufacturing facility's shape is as proper as how well it supports operations. In Odhav, where gadgets regularly function continuously, the structure should adapt to the business, not the opposite.",
-          "Our approach to PEB structure design and construction in Ahmedabad and Odhav GIDC makes a speciality of aligning the building with actual utilisation. That includes expertise in how substances circulate within the unit, how machinery is placed, how air flow influences working conditions, and how destiny growth will be accomplished.",
+          `Our approach to ${renderLink("PEB structure design", "https://www.rfinfra.com/service-location/ahmedabad/peb-structure-manufacturer")} and construction in Ahmedabad and Odhav GIDC makes a speciality of aligning the building with actual utilisation. That includes expertise in how substances circulate within the unit, how machinery is placed, how air flow influences working conditions, and how destiny growth will be accomplished.`,
           "This ensures the structure plays effectively from day one and continues to assist in increasing over the years.",
         ],
         footer: "",
@@ -2602,7 +2611,7 @@ export const SERVICE_LOCATION = [
         description: "",
         list: [
           "Industrial development in Kathwada is pushed with the aid of organizations that need to scale quickly without long production timelines. Traditional RCC creation frequently slows down in this manner.",
-          "Pre-Engineered Building (PEB) construction in Kathwada GIDC offers a greater controlled and faster alternative. Steel systems are designed and fabricated in advance, permitting quicker on-site execution at the same time as maintaining structural accuracy.",
+          `${renderLink("Pre-Engineered Building (PEB) construction", "https://www.rfinfra.com/service-location/Ahmedabad/warehouse-construction-company")} in Kathwada GIDC offers a greater controlled and faster alternative. Steel systems are designed and fabricated in advance, permitting quicker on-site execution at the same time as maintaining structural accuracy.`,
           "For growing industries, this translates into faster project completion, earlier operational start, and better cost control.",
         ],
         footer: "",
@@ -2613,7 +2622,7 @@ export const SERVICE_LOCATION = [
         title: "Designed for Industrial Use, Not Just Structural Completion",
         description: "",
         list: [
-          "A not-unusual mistake in business construction is treating the building as a standalone structure. In truth, it is a part of a bigger gadget that consists of equipment, workflow, storage, and future expansion. Our method for PEB construction in Ahmedabad and Kathwada GIDC starts with know-how how the facility will operate. This consists of aligning structural layout with production glide, load necessities, air flow, and internal movement.",
+          `A not-unusual mistake in business construction is treating the building as a standalone structure. In truth, it is a part of a bigger gadget that consists of equipment, workflow, storage, and future expansion. Our method for ${renderLink("PEB construction in Ahmedabad", "https://www.rfinfra.com/service-location/ahmedabad/peb-structure-manufacturer")} and Kathwada GIDC starts with know-how how the facility will operate. This consists of aligning structural layout with production glide, load necessities, air flow, and internal movement.`,
           "The result is a structure that helps performance from day one and does not require regular adjustments later.",
         ],
         footer: "",
@@ -2662,7 +2671,7 @@ export const SERVICE_LOCATION = [
           "Industrial construction in Kathwada GIDC is ready, creating infrastructure that evolves with the enterprise.",
           "At Ridhish Factory Infracon, we supply PEB construction in Kathwada GIDC with a focus on execution satisfactory, structural performance, and long-term usability.",
           "If you are making plans for a factory shed, warehouse, or business constructing in Kathwada, the right structural method can notably enhance both mission timelines and operational efficiency.",
-          "Connect with our crew to discuss your PEB construction project in Kathwada GIDC, Ahmedabad.",
+          `${renderLink("Connect with our crew", "https://rfinfra.com/contact-us")} to discuss your PEB construction project in Kathwada GIDC, Ahmedabad.`,
         ],
         footer: "",
       },
@@ -2741,8 +2750,7 @@ export const SERVICE_LOCATION = [
       {
         type: "content",
         title: "A Different Approach to Industrial Construction",
-        description:
-          "Many business tasks fail no longer due to bad materials, but due to disconnected execution, wherein civil work, metal structures, and format planning are dealt with one by one. \nIn fact, these elements have to work as one machine. \nOur technique in industrial construction in Ahmedabad and Aslali specializes in integrating:",
+        description: `Many business tasks fail no longer due to bad materials, but due to disconnected execution, wherein civil work, metal structures, and format planning are dealt with one by one. \nIn fact, these elements have to work as one machine. \nOur technique in ${renderLink("industrial construction in Ahmedabad", "https://www.rfinfra.com/service-location/Ahmedabad/industrial-shed-manufacturer")} and Aslali specializes in integrating:`,
         list: [
           "Structural layout with operational workflow",
           "Civil foundations with metal erection planning",
@@ -2760,7 +2768,7 @@ export const SERVICE_LOCATION = [
         list: [
           "Industrial projects in Aslali generally involve a combination of creation structures. These include manufacturing unit sheds, PEB metallic homes, warehouses, and complete turnkey business setups.",
           "For many corporations, in particular those setting up new devices, the requirement isn't just construction, but end-to-end project execution, wherein design, civil work, metallic structure, and set-up are aligned under a single plan",
-          "This is where turnkey industrial construction in Aslali becomes a realistic benefit, reducing coordination gaps and enhancing execution timelines.",
+          `This is where ${renderLink("turnkey industrial construction", "https://www.rfinfra.com/services/turnkey-industrial-epc-projects")} in Aslali becomes a realistic benefit, reducing coordination gaps and enhancing execution timelines.`,
         ],
         footer: "",
       },
@@ -2770,7 +2778,7 @@ export const SERVICE_LOCATION = [
         title: "Why PEB Construction is Preferred in Aslali?",
         description: "",
         list: [
-          "With larger plots and bendy layouts, Aslali is well-suited for PEB steel buildings and industrial sheds.",
+          `With larger plots and bendy layouts, Aslali is well-suited for ${renderLink("PEB steel buildings", "https://rfinfra.com/services/peb-steel-buildings")} and industrial sheds.`,
           "PEB construction lets in faster project execution, optimised structural design, and higher value predictability. More importantly, it gives flexibility for expansion, something that is essential for growing industries",
           "For warehouses, manufacturing devices, and logistics hubs, PEB construction in Aslali Ahmedabad offers a balance of pace, overall performance, and scalability.",
         ],
@@ -2894,7 +2902,7 @@ export const SERVICE_LOCATION = [
         list: [
           "Practical advantages power the shift towards Bavla. Compared to congested industrial zones, Bavla offers the flexibility required for present-day warehousing, larger plots, higher truck movement, and the capability to lay out layouts without structural boundaries.",
           "This makes it perfect for logistics corporations, FMCG vendors, production garage units, and 1/3-birthday celebration warehousing vendors.",
-          "As a result, the call for warehouse construction in Bavla, Ahmedabad and PEB warehouse structures in Gujarat is growing constantly.",
+          `As a result, the call for warehouse construction in Bavla, Ahmedabad and ${renderLink("PEB warehouse structures in Gujarat", "https://rfinfra.com/services/warehouse-construction")} is growing constantly.`,
         ],
         footer: "",
       },
@@ -2990,7 +2998,7 @@ export const SERVICE_LOCATION = [
           "Warehouse construction in Bavla is not growing garage space; it is about building infrastructure that supports movement, scalability, and long-term operations.",
           "At Ridhish Factory Infracon, we supply warehouse construction in Bavla, Ahmedabad, with a focus on structural overall performance, operational performance, and execution reliability.",
           "If you're making plans for a warehouse, logistics hub, or commercial garage facility in Bavla, the proper method from the start can outline how successfully your operations run within the destination.",
-          "Connect with our crew to talk about your warehouse creation project in Bavla, Gujarat.",
+          `${renderLink("Connect with our crew", "https://rfinfra.com/contact-us")} to talk about your warehouse creation project in Bavla, Gujarat.`,
         ],
         footer: "",
       },
@@ -3056,7 +3064,7 @@ export const SERVICE_LOCATION = [
           "Gujarat offers a strong industrial ecosystem supported by infrastructure, policy support, and connectivity. Industrial zones such as Sanand, Changodar, Dahej SEZ, Vapi, and Vatva GIDC have created a robust environment for manufacturing growth. \nThis has led to increasing demand for:",
         list: [
           "Factory construction in Gujarat",
-          "Industrial shed and PEB building solutions",
+          `Industrial shed and ${renderLink("PEB building solutions", "https://rfinfra.com/services/prefab-building-solutions")}`,
           "Turnkey EPC project execution",
           "Warehouse and logistics infrastructure",
         ],
@@ -3073,7 +3081,7 @@ export const SERVICE_LOCATION = [
         list: [
           "Site planning with production workflow",
           "Civil construction with structural design",
-          "PEB steel structures with fabrication accuracy",
+          `${renderLink("PEB steel structures", "https://rfinfra.com/services/peb-steel-buildings")} with fabrication accuracy`,
           "Execution timelines with operational goals",
         ],
         footer:
@@ -3091,7 +3099,10 @@ export const SERVICE_LOCATION = [
           "PEB steel building design and erection",
           "Structural steel fabrication",
           "Warehouse and storage infrastructure",
-          "Turnkey industrial EPC execution",
+          renderLink(
+            "Turnkey industrial EPC execution",
+            "https://www.rfinfra.com/services/turnkey-industrial-epc-projects",
+          ),
         ],
         footer:
           "By managing these elements together, we reduce coordination gaps and ensure smoother project delivery.",
@@ -3160,7 +3171,7 @@ export const SERVICE_LOCATION = [
           "Factory setup in Gujarat is about more than completing construction; it is about creating infrastructure that supports production, efficiency, and scalability.",
           "At Ridhish Factory Infracon, we deliver factory setup solutions in Gujarat with a focus on execution clarity, structural performance, and long-term industrial use.",
           "If you are planning a factory, industrial shed, or manufacturing unit, the right planning and execution approach can define how efficiently your operations begin and grow.",
-          "Connect with our team to discuss your factory setup project in Gujarat.",
+          `${renderLink("Connect with our team", "https://rfinfra.com/contact-us")} to discuss your factory setup project in Gujarat.`,
         ],
         footer: "",
       },
@@ -3239,7 +3250,7 @@ export const SERVICE_LOCATION = [
         title: "Why PEB Structures Are Preferred in Dahej SEZ?",
         description: "",
         list: [
-          "For industries operating in Dahej, Pre-Engineered Buildings (PEB) have emerged as the desired answer because of their adaptability and overall performance.",
+          `For industries operating in Dahej, ${renderLink("Pre-Engineered Buildings (PEB)", "https://rfinfra.com/services/prefab-building-solutions")} have emerged as the desired answer because of their adaptability and overall performance.`,
           "PEB systems permit higher control over layout, quicker creation timelines, and efficient dealing with of massive spans required for business operations. They are also simpler to combine with process equipment, garage systems, and future growth plans.",
           "For warehouses, processing devices, and business facilities, PEB construction in Dahej SEZ gives a balance of velocity, flexibility, and structural efficiency.",
         ],
@@ -3326,7 +3337,7 @@ export const SERVICE_LOCATION = [
           "In Dahej SEZ, industrial creation is defined by using overall performance, compliance, and execution precision.",
           "At Ridhish Factory Infracon, we supply PEB structure services in Dahej SEZ that are engineered for stressful industrial packages and long-term reliability.",
           "If you are planning a manufacturing unit, warehouse, or business facility in Dahej, the proper structural method can extensively impact both execution timelines and operational performance.",
-          "Connect with our group to speak about your PEB construction requirements in Dahej SEZ, Gujarat.",
+          `${renderLink("Connect with our group", "https://rfinfra.com/contact-us")} to speak about your PEB construction requirements in Dahej SEZ, Gujarat.`,
         ],
         footer: "",
       },
@@ -3400,7 +3411,7 @@ export const SERVICE_LOCATION = [
         title: "The Shift Toward PEB Industrial Sheds in Vapi",
         description: "",
         list: [
-          "Across Vapi, an increasing number of industries are adopting PEB commercial shed construction for its practical benefits.",
+          `Across Vapi, an increasing number of industries are adopting ${renderLink("PEB commercial shed construction", "https://www.rfinfra.com/services/industrial-shed-construction")} for its practical benefits.`,
           "PEB sheds allow quicker task completion, higher structural manage, and more green use of available space. They also provide flexibility for enlargement, which is essential in commercial zones where corporations develop within existing premises.",
           "For manufacturing units, warehouses, and processing facilities, PEB sheds in Vapi, Gujarat, offer an extra adaptable and time-efficient solution compared to standard construction.",
         ],
@@ -3473,7 +3484,7 @@ export const SERVICE_LOCATION = [
           "Industrial shed production in Vapi is not just about including infrastructure, it is about improving how a business operates.",
           "At Ridhish Factory Infracon, we deliver industrial shed construction in Vapi, Gujarat, with a focal point on structural performance, operational efficiency, and long-term usability.",
           "If you are making plans for a factory shed, manufacturing unit, or commercial expansion in Vapi, the right production technique can directly affect both timelines and operational achievement.",
-          "Connect with our group to speak about your industrial shed construction project in Vapi.",
+          `${renderLink("Connect with our group", "https://rfinfra.com/contact-us")} to speak about your industrial shed construction project in Vapi.`,
         ],
         footer: "",
       },
@@ -3537,7 +3548,7 @@ export const SERVICE_LOCATION = [
         description: "",
         list: [
           "Industrial devices in Rajkot are evolving swiftly, and traditional creation strategies regularly fail to keep up with the pace of growth.",
-          "This has led to a strong shift towards Pre-Engineered Buildings (PEB). PEB structures are quicker to install, less complicated to expand, and more appropriate for manufacturing environments in which workflow and machinery placement are important.",
+          `This has led to a strong shift towards ${renderLink("Pre-Engineered Buildings (PEB)", "https://rfinfra.com/services/prefab-building-solutions")}. PEB structures are quicker to install, less complicated to expand, and more appropriate for manufacturing environments in which workflow and machinery placement are important.`,
           "For agencies in Shapar–Veraval, PEB construction in Rajkot gives a practical answer that balances pace, cost control, and structural overall performance.",
         ],
         footer: "",
@@ -3592,8 +3603,7 @@ export const SERVICE_LOCATION = [
       {
         type: "content",
         title: "When You Need a PEB Contractor in Rajkot?",
-        description:
-          "Businesses commonly search for a PEB contractor in Shapar–Veraval when they're:",
+        description: `Businesses commonly search for a ${renderLink("PEB contractor", "https://www.rfinfra.com/service-location/ahmedabad/peb-structure-manufacturer")} in Shapar–Veraval when they're:`,
         list: [
           "Setting up a brand new factory or manufacturing unit",
           "Expanding manufacturing ability",
@@ -3613,7 +3623,7 @@ export const SERVICE_LOCATION = [
           "In a fast-moving commercial hub like Rajkot, infrastructure needs to keep pace with the business boom.",
           "At Ridhish Factory Infracon, we supply PEB construction in Rajkot (Shapar–Veraval) with a focal point on overall performance, scalability, and execution efficiency.",
           "If you're planning a manufacturing facility shed, commercial constructing, or growth assignment, the proper structural approach can immediately affect both your timelines and operational fulfilment.",
-          "Connect with our team to talk about your PEB construction requirements in Rajkot (Shapar–Veraval).",
+          `${renderLink("Connect with our team", "https://rfinfra.com/contact-us")} to talk about your PEB construction requirements in Rajkot (Shapar–Veraval).`,
         ],
         footer: "",
       },
@@ -3691,7 +3701,7 @@ export const SERVICE_LOCATION = [
         title: "The Shift Toward PEB Industrial Sheds in Vadodara",
         description: "",
         list: [
-          "Industries in Vadodara are increasingly selecting PEB business shed construction because of its practical benefits.",
+          `Industries in Vadodara are increasingly selecting ${renderLink("PEB business shed construction", "https://www.rfinfra.com/services/industrial-shed-construction")} because of its practical benefits.`,
           "PEB sheds permit faster creation timelines, better structural optimization, and versatility for growth. They are particularly useful in industrial environments wherein downtime should be minimized, and operational performance is essential.",
           "For manufacturing devices and business facilities, PEB sheds in Vadodara, Gujarat, offer a more adaptable and time-saving solution compared to traditional construction methods.",
         ],
@@ -3763,7 +3773,7 @@ export const SERVICE_LOCATION = [
           "Industrial shed production in Vadodara (Makarpura / Savli) is ready, more than completing a venture, it's miles about creating infrastructure that supports manufacturing, efficiency, and future expansion.",
           "At Ridhish Factory Infracon, we deliver industrial shed construction in Vadodara, Gujarat, with a focus on performance, sturdiness, and execution reliability.",
           "If you are making plans for a factory shed, commercial unit, or growth project, the right creation method can immediately impact your operational efficiency.",
-          "Connect with our crew to discuss your business shed project in Vadodara (Makarpura / Savli).",
+          `${renderLink("Connect with our crew ", "https://rfinfra.com/contact-us")} to discuss your business shed project in Vadodara (Makarpura / Savli).`,
         ],
         footer: "",
       },
@@ -3842,7 +3852,7 @@ export const SERVICE_LOCATION = [
         title: "Growing Demand for PEB Industrial Sheds in Mehsana",
         description: "",
         list: [
-          "Industries are increasingly deciding on PEB industrial sheds in Mehsana, Gujarat, because of their flexibility and faster execution.",
+          `Industries are increasingly deciding on ${renderLink("PEB industrial sheds", "https://www.rfinfra.com/services/industrial-shed-construction")} in Mehsana, Gujarat, because of their flexibility and faster execution.`,
           "PEB systems permit optimized spans, lightweight construction, and scalable layouts, making them best for industries that plan phased boom or future upgrades. Compared to conventional production, PEB sheds lessen production timelines and provide better manipulate over project execution.",
           "For industrial units trying to start operations speedily, PEB shed production in Mehsana gives a practical and green answer.",
         ],
@@ -3913,7 +3923,7 @@ export const SERVICE_LOCATION = [
           "Industrial shed creation in Mehsana isn't pretty much finishing a building; it’s about creating infrastructure that helps manufacturing, efficiency, and destiny expansion.",
           "At Ridhish Factory Infracon, we deliver industrial shed services in Mehsana with a focal point on performance, structural integrity, and execution reliability.",
           "If you are making plans for a manufacturing facility, business unit, or expansion undertaking in Mehsana, the proper shed design and construction method could make an enormous difference.",
-          "Connect with our team to talk about your commercial shed venture in Mehsana, Gujarat.",
+          `${renderLink("Connect with our team", "https://rfinfra.com/contact-us")} to talk about your commercial shed venture in Mehsana, Gujarat.`,
         ],
         footer: "",
       },
