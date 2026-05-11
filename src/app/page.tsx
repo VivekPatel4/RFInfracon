@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import HomeClient from './HomeClient'
 import { GetSeoByPage } from '@/axios/AxiosConfig'
-
 import { constructMetadata } from '@/utils/seo'
+import SEODataRenderer from '@/components/SEO/SEODataRenderer'
 
 export async function generateMetadata(): Promise<Metadata> {
     const seo = await GetSeoByPage('home')
@@ -19,13 +19,9 @@ export default async function Page() {
     
     return (
         <>
-            {seo?.structuredData && (
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: seo.structuredData }}
-                />
-            )}
+            <SEODataRenderer seo={seo} />
             <HomeClient />
         </>
     )
 }
+

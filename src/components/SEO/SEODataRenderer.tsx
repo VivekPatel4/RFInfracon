@@ -7,17 +7,23 @@ interface SEODataRendererProps {
 export default function SEODataRenderer({ seo }: SEODataRendererProps) {
     if (!seo) return null;
 
+    // Use either the standard field names from the SEO model or the meta-prefixed names used in blogs
+    const description = seo.description || seo.metaDescription;
+    const keywords = seo.keywords || seo.metaKeywords;
+    const structuredData = seo.structuredData;
+
     return (
         <>
-            {seo.metaDescription && <meta name="description" content={seo.metaDescription} />}
-            {seo.metaKeywords && <meta name="keywords" content={seo.metaKeywords} />}
+            {description && <meta name="description" content={description} />}
+            {keywords && <meta name="keywords" content={keywords} />}
             {seo.metaTags && <meta name="tags" content={seo.metaTags} />}
-            {seo.structuredData && (
+            {structuredData && (
                 <script
                     type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: seo.structuredData }}
+                    dangerouslySetInnerHTML={{ __html: typeof structuredData === 'string' ? structuredData : JSON.stringify(structuredData) }}
                 />
             )}
         </>
     );
 }
+
