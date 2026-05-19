@@ -148,7 +148,9 @@ const Page = () => {
   const isCarousel = !isAlternative && !isCard && !isCenter;
 
   const mainImage = blog.blogImages?.[0]
-    ? (typeof blog.blogImages[0] === 'object' ? `${process.env.NEXT_PUBLIC_BASE_URL}${blog.blogImages[0].url}` : `${process.env.NEXT_PUBLIC_BASE_URL}${blog.blogImages[0]}`)
+    ? typeof blog.blogImages[0] === "object"
+      ? `${process.env.NEXT_PUBLIC_BASE_URL}${blog.blogImages[0].url}`
+      : `${process.env.NEXT_PUBLIC_BASE_URL}${blog.blogImages[0]}`
     : "/Blog/BlogHeroImage.png";
 
   const formattedDate = new Date(blog.createdAt).toLocaleDateString("en-GB", {
@@ -176,8 +178,11 @@ const Page = () => {
               {blog.blogImages && blog.blogImages.length > 0 ? (
                 <>
                   {blog.blogImages.map((img: any, index: number) => {
-                    const imageUrl = typeof img === 'object' ? img.url : img;
-                    const imageAlt = typeof img === 'object' ? img.imageAlt : `Blog Image ${index + 1}`;
+                    const imageUrl = typeof img === "object" ? img.url : img;
+                    const imageAlt =
+                      typeof img === "object"
+                        ? img.imageAlt
+                        : `Blog Image ${index + 1}`;
                     return (
                       <Image
                         key={index}

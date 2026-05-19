@@ -322,7 +322,8 @@ const page = () => {
                       <Link
                         href={`/blogs/${post.slug}`}
                         suppressHydrationWarning
-                        onClick={() => {
+                        onClick={(e) => {
+                          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
                           window.scrollTo({
                             top: 0,
                             behavior: "smooth",
@@ -343,7 +344,8 @@ const page = () => {
                         <Link
                           href={`/blogs/${post.slug}`}
                           suppressHydrationWarning
-                          onClick={() => {
+                          onClick={(e) => {
+                            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
                             window.scrollTo({
                               top: 0,
                               behavior: "smooth",

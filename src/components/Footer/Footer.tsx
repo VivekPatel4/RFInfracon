@@ -25,7 +25,8 @@ const Footer = () => {
 
   const pathname = usePathname();
 
-  const handleSamePageScroll = (href: string) => {
+  const handleSamePageScroll = (e: React.MouseEvent, href: string) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     if (pathname === href) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -136,7 +137,7 @@ const Footer = () => {
                     <Link
                       href={link.href}
                       suppressHydrationWarning
-                      onClick={() => handleSamePageScroll(link.href)}
+                      onClick={(e) => handleSamePageScroll(e, link.href)}
                       className="text-(--text-light) hover:text-(--text-brand) text-md font-play transition-all duration-300 hover:translate-x-2 inline-block"
                     >
                       {link.name}
@@ -155,8 +156,8 @@ const Footer = () => {
                     <Link
                       href={`/services/${service.slug}`}
                       suppressHydrationWarning
-                      onClick={() =>
-                        handleSamePageScroll(`/services/${service.slug}`)
+                      onClick={(e) =>
+                        handleSamePageScroll(e, `/services/${service.slug}`)
                       }
                       className="text-(--text-light) hover:text-(--text-brand) text-md font-play transition-all duration-300 hover:translate-x-2 inline-block"
                     >
@@ -265,7 +266,7 @@ const Footer = () => {
           suppressHydrationWarning
           className="text-(--text-white) text-lg font-medium font-play"
         >
-          Copyright © {new Date().getFullYear()} Ridhish Factory
+          © {new Date().getFullYear()} Ridhish Factory Infracon Pvt. Ltd.
         </p>
       </div>
     </footer>

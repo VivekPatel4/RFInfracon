@@ -462,7 +462,7 @@ export const serviceData = [
         title: "What defines an appropriately deliberative warehouse?",
         description: [
           `A purposeful warehouse begins with understanding how goods flow within the area. Column spacing, dock layout, floor potential, airflow, right-of-entry to points, and destiny expansion requirements directly affect warehouse design.",
-          "We approach warehouse creation as a process-driven infrastructure venture, integrating ${renderLink("PEB structures", "https://rfinfra.com/service-location/Ahmedabad/peb-structures-in-sanand")}, civil works, flooring, and roofing systems into a single execution plan. This guarantees the warehouse supports day-to-day operations, garage performance, and long-term usability.`,
+          "We approach warehouse creation as a process-driven infrastructure venture, integrating ${renderLink("PEB structures", "https://rfinfra.com/service-location/ahmedabad/peb-structures-in-sanand")}, civil works, flooring, and roofing systems into a single execution plan. This guarantees the warehouse supports day-to-day operations, garage performance, and long-term usability.`,
         ],
       },
       {
@@ -504,7 +504,7 @@ export const serviceData = [
     faq: [
       {
         question: "What is warehouse production?",
-        answer: `${renderLink("Warehouse construction", "https://rfinfra.com/service-location/Ahmedabad/warehouse-construction-company")} includes planning and building commercial garage facilities designed for efficient item handling, racking structures, material movement, and long-term operational use. These systems are usually built using metal or PEB systems for pace and scalability.`,
+        answer: `${renderLink("Warehouse construction", "https://rfinfra.com/service-location/ahmedabad/warehouse-construction-company")} includes planning and building commercial garage facilities designed for efficient item handling, racking structures, material movement, and long-term operational use. These systems are usually built using metal or PEB systems for pace and scalability.`,
       },
       {
         question: "What types of warehouses do you assemble?",
@@ -901,7 +901,7 @@ export const serviceData = [
         title: "What defines a well-engineered industrial shed?",
         description: [
           "A properly constructed industrial shed starts with understanding how the space will be used. Machine placement, material flow, crane movement, ventilation, and maintenance access all influence structural design.",
-          `We approach ${renderLink("industrial shed construction", "https://rfinfra.com/service-location/Ahmedabad/industrial-shed-manufacturer")} as a functional engineering task, integrating structural steel systems with civil foundations, roofing, and utility planning. This ensures the shed supports daily operations efficiently and remains adaptable as production needs evolve.`,
+          `We approach ${renderLink("industrial shed construction", "https://rfinfra.com/service-location/ahmedabad/industrial-shed-manufacturer")} as a functional engineering task, integrating structural steel systems with civil foundations, roofing, and utility planning. This ensures the shed supports daily operations efficiently and remains adaptable as production needs evolve.`,
         ],
       },
       {
@@ -1789,7 +1789,7 @@ export const SERVICE_LOCATION = [
       {
         type: "grid",
         title: "Our PEB Building Services in Changodar",
-        description: `As a depended on ${renderLink("PEB constructing contractor", "https://rfinfra.com/service-location/Ahmedabad/peb-construction-in-vatva-gidc")} in Changodar, we provide complete industrial construction services:`,
+        description: `As a depended on ${renderLink("PEB constructing contractor", "https://rfinfra.com/service-location/ahmedabad/peb-construction-in-vatva-gidc")} in Changodar, we provide complete industrial construction services:`,
         items: [
           {
             title: "PEB Design & Engineering",
@@ -1966,7 +1966,7 @@ export const SERVICE_LOCATION = [
       {
         type: "content",
         title: "Why Industries in Sanand Prefer PEB Structures?",
-        description: `Modern industrial tasks in Sanand are transitioning toward ${renderLink("PEB construction", "https://rfinfra.com/service-location/Ahmedabad/peb-construction-in-kathwada-gidc")} due to operational and execution benefits.`,
+        description: `Modern industrial tasks in Sanand are transitioning toward ${renderLink("PEB construction", "https://rfinfra.com/service-location/ahmedabad/peb-construction-in-kathwada-gidc")} due to operational and execution benefits.`,
         list: [
           "Faster creation timelines (30–50% quicker than RCC)",
           "Large clean span structures for production efficiency",
@@ -2350,7 +2350,7 @@ export const SERVICE_LOCATION = [
       {
         type: "content",
         title: "Why PEB Factory Sheds Are the Practical Choice?",
-        description: `Across Naroda’s business devices, there’s a visible shift in the direction of ${renderLink("pre-engineered building (PEB) sheds", "https://www.rfinfra.com/service-location/Ahmedabad/industrial-shed-manufacturer")}. This isn't always just a fashion; it’s a reaction to actual demanding situations on the floor. PEB structures permit faster set-up, reduced structural load, and better space utilisation. More importantly, they adapt properly to growth projects, where integration with present homes is vital. For manufacturers, this means much less downtime, better format flexibility, and a shape that supports growth in place of restricting it.`,
+        description: `Across Naroda’s business devices, there’s a visible shift in the direction of ${renderLink("pre-engineered building (PEB) sheds", "https://www.rfinfra.com/service-location/ahmedabad/industrial-shed-manufacturer")}. This isn't always just a fashion; it’s a reaction to actual demanding situations on the floor. PEB structures permit faster set-up, reduced structural load, and better space utilisation. More importantly, they adapt properly to growth projects, where integration with present homes is vital. For manufacturers, this means much less downtime, better format flexibility, and a shape that supports growth in place of restricting it.`,
         list: [],
         footer: "",
       },
@@ -2611,7 +2611,7 @@ export const SERVICE_LOCATION = [
         description: "",
         list: [
           "Industrial development in Kathwada is pushed with the aid of organizations that need to scale quickly without long production timelines. Traditional RCC creation frequently slows down in this manner.",
-          `${renderLink("Pre-Engineered Building (PEB) construction", "https://www.rfinfra.com/service-location/Ahmedabad/warehouse-construction-company")} in Kathwada GIDC offers a greater controlled and faster alternative. Steel systems are designed and fabricated in advance, permitting quicker on-site execution at the same time as maintaining structural accuracy.`,
+          `${renderLink("Pre-Engineered Building (PEB) construction", "https://www.rfinfra.com/service-location/ahmedabad/warehouse-construction-company")} in Kathwada GIDC offers a greater controlled and faster alternative. Steel systems are designed and fabricated in advance, permitting quicker on-site execution at the same time as maintaining structural accuracy.`,
           "For growing industries, this translates into faster project completion, earlier operational start, and better cost control.",
         ],
         footer: "",
@@ -2750,7 +2750,7 @@ export const SERVICE_LOCATION = [
       {
         type: "content",
         title: "A Different Approach to Industrial Construction",
-        description: `Many business tasks fail no longer due to bad materials, but due to disconnected execution, wherein civil work, metal structures, and format planning are dealt with one by one. \nIn fact, these elements have to work as one machine. \nOur technique in ${renderLink("industrial construction in Ahmedabad", "https://www.rfinfra.com/service-location/Ahmedabad/industrial-shed-manufacturer")} and Aslali specializes in integrating:`,
+        description: `Many business tasks fail no longer due to bad materials, but due to disconnected execution, wherein civil work, metal structures, and format planning are dealt with one by one. \nIn fact, these elements have to work as one machine. \nOur technique in ${renderLink("industrial construction in Ahmedabad", "https://www.rfinfra.com/service-location/ahmedabad/industrial-shed-manufacturer")} and Aslali specializes in integrating:`,
         list: [
           "Structural layout with operational workflow",
           "Civil foundations with metal erection planning",
