@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Mail, Clock } from "lucide-react";
 import {
   faFacebook,
   faYoutube,
@@ -216,6 +216,30 @@ const Footer = () => {
                     {formatPhoneNumber(info?.phoneNumber || "+91 88662 01010")}
                   </Link>
                 </div>
+
+                {/* Operating Hours */}
+                <div className="flex gap-3 items-center justify-center lg:justify-start group pt-1">
+                  <div className="shrink-0">
+                    <Clock className="w-6 h-6 text-(--text-light) group-hover:text-(--text-brand) transition-colors duration-300" />
+                  </div>
+                  <span className="text-(--text-light) group-hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed">
+                    Mon - Sat: 09:00 AM - 06:00 PM
+                  </span>
+                </div>
+
+                {/* Google Map Embed */}
+                {/* <div className="mt-5 w-full h-36 rounded-lg overflow-hidden relative border border-(--bg-brand-soft) shadow-md hover:shadow-[0px_0px_5.9px_-1px_#B5272C] transition-all duration-300">
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3673.7431201539665!2d72.7644919760377!3d23.018861279181188!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e7d5df2f0cb79%3A0xe54d3dfbb7079051!2sSwastik%20Industrial%20Park!5e0!3m2!1sen!2sin!4v1716124500000!5m2!1sen!2sin"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0 }}
+                    allowFullScreen={false}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    title="RF Infracon Location Map"
+                  ></iframe>
+                </div> */}
               </div>
 
               {/* Newsletter Section */}

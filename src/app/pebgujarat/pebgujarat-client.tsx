@@ -8,46 +8,75 @@ import Achievements from "@/components/ui/Achievements";
 import { statsData } from "@/Constant/Data";
 
 const PebGujaratClient = () => {
-
   const faqs = [
     {
-      question: 'What is the fee for a PEB shape in Ahmedabad?',
-      answer: 'PEB price relies on span, top, load layout, and usage. We provide venture-specific estimates after the requirement discussion.'
+      question: "What is the cost of a PEB building in Ahmedabad?",
+      answer:
+        "PEB building cost depends on span size, building height, structural load requirements, roofing specifications, crane systems, and industrial usage requirements. Every industrial project is different, so pricing is usually estimated after understanding the operational and structural needs.",
     },
     {
-      question: 'Do you manufacture PEB systems in-house?',
-      answer: 'Yes, we\'ve got in-house fabrication to ensure first-rate pace and value manipulation control.'
+      question: "Do you provide complete PEB execution or only fabrication?",
+      answer:
+        "We provide complete turnkey PEB execution including structural design, steel fabrication, civil integration, roofing, cladding, and erection support. This helps reduce coordination gaps and improves overall project efficiency.",
     },
     {
-      question: 'Is PEB suitable for manufacturing facility growth?',
-      answer: 'Yes. PEB homes are ideal for instant enlargement with minimum disruption.'
+      question: "Why are industries shifting toward PEB structures in Gujarat?",
+      answer:
+        "Industries across Gujarat are moving toward PEB structures because they offer faster construction, future scalability, better space optimization, and lower long-term maintenance compared to conventional construction systems.",
     },
     {
-      question: 'Can PEB buildings aid heavy equipment and cranes?',
-      answer: 'Yes. Our PEB systems are engineered for equipment loads, crane systems, ventilation, and commercial operations, primarily based on challenge requirements.'
+      question: "Can PEB buildings support heavy machinery and crane systems?",
+      answer:
+        "Yes. Our PEB structures are engineered according to project-specific industrial requirements including crane load capacity, heavy machinery support, mezzanine integration, ventilation systems, and operational workflow planning.",
     },
     {
-      question: 'Is PEB creation permitted in GIDC and SEZ regions?',
-      answer: 'Yes. PEB buildings are broadly accepted in GIDCs and SEZs. Our team is experienced with neighborhood compliance and execution norms.'
+      question: "Is PEB suitable for warehouse and logistics infrastructure?",
+      answer:
+        "Yes. PEB buildings are highly preferred for warehouse and logistics projects because they provide large clear spans, faster execution, higher storage flexibility, and better movement efficiency for industrial operations.",
     },
     {
-      question: 'Do you offer custom-designed PEB designs?',
-      answer: 'Absolutely. Every PEB shape is custom-designed primarily based on span, height, use, load conditions, and future expansion needs.'
+      question: "How much time does industrial PEB construction usually take?",
+      answer:
+        "PEB construction is generally much faster than traditional RCC construction because structural components are fabricated in advance. The actual timeline depends on project size, span, complexity, and site readiness.",
     },
     {
-      question: 'Is PEB creation appropriate for warehouse and logistics initiatives?',
-      answer: 'Yes. PEB is the preferred choice for warehouses due to its large, clear spans, rapid construction, and flexible design.'
+      question: "Can PEB structures be expanded in the future?",
+      answer:
+        "Yes. One of the biggest advantages of PEB systems is flexibility for future expansion. Additional bays, mezzanine floors, storage areas, or operational sections can be integrated with minimal structural disruption.",
     },
     {
-      question: 'Do you execute PEB initiatives outside Ahmedabad?',
-      answer: 'Yes. We execute PEB tasks across Gujarat, together with Dahej, Vapi, Rajkot, Vadodara, Bavla, and Mehsana.'
-    }
+      question: "Which industrial areas do you commonly serve in Gujarat?",
+      answer:
+        "We execute industrial projects across Ahmedabad, Sanand, Changodar, Vatva GIDC, Naroda GIDC, Bavla, Dahej SEZ, Vapi, Rajkot, Vadodara, Mehsana, and surrounding industrial zones across Gujarat.",
+    },
+    {
+      question: "How is PEB better than traditional RCC construction?",
+      answer:
+        "PEB structures offer faster execution, optimized steel usage, lighter structural load, better layout flexibility, and easier future expansion. This makes them highly suitable for modern industrial and warehouse infrastructure.",
+    },
+    {
+      question:
+        "Do you customize PEB structures according to factory operations?",
+      answer:
+        "Yes. Every industrial project is customized based on machinery layout, production workflow, ventilation planning, movement requirements, operational safety, and future scalability needs.",
+    },
+    {
+      question: "What industries commonly use pre engineered steel buildings?",
+      answer:
+        "PEB structures are widely used in manufacturing, warehousing, logistics, engineering, pharma, food processing, textile, fabrication, and industrial processing sectors.",
+    },
+    {
+      question:
+        "Why choose Ridhish Factory Infracon for industrial PEB projects?",
+      answer:
+        "We focus on practical industrial execution, not just fabrication. Our approach combines engineering, fabrication quality, execution planning, and industrial workflow understanding to deliver infrastructure that performs efficiently for long-term industrial operations.",
+    },
   ];
 
   const handleScrollToQuote = () => {
-    const element = document.getElementById('quote-form-section');
+    const element = document.getElementById("quote-form-section");
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      element.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   };
 
@@ -69,7 +98,7 @@ const PebGujaratClient = () => {
         onQuoteClick={handleScrollToQuote}
       />
     </main>
-  )
-}
+  );
+};
 
-export default PebGujaratClient
+export default PebGujaratClient;

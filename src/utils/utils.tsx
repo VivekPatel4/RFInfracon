@@ -37,14 +37,20 @@ export const RenderLink = ({ text, url }: { text: string; url: string }) => {
   );
 };
 
-export const breadCrumb = (title: string) => {
+export const breadCrumb = (
+  title: string,
+  parentPath = "/services",
+  parentLabel = "Services"
+) => {
   return (
     <span className="space-x-2.5">
-      <Link href="/services" className="hover:text-brand transition-colors">
-        Services
+      <Link href={parentPath} className="hover:text-brand transition-colors">
+        {parentLabel}
       </Link>
       <span>{">"}</span>
       <span>{title}</span>
     </span>
   );
 };
+
+

@@ -32,7 +32,8 @@ const VideoSlide = ({ desktopSrc, mobileSrc }: { desktopSrc?: string; mobileSrc?
             loop
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
+            poster="/og-image.png"
             className="w-full h-full object-cover"
         >
             {mobileSrc && (
@@ -67,7 +68,8 @@ const HeroSection = () => {
                         loop
                         muted
                         playsInline
-                        preload="auto"
+                        preload="metadata"
+                        poster="/og-image.png"
                         className="w-full h-full object-cover"
                     >
                         <source src="/home/herovideo3.mp4" type="video/mp4" />
@@ -179,9 +181,9 @@ const HeroSection = () => {
                                     Contact Us <ArrowRight className="w-5 h-5" />
                                 </button>
                             </Link>
-                            <button className="cursor-pointer w-full sm:w-64 xl:w-64 h-14 border border-(--border-light) text-(--text-white) hover:bg-white/10 font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide hover:scale-105 duration-300">
+                                <button className="cursor-pointer w-full sm:w-64 xl:w-64 h-14 border border-(--border-light) text-(--text-white) hover:bg-white/10 font-bold flex items-center justify-center gap-2 transition-all uppercase text-base tracking-wide hover:scale-105 duration-300">
                                 <PlayCircle className="w-5 h-5" /> Watch Video
-                            </button>
+                                </button>
                         </div>
                     </div>
                 </div>

@@ -1,4 +1,5 @@
 import HeroSection from "@/components/home/HeroSection";
+import TrustBadgeStrip from "@/components/home/TrustBadgeStrip";
 import AboutSection from "@/components/home/AboutSection";
 import ServicesSection from "@/components/Layout/ServicesSection";
 import ProjectsSection from "@/components/home/ProjectsSection";
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <main>
       <HeroSection />
+      {/* <TrustBadgeStrip /> */}
       <AboutSection />
       <ServicesSection title="Our Industrial Construction" services={serviceData} />
       <WhyChooseUsSection />

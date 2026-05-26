@@ -41,6 +41,75 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${play.variable} ${openSans.variable}`}>
       <head>
+        {/* Schema.org Structured Data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "LocalBusiness",
+                "@id": "https://www.rfinfra.com/#localbusiness",
+                "name": "Ridhish Factory Infracon Pvt. Ltd.",
+                "alternateName": "RF Infracon",
+                "url": "https://www.rfinfra.com",
+                "logo": "https://www.rfinfra.com/footer/logo.svg",
+                "image": "https://www.rfinfra.com/og-image.png",
+                "description": "Ridhish Factory Infracon is a premier industrial construction company specializing in engineered PEB structures, manufacturing units, and turnkey projects.",
+                "telephone": "+91 88662 01010",
+                "email": "info@rfinfra.com",
+                "priceRange": "$$$",
+                "address": {
+                  "@type": "PostalAddress",
+                  "streetAddress": "A-28-29, Swastik Ind Park, Kuha Daskroi",
+                  "addressLocality": "Ahmedabad",
+                  "addressRegion": "Gujarat",
+                  "postalCode": "382433",
+                  "addressCountry": "IN"
+                },
+                "geo": {
+                  "@type": "GeoCoordinates",
+                  "latitude": 23.0189,
+                  "longitude": 72.7667
+                },
+                "openingHoursSpecification": {
+                  "@type": "OpeningHoursSpecification",
+                  "dayOfWeek": [
+                    "Monday",
+                    "Tuesday",
+                    "Wednesday",
+                    "Thursday",
+                    "Friday",
+                    "Saturday"
+                  ],
+                  "opens": "09:00",
+                  "closes": "18:00"
+                },
+                "sameAs": [
+                  "https://www.facebook.com/rfinfracon",
+                  "https://www.youtube.com/@PEBFactoryGuru",
+                  "https://www.linkedin.com/company/rfinfracon/",
+                  "https://www.instagram.com/rfinfracon/"
+                ]
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "@id": "https://www.rfinfra.com/#organization",
+                "name": "Ridhish Factory Infracon Pvt. Ltd.",
+                "url": "https://www.rfinfra.com",
+                "logo": "https://www.rfinfra.com/footer/logo.svg",
+                "sameAs": [
+                  "https://www.facebook.com/rfinfracon",
+                  "https://www.youtube.com/@PEBFactoryGuru",
+                  "https://www.linkedin.com/company/rfinfracon/",
+                  "https://www.instagram.com/rfinfracon/"
+                ]
+              }
+            ])
+          }}
+        />
+
         {/* Google Analytics */}
         <Script
           async

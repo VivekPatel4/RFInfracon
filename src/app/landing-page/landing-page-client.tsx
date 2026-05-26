@@ -1,40 +1,45 @@
 "use client";
 
-import HeroSection from '@/components/LandingPage/HeroSection'
-import Achievements from '@/components/ui/Achievements'
-import CallToActionSection from '@/components/Layout/CallToActionSection';
-import FAQSection from '@/components/Layout/FAQSection';
-import ServicesAndIndustries from '@/components/LandingPage/ServicesAndIndustries';
-import { statsData } from '@/Constant/Data';
+import HeroSection from "@/components/LandingPage/HeroSection";
+import Achievements from "@/components/ui/Achievements";
+import CallToActionSection from "@/components/Layout/CallToActionSection";
+import FAQSection from "@/components/Layout/FAQSection";
+import { statsData } from "@/Constant/Data";
+import ServicesAndIndustries from "@/components/LandingPage/ServicesAndIndustries";
 
 const LandingPageClient = () => {
   const faqs = [
     {
-      question: 'What is the cost of PEB structure construction in Ahmedabad?',
-      answer: 'PEB structure cost depends on span, height, load requirements, roofing specification, and site conditions. We provide custom estimates after understanding your factory or warehouse needs.'
+      question: "What is the cost of PEB structure construction in Ahmedabad?",
+      answer:
+        "PEB structure cost depends on span, height, load requirements, roofing specification, and site conditions. We provide custom estimates after understanding your factory or warehouse needs.",
     },
     {
-      question: 'Do you provide turnkey factory construction services?',
-      answer: 'Yes. We offer complete turnkey industrial EPC projects, including design, civil works, PEB structure, fabrication, erection, and coordination.'
+      question: "Do you provide turnkey factory construction services?",
+      answer:
+        "Yes. We offer complete turnkey industrial EPC projects, including design, civil works, PEB structure, fabrication, erection, and coordination.",
     },
     {
-      question: 'Which industrial areas do you serve in Gujarat?',
-      answer: 'We actively execute projects in Ahmedabad, Changodar, Sanand, Vatva GIDC, Naroda GIDC, Bavla, Dahej SEZ, Vapi, Rajkot, Vadodara, and Mehsana.'
+      question: "Which industrial areas do you serve in Gujarat?",
+      answer:
+        "We actively execute projects in Ahmedabad, Changodar, Sanand, Vatva GIDC, Naroda GIDC, Bavla, Dahej SEZ, Vapi, Rajkot, Vadodara, and Mehsana.",
     },
     {
-      question: 'How long does PEB construction take?',
-      answer: 'Most PEB projects are completed 30–50% faster than conventional construction, depending on size and complexity.'
+      question: "How long does PEB construction take?",
+      answer:
+        "Most PEB projects are completed 30–50% faster than conventional construction, depending on size and complexity.",
     },
     {
-      question: 'Do you handle approvals and compliance?',
-      answer: 'We design structures aligned with GIDC, SEZ, and industrial compliance norms, supporting smoother approvals.'
-    }
+      question: "Do you handle approvals and compliance?",
+      answer:
+        "We design structures aligned with GIDC, SEZ, and industrial compliance norms, supporting smoother approvals.",
+    },
   ];
 
   const handleScrollToQuote = () => {
-    const element = document.getElementById('quote-form-section');
+    const element = document.getElementById("quote-form-section");
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      element.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   };
 
@@ -50,13 +55,13 @@ const LandingPageClient = () => {
       <FAQSection faqs={faqs} />
       <CallToActionSection
         className={"lg:px-12!"}
-        title='Ready to Start Your Industrial Project'
-        description='Whether you are planning a factory shed, warehouse, or turnkey industrial project, Ridhish Factory Infracon delivers execution with accountability and engineering precision.'
-        ButtonName='Get a Free Quote Today'
+        title="Ready to Start Your Industrial Project"
+        description="Whether you are planning a factory shed, warehouse, or turnkey industrial project, Ridhish Factory Infracon delivers execution with accountability and engineering precision."
+        ButtonName="Get a Free Quote Today"
         onQuoteClick={handleScrollToQuote}
       />
     </main>
-  )
-}
+  );
+};
 
-export default LandingPageClient
+export default LandingPageClient;

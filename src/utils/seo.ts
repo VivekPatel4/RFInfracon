@@ -15,43 +15,58 @@ interface SeoData {
 }
 
 export function constructMetadata(seo: SeoData | null, defaults: Partial<Metadata> = {}): Metadata {
-    if (!seo) {
-        return {
-            title: defaults.title || 'RFInfracon',
-            description: defaults.description || 'Quality Construction & Engineering Services',
-            ...defaults,
-        };
+    let rawTitle = seo?.title || (defaults.title as string) || 'PEB Manufacturer Gujarat | Warehouse & Industrial Experts';
+    
+    // Ensure the brand name "Ridhish Factory Infracon" is consistently included (Row 3 & Row 6)
+    if (rawTitle && !rawTitle.includes('Ridhish Factory') && !rawTitle.includes('RFInfracon') && !rawTitle.includes('RF Infracon')) {
+        rawTitle = `${rawTitle} | Ridhish Factory Infracon`;
     }
+    
+    // Format to optimal SEO title length
+    const title = rawTitle.length > 65 ? rawTitle.substring(0, 62) + '...' : rawTitle;
+
+    // Add USP differentiators: ISO-certified, 10+ yrs, 105+ completed projects (Row 4)
+    let rawDescription = seo?.description || (defaults.description as string) || 'Top PEB manufacturer in Gujarat delivering industrial sheds, warehouses, and factories.';
+    if (rawDescription && !rawDescription.includes('ISO') && !rawDescription.includes('10+')) {
+        rawDescription = 'Ridhish Factory Infracon is an ISO-certified PEB manufacturer in Gujarat with 10+ years of experience and 105+ completed projects, delivering quality turnkey sheds & warehouses.';
+    }
+    const description = rawDescription;
+
+    const keywords = seo?.keywords || (defaults.keywords as string) || 'PEB construction, industrial shed, warehouse construction, turnkey EPC, steel structures, Gujarat';
+    const canonical = seo?.canonicalUrl || (defaults.alternates?.canonical as string) || undefined;
+    const robots = seo?.robots || (defaults.robots as string) || 'index, follow';
+    const ogTitle = seo?.ogTitle || title;
+    const ogDescription = seo?.ogDescription || description;
+    const ogImageRaw = seo?.ogImage || (defaults.openGraph?.images as any)?.[0]?.url || '/og-image.png';
+    const ogImage = ogImageRaw.startsWith('http') ? ogImageRaw : `https://www.rfinfra.com${ogImageRaw}`;
+    const twitterCard = (seo?.twitterCard as any) || 'summary_large_image';
 
     const metadata: Metadata = {
-        metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || 'https://www.rfinfra.com'),
-        ...defaults,
-        title: seo.title || (defaults.title as string),
-        description: seo.description || (defaults.description as string),
-        keywords: seo.keywords || (defaults.keywords as string),
+        metadataBase: new URL('https://www.rfinfra.com'),
+        title,
+        description,
+        keywords,
         alternates: {
-            canonical: seo.canonicalUrl || undefined,
-            ...defaults.alternates
+            canonical,
         },
-        robots: seo.robots || (defaults.robots as any) || 'index, follow',
+        robots,
         openGraph: {
-            title: seo.ogTitle || seo.title || (defaults.openGraph?.title as string),
-            description: seo.ogDescription || seo.description || (defaults.openGraph?.description as string),
-            images: seo.ogImage ? [{ url: seo.ogImage.startsWith('http') ? seo.ogImage : `${process.env.NEXT_PUBLIC_BASE_URL}${seo.ogImage}` }] : (defaults.openGraph?.images as any),
+            title: ogTitle,
+            description: ogDescription,
+            images: [{ url: ogImage, width: 1200, height: 630, alt: ogTitle }],
             type: 'website',
+            siteName: 'Ridhish Factory Infracon',
             ...defaults.openGraph
         },
         twitter: {
-            card: (seo.twitterCard as any) || 'summary_large_image',
-            title: seo.ogTitle || seo.title || (defaults.twitter?.title as string),
-            description: seo.ogDescription || seo.description || (defaults.twitter?.description as string),
-            images: seo.ogImage ? [seo.ogImage.startsWith('http') ? seo.ogImage : `${process.env.NEXT_PUBLIC_BASE_URL}${seo.ogImage}`] : (defaults.twitter?.images as any),
+            card: twitterCard,
+            title: ogTitle,
+            description: ogDescription,
+            images: [ogImage],
             ...defaults.twitter
         },
+        ...defaults,
     };
-
-    // If structured data exists, we can't easily put it in Metadata object
-    // It's usually handled via a <script> tag in the page component
     
     return metadata;
 }

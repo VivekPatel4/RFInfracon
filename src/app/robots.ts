@@ -7,24 +7,11 @@ export default function robots(): MetadataRoute.Robots {
         rules: [
             {
                 userAgent: '*',
-                allow: [
-                    '/',
-                    '/services/',
-                    '/products/',
-                    '/industries/',
-                    '/projects/',
-                    '/service-location',
-                    '/blogs/',
-                    '/industrial-served/',
-                    '/_next/',
-                ],
+                allow: '/',
                 disallow: [
                     '/api/',
                     '/admin/',
                     '/login/',
-                    '/checkout/',
-                    '/cart/',
-                    '/thank-you/',
                 ],
             },
         ],

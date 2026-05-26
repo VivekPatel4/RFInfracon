@@ -1,47 +1,51 @@
-"use client"
-import ServiceDetailContentSection from '@/components/services/ServiceDetailContentSection';
-import Banner from '@/components/ui/Banner';
-import FAQSection from '@/components/Layout/FAQSection';
-import CallToActionSection from '@/components/Layout/CallToActionSection';
-import { breadCrumb } from '@/utils/utils';
+"use client";
+import ServiceDetailContentSection from "@/components/services/ServiceDetailContentSection";
+import Banner from "@/components/ui/Banner";
+import FAQSection from "@/components/Layout/FAQSection";
+import CallToActionSection from "@/components/Layout/CallToActionSection";
+import { breadCrumb } from "@/utils/utils";
 
 interface ServiceDetailClientProps {
-    service: any;
+  service: any;
 }
 
-export default function ServiceDetailClient({ service }: ServiceDetailClientProps) {
-    if (!service) {
-        return (
-            <main className="flex min-h-screen flex-col items-center justify-center">
-                <h2 className="text-2xl font-bold">Service Not Found</h2>
-            </main>
-        );
-    }
-
-    const images = service.image || [];
-
+export default function ServiceDetailClient({
+  service,
+}: ServiceDetailClientProps) {
+  if (!service) {
     return (
-        <main className="flex min-h-screen flex-col items-center justify-between">
-            <Banner breadcrumb='OUR SERVICES'
-                children={
-                    <>
-                        <h1 className="text-2xl sm:text-4xl xl:text-5xl max-w-[90%] font-bold leading-tight mb-4 md:mb-5">
-                            <span className="text-(--text-white)">{service.subTitle}</span>
-                        </h1>
-                        <p className="text-base font-normal">{breadCrumb(service.title)}</p>
-                    </>
-                }
-                backgroundImage="/Service/service-detail-hero-bg.png" />
-
-            <ServiceDetailContentSection
-                serviceName={service.title}
-                description={service.description}
-                textDescription={service.textDescription}
-                images={images}
-                content={service.content}
-            />
-            <FAQSection faqs={service.faq || []} />
-            <CallToActionSection />
-        </main>
+      <main className="flex min-h-screen flex-col items-center justify-center">
+        <h2 className="text-2xl font-bold">Service Not Found</h2>
+      </main>
     );
+  }
+
+  const images = service.image || [];
+
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-between">
+      <Banner
+        breadcrumb="OUR SERVICES"
+        children={
+          <>
+            <h1 className="text-2xl sm:text-4xl xl:text-5xl max-w-[90%] font-bold leading-tight mb-4 md:mb-5">
+              <span className="text-(--text-white)">{service.subTitle}</span>
+            </h1>
+            <p className="text-base font-normal">{breadCrumb(service.title)}</p>
+          </>
+        }
+        backgroundImage="/Service/service-detail-hero-bg.png"
+      />
+
+      <ServiceDetailContentSection
+        serviceName={service.title}
+        description={service.description}
+        textDescription={service.textDescription}
+        images={images}
+        content={service.content}
+      />
+      <FAQSection faqs={service.faq || []} />
+      <CallToActionSection />
+    </main>
+  );
 }

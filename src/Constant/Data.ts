@@ -156,7 +156,7 @@ export const serviceData = [
           "PEB Plus should be considered when long-term performance, growth readiness, and integrated execution are key project priorities.",
       },
     ],
-    image: ["/Service/service-7.jpg"],
+    image: ["/Service/1774532411987-141692851.jpg"],
     slug: "peb-plus",
   },
   {
@@ -308,7 +308,7 @@ export const serviceData = [
           "PEB Precast should be considered when prioritizing speed, high-quality craftsmanship, and reduced site construction.",
       },
     ],
-    image: ["/Service/service-4.png"],
+    image: ["/Service/1774532388121-580561544.jpg"],
     slug: "peb-precast",
   },
   {
@@ -434,7 +434,7 @@ export const serviceData = [
     image: [
       "/Service/service-1.png",
       "/Service/service-2.png",
-      "/Service/service-4.png",
+      "/Service/1774532411987-141692851.jpg",
     ],
     slug: "peb-steel-buildings",
   },
@@ -1121,7 +1121,7 @@ export const serviceData = [
           "Turnkey EPC is appropriate when the purchaser wishes reduced coordination effort, faster execution, and a single responsible partner for business development.",
       },
     ],
-    image: ["/Service/service-5.jpg"],
+    image: ["/Service/1770703231355-879201134.jpg"],
     slug: "turnkey-industrial-epc-projects",
   },
 ];
