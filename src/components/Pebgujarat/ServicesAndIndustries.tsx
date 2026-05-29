@@ -475,7 +475,7 @@ const ServicesAndIndustries = () => {
       {/* WHY INDUSTRIES PREFER PEB ? */}
       <div className="text-center mb-16 space-y-3">
         <h2 className="text-3xl md:text-4xl font-bold font-play text-(--text-secondary)">
-          Why Industries Prefer PEB ?
+          Why Industries Are Choosing PEB Structures?
         </h2>
         {/* <p className="max-w-7xl font-opensans mx-auto text-(--text-secondary) text-lg">
           Modern industrial construction demands more than steel fabrication. It
@@ -502,9 +502,9 @@ const ServicesAndIndustries = () => {
         {/* Right Side: Text & Bullet Points */}
         <div className="space-y-6">
           <div className="space-y-4">
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold font-play text-(--text-secondary)">
+            {/* <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold font-play text-(--text-secondary)">
               Why Industries Are Choosing PEB Structures?
-            </h2>
+            </h2> */}
             <p className="text-sm sm:text-base font-opensans text-(--text-muted) leading-relaxed">
               Industrial businesses today need faster project completion,
               scalable infrastructure, and better construction efficiency.
@@ -547,6 +547,14 @@ const ServicesAndIndustries = () => {
                 </span>
               </div>
             ))}
+          </div>
+          <div className="sm:max-w-2xl mx-auto flex items-center mt-6 sm:mt-6 ">
+            <Link
+              href="/contact-us"
+              className="group inline-flex items-center gap-2 px-6 py-3 bg-(--primary-background) text-white font-opensans font-semibold rounded-md hover:bg-(--text-brand) transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105"
+            >
+              Contact Us
+            </Link>
           </div>
         </div>
       </div>

@@ -30,7 +30,12 @@ export const metadata: Metadata = {
   robots: "index, follow",
   icons: {
     icon: "/favicon.svg"
-  }
+  },
+  verification: {
+    other: {
+      "msvalidate.01": ["9D82ABDE38A599A124A7FCB1AB020BA9"],
+    },
+  },
 };
 
 export default function RootLayout({
