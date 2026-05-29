@@ -11,7 +11,6 @@ import "@fortawesome/fontawesome-svg-core/styles.css";
 
 config.autoAddCss = false;
 
-
 const play = Play({
   variable: "--font-play",
   subsets: ["latin"],
@@ -29,7 +28,7 @@ export const metadata: Metadata = {
   description: "RFInfracon",
   robots: "index, follow",
   icons: {
-    icon: "/favicon.svg"
+    icon: "/favicon.svg",
   },
   verification: {
     other: {
@@ -46,6 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${play.variable} ${openSans.variable}`}>
       <head>
+        <meta name="msvalidate.01" content="9D82ABDE38A599A124A7FCB1AB020BA9" />
         {/* Schema.org Structured Data */}
         <script
           type="application/ld+json"
@@ -55,63 +55,64 @@ export default function RootLayout({
                 "@context": "https://schema.org",
                 "@type": "LocalBusiness",
                 "@id": "https://www.rfinfra.com/#localbusiness",
-                "name": "Ridhish Factory Infracon Pvt. Ltd.",
-                "alternateName": "RF Infracon",
-                "url": "https://www.rfinfra.com",
-                "logo": "https://www.rfinfra.com/footer/logo.svg",
-                "image": "https://www.rfinfra.com/og-image.png",
-                "description": "Ridhish Factory Infracon is a premier industrial construction company specializing in engineered PEB structures, manufacturing units, and turnkey projects.",
-                "telephone": "+91 88662 01010",
-                "email": "info@rfinfra.com",
-                "priceRange": "$$$",
-                "address": {
+                name: "Ridhish Factory Infracon Pvt. Ltd.",
+                alternateName: "RF Infracon",
+                url: "https://www.rfinfra.com",
+                logo: "https://www.rfinfra.com/footer/logo.svg",
+                image: "https://www.rfinfra.com/og-image.png",
+                description:
+                  "Ridhish Factory Infracon is a premier industrial construction company specializing in engineered PEB structures, manufacturing units, and turnkey projects.",
+                telephone: "+91 88662 01010",
+                email: "info@rfinfra.com",
+                priceRange: "$$$",
+                address: {
                   "@type": "PostalAddress",
-                  "streetAddress": "A-28-29, Swastik Ind Park, Kuha Daskroi",
-                  "addressLocality": "Ahmedabad",
-                  "addressRegion": "Gujarat",
-                  "postalCode": "382433",
-                  "addressCountry": "IN"
+                  streetAddress: "A-28-29, Swastik Ind Park, Kuha Daskroi",
+                  addressLocality: "Ahmedabad",
+                  addressRegion: "Gujarat",
+                  postalCode: "382433",
+                  addressCountry: "IN",
                 },
-                "geo": {
+                geo: {
                   "@type": "GeoCoordinates",
-                  "latitude": 23.0189,
-                  "longitude": 72.7667
+                  latitude: 23.0189,
+                  longitude: 72.7667,
                 },
-                "openingHoursSpecification": {
+                openingHoursSpecification: {
                   "@type": "OpeningHoursSpecification",
-                  "dayOfWeek": [
+                  dayOfWeek: [
                     "Monday",
                     "Tuesday",
                     "Wednesday",
                     "Thursday",
                     "Friday",
-                    "Saturday"
+                    "Saturday",
                   ],
-                  "opens": "09:00",
-                  "closes": "18:00"
+                  opens: "09:00",
+                  closes: "18:00",
                 },
-                "sameAs": [
+                sameAs: [
                   "https://www.facebook.com/rfinfracon",
                   "https://www.youtube.com/@PEBFactoryGuru",
                   "https://www.linkedin.com/company/rfinfracon/",
-                  "https://www.instagram.com/rfinfracon/"
-                ]
+                  "https://www.instagram.com/rfinfracon/",
+                ],
               },
               {
                 "@context": "https://schema.org",
                 "@type": "Organization",
                 "@id": "https://www.rfinfra.com/#organization",
-                "name": "Ridhish Factory Infracon Pvt. Ltd.",
-                "url": "https://www.rfinfra.com",
-                "logo": "https://www.rfinfra.com/footer/logo.svg",
-                "sameAs": [
+                name: "Ridhish Factory Infracon Pvt. Ltd.",
+                url: "https://www.rfinfra.com",
+                logo: "https://www.rfinfra.com/footer/logo.svg",
+                sameAs: [
                   "https://www.facebook.com/rfinfracon",
                   "https://www.youtube.com/@PEBFactoryGuru",
                   "https://www.linkedin.com/company/rfinfracon/",
-                  "https://www.instagram.com/rfinfracon/"
-                ]
-              }
-            ])
+                  "https://www.instagram.com/rfinfracon/",
+                ],
+              },
+            ]),
           }}
         />
 
@@ -151,10 +152,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body
-        suppressHydrationWarning
-        className={`antialiased font-play`}
-      >
+      <body suppressHydrationWarning className={`antialiased font-play`}>
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
