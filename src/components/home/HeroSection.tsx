@@ -1,159 +1,228 @@
-'use client';
-import React from 'react';
-import { ArrowRight, PlayCircle, ChevronLeft, ChevronRight } from 'lucide-react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Pagination, Navigation } from 'swiper/modules';
-import Image from 'next/image';
-import { useSelector } from 'react-redux';
-import { RootState } from '../../store/store';
-import 'swiper/css';
-import 'swiper/css/pagination';
-import 'swiper/css/navigation';
+"use client";
+import React from "react";
+import {
+  ArrowRight,
+  PlayCircle,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import Image from "next/image";
+import { useSelector } from "react-redux";
+import { RootState } from "../../store/store";
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
 
-const VideoSlide = ({ desktopSrc, mobileSrc }: { desktopSrc?: string; mobileSrc?: string }) => {
-    const videoRef = React.useRef<HTMLVideoElement>(null);
+const VideoSlide = ({
+  desktopSrc,
+  mobileSrc,
+}: {
+  desktopSrc?: string;
+  mobileSrc?: string;
+}) => {
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+  const [isVideoLoaded, setIsVideoLoaded] = React.useState(false);
 
-    React.useEffect(() => {
-        if (videoRef.current) {
-            videoRef.current.load(); // Force reload to ensure sources are picked up
-            const playPromise = videoRef.current.play();
-            if (playPromise !== undefined) {
-                playPromise.catch((error) => {
-                    console.log("Auto-play was prevented:", error);
-                });
-            }
-        }
-    }, [desktopSrc, mobileSrc]);
+  React.useEffect(() => {
+    setIsVideoLoaded(false); // Reset on source change
+    if (videoRef.current) {
+      videoRef.current.load(); // Force reload to ensure sources are picked up
+      const playPromise = videoRef.current.play();
+      if (playPromise !== undefined) {
+        playPromise.catch((error) => {
+          console.log("Auto-play was prevented:", error);
+        });
+      }
+    }
+  }, [desktopSrc, mobileSrc]);
 
-    return (
-        <video
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            poster="/og-image.png"
-            className="w-full h-full object-cover"
-        >
-            {mobileSrc && (
-                <source
-                    src={`${process.env.NEXT_PUBLIC_BASE_URL}${mobileSrc}`}
-                    type="video/mp4"
-                    media="(max-width: 768px)"
-                />
-            )}
-            {desktopSrc && (
-                <source
-                    src={`${process.env.NEXT_PUBLIC_BASE_URL}${desktopSrc}`}
-                    type="video/mp4"
-                />
-            )}
-        </video>
-    );
+  return (
+    <div className="relative w-full h-full">
+      {!isVideoLoaded && (
+        <div className="absolute inset-0 flex items-center justify-center bg-white z-20">
+          <div className="w-10 h-10 border-[3px] border-[#EBCDCF] border-t-[#ba2028] rounded-full animate-spin"></div>
+        </div>
+      )}
+      <video
+        ref={videoRef}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        poster=""
+        onLoadedData={() => setIsVideoLoaded(true)}
+        className="w-full h-full object-cover"
+      >
+        {mobileSrc && (
+          <source
+            src={`${process.env.NEXT_PUBLIC_BASE_URL}${mobileSrc}`}
+            type="video/mp4"
+            media="(max-width: 768px)"
+          />
+        )}
+        {desktopSrc && (
+          <source
+            src={`${process.env.NEXT_PUBLIC_BASE_URL}${desktopSrc}`}
+            type="video/mp4"
+          />
+        )}
+      </video>
+    </div>
+  );
+};
+
+const ImageSlide = ({
+  src,
+  className,
+  alt,
+  priority,
+}: {
+  src: string;
+  className?: string;
+  alt: string;
+  priority?: boolean;
+}) => {
+  const [isImageLoaded, setIsImageLoaded] = React.useState(false);
+  return (
+    <div className={`w-full h-full relative ${className || ""}`}>
+      {!isImageLoaded && (
+        <div className="absolute inset-0 flex items-center justify-center bg-white z-20">
+          <div className="w-10 h-10 border-[3px] border-[#EBCDCF] border-t-[#ba2028] rounded-full animate-spin"></div>
+        </div>
+      )}
+      <Image
+        src={src}
+        className="w-full h-full object-cover"
+        alt={alt}
+        fill
+        unoptimized
+        priority={priority}
+        onLoad={() => setIsImageLoaded(true)}
+      />
+    </div>
+  );
 };
 
 const HeroSection = () => {
-    const { banners } = useSelector((state: RootState) => state.banner);
-    const [prevEl, setPrevEl] = React.useState<HTMLElement | null>(null);
-    const [nextEl, setNextEl] = React.useState<HTMLElement | null>(null);
+  const { banners } = useSelector((state: RootState) => state.banner);
+  const [prevEl, setPrevEl] = React.useState<HTMLElement | null>(null);
+  const [nextEl, setNextEl] = React.useState<HTMLElement | null>(null);
+  const [defaultVideoLoaded, setDefaultVideoLoaded] = React.useState(false);
 
-    return (
-        <section className="relative w-full h-auto min-h-[600px] xl:h-[800px] flex items-center overflow-hidden">
-            {/* Default Video Background - Always present to prevent white flash */}
-            <div className="absolute inset-0 z-0">
-                <div className="relative w-full h-full">
-                    <video
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        preload="metadata"
-                        poster="/og-image.png"
-                        className="w-full h-full object-cover"
-                    >
-                        <source src="/home/herovideo3.mp4" type="video/mp4" />
-                    </video>
-                    {/* <div className="absolute inset-0 bg-black/60"></div> */}
-                </div>
-            </div>
-
-            {/* Swiper Overlay - Only rendered when API data is available */}
-            {banners && banners.length > 0 && (
-                <div className="absolute inset-0 z-0 group">
-                    <Swiper
-                        spaceBetween={0}
-                        centeredSlides={true}
-                        slidesPerView={1}
-                        loop={true}
-                        autoplay={{
-                            delay: 5000,
-                            disableOnInteraction: false,
-                        }}
-                        pagination={{
-                            clickable: true,
-                        }}
-                        navigation={{
-                            prevEl,
-                            nextEl,
-                        }}
-                        allowTouchMove={true}
-                        preventInteractionOnTransition={true}
-                        observer={true}
-                        observeParents={true}
-                        breakpoints={{
-                            768: {
-                                allowTouchMove: false,
-                                simulateTouch: false,
-                            },
-                        }}
-                        modules={[Autoplay, Pagination, Navigation]}
-                        className="w-full h-full"
-                        style={{
-                            '--swiper-pagination-color': '#ba2028',
-                        } as React.CSSProperties}
-                    >
-                        {banners.map((banner, index) => (
-                            <SwiperSlide key={banner._id || index}>
-                                <div className="relative w-full h-full">
-                                    {(banner.desktopImage?.toLowerCase().endsWith('.mp4') || banner.mobileImage?.toLowerCase().endsWith('.mp4')) ? (
-                                        <VideoSlide
-                                            desktopSrc={banner.desktopImage}
-                                            mobileSrc={banner.mobileImage}
-                                        />
-                                    ) : (
-                                        <div className="w-full h-full relative">
-                                            <Image
-                                                src={`${process.env.NEXT_PUBLIC_BASE_URL}${banner.desktopImage}`}
-                                                className="hidden md:block w-full h-full object-cover"
-                                                alt="Hero Banner"
-                                                fill
-                                                unoptimized
-                                            />
-                                            <Image
-                                                src={`${process.env.NEXT_PUBLIC_BASE_URL}${banner.mobileImage || banner.desktopImage}`}
-                                                className="block md:hidden w-full h-full object-cover"
-                                                alt="Hero Banner"
-                                                fill
-                                                unoptimized
-                                            />
-                                        </div>
-                                    )}
-                                    {/* <div className="absolute inset-0 bg-black/60"></div> */}
-                                </div>
-                            </SwiperSlide>
-                        ))}
-                    </Swiper>
-                    <div ref={setPrevEl} className="swiper-custom-prev absolute left-4 top-1/2 z-10 -translate-y-1/2 cursor-pointer hidden md:flex items-center justify-center w-12 h-12 rounded-full border border-white/30 bg-black/20 text-white backdrop-blur-sm hover:bg-black/40 transition-all opacity-0 group-hover:opacity-100 duration-300">
-                        <ChevronRight className="w-6 h-6 rotate-180" />
-                    </div>
-                    <div ref={setNextEl} className="swiper-custom-next absolute right-4 top-1/2 z-10 -translate-y-1/2 cursor-pointer hidden md:flex items-center justify-center w-12 h-12 rounded-full border border-white/30 bg-black/20 text-white backdrop-blur-sm hover:bg-black/40 transition-all opacity-0 group-hover:opacity-100 duration-300">
-                        <ChevronRight className="w-6 h-6" />
-                    </div>
-                </div>
+  return (
+    <section className="relative w-full h-auto min-h-[600px] xl:h-[800px] flex items-center overflow-hidden">
+      {/* Default Video Background - Only rendered when no banners are available */}
+      {(!banners || banners.length === 0) && (
+        <div className="absolute inset-0 z-0">
+          <div className="relative w-full h-full">
+            {!defaultVideoLoaded && (
+              <div className="absolute inset-0 flex items-center justify-center bg-white z-20">
+                <div className="w-10 h-10 border-[3px] border-[#EBCDCF] border-t-[#ba2028] rounded-full animate-spin"></div>
+              </div>
             )}
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              poster=""
+              onLoadedData={() => setDefaultVideoLoaded(true)}
+              className="w-full h-full object-cover"
+            >
+              <source src="/home/herovideo3.mp4" type="video/mp4" />
+            </video>
+            {/* <div className="absolute inset-0 bg-black/60"></div> */}
+          </div>
+        </div>
+      )}
 
-            {/* <div className="container mx-auto px-4 sm:px-0 py-12 xl:py-0 relative z-20 flex flex-col xl:flex-row items-start justify-between gap-10 xl:gap-0">
+      {/* Swiper Overlay - Only rendered when API data is available */}
+      {banners && banners.length > 0 && (
+        <div className="absolute inset-0 z-0 group">
+          <Swiper
+            spaceBetween={0}
+            centeredSlides={true}
+            slidesPerView={1}
+            loop={true}
+            autoplay={{
+              delay: 5000,
+              disableOnInteraction: false,
+            }}
+            pagination={{
+              clickable: true,
+            }}
+            navigation={{
+              prevEl,
+              nextEl,
+            }}
+            allowTouchMove={true}
+            preventInteractionOnTransition={true}
+            observer={true}
+            observeParents={true}
+            breakpoints={{
+              768: {
+                allowTouchMove: false,
+                simulateTouch: false,
+              },
+            }}
+            modules={[Autoplay, Pagination, Navigation]}
+            className="w-full h-full"
+            style={
+              {
+                "--swiper-pagination-color": "#ba2028",
+              } as React.CSSProperties
+            }
+          >
+            {banners.map((banner, index) => (
+              <SwiperSlide key={banner._id || index}>
+                <div className="relative w-full h-full">
+                  {banner.desktopImage?.toLowerCase().endsWith(".mp4") ||
+                  banner.mobileImage?.toLowerCase().endsWith(".mp4") ? (
+                    <VideoSlide
+                      desktopSrc={banner.desktopImage}
+                      mobileSrc={banner.mobileImage}
+                    />
+                  ) : (
+                    <div className="w-full h-full relative">
+                      <ImageSlide
+                        src={`${process.env.NEXT_PUBLIC_BASE_URL}${banner.desktopImage}`}
+                        className="hidden md:block"
+                        alt="Hero Banner"
+                        priority={index === 0}
+                      />
+                      <ImageSlide
+                        src={`${process.env.NEXT_PUBLIC_BASE_URL}${banner.mobileImage || banner.desktopImage}`}
+                        className="block md:hidden"
+                        alt="Hero Banner"
+                        priority={index === 0}
+                      />
+                    </div>
+                  )}
+                  {/* <div className="absolute inset-0 bg-black/60"></div> */}
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+          <div
+            ref={setPrevEl}
+            className="swiper-custom-prev absolute left-4 top-1/2 z-10 -translate-y-1/2 cursor-pointer hidden md:flex items-center justify-center w-12 h-12 rounded-full border border-white/30 bg-black/20 text-white backdrop-blur-sm hover:bg-black/40 transition-all opacity-0 group-hover:opacity-100 duration-300"
+          >
+            <ChevronRight className="w-6 h-6 rotate-180" />
+          </div>
+          <div
+            ref={setNextEl}
+            className="swiper-custom-next absolute right-4 top-1/2 z-10 -translate-y-1/2 cursor-pointer hidden md:flex items-center justify-center w-12 h-12 rounded-full border border-white/30 bg-black/20 text-white backdrop-blur-sm hover:bg-black/40 transition-all opacity-0 group-hover:opacity-100 duration-300"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </div>
+        </div>
+      )}
+
+      {/* <div className="container mx-auto px-4 sm:px-0 py-12 xl:py-0 relative z-20 flex flex-col xl:flex-row items-start justify-between gap-10 xl:gap-0">
                 <div className="w-full xl:w-auto flex flex-col gap-6 text-left">
                     <div className="flex items-baseline gap-1">
                         <div className="hidden sm:block w-20 sm:w-24 md:w-40 h-px bg-(--primary-background) border border-(--text-brand)" />
@@ -241,8 +310,8 @@ const HeroSection = () => {
                     </div>
                 </div>
             </div> */}
-        </section>
-    );
+    </section>
+  );
 };
 
 export default HeroSection;

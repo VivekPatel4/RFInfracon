@@ -26,11 +26,7 @@ export function constructMetadata(seo: SeoData | null, defaults: Partial<Metadat
     const title = rawTitle.length > 65 ? rawTitle.substring(0, 62) + '...' : rawTitle;
 
     // Add USP differentiators: ISO-certified, 10+ yrs, 105+ completed projects (Row 4)
-    let rawDescription = seo?.description || (defaults.description as string) || 'Top PEB manufacturer in Gujarat delivering industrial sheds, warehouses, and factories.';
-    if (rawDescription && !rawDescription.includes('ISO') && !rawDescription.includes('10+')) {
-        rawDescription = 'Ridhish Factory Infracon is an ISO-certified PEB manufacturer in Gujarat with 10+ years of experience and 105+ completed projects, delivering quality turnkey sheds & warehouses.';
-    }
-    const description = rawDescription;
+     const description = seo?.description || "";
 
     const keywords = seo?.keywords || (defaults.keywords as string) || 'PEB construction, industrial shed, warehouse construction, turnkey EPC, steel structures, Gujarat';
     const canonical = seo?.canonicalUrl || (defaults.alternates?.canonical as string) || undefined;
