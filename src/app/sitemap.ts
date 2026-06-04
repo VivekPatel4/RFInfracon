@@ -7,39 +7,19 @@ const BASE_URL = "https://www.rfinfra.com";
 const API_URL = process.env.NEXT_PUBLIC_BASE_URL || process.env.NEXT_PUBLIC_API_URL || "https://api.rfinfra.com";
 
 async function fetchBlogs() {
-  const urlsToTry = [
-    API_URL,
-    "http://127.0.0.1:5000",
-    "http://localhost:5000",
-    "https://api.rfinfra.com"
-  ];
-  
-  const uniqueUrls = Array.from(new Set(urlsToTry.filter(Boolean)));
-  
-  for (const url of uniqueUrls) {
-    try {
-      const res = await fetch(
-        `${url}/api/v1/blog/get-all-blogs?isActive=true`,
-        {
-          cache: "no-store",
-          signal: AbortSignal.timeout(5000),
-        }
-      );
-      if (res.ok) {
-        const data = await res.json();
-        const blogs = data?.data || data || [];
-        if (Array.isArray(blogs) && blogs.length > 0) {
-          return blogs;
-        }
-      } else {
-        console.error(`sitemap.ts: fetch from ${url} returned status ${res.status}`);
-      }
-    } catch (error: any) {
-      console.error(`sitemap.ts: failed to fetch from ${url}:`, error.message || error);
-    }
+  try {
+    const res = await fetch(
+      `${API_URL}/api/v1/blog/get-all-blogs?isActive=true`,
+      {
+        cache: "no-store",
+      },
+    );
+    if (!res.ok) return [];
+    const data = await res.json();
+    return data?.data || data || [];
+  } catch {
+    return [];
   }
-  
-  return [];
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

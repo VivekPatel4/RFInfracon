@@ -43,12 +43,18 @@ export function constructMetadata(seo: SeoData | null, defaults: Partial<Metadat
 
     const metadata: Metadata = {
         metadataBase: new URL('https://www.rfinfra.com'),
+        ...defaults,
         title,
         description,
         keywords,
         alternates: {
             canonical,
+            ...defaults.alternates,
         },
+        other: {
+            title: title,
+            ...defaults.other,
+        } as any,
         robots,
         openGraph: {
             title: ogTitle,
@@ -65,7 +71,6 @@ export function constructMetadata(seo: SeoData | null, defaults: Partial<Metadat
             images: [ogImage],
             ...defaults.twitter
         },
-        ...defaults,
     };
     
     return metadata;
