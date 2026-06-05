@@ -167,9 +167,7 @@ const Page = () => {
         startIcon={<FiCalendar />}
         description={formattedDate}
       >
-        <h1 className="text-3xl md:text-4xl font-bold leading-tight">
-          {blog.title}
-        </h1>
+        {blog.title}
       </Banner>
       <div className="w-full max-w-screen-2xl mx-auto p-6 md:p-16">
         <div className="flex flex-col lg:flex-row gap-6 mb-8 lg:gap-10 lg:mb-20">

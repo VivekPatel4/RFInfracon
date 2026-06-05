@@ -7,6 +7,16 @@ export const statsData = [
   { value: 100, label: "Happy Clients", className: "" },
 ];
 
+export const BLOG_CATEGORY_LIST = [
+  "All",
+  "PEB",
+  "Industrial Sheds",
+  "Warehouse",
+  "Turnkey EPC",
+  "Prefab & Precast Buildings",
+  "Structural Steel Fabrication",
+] as const;
+
 export const serviceData = [
   {
     id: "1",

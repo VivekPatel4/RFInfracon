@@ -21,12 +21,11 @@ interface BlogPost {
   slug: string;
 }
 
-type CategoryType =
-  | "All"
-  | "PEB"
-  | "Industrial Sheds"
-  | "Warehouse"
-  | "Turnkey EPC";
+import { BLOG_CATEGORY_LIST } from "@/Constant/Data";
+
+const categories = BLOG_CATEGORY_LIST;
+
+type CategoryType = (typeof categories)[number];
 
 const BlogSkeleton = () => {
   return (
@@ -67,14 +66,6 @@ const page = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
-
-  const categories: CategoryType[] = [
-    "All",
-    "PEB",
-    "Industrial Sheds",
-    "Warehouse",
-    "Turnkey EPC",
-  ];
 
   // Sync state with URL query parameters
   useEffect(() => {
@@ -323,7 +314,8 @@ const page = () => {
                         href={`/blogs/${post.slug}`}
                         suppressHydrationWarning
                         onClick={(e) => {
-                          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                          if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)
+                            return;
                           window.scrollTo({
                             top: 0,
                             behavior: "smooth",
@@ -345,7 +337,13 @@ const page = () => {
                           href={`/blogs/${post.slug}`}
                           suppressHydrationWarning
                           onClick={(e) => {
-                            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+                            if (
+                              e.ctrlKey ||
+                              e.metaKey ||
+                              e.shiftKey ||
+                              e.altKey
+                            )
+                              return;
                             window.scrollTo({
                               top: 0,
                               behavior: "smooth",

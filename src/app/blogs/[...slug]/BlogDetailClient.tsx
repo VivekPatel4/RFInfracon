@@ -9,6 +9,7 @@ import { IoIosArrowRoundForward } from "react-icons/io";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Banner from "@/components/ui/Banner";
 import { getBlogById, getAllBlogs } from "@/axios/AxiosConfig";
+import { BLOG_CATEGORY_LIST } from "@/Constant/Data";
 
 interface BlogDetailClientProps {
   initialBlog: any;
@@ -141,9 +142,7 @@ const BlogDetailClient = ({
         startIcon={<FiCalendar />}
         description={formattedDate}
       >
-        <h1 className="text-3xl md:text-4xl font-bold leading-tight">
-          {blog.title}
-        </h1>
+        {blog.title}
       </Banner>
       <div className="w-full max-w-screen-2xl mx-auto p-6 md:p-16">
         <div className="flex flex-col lg:flex-row gap-6 mb-8 lg:gap-10 lg:mb-20">
@@ -272,13 +271,7 @@ const BlogDetailClient = ({
             <div className="bg-(--bg-tertiary) p-8 rounded-3xl flex-1">
               <h3 className="text-xl font-bold mb-6">Categories</h3>
               <div className="flex flex-wrap gap-3">
-                {[
-                  "All",
-                  "PEB",
-                  "Industrial Sheds",
-                  "Warehouse",
-                  "Turnkey EPC",
-                ].map((cat) => (
+                {BLOG_CATEGORY_LIST.map((cat) => (
                   <button
                     key={cat}
                     onClick={() => {
