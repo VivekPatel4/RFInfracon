@@ -3,6 +3,20 @@ import type { NextRequest } from 'next/server'
 
 const API_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://api.rfinfra.com'
 
+// Static 301 Redirects for legacy SEO paths and shorthand links (Resolves Google Search Console 404s)
+const STATIC_REDIRECTS: Record<string, string> = {
+    '/service': '/services',
+    '/contact': '/contact-us',
+    '/about': '/about-us',
+    '/project': '/projects',
+    '/peb-plus': '/services/peb-plus',
+    '/peb-structure': '/services/peb-steel-buildings',
+    '/turnkey-projects': '/services/turnkey-industrial-epc-projects',
+    '/peb-advanced-technology': '/services/peb-plus',
+    '/&': '/',
+    '/$': '/'
+}
+
 /**
  * Middleware handles:
  * 1. Dynamic redirects managed from Admin Panel (Point #36)
@@ -31,6 +45,18 @@ export async function middleware(request: NextRequest) {
     ) {
         return NextResponse.next()
     }
+
+    // 2. Static redirects for legacy SEO paths and typos (GSC 404s)
+    const normalizedPath = pathname.length > 1 && pathname.endsWith('/') 
+        ? pathname.slice(0, -1) 
+        : pathname
+
+    if (normalizedPath in STATIC_REDIRECTS) {
+        const targetUrl = new URL(STATIC_REDIRECTS[normalizedPath], request.url)
+        targetUrl.search = search
+        return NextResponse.redirect(targetUrl, 301)
+    }
+
 
     // 2. Fetch Active Redirects from Database (Point #36)
     try {
