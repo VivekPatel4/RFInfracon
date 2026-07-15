@@ -19,18 +19,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Fetch SEO from backend using the slug
   const seo = await GetSeoByPage(currentSlug);
 
-  if (seo) {
-    return constructMetadata(seo);
-  }
-
   // Find static data for fallback titles
   const data = SERVICE_LOCATION.find((item) => item.slug === currentSlug);
+
+  const locationImgUrl = data?.hero?.image;
+  const ogImageUrl = locationImgUrl
+    ? locationImgUrl.startsWith("http")
+        ? locationImgUrl
+        : `https://www.rfinfra.com${locationImgUrl}`
+    : undefined;
+
+  if (seo) {
+    if (ogImageUrl) {
+      seo.ogImage = seo.ogImage || ogImageUrl;
+    }
+    return constructMetadata(seo);
+  }
 
   return constructMetadata(null, {
     title: data
       ? `${data.hero.title} | RFInfracon`
       : "Service Location | RFInfracon",
     description: data ? data.hero.subtitle : "Service Location details",
+    openGraph: {
+      images: ogImageUrl ? [{ url: ogImageUrl }] : undefined,
+    }
   });
 }
 

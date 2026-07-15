@@ -14,16 +14,29 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     // Check for specific SEO by slug first
     const seo = await GetSeoByPage(slug);
     
-    if (seo) {
-        return constructMetadata(seo);
-    }
-
     // Fallback to service data
     const service = serviceData.find((item) => item.slug === slug);
+    
+    const serviceImgUrl = service?.image?.[0];
+    const ogImageUrl = serviceImgUrl
+        ? serviceImgUrl.startsWith("http")
+            ? serviceImgUrl
+            : `https://www.rfinfra.com${serviceImgUrl}`
+        : undefined;
+
+    if (seo) {
+        if (ogImageUrl) {
+            seo.ogImage = seo.ogImage || ogImageUrl;
+        }
+        return constructMetadata(seo);
+    }
     
     return constructMetadata(null, {
         title: service ? `${service.title} | RFInfracon` : 'Service Detail | RFInfracon',
         description: service ? service.description : 'Details about our services.',
+        openGraph: {
+            images: ogImageUrl ? [{ url: ogImageUrl }] : undefined,
+        }
     });
 }
 

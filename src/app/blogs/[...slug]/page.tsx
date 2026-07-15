@@ -11,47 +11,72 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const { slug } = await params;
     const identifier = slug[slug.length - 1];
 
-    // Try to get specific SEO for this slug first
     let seo = await GetSeoByPage(identifier);
+    let blog = null;
 
-    // If no specific SEO, try to fetch the blog to use its content
-    if (!seo) {
-        try {
-            const isId = /^[0-9a-fA-F]{24}$/.test(identifier);
-            let blog = null;
-
-            if (isId) {
-                const response = await getBlogById(identifier);
-                blog = response.data?.data || response.data;
-            } else {
-                const response = await getAllBlogs();
-                const allBlogs = response.data?.data || [];
-                blog = allBlogs.find((b: any) => {
-                    const blogSlug = b.slug || b.title
-                        .toLowerCase()
-                        .replace(/[^a-z0-9]+/g, "-")
-                        .replace(/(^-|-$)+/g, "");
-                    return blogSlug === identifier;
-                });
-            }
-
-            if (blog) {
-                return constructMetadata({
-                    page: identifier,
-                    title: (blog.metaTitle || blog.title) + " | RF Infra",
-                    description: blog.metaDescription || blog.description?.replace(/<[^>]*>/g, '').substring(0, 160),
-                    keywords: (Array.isArray(blog.metaKeywords) ? blog.metaKeywords.join(', ') : blog.metaKeywords) || (Array.isArray(blog.focusKeywords) ? blog.focusKeywords.join(', ') : ''),
-                    canonicalUrl: blog.canonicalUrl || undefined,
-                    ogTitle: blog.ogTitle || undefined,
-                    ogDescription: blog.ogDescription || undefined,
-                });
-            }
-        } catch (error) {
-            console.error("Metadata fetch error:", error);
+    try {
+        const isId = /^[0-9a-fA-F]{24}$/.test(identifier);
+        if (isId) {
+            const response = await getBlogById(identifier);
+            blog = response.data?.data || response.data;
+        } else {
+            const response = await getAllBlogs();
+            const allBlogs = response.data?.data || [];
+            blog = allBlogs.find((b: any) => {
+                const blogSlug = b.slug || b.title
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, "-")
+                    .replace(/(^-|-$)+/g, "");
+                return blogSlug === identifier;
+            });
         }
+    } catch (error) {
+        console.error("Metadata fetch error:", error);
     }
 
-    return constructMetadata(seo, {
+    let ogImageUrl = undefined;
+    if (blog) {
+        const firstImage = blog.blogImages?.[0];
+        const blogImgUrl = firstImage
+            ? typeof firstImage === "object"
+                ? firstImage.url
+                : firstImage
+            : null;
+        const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://api.rfinfra.com";
+        ogImageUrl = blogImgUrl
+            ? blogImgUrl.startsWith("http")
+                ? blogImgUrl
+                : `${baseUrl}${blogImgUrl}`
+            : undefined;
+    }
+
+    if (seo && blog) {
+        seo.title = seo.title || blog.metaTitle || blog.title;
+        seo.description = seo.description || blog.metaDescription || blog.description?.replace(/<[^>]*>/g, '').substring(0, 160);
+        seo.ogTitle = seo.ogTitle || blog.ogTitle;
+        seo.ogDescription = seo.ogDescription || blog.ogDescription;
+        seo.ogImage = seo.ogImage || ogImageUrl;
+        return constructMetadata(seo);
+    }
+
+    if (blog) {
+        return constructMetadata({
+            page: identifier,
+            title: (blog.metaTitle || blog.title) + " | RF Infra",
+            description: blog.metaDescription || blog.description?.replace(/<[^>]*>/g, '').substring(0, 160),
+            keywords: (Array.isArray(blog.metaKeywords) ? blog.metaKeywords.join(', ') : blog.metaKeywords) || (Array.isArray(blog.focusKeywords) ? blog.focusKeywords.join(', ') : ''),
+            canonicalUrl: blog.canonicalUrl || undefined,
+            ogTitle: blog.ogTitle || undefined,
+            ogDescription: blog.ogDescription || undefined,
+            ogImage: ogImageUrl || undefined,
+        });
+    }
+
+    if (seo) {
+        return constructMetadata(seo);
+    }
+
+    return constructMetadata(null, {
         title: 'Blog Story | RF Infra',
         description: 'Read our latest blog stories and industry insights.',
     });
@@ -96,8 +121,17 @@ const Page = async ({ params }: PageProps) => {
         console.error("Blog page fetch error:", error);
     }
 
-    // If no specific SEO, use blog SEO fields
-    if (!seo && blog) {
+    // Merge blog's SEO properties into seo if seo is found, so we don't lose blog-specific data (like structuredData / FAQs schema)
+    if (seo && blog) {
+        seo.title = seo.title || blog.metaTitle || blog.title;
+        seo.metaDescription = seo.metaDescription || seo.description || blog.metaDescription;
+        seo.metaKeywords = seo.metaKeywords || seo.keywords || (Array.isArray(blog.metaKeywords) ? blog.metaKeywords.join(', ') : blog.metaKeywords) || (Array.isArray(blog.focusKeywords) ? blog.focusKeywords.join(', ') : '');
+        seo.metaTags = seo.metaTags || blog.metaTags;
+        seo.canonicalUrl = seo.canonicalUrl || blog.canonicalUrl || null;
+        seo.ogTitle = seo.ogTitle || blog.ogTitle || null;
+        seo.ogDescription = seo.ogDescription || blog.ogDescription || null;
+        seo.structuredData = seo.structuredData || blog.structuredData || null;
+    } else if (!seo && blog) {
         seo = {
             title: blog.metaTitle || blog.title,
             metaDescription: blog.metaDescription,

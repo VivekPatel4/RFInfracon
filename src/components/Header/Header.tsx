@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useAppSelector } from "@/store/hooks";
 import { serviceData, SERVICE_LOCATION } from "@/Constant/Data";
-import { formatPhoneNumber } from "@/utils/utils";
+import { formatPhoneNumber, handleEmailClick } from "@/utils/utils";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -188,6 +188,7 @@ const Header = () => {
                 {/* Mail */}
                 <Link
                   href={`mailto:${info?.email || "info@rfinfra.com"}`}
+                  onClick={(e) => handleEmailClick(e, info?.email || "info@rfinfra.com")}
                   suppressHydrationWarning
                   className="text-(--text-light) hover:text-(--text-brand) duration-300 text-md leading-relaxed "
                 >

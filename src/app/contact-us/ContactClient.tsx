@@ -23,7 +23,7 @@ import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
 import CallToActionSection from "@/components/Layout/CallToActionSection";
 import ReCAPTCHA from "react-google-recaptcha";
 import { serviceData } from "@/Constant/Data";
-import { formatPhoneNumber } from "@/utils/utils";
+import { formatPhoneNumber, handleEmailClick } from "@/utils/utils";
 
 interface ActionState {
   success: boolean;
@@ -465,8 +465,7 @@ const Page = () => {
                     <Link
                       suppressHydrationWarning
                       href={`mailto:${info?.email || "info@rfinfra.com"}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      onClick={(e) => handleEmailClick(e, info?.email || "info@rfinfra.com")}
                       className="text-(--text-muted) font-opensans hover:text-(--text-brand) duration-300 transition-colors"
                     >
                       {info?.email || "info@rfinfra.com"}

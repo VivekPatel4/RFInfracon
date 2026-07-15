@@ -1,4 +1,5 @@
 import Link from "next/link";
+import React from "react";
 
 export const getImages = (imagePath: string) => {
   if (!imagePath) return "";
@@ -52,5 +53,31 @@ export const breadCrumb = (
     </span>
   );
 };
+
+export const handleEmailClick = (
+  e: React.MouseEvent<HTMLAnchorElement>,
+  email: string
+) => {
+  e.preventDefault();
+
+  const mailtoUrl = `mailto:${email}`;
+  let appOpened = false;
+
+  const onBlur = () => {
+    appOpened = true;
+  };
+  window.addEventListener("blur", onBlur);
+
+  window.location.href = mailtoUrl;
+
+  setTimeout(() => {
+    window.removeEventListener("blur", onBlur);
+    if (!appOpened) {
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    }
+  }, 1000);
+};
+
 
 

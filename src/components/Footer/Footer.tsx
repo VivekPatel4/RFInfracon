@@ -15,7 +15,7 @@ import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
 import { useAppSelector } from "@/store/hooks";
 import { usePathname } from "next/navigation";
 import { serviceData } from "@/Constant/Data";
-import { formatPhoneNumber } from "@/utils/utils";
+import { formatPhoneNumber, handleEmailClick } from "@/utils/utils";
 import { RiInstagramFill } from "react-icons/ri";
 
 const Footer = () => {
@@ -196,9 +196,8 @@ const Footer = () => {
                   </div>
                   <Link
                     href={`mailto:${info?.email || "info@rfinfra.com"}`}
-                    target="_blank"
+                    onClick={(e) => handleEmailClick(e, info?.email || "info@rfinfra.com")}
                     suppressHydrationWarning
-                    rel="noopener noreferrer"
                     className="text-(--text-light) hover:text-(--text-brand) group-hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed "
                   >
                     {info?.email || "info@rfinfra.com"}

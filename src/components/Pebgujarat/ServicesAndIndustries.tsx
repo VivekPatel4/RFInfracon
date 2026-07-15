@@ -27,7 +27,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { formatPhoneNumber } from "@/utils/utils";
+import { formatPhoneNumber, handleEmailClick } from "@/utils/utils";
 
 const IndustryCard = ({
   industry,
@@ -813,9 +813,8 @@ const ServicesAndIndustries = () => {
             </h4>
             <Link
               href={`mailto:${contactData?.email || "info@rfinfra.com"}`}
-              target="_blank"
+              onClick={(e) => handleEmailClick(e, contactData?.email || "info@rfinfra.com")}
               suppressHydrationWarning
-              rel="noopener noreferrer"
               className="text-(--text-muted) hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed "
             >
               {contactData?.email || "info@rfinfra.com"}
