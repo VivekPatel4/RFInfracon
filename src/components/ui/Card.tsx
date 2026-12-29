@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import React, { ReactNode } from "react";
 import Image from "next/image";
 
@@ -9,8 +8,6 @@ interface CardProps {
   description: string;
   items?: string[];
   icon?: ReactNode;
-  linkHref?: string;
-  linkText?: string;
 }
 
 const Card = ({
@@ -18,8 +15,6 @@ const Card = ({
   description,
   items = [],
   icon,
-  linkHref = "#",
-  linkText = "Learn More",
 }: CardProps) => {
   return (
     <div className="bg-(--primary-foreground) rounded-[20px] p-6 shadow-sm border border-gray-100 flex flex-col h-full hover:shadow-md transition-shadow">

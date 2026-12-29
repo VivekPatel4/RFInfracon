@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
 interface SeoData {
-    page: string;
-    title: string;
-    description: string;
+    page?: string;
+    title?: string;
+    description?: string;
     keywords?: string;
     canonicalUrl?: string;
     robots?: string;
@@ -17,25 +17,36 @@ interface SeoData {
 export function constructMetadata(seo: SeoData | null, defaults: Partial<Metadata> = {}): Metadata {
     let rawTitle = seo?.title || (defaults.title as string) || 'PEB Manufacturer Gujarat | Warehouse & Industrial Experts';
     
-    // Ensure the brand name "Ridhish Factory Infracon" is consistently included (Row 3 & Row 6)
+    // Ensure the brand name is included if space permits without causing ugly truncation
     if (rawTitle && !rawTitle.includes('Ridhish Factory') && !rawTitle.includes('RFInfracon') && !rawTitle.includes('RF Infracon')) {
-        rawTitle = `${rawTitle} | Ridhish Factory Infracon`;
+        if (rawTitle.length + ' | RF Infracon'.length <= 65) {
+            rawTitle = `${rawTitle} | RF Infracon`;
+        } else if (rawTitle.length + ' | Ridhish Factory Infracon'.length <= 65) {
+            rawTitle = `${rawTitle} | Ridhish Factory Infracon`;
+        }
+        // If adding brand would cause title to exceed 65 chars, keep the high-value keyword title intact
     }
     
     // Format to optimal SEO title length
-    const title = rawTitle.length > 65 ? rawTitle.substring(0, 62) + '...' : rawTitle;
+    let title = rawTitle;
+    if (title.length > 65) {
+        const trimmed = title.substring(0, 62);
+        const lastSpace = trimmed.lastIndexOf(' ');
+        title = (lastSpace > 45 ? trimmed.substring(0, lastSpace) : trimmed) + '...';
+    }
 
-    // Add USP differentiators: ISO-certified, 10+ yrs, 105+ completed projects (Row 4)
-     const description = seo?.description || "";
+    const description = seo?.description || (defaults.description as string) || "";
 
     const keywords = seo?.keywords || (defaults.keywords as string) || 'PEB construction, industrial shed, warehouse construction, turnkey EPC, steel structures, Gujarat';
     const canonical = seo?.canonicalUrl || (defaults.alternates?.canonical as string) || undefined;
     const robots = seo?.robots || (defaults.robots as string) || 'index, follow';
     const ogTitle = seo?.ogTitle || title;
     const ogDescription = seo?.ogDescription || description;
-    const ogImageRaw = seo?.ogImage || (defaults.openGraph?.images as any)?.[0]?.url || '/og-image.png';
+    const ogImages = defaults.openGraph?.images;
+    const defaultOgUrl = Array.isArray(ogImages) && ogImages[0] && typeof ogImages[0] === 'object' && 'url' in ogImages[0] ? String(ogImages[0].url) : '/og-image.png';
+    const ogImageRaw = seo?.ogImage || defaultOgUrl;
     const ogImage = ogImageRaw.startsWith('http') ? ogImageRaw : `https://www.rfinfra.com${ogImageRaw}`;
-    const twitterCard = (seo?.twitterCard as any) || 'summary_large_image';
+    const twitterCard = (seo?.twitterCard as 'summary' | 'summary_large_image' | 'app' | 'player') || 'summary_large_image';
 
     const metadata: Metadata = {
         metadataBase: new URL('https://www.rfinfra.com'),
@@ -50,7 +61,7 @@ export function constructMetadata(seo: SeoData | null, defaults: Partial<Metadat
         other: {
             title: title,
             ...defaults.other,
-        } as any,
+        } as unknown as Record<string, string | number | (string | number)[]>,
         robots,
         openGraph: {
             title: ogTitle,

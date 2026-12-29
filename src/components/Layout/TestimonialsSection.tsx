@@ -94,7 +94,7 @@ export default function TestimonialsSection() {
 
     return (
         <section className="w-full bg-[#EFEDED]">
-            <div className="container mx-auto px-4 md:px-10 py-16 lg:py-24">
+            <div className="container mx-auto px-4 md:px-10 py-8 sm:py-12 md:py-16 lg:py-24">
                 <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
                     <div className="hidden xl:flex flex-1 flex-col items-center lg:items-start space-y-24 lg:space-y-48">
                         <div className="relative w-20 h-20 lg:w-32 lg:h-32 animate-float-1">

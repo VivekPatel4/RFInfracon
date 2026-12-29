@@ -5,24 +5,47 @@ import ReCAPTCHA from "react-google-recaptcha";
 import InputField from "@/components/ui/InputField";
 import { requestQuote } from "@/axios/AxiosConfig";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import FAQSection from "../Layout/FAQSection";
 
-interface Section {
+interface SectionItem {
+  title?: string;
+  description?: string;
+  question?: string;
+  answer?: string;
+}
+
+export interface Section {
   type: string;
   title: string;
   description?: string;
   list?: string[];
   footer?: string;
-  items?: any[];
+  items?: SectionItem[];
+  btn?: string;
+  btnLink?: string;
+  btnTitle?: string;
 }
 
 interface ServiceLocationContentProps {
-  data: any;
+  data: {
+    hero: {
+      image?: string;
+      title: string;
+      subtitle: string;
+      description: string[];
+      btn?: string;
+      btnLink?: string;
+      btnTitle?: string;
+    };
+    sections: Section[];
+  };
 }
 
 const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
   data,
 }) => {
+  const router = useRouter();
   const [formData, setFormData] = useState({
     fullName: "",
     phoneNumber: "",
@@ -42,17 +65,9 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
     projectDetails: "",
     captcha: "",
   });
-  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 
   const nameInputRef = useRef<HTMLInputElement>(null);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
-
-  const handleRecaptchaChange = (token: string | null) => {
-    setCaptchaToken(token);
-    if (token) {
-      setErrors((prev) => ({ ...prev, captcha: "" }));
-    }
-  };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -62,7 +77,7 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
   };
 
   const validate = () => {
-    let tempErrors = {
+    const tempErrors = {
       fullName: "",
       phoneNumber: "",
       email: "",
@@ -77,7 +92,7 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
       isValid = false;
     }
     if (!formData.phoneNumber.trim()) {
-      tempErrors.phoneNumber = "Phone No. is required";
+      tempErrors.phoneNumber = "Mobile / WhatsApp No. is required";
       isValid = false;
     }
     if (!formData.email.trim()) {
@@ -116,25 +131,31 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
       });
 
       if (response.status === 201) {
-        setStatus({ type: "success", message: "Request sent successfully!" });
         setFormData({
           fullName: "",
           phoneNumber: "",
           email: "",
           projectDetails: "",
         });
-        setCaptchaToken(null);
         recaptchaRef.current?.reset();
+        const query = new URLSearchParams({
+          source: "service-location",
+          location: data?.hero?.title || "",
+        }).toString();
+        router.push(`/thank-you?${query}`);
       } else {
         setStatus({
           type: "error",
           message: response.data?.message || "Something went wrong.",
         });
       }
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Error submitting form:", error);
+      const errResponse = error as {
+        response?: { data?: { message?: string } };
+      };
       const errorMessage =
-        error?.response?.data?.message ||
+        errResponse?.response?.data?.message ||
         "Failed to send request. Please try again.";
       setStatus({ type: "error", message: errorMessage });
     } finally {
@@ -142,12 +163,13 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
     }
   };
 
-  const faqs = data.sections.find((s: any) => s.type === "faq")?.items || [];
+  const faqs = (data.sections.find((s) => s.type === "faq")?.items ||
+    []) as unknown as { question: string; answer: string }[];
 
   return (
     <section
       className="w-full bg-no-repeat py-8 sm:py-12 md:py-16 lg:py-17.5"
-      //   style={{ backgroundImage: "url('/Service/Service-details-bg1.png')" }}
+    //   style={{ backgroundImage: "url('/Service/Service-details-bg1.png')" }}
     >
       <div className="w-full max-w-screen-2xl mx-auto px-6 md:px-10">
         {/* Hero Content Area */}
@@ -186,12 +208,17 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
                 />
               ))}
             </div>
-            <div className="flex items-center mt-4 sm:mt-6">
+            <div className="flex flex-col items-start gap-3 mt-4 sm:mt-6">
+              {data.hero.btnTitle && (
+                <p className="text-base sm:text-lg font-semibold font-opensans text-(--text-primary)">
+                  {data.hero.btnTitle}
+                </p>
+              )}
               <Link
-                href="/contact-us"
+                href={data.hero.btnLink || "/contact-us"}
                 className="group inline-flex items-center gap-2 px-6 py-3 bg-(--primary-background) text-white font-opensans font-semibold rounded-md hover:bg-(--text-brand) transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105"
               >
-                Contact Us
+                {data.hero.btn || "Contact Us"}
               </Link>
             </div>
           </div>
@@ -206,13 +233,13 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
               .filter((s: any) => s.type !== "faq")
               .map((section: any, idx: number) => (
                 <div key={idx} className="space-y-4.5 group">
-                  <h3 
+                  <h3
                     className="text-xl sm:text-2xl font-bold text-(--text-primary) prose max-w-none"
                     dangerouslySetInnerHTML={{ __html: section.title }}
                   />
 
                   {section.description && (
-                    <p 
+                    <p
                       className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed text-justify whitespace-pre-line prose max-w-none"
                       dangerouslySetInnerHTML={{ __html: section.description }}
                     />
@@ -226,7 +253,7 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
                           className="flex items-baseline gap-2 text-sm sm:text-base text-(--text-secondary) font-opensans"
                         >
                           <span className="w-1.5 h-1.5 shrink-0 bg-(--primary-background) rounded-full transform translate-y-[-2px]"></span>
-                          <span 
+                          <span
                             className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line prose max-w-none"
                             dangerouslySetInnerHTML={{ __html: item }}
                           />
@@ -242,26 +269,45 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
                           key={i}
                           className="bg-white p-6 rounded-lg border border-gray-100 shadow-[0_0_10px_#0000001e] hover:shadow-[0_0_10px_#00000046] transition-all duration-300"
                         >
-                          <h4 
+                          <h4
                             className="text-xl sm:text-2xl font-bold text-(--text-primary) mb-2 prose max-w-none"
                             dangerouslySetInnerHTML={{ __html: item.title }}
                           />
-                          <p 
+                          <p
                             className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed whitespace-pre-line prose max-w-none"
-                            dangerouslySetInnerHTML={{ __html: item.description }}
+                            dangerouslySetInnerHTML={{
+                              __html: item.description,
+                            }}
                           />
                         </div>
                       ))}
                     </div>
                   )}
 
-                  {/* {section.footer && (
-                    <div className="p-4 bg-(--bg-quinary) rounded-md border-l-4 border-(--primary-background) mt-4">
-                      <p className="text-sm sm:text-base italic text-(--text-secondary) font-opensans whitespace-pre-line">
-                        {section.footer}
-                      </p>
+                  {section.btn && (
+                    <div className="pt-2 flex flex-col items-start gap-3">
+                      {section.btnTitle && (
+                        <p className="text-base sm:text-lg font-semibold font-opensans text-(--text-primary)">
+                          {section.btnTitle}
+                        </p>
+                      )}
+                      <Link
+                        href={
+                          section.btnLink || data.hero.btnLink || "/contact-us"
+                        }
+                        className="group inline-flex items-center gap-2 px-6 py-3 bg-(--primary-background) text-white font-opensans font-semibold rounded-md hover:bg-(--text-brand) transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105"
+                      >
+                        {section.btn}
+                      </Link>
                     </div>
-                  )} */}
+                  )}
+
+                  {section.footer && (
+                    <p
+                      className="text-sm sm:text-base lg:text-lg font-opensans text-(--text-secondary) leading-relaxed text-justify whitespace-pre-line prose max-w-none mt-2"
+                      dangerouslySetInnerHTML={{ __html: section.footer }}
+                    />
+                  )}
                 </div>
               ))}
           </div>
@@ -270,7 +316,7 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
           <div className="w-full lg:w-1/3 lg:sticky lg:top-39 max-h-[calc(100vh-8rem)] overflow-y-auto no-scrollbar">
             <div className="bg-white p-6 rounded-xl shadow-lg border border-gray-200">
               <h2 className="text-(--text-secondary) font-play text-center text-2xl font-bold mb-4">
-                Have A Service in Mind?
+                TELL US ABOUT YOUR PROJECT
               </h2>
               <form
                 onSubmit={handleSubmit}
@@ -286,11 +332,9 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
                     onChange={handleChange}
                     placeholder="Name"
                     className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary)"
-                    onInput={(e: any) => {
-                      e.target.value = e.target.value.replace(
-                        /[^a-zA-Z\s]/g,
-                        "",
-                      );
+                    onInput={(e: React.FormEvent<HTMLInputElement>) => {
+                      const target = e.currentTarget;
+                      target.value = target.value.replace(/[^a-zA-Z\s]/g, "");
                     }}
                   />
                   {errors.fullName && (
@@ -307,10 +351,10 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
                     value={formData.phoneNumber}
                     onChange={handleChange}
                     onWheel={(e) => (e.target as HTMLInputElement).blur()}
-                    placeholder="Phone No."
+                    placeholder="Mobile / WhatsApp No."
                     className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary)"
-                    onInput={(e: any) => {
-                      const target = e.target as HTMLInputElement;
+                    onInput={(e: React.FormEvent<HTMLInputElement>) => {
+                      const target = e.currentTarget;
                       target.value = target.value.replace(/[^0-9+]/g, "");
                       if ((target.value.match(/\+/g) || []).length > 1) {
                         target.value = target.value.replace(
@@ -347,7 +391,7 @@ const ServiceLocationContent: React.FC<ServiceLocationContentProps> = ({
                     name="projectDetails"
                     value={formData.projectDetails}
                     onChange={handleChange}
-                    placeholder="Your Requirement"
+                    placeholder={`Project Requirement\n(Factory / Warehouse / Shed / PEB / Area)`}
                     className="w-full p-3 border border-(--border-gray) rounded font-opensans text-(--text-secondary) transition-colors focus:outline-none focus:border-(--button-bg-primary) resize-y"
                     rows={3}
                   ></textarea>

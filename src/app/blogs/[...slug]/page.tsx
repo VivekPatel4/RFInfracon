@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const { slug } = await params;
     const identifier = slug[slug.length - 1];
 
-    let seo = await GetSeoByPage(identifier);
+    const seo = await GetSeoByPage(identifier);
     let blog = null;
 
     try {
@@ -36,17 +36,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     let ogImageUrl = undefined;
     if (blog) {
-        const firstImage = blog.blogImages?.[0];
-        const blogImgUrl = firstImage
-            ? typeof firstImage === "object"
-                ? firstImage.url
-                : firstImage
-            : null;
+        const firstBlogImage = blog.blogImages?.[0];
+        const firstItemImage = blog.items?.find((item: any) => item?.image)?.image;
+        const blogImgUrl =
+            blog.ogImage ||
+            (firstBlogImage
+                ? typeof firstBlogImage === "object"
+                    ? firstBlogImage.url
+                    : firstBlogImage
+                : null) ||
+            firstItemImage ||
+            null;
         const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://api.rfinfra.com";
         ogImageUrl = blogImgUrl
             ? blogImgUrl.startsWith("http")
                 ? blogImgUrl
-                : `${baseUrl}${blogImgUrl}`
+                : `${baseUrl}${blogImgUrl.startsWith("/") ? "" : "/"}${blogImgUrl}`
             : undefined;
     }
 

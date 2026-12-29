@@ -3,7 +3,6 @@ import React from 'react';
 
 type RatingBarProps = {
     rating: number;
-    fill_background_color?: string;
     layout_width?: string;
     className?: string;
     maxRating?: number;
@@ -11,7 +10,6 @@ type RatingBarProps = {
 
 const RatingBar: React.FC<RatingBarProps> = ({
     rating,
-    fill_background_color = "bg-gray-200",
     layout_width, // Not strictly used with flex, but can be
     className = "",
     maxRating = 5

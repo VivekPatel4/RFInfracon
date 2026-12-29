@@ -12,7 +12,21 @@ export default function Error({
     reset: () => void
 }) {
     useEffect(() => {
-        // Log the error to an error reporting service
+        // Auto-reload on deployment chunk errors
+        const msg = error?.message || '';
+        const name = error?.name || '';
+        if (
+            /Loading chunk/i.test(msg) ||
+            /ChunkLoadError/i.test(name) ||
+            /Failed to fetch dynamically imported module/i.test(msg)
+        ) {
+            const lastReload = sessionStorage.getItem("chunk_reload_key");
+            if (lastReload !== window.location.href) {
+                sessionStorage.setItem("chunk_reload_key", window.location.href);
+                window.location.reload();
+                return;
+            }
+        }
         console.error(error)
     }, [error])
 

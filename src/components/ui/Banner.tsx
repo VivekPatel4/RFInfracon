@@ -17,8 +17,8 @@ const Banner = ({ backgroundImage, breadcrumb, children, description, startIcon 
             {/* Overlay */}
             <div className="absolute inset-0" />
 
-            <div className="relative h-92 w-full py-16">
-                <div className="w-full max-w-screen-2xl mx-auto">
+            <div className="relative min-h-92 h-auto w-full py-12 md:py-16 flex flex-col justify-center">
+                <div className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-14">
                     <div className="flex flex-col gap-4 lg:gap-2">
                         {/* Breadcrumb */}
                         <div className="flex items-center gap-1">
@@ -29,13 +29,13 @@ const Banner = ({ backgroundImage, breadcrumb, children, description, startIcon 
                         </div>
 
                         {/* Main Title */}
-                        <div className="ml-20 sm:ml-24 md:ml-40">
-                            <h1 className="text-2xl md:text-4xl lg:text-5xl max-w-[90%] md:max-w-[70%] font-bold leading-tight text-(--text-white) mb-4 md:mb-5">
-                                <span className="text-(--text-white) ">{children}</span>
-                            </h1>
+                        <div className="ml-0 sm:ml-24 md:ml-40">
+                            <div className="text-2xl md:text-4xl lg:text-5xl max-w-[95%] lg:max-w-[88%] font-bold leading-tight text-(--text-white) mb-4 md:mb-5 break-words">
+                                {children}
+                            </div>
                             {description && (
-                                <div className="flex items-center gap-1 text-(--text-white) max-w-[90%]">
-                                    {startIcon && <span>{startIcon}</span>}
+                                <div className="flex items-center gap-2 text-(--text-white) max-w-[95%]">
+                                    {startIcon && <span className="shrink-0">{startIcon}</span>}
                                     <p className="text-sm sm:text-base md:text-lg font-opensans leading-relaxed">
                                         {description}
                                     </p>

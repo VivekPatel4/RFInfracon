@@ -3,6 +3,7 @@ import Button from "@/components/ui/Button";
 import ImageBanner from "@/components/ui/ImageBanner";
 import Pagination from "@/components/ui/Pagination";
 import { getAllBlogs } from "@/axios/AxiosConfig";
+import { getImages, cleanBlogExcerpt } from "@/utils/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation"; // Added hooks
@@ -58,7 +59,7 @@ const BlogSkeleton = () => {
   );
 };
 
-const page = () => {
+const BlogClient = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -179,12 +180,12 @@ const page = () => {
     selectedCategory === "All"
       ? blogPosts
       : blogPosts.filter(
-          (post) =>
-            post.category === selectedCategory ||
-            (selectedCategory === "Industrial Sheds" &&
-              post.category === "Industrial Sheds") || // Exact match
-            (selectedCategory === "Warehouse" && post.category === "WAREHOUSE"), // Handle potential case mismatch
-        );
+        (post) =>
+          post.category === selectedCategory ||
+          (selectedCategory === "Industrial Sheds" &&
+            post.category === "Industrial Sheds") || // Exact match
+          (selectedCategory === "Warehouse" && post.category === "WAREHOUSE"), // Handle potential case mismatch
+      );
 
   const postsPerPage = 6;
   const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
@@ -208,7 +209,7 @@ const page = () => {
   };
 
   const handleReadMore = (slug: string) => {
-    console.log("Navigate to:", slug);
+    router.push(`/blogs/${slug}`);
   };
 
   const currentPosts = filteredPosts.slice(
@@ -258,11 +259,10 @@ const page = () => {
                     key={category}
                     onClick={() => handleCategoryChange(category)}
                     text={category}
-                    className={`transition-all font-opensans text-lg rounded-3xl duration-300 py-1 px-4 md:px-7 uppercase tracking-wide ${
-                      selectedCategory === category
+                    className={`transition-all font-opensans text-lg rounded-3xl duration-300 py-1 px-4 md:px-7 uppercase tracking-wide ${selectedCategory === category
                         ? "bg-(--primary-background) text-(--text-white) hover:bg-(--primary-background) hover:text-(--text-white)"
                         : "text-(--text-secondary) hover:bg-(--primary-background) hover:text-(--text-white)"
-                    }`}
+                      }`}
                   />
                 ))}
               </div>
@@ -285,7 +285,7 @@ const page = () => {
                     {/* Blog Post Image */}
                     <div className="relative w-full aspect-398/260 rounded-t-[20px] overflow-hidden">
                       <Image
-                        src={`${process.env.NEXT_PUBLIC_BASE_URL}${post.image}`}
+                        src={getImages(post.image)}
                         alt={post.imageAlt || post.title}
                         fill
                         className="object-cover"
@@ -331,7 +331,7 @@ const page = () => {
                       <div className="flex flex-col gap-0 items-start w-full">
                         <div
                           className="font-opensans leading-[1.4] text-text-primary w-full line-clamp-3"
-                          dangerouslySetInnerHTML={{ __html: post.description }}
+                          dangerouslySetInnerHTML={{ __html: cleanBlogExcerpt(post.description) }}
                         />
                         <Link
                           href={`/blogs/${post.slug}`}
@@ -388,4 +388,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default BlogClient;

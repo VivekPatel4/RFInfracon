@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
@@ -10,18 +10,19 @@ interface ModalProps {
     className?: string;
 }
 
+const emptySubscribe = () => () => {};
+
 const Modal: React.FC<ModalProps> = ({
     isOpen,
     onClose,
     children,
     className = "",
 }) => {
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-        return () => setMounted(false);
-    }, []);
+    const isMounted = React.useSyncExternalStore(
+        emptySubscribe,
+        () => true,
+        () => false
+    );
 
     useEffect(() => {
         if (isOpen) {
@@ -36,7 +37,7 @@ const Modal: React.FC<ModalProps> = ({
         };
     }, [isOpen]);
 
-    if (!mounted || !isOpen) return null;
+    if (!isMounted || !isOpen) return null;
 
     return createPortal(
         <div className="fixed inset-0 z-100 flex items-center justify-center p-4 sm:p-6">
@@ -54,9 +55,10 @@ const Modal: React.FC<ModalProps> = ({
                 {/* Close Button */}
                 <button
                     onClick={onClose}
-                    className="absolute top-5 right-5 z-50 p-2 rounded-full bg-black/40 text-(--text-white) transition-colors backdrop-blur-md border border-(--border-light)/20"
+                    className="absolute top-5 right-5 z-50 p-2 rounded-full bg-gray-400 text-white hover:bg-gray-500 transition-all cursor-pointer shadow-sm"
+                    aria-label="Close modal"
                 >
-                    <X size={20} />
+                    <X size={18} />
                 </button>
 
                 {children}

@@ -1,9 +1,14 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { getAllBanners } from "@/axios/AxiosConfig";
 
-interface Banner {
+export interface Banner {
   _id: string;
-  [key: string]: any;
+  title?: string;
+  desktopImage?: string;
+  mobileImage?: string;
+  link?: string;
+  isActive?: boolean;
+  [key: string]: unknown;
 }
 
 interface BannerState {
@@ -24,9 +29,10 @@ export const fetchBanners = createAsyncThunk(
     try {
       const response = await getAllBanners();
       return response.data.data;
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const errResponse = error as { response?: { data?: { message?: string } } };
       return rejectWithValue(
-        error.response?.data?.message || "Failed to fetch banners",
+        errResponse.response?.data?.message || "Failed to fetch banners",
       );
     }
   },

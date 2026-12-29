@@ -13,6 +13,7 @@ const PrivacyPolicyClient = () => {
             <section className="py-16 md:py-20 mt-16 md:mt-28">
                 <div className="container mx-auto px-4 md:px-10 max-w-screen-2xl">
                     <div className="max-w-4xl mx-auto">
+                        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-(--text-secondary) mb-8">Privacy Policy</h1>
                         <p className="text-(--text-muted) mb-8 leading-relaxed">
                             Ridhish Factory Infracon ("we,” "our,” "us") is committed to shielding the privacy of traffic, clients, and commercial enterprise partners who engage with our website and services. This Privacy Policy explains how we acquire, use, disclose, and protect records associated with our PEB metal homes, business shed production, warehouse production, and turnkey commercial EPC services.
                         </p>

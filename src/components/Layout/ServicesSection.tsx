@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { IoPlaySharp, IoClose } from "react-icons/io5";
+import { IoMdArrowForward } from "react-icons/io";
 import Badge from '../ui/Badge';
 
 interface Service {
@@ -14,13 +15,25 @@ interface Service {
     slug?: string;
 }
 
-export default function ServicesSection({ title, services }: { title?: string, services: Service[] }) {
+interface ServicesSectionProps {
+    title?: string;
+    highlightTitle?: string;
+    description?: string;
+    services: Service[];
+}
+
+export default function ServicesSection({
+    title,
+    highlightTitle = "Services",
+    description = "We provide comprehensive industrial infrastructure solutions, specializing in PEB steel buildings, smart warehousing, and heavy engineering fabrication with turnkey execution.",
+    services
+}: ServicesSectionProps) {
     const [isOpen, setIsOpen] = useState(false);
 
     const toggleModal = () => setIsOpen(!isOpen);
 
     return (
-        <section className="relative w-full py-20 bg-[#F8F9FA] overflow-hidden">
+        <section className="relative w-full py-8 sm:py-12 md:py-16 lg:py-20 bg-[#F8F9FA] overflow-hidden">
             {/* Background Image */}
             <div
                 className="absolute inset-0 pointer-events-none"
@@ -38,10 +51,10 @@ export default function ServicesSection({ title, services }: { title?: string, s
                 <div className="text-center mb-16 space-y-4 animate-fadeInUp">
                     <Badge text="Our Services" />
                     <h2 className="text-4xl md:text-5xl font-bold font-play text-(--text-secondary)">
-                        {title} <span className="text-(--primary-background)">Services</span>
+                        {title} <span className="text-(--primary-background)">{highlightTitle}</span>
                     </h2>
                     <p className="max-w-5xl font-opensans mx-auto text-(--text-secondary) text-lg">
-                        We provide comprehensive industrial infrastructure solutions, specializing in PEB steel buildings, smart warehousing, and heavy engineering fabrication with turnkey execution.
+                        {description}
                     </p>
                 </div>
 
@@ -84,9 +97,14 @@ export default function ServicesSection({ title, services }: { title?: string, s
                                 {service.title}
                             </h3>
 
-                            <p className={`text-justify line-clamp-2 font-opensans leading-relaxed text-sm ${service.isActive ? 'text-white' : 'text-(--text-muted) group-hover:text-white'}`}>
+                            <p className={`line-clamp-4 font-opensans leading-relaxed text-sm ${service.isActive ? 'text-white' : 'text-(--text-muted) group-hover:text-white'}`}>
                                 {service.description}
                             </p>
+
+                            <div className={`mt-5 flex items-center gap-1.5 text-xs font-bold font-play uppercase tracking-wider ${service.isActive ? 'text-white' : 'text-(--primary-background) group-hover:text-white'} transition-colors`}>
+                                <span>Explore {service.title}</span>
+                                <IoMdArrowForward className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                            </div>
                         </Link>
                     ))}
                 </div>
@@ -112,7 +130,7 @@ export default function ServicesSection({ title, services }: { title?: string, s
                         </div>
 
                         {/* Center Play Button */}
-                        <div 
+                        <div
                             className="relative z-10 flex items-center justify-center cursor-pointer group/play"
                             onClick={toggleModal}
                         >
@@ -130,7 +148,7 @@ export default function ServicesSection({ title, services }: { title?: string, s
             {isOpen && (
                 <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fadeIn">
                     <div className="relative w-full max-w-4xl aspect-video bg-black rounded-xl overflow-hidden shadow-2xl">
-                        <button 
+                        <button
                             onClick={toggleModal}
                             className="absolute top-4 left-4 z-[10000] text-white hover:text-(--primary-background) transition-colors p-2 bg-black/40 hover:bg-black/60 rounded-full"
                         >

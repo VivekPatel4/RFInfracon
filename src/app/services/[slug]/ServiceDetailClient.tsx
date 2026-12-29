@@ -43,6 +43,10 @@ export default function ServiceDetailClient({
         textDescription={service.textDescription}
         images={images}
         content={service.content}
+        btn={service.btn}
+        btnLink={service.btnLink}
+        btnTitle={service.btnTitle}
+        h2Title={service.h2Title}
       />
       <FAQSection faqs={service.faq || []} />
       <CallToActionSection />

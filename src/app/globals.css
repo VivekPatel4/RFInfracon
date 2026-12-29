@@ -137,6 +137,21 @@
   animation: zoomIn 0.8s ease-out forwards;
 }
 
+@keyframes modalZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-modalZoomIn {
+  animation: modalZoomIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 /* Animation Delays */
 .delay-100 {
   animation-delay: 100ms;

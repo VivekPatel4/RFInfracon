@@ -4,7 +4,6 @@ import Script from "next/script";
 import "./globals.css";
 import { ReduxProvider } from "@/store/provider";
 import Header from "@/components/Header/Header";
-import Footer from "@/components/Footer/Footer";
 import ClientLayout from "./ClientLayout";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
@@ -15,12 +14,14 @@ const play = Play({
   variable: "--font-play",
   subsets: ["latin"],
   weight: ["400", "700"],
+  display: "swap",
 });
 
 const openSans = Open_Sans({
   variable: "--font-open-sans",
   subsets: ["latin"],
   weight: ["400", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 0;
+export const revalidate = 3600;
 
 export default function RootLayout({
   children,
@@ -47,6 +48,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${play.variable} ${openSans.variable}`}>
       <head>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <meta name="msvalidate.01" content="9D82ABDE38A599A124A7FCB1AB020BA9" />
         {/* Schema.org Structured Data */}
         <script
@@ -60,7 +62,7 @@ export default function RootLayout({
                 name: "Ridhish Factory Infracon Pvt. Ltd.",
                 alternateName: "RF Infracon",
                 url: "https://www.rfinfra.com",
-                logo: "https://www.rfinfra.com/footer/logo.svg",
+                logo: "https://www.rfinfra.com/assets/images/logo.png",
                 image: "https://www.rfinfra.com/og-image.png",
                 description:
                   "Ridhish Factory Infracon is a premier industrial construction company specializing in engineered PEB structures, manufacturing units, and turnkey projects.",
@@ -106,7 +108,7 @@ export default function RootLayout({
                 "@id": "https://www.rfinfra.com/#organization",
                 name: "Ridhish Factory Infracon Pvt. Ltd.",
                 url: "https://www.rfinfra.com",
-                logo: "https://www.rfinfra.com/footer/logo.svg",
+                logo: "https://www.rfinfra.com/assets/images/logo.png",
                 sameAs: [
                   "https://www.facebook.com/rfinfracon",
                   "https://www.youtube.com/@PEBFactoryGuru",
@@ -120,10 +122,10 @@ export default function RootLayout({
 
         {/* Google Analytics */}
         <Script
-          async
+          strategy="lazyOnload"
           src="https://www.googletagmanager.com/gtag/js?id=G-EC9L7J8NLM"
         ></Script>
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -133,7 +135,7 @@ export default function RootLayout({
         </Script>
 
         {/* Google Tag Manager */}
-        <Script id="google-tag-manager" strategy="afterInteractive">
+        <Script id="google-tag-manager" strategy="lazyOnload">
           {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -144,7 +146,7 @@ export default function RootLayout({
         </Script>
 
         {/* Microsoft Clarity */}
-        <Script id="microsoft-clarity" strategy="afterInteractive">
+        <Script id="microsoft-clarity" strategy="lazyOnload">
           {`
             (function(c,l,a,r,i,t,y){
                 c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -166,7 +168,7 @@ export default function RootLayout({
         </noscript>
 
         <ReduxProvider>
-          <ClientLayout header={<Header />} footer={<Footer />}>
+          <ClientLayout header={<Header />}>
             {children}
           </ClientLayout>
         </ReduxProvider>

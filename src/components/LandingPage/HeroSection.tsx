@@ -1,14 +1,31 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import ReCAPTCHA from "react-google-recaptcha";
+import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import InputField from "@/components/ui/InputField";
 import { requestQuote } from "@/axios/AxiosConfig";
 import { useAppSelector } from "@/store/hooks";
 
+const ReCAPTCHA = dynamic(() => import("react-google-recaptcha"), {
+  ssr: false,
+});
+
 const HeroSection = () => {
+  const router = useRouter();
+  const [showRecaptcha, setShowRecaptcha] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setShowRecaptcha(true), 3500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const triggerRecaptcha = () => {
+    if (!showRecaptcha) setShowRecaptcha(true);
+  };
+
   const [formData, setFormData] = useState({
     fullName: "",
     phoneNumber: "",
@@ -46,6 +63,7 @@ const HeroSection = () => {
 
   const handleGetFreeQuote = (e: React.MouseEvent) => {
     e.preventDefault();
+    triggerRecaptcha();
     if (formRef.current) {
       formRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
       setIsBouncing(false); // Reset first
@@ -68,7 +86,7 @@ const HeroSection = () => {
   };
 
   const validate = () => {
-    let tempErrors = {
+    const tempErrors = {
       fullName: "",
       phoneNumber: "",
       email: "",
@@ -122,16 +140,13 @@ const HeroSection = () => {
       });
 
       if (response.status === 201) {
-        setStatus({
-          type: "success",
-          message: "Quote request sent successfully!",
-        });
         setFormData({
           fullName: "",
           phoneNumber: "",
           email: "",
           projectDetails: "",
         });
+        router.push("/thank-you?source=landing-page");
       } else {
         setStatus({
           type: "error",
@@ -150,7 +165,18 @@ const HeroSection = () => {
   };
 
   return (
-    <section className="relative w-full bg-[url('/landing-page/banner.jpg')] bg-cover bg-center flex flex-col justify-center p-6 md:p-12 text-(--text-white) overflow-hidden isolate">
+    <section className="relative w-full flex flex-col justify-center p-6 md:p-12 text-(--text-white) overflow-hidden isolate">
+      {/* Background Image Preloaded for LCP */}
+      <Image
+        src="/landing-page/banner.jpg"
+        alt="PEB Landing Page Hero Banner"
+        fill
+        priority
+        quality={75}
+        sizes="100vw"
+        className="object-cover object-center -z-20 pointer-events-none"
+      />
+
       {/* Dark Gradient Overlay */}
       <div
         className="absolute inset-0 -z-10 opacity-90"
@@ -171,6 +197,7 @@ const HeroSection = () => {
       <div>
         <Link suppressHydrationWarning href="https://rfinfra.com/">
           <Image
+            unoptimized
             src="/landing-page/white-logo.png"
             alt="RF Infracon Logo"
             width={200}
@@ -230,6 +257,7 @@ const HeroSection = () => {
             </h2>
             <form
               onSubmit={handleSubmit}
+              onFocusCapture={triggerRecaptcha}
               className="flex flex-col gap-4"
               noValidate
             >
@@ -311,12 +339,18 @@ const HeroSection = () => {
                 )}
               </div>
 
-              <div>
-                <div className="transform origin-top-left scale-[0.77] sm:scale-100">
-                  <ReCAPTCHA
-                    sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
-                    onChange={handleRecaptchaChange}
-                  />
+              <div className="mb-2">
+                <div className="transform origin-top-left scale-[0.77] sm:scale-100 min-h-[78px]">
+                  {showRecaptcha ? (
+                    <ReCAPTCHA
+                      sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
+                      onChange={handleRecaptchaChange}
+                    />
+                  ) : (
+                    <div className="w-[304px] h-[78px] bg-gray-50 border border-gray-200 rounded flex items-center justify-center text-xs text-gray-400 font-opensans">
+                      Security Check
+                    </div>
+                  )}
                   {errors.captcha && (
                     <p className="text-left text-red-500 text-sm mt-1">
                       {errors.captcha}

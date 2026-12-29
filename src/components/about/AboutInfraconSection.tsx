@@ -6,14 +6,25 @@ export default function AboutSection() {
             <div className="container mx-auto px-4 md:px-10">
                 <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center">
                     {/* Left Content */}
-                    <div className="space-y-3 xl:pr-10">
+                    <div className="space-y-4 sm:space-y-5 xl:pr-10">
                         <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">
-                            About <span className="text-(--text-brand)">Ridhish Factory Infracon</span>
+                            About <span className="text-(--text-brand)">Ridhish Factory Infracon</span> —PEB Manufacturer & Industrial EPC Company
                         </h2>
-                        <p className="text-(--text-secondary) text-justify font-opensans leading-relaxed text-sm sm:text-base md:text-lg max-w-full">
-                            Ridhish Factory Infracon specializes in PEB Steel Buildings, business shed creation, warehouse improvement, and turnkey industrial EPC projects. With integrated information throughout design, fabrication, civil works, and erection, we provide single-factor duty for industrial construction initiatives. Our approach is going beyond production. We engineer manufacturing facility environments that guide equipment masses, workflow performance, compliance requirements, and destiny growth, handing over better factory solutions for the current industry.
-                        </p>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4 mt-8">
+                        <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-(--text-secondary)">
+                            PEB Buildings, Industrial Sheds & Turnkey EPC Solutions
+                        </h2>
+                        <div className="space-y-3 sm:space-y-4">
+                            <p className="text-(--text-secondary) text-justify font-opensans leading-relaxed text-sm sm:text-base md:text-lg max-w-full">
+                                With 30+ years of experience in industrial construction, Ridhish Factory Infracon works with manufacturers, industrial developers, and businesses to create reliable factory and warehouse infrastructure across Gujarat. Ridhish Factory Infracon is a Gujarat-based PEB manufacturer, industrial construction company, and turnkey EPC solutions provider delivering engineered infrastructure solutions for manufacturing industries, warehouses, logistics facilities, and industrial projects.
+                            </p>
+                            <p className="text-(--text-secondary) text-justify font-opensans leading-relaxed text-sm sm:text-base md:text-lg max-w-full">
+                                With expertise in pre-engineered buildings, industrial sheds, structural steel fabrication, warehouse construction, and turnkey industrial projects, we help businesses create facilities that are designed for performance, scalability, and long-term operational requirements.
+                            </p>
+                            <p className="text-(--text-secondary) text-justify font-opensans leading-relaxed text-sm sm:text-base md:text-lg max-w-full">
+                                From initial planning and engineering to fabrication, erection, and final execution, our approach focuses on delivering reliable industrial structures with better coordination, quality control, and execution efficiency.
+                            </p>
+                        </div>
+                        {/* <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-4 mt-8">
                             {[
                                 "Industry-leading engineering know-how",
                                 "Cost-effective, execution-centered solutions",
@@ -35,7 +46,7 @@ export default function AboutSection() {
                                     </span>
                                 </div>
                             ))}
-                        </div>
+                        </div> */}
                     </div>
 
                     {/* Right Image */}

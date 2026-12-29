@@ -82,7 +82,7 @@ const Page = async () => {
           Primary frames are the main load-bearing structure of a{" "}
           <RenderLink
             text="PEB building"
-            url="https://rfinfra.com/services/peb-steel-buildings"
+            url="https://rfinfra.com/services/pre-engineered-buildings"
           />
           . These frames include columns and rafters designed to transfer loads
           safely to the foundation while supporting roof systems and operational

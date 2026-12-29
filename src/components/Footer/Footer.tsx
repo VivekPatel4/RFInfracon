@@ -15,7 +15,7 @@ import { MdLocationOn, MdPhoneInTalk } from "react-icons/md";
 import { useAppSelector } from "@/store/hooks";
 import { usePathname } from "next/navigation";
 import { serviceData } from "@/Constant/Data";
-import { formatPhoneNumber, handleEmailClick } from "@/utils/utils";
+import { formatPhoneNumber, getGoogleMapsLink, handleEmailClick } from "@/utils/utils";
 import { RiInstagramFill } from "react-icons/ri";
 
 const Footer = () => {
@@ -58,6 +58,7 @@ const Footer = () => {
               >
                 {/* Using a placeholder for logo path if actual logo path is different, user listed 'logo.png' in public */}
                 <Image
+                  unoptimized
                   src="/footer/logo.svg"
                   alt="RF Infracon"
                   fill
@@ -127,7 +128,7 @@ const Footer = () => {
                   { name: "Projects", href: "/projects" },
                   { name: "Services", href: "/services" },
                   { name: "Products", href: "/products" },
-                  { name: "Industries Served", href: "/industrial-served" },
+                  { name: "Industries Served", href: "/industries-served" },
                   { name: "Capabilities", href: "/capabilities" },
                   // { name: "Service Location", href: "/service-location" },
                   { name: "Blog", href: "/blogs" },
@@ -172,23 +173,52 @@ const Footer = () => {
                 Contact
               </h3>
               <div className="space-y-5">
-                <div className="flex gap-3 justify-center lg:justify-start group">
-                  <div className="mt-1 shrink-0">
-                    <MdLocationOn className="w-6 h-6 text-(--text-light) group-hover:text-(--text-brand) transition-colors duration-300" />
+                {/* Corporate Office */}
+                <div className="space-y-1">
+                  <span className="text-xs uppercase tracking-wider text-(--text-brand) font-semibold block">Corporate Office</span>
+                  <div className="flex gap-3 justify-center lg:justify-start group">
+                    <div className="mt-1 shrink-0">
+                      <MdLocationOn className="w-5 h-5 text-(--text-light) group-hover:text-(--text-brand) transition-colors duration-300" />
+                    </div>
+                    <Link
+                      href={getGoogleMapsLink(
+                        info?.mapLink,
+                        info?.address ||
+                          "A-28-29, Swastik Ind Park, Kuha, Kuha Daskroi, Ahmedabad, Gujarat - 382433"
+                      )}
+                      target="_blank"
+                      suppressHydrationWarning
+                      rel="noopener noreferrer"
+                      className="text-(--text-light) hover:text-(--text-brand) group-hover:text-(--text-brand) duration-300 font-opensans text-sm leading-relaxed"
+                    >
+                      {info?.address ||
+                        "A-28-29, Swastik Ind Park, Kuha, Kuha Daskroi, Ahmedabad, Gujarat - 382433"}
+                    </Link>
                   </div>
-                  <Link
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                      info?.address ||
-                        "A-28-29, Swastik Ind Park, Kuha Daskroi Ahmedabad, Gujarat - 382433",
-                    )}`}
-                    target="_blank"
-                    suppressHydrationWarning
-                    rel="noopener noreferrer"
-                    className="text-(--text-light) hover:text-(--text-brand) group-hover:text-(--text-brand) duration-300 font-opensans text-md leading-relaxed"
-                  >
-                    {info?.address ||
-                      "A-28-29, Swastik Ind Park, Kuha Daskroi Ahmedabad, Gujarat - 382433"}
-                  </Link>
+                </div>
+
+                {/* Manufacturing Plant */}
+                <div className="space-y-1">
+                  <span className="text-xs uppercase tracking-wider text-(--text-brand) font-semibold block">Manufacturing Plant</span>
+                  <div className="flex gap-3 justify-center lg:justify-start group">
+                    <div className="mt-1 shrink-0">
+                      <MdLocationOn className="w-5 h-5 text-(--text-light) group-hover:text-(--text-brand) transition-colors duration-300" />
+                    </div>
+                    <Link
+                      href={getGoogleMapsLink(
+                        info?.manufacturingMapLink,
+                        info?.manufacturingAddress ||
+                          "Survey No. 1021, Gunja–Ralisna Road, Gunja, Visnagar, Mehsana, Gujarat – 384315"
+                      )}
+                      target="_blank"
+                      suppressHydrationWarning
+                      rel="noopener noreferrer"
+                      className="text-(--text-light) hover:text-(--text-brand) group-hover:text-(--text-brand) duration-300 font-opensans text-sm leading-relaxed"
+                    >
+                      {info?.manufacturingAddress ||
+                        "Survey No. 1021, Gunja–Ralisna Road, Gunja, Visnagar, Mehsana, Gujarat – 384315"}
+                    </Link>
+                  </div>
                 </div>
                 <div className="flex gap-3 items-center justify-center lg:justify-start group">
                   <div className="shrink-0">

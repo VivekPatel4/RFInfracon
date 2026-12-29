@@ -1,11 +1,12 @@
-"use client"
+"use client";
+import { Suspense } from 'react';
 import FAQSection from '@/components/Layout/FAQSection';
 import Banner from '@/components/ui/Banner';
 import Image from 'next/image';
 import { useSearchParams } from "next/navigation";
 
 
-const page = () => {
+const ProductDetailContent = () => {
     const searchParams = useSearchParams();
     const id = searchParams.get("id");
 
@@ -214,4 +215,10 @@ const page = () => {
     )
 }
 
-export default page
+export default function ProductDetailPage() {
+    return (
+        <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+            <ProductDetailContent />
+        </Suspense>
+    );
+}

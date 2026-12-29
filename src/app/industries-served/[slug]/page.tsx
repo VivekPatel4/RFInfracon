@@ -83,7 +83,7 @@ export default function IndustrialDetailPage() {
     return (
         <main className="flex min-h-screen flex-col items-center justify-between">
             <Banner
-                breadcrumb="INDUSTRIAL SERVED"
+                breadcrumb="INDUSTRIES SERVED"
                 backgroundImage="/industrial-served/Industries-Served-details-hero-bg.png"
                 children={<h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-(--text-white) mb-4 md:mb-6">
                     <span className="text-(--text-brand)">Manufacturing <span className="text-(--text-white)">Industries</span></span>

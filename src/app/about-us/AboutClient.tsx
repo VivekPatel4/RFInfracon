@@ -1,12 +1,22 @@
 import CallToActionSection from "@/components/Layout/CallToActionSection";
 import AboutInfraconSection from "@/components/about/AboutInfraconSection";
+import AboutOverviewSection from "@/components/about/AboutOverviewSection";
+import AboutIndustriesSection from "@/components/about/AboutIndustriesSection";
+import AboutGujaratInfrastructureSection from "@/components/about/AboutGujaratInfrastructureSection";
 import Achievements from "@/components/ui/Achievements";
 import MissionVisionSection from "@/components/about/MissionVisionSection";
 import ServicesSection from "@/components/Layout/ServicesSection";
 import TestimonialsSection from "@/components/Layout/TestimonialsSection";
 import ImageBanner from "@/components/ui/ImageBanner";
-import { serviceData, statsData } from "@/Constant/Data";
+import { serviceData } from "@/Constant/Data";
 import CertificationsSection from "@/components/about/CertificationsSection";
+
+const aboutStatsData = [
+  { value: 30, label: "Industrial Construction Experience" },
+  { value: 105, label: "Projects Executed" },
+  { value: 35, label: "Industrial Facilities Supported" },
+  { value: 85, label: "Satisfied Clients" },
+];
 
 export default function AboutUsPage() {
   return (
@@ -24,16 +34,24 @@ export default function AboutUsPage() {
         breadcrumbText="ABOUT US"
       />
       <AboutInfraconSection />
+      <AboutOverviewSection />
       <MissionVisionSection />
+      <AboutGujaratInfrastructureSection />
       <Achievements
-        title="Our Achievements"
+        title="Our Achievements & Industrial Experience"
         className="w-full"
         height={"!w-62"}
-        subtitle="We offer comprehensive pre-engineered building solutions tailored to your specific needs"
-        stats={statsData}
+        subtitle="Over the years, Ridhish Factory Infracon has supported businesses with reliable industrial infrastructure solutions."
+        stats={aboutStatsData}
       />
       <CertificationsSection />
-      <ServicesSection title="Comprehensive" services={serviceData} />
+      <ServicesSection
+        title="Our Industrial Construction"
+        highlightTitle="Solutions"
+        description="Ridhish Factory Infracon provides complete industrial infrastructure solutions for businesses requiring reliable and scalable facilities."
+        services={serviceData}
+      />
+      <AboutIndustriesSection />
       <TestimonialsSection />
       <CallToActionSection
         title="Ready to Start your Next Project?"

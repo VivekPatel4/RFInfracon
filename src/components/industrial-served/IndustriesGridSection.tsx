@@ -1,6 +1,5 @@
 import React, { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   Check,
   Factory,
@@ -226,7 +225,7 @@ const IndustriesGridSection: React.FC = () => {
               We are at Ridhish Factory Infracon. We design and build {" "}
               <RenderLink
                 text="PEB steel structures"
-                url="https://rfinfra.com/services/peb-steel-buildings"
+                url="https://rfinfra.com/services/pre-engineered-buildings"
               />
               , industrial warehouses, sheds, and turnkey industrial
               construction projects that are tailored to the specific
@@ -301,7 +300,7 @@ const IndustriesGridSection: React.FC = () => {
                 {/* <div className="mt-4">
                   <Link
                     suppressHydrationWarning
-                    href={`/industrial-served/${industry.slug}`}
+                    href={`/industries-served/${industry.slug}`}
                     className="text-[var(--text-brand)] font-bold text-base sm:text-lg lg:text-xl hover:underline inline-flex items-center gap-2"
                   >
                     Explore →

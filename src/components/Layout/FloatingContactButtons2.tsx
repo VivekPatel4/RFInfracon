@@ -30,7 +30,7 @@ const FloatingContactButtons2 = () => {
 
                 {/* WhatsApp Button */}
                 <Link
-                    href={`https://wa.me/8866201010`}
+                    href={`https://wa.me/918866201010`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-center bg-[#25D366] text-white rounded-tl-md rounded-bl-md shadow-lg overflow-hidden transition-all duration-500 ease-in-out w-[56px] md:w-[56px] hover:w-[180px] md:hover:w-[200px] h-12 md:h-12"

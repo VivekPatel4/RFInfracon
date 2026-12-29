@@ -1,14 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import { Phone, Menu, X, ChevronDown } from "lucide-react";
 import Image from "next/image";
-import { faInstagram, faFacebook } from "@fortawesome/free-brands-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useAppSelector } from "@/store/hooks";
-import { serviceData, SERVICE_LOCATION } from "@/Constant/Data";
+import { headerServiceData, headerServiceLocations } from "@/Constant/HeaderNavData";
 import { formatPhoneNumber, handleEmailClick } from "@/utils/utils";
 
 const Header = () => {
@@ -18,6 +16,16 @@ const Header = () => {
   const [openSubDropdown, setOpenSubDropdown] = useState<number | null>(null);
   const [dropdownSide, setDropdownSide] = useState<"left" | "right">("right");
   const pathname = usePathname();
+
+  const handleDropdownLinkClick = (e: React.MouseEvent) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+    setOpenDropdown(null);
+  };
+
+  const handleMobileLinkClick = (e: React.MouseEvent) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+    setIsMenuOpen(false);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,26 +39,28 @@ const Header = () => {
 
   const info = contactInfo && contactInfo.length > 0 ? contactInfo[0] : null;
 
-  const isActive = (path: string) =>
-    pathname === path || pathname?.startsWith(`${path}/`);
+  const isActive = useCallback((path: string) =>
+    pathname === path || pathname?.startsWith(`${path}/`), [pathname]);
 
-  // Group SERVICE_LOCATION by location
-  const groupedServiceLocations = SERVICE_LOCATION.reduce(
-    (acc: any, item: any) => {
-      const loc =
-        item.location.charAt(0).toUpperCase() + item.location.slice(1);
-      if (!acc[loc]) acc[loc] = [];
-      acc[loc].push({
-        name: item.hero.title,
-        href: `/service-location/${item.location}/${item.slug}`,
-      });
-      return acc;
-    },
-    {},
-  );
+  // Group headerServiceLocations by location (memoized)
+  const groupedServiceLocations = useMemo(() => {
+    return headerServiceLocations.reduce(
+      (acc: any, item: any) => {
+        const loc =
+          item.location.charAt(0).toUpperCase() + item.location.slice(1);
+        if (!acc[loc]) acc[loc] = [];
+        acc[loc].push({
+          name: item.title,
+          href: `/service-location/${item.location}/${item.slug}`,
+        });
+        return acc;
+      },
+      {},
+    );
+  }, []);
 
-  // Navigation Links
-  const navLinks = [
+  // Navigation Links (memoized)
+  const navLinks = useMemo(() => [
     { name: "Home", href: "/", active: pathname === "/" },
     { name: "About Us", href: "/about-us", active: isActive("/about-us") },
     {
@@ -62,7 +72,7 @@ const Header = () => {
       name: "Services",
       href: "/services",
       active: isActive("/services"),
-      dropdown: serviceData.map((service: any) => ({
+      dropdown: headerServiceData.map((service: any) => ({
         name: service.title,
         href: `/services/${service.slug}`,
       })),
@@ -71,29 +81,11 @@ const Header = () => {
       name: "Products",
       href: "/products",
       active: isActive("/products"),
-      // dropdown: [
-      //     { name: 'Primary Frames (Columns & Rafters)', href: '/products/primary-frames' },
-      //     { name: 'Purlins & Girts', href: '/products/purlins-girts' },
-      //     { name: 'Roofing Sheets', href: '/products/roofing-sheets' },
-      //     { name: 'Wall Cladding Panels', href: '/products/wall-cladding-panels' },
-      //     { name: 'Mezzanine Floors', href: '/products/mezzanine-floors' },
-      //     { name: 'Steel Staircases & Platforms', href: '/products/steel-staircases-platforms' },
-      // ]
     },
     {
       name: "Industries Served",
-      href: "/industrial-served",
-      active: isActive("/industrial-served"),
-      // dropdown: [
-      //     { name: 'Manufacturing Industries', href: '/industrial-served/manufacturing-industries' },
-      //     { name: 'Warehousing & Logistics', href: '/industrial-served/warehousing-logistics' },
-      //     { name: 'Pharma & Chemical', href: '/industrial-served/pharma-chemical' },
-      //     { name: 'Food Processing', href: '/industrial-served/food-processing' },
-      //     { name: 'Agriculture & Cold Storage', href: '/industrial-served/agriculture-cold-storage' },
-      //     { name: 'Textile & Garments', href: '/industrial-served/textile-garments' },
-      //     { name: 'Automotive Workshops', href: '/industrial-served/automotive-workshops' },
-      //     { name: 'Fabrication & Engineering Units', href: '/industrial-served/fabrication-engineering-units' },
-      // ]
+      href: "/industries-served",
+      active: isActive("/industries-served"),
     },
     {
       name: "Capabilities",
@@ -119,13 +111,14 @@ const Header = () => {
       href: "/contact-us",
       active: isActive("/contact-us"),
     },
-  ];
+  ], [pathname, isActive, groupedServiceLocations]);
 
   const isTransparentHeaderPage =
     pathname === "/" ||
     isActive("/about-us") ||
     isActive("/projects") ||
     isActive("/products") ||
+    isActive("/industries-served") ||
     isActive("/industrial-served") ||
     isActive("/capabilities") ||
     isActive("/contact-us") ||
@@ -148,7 +141,8 @@ const Header = () => {
               <div className="md:p-2 flex flex-col gap-2 items-center justify-start">
                 <Link suppressHydrationWarning href={"/"}>
                   <Image
-                    src="/logo.png"
+                    unoptimized
+                    src="/assets/images/logo.png"
                     alt="RF Infracon"
                     width={200}
                     height={200}
@@ -314,7 +308,7 @@ const Header = () => {
                                   <Link
                                     href={subItem.href}
                                     suppressHydrationWarning
-                                    onClick={() => setOpenDropdown(null)}
+                                    onClick={handleDropdownLinkClick}
                                     className={`px-5 py-3 text-sm transition-all duration-300 border-b border-gray-50 last:border-0 block text-left ${
                                       isSubActive
                                         ? "text-(--primary-background) font-bold bg-gray-50 pl-7"
@@ -339,9 +333,7 @@ const Header = () => {
                                             key={nestedIdx}
                                             href={nestedItem.href}
                                             suppressHydrationWarning
-                                            onClick={() => {
-                                              setOpenDropdown(null);
-                                            }}
+                                            onClick={handleDropdownLinkClick}
                                             className={`px-5 py-3 text-sm transition-all duration-300 border-b border-gray-50 last:border-0 block text-left ${
                                               pathname === nestedItem.href
                                                 ? "text-(--primary-background) font-bold bg-gray-50 pl-7"
@@ -392,7 +384,7 @@ const Header = () => {
                         <Link
                           href={link.href}
                           suppressHydrationWarning
-                          onClick={() => setIsMenuOpen(false)}
+                          onClick={handleMobileLinkClick}
                           className={`text-lg font-medium py-2 px-6 rounded hover:bg-gray-50 text-(--text-secondary) flex-1 ${link.active ? "text-(--primary-background)" : ""}`}
                         >
                           {link.name}
@@ -453,7 +445,7 @@ const Header = () => {
                                 <Link
                                   href={subItem.href}
                                   suppressHydrationWarning
-                                  onClick={() => setIsMenuOpen(false)}
+                                  onClick={handleMobileLinkClick}
                                   className={`pl-12 pr-6 py-3 text-base transition-colors duration-200 ${
                                     isSubActive
                                       ? "text-(--text-brand) font-bold bg-gray-100"
@@ -472,7 +464,7 @@ const Header = () => {
                                         key={nestedIdx}
                                         href={nestedItem.href}
                                         suppressHydrationWarning
-                                        onClick={() => setIsMenuOpen(false)}
+                                        onClick={handleMobileLinkClick}
                                         className={`pl-20 pr-6 py-3 text-sm transition-colors duration-200 ${
                                           pathname === nestedItem.href
                                             ? "text-(--text-brand) font-bold bg-gray-200/50"

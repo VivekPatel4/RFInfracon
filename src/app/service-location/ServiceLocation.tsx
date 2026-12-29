@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAppSelector } from "@/store/hooks";
 import { SERVICE_LOCATION, SERVICES } from "@/Constant/Data";
+import { getGoogleMapsLink } from "@/utils/utils";
 
 const ServiceLocation = () => {
   const router = useRouter();
@@ -84,29 +85,53 @@ const ServiceLocation = () => {
               </div>
             </div>
 
-            {/* Right Content - Head Office Card */}
+            {/* Right Content - Offices Card */}
             <div className="w-full lg:w-1/3">
-              <div className="bg-(--bg-quinary) p-6 md:p-8 rounded-md relative z-20">
-                <h3 className="text-xl font-bold text-(--text-primary) mb-6">
-                  Head Office
+              <div className="bg-(--bg-quinary) p-6 md:p-8 rounded-md relative z-20 space-y-6">
+                <h3 className="text-xl font-bold text-(--text-primary)">
+                  Our Locations
                 </h3>
 
-                <div className="flex items-start gap-4 mb-8">
+                {/* Corporate Office */}
+                <div className="flex items-start gap-4">
                   <MdLocationOn className="text-(--text-brand) shrink-0 mt-1 w-6 h-6" />
                   <div>
-                    <h4 className="text-xl font-bold text-(--text-primary)">
-                      RF Infracon Pvt. Ltd.
+                    <h4 className="text-lg font-bold text-(--text-primary)">
+                      Corporate Office
                     </h4>
                     <Link
-                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                        info?.address || "",
-                      )}`}
+                      href={getGoogleMapsLink(
+                        info?.mapLink,
+                        info?.address || "A-28-29, Swastik Ind Park, Kuha, Kuha Daskroi, Ahmedabad, Gujarat - 382433"
+                      )}
                       target="_blank"
                       suppressHydrationWarning
                       rel="noopener noreferrer"
-                      className="text-(--text-secondary) font-opensans mt-1 leading-relaxed hover:text-(--text-brand) transition-colors duration-300 block"
+                      className="text-(--text-secondary) text-sm font-opensans mt-1 leading-relaxed hover:text-(--text-brand) transition-colors duration-300 block"
                     >
-                      {info?.address || ""}
+                      {info?.address || "A-28-29, Swastik Ind Park, Kuha, Kuha Daskroi, Ahmedabad, Gujarat - 382433"}
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Manufacturing Plant */}
+                <div className="flex items-start gap-4">
+                  <MdLocationOn className="text-(--text-brand) shrink-0 mt-1 w-6 h-6" />
+                  <div>
+                    <h4 className="text-lg font-bold text-(--text-primary)">
+                      Manufacturing Plant
+                    </h4>
+                    <Link
+                      href={getGoogleMapsLink(
+                        info?.manufacturingMapLink,
+                        info?.manufacturingAddress || "Survey No. 1021, Gunja–Ralisna Road, Gunja, Visnagar, Mehsana, Gujarat – 384315"
+                      )}
+                      target="_blank"
+                      suppressHydrationWarning
+                      rel="noopener noreferrer"
+                      className="text-(--text-secondary) text-sm font-opensans mt-1 leading-relaxed hover:text-(--text-brand) transition-colors duration-300 block"
+                    >
+                      {info?.manufacturingAddress || "Survey No. 1021, Gunja–Ralisna Road, Gunja, Visnagar, Mehsana, Gujarat – 384315"}
                     </Link>
                   </div>
                 </div>

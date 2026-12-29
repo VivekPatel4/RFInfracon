@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 import { getAllProjects, getHomeData } from "@/axios/AxiosConfig";
 
-interface Project {
+export interface Project {
   _id: string;
   title: string;
   category: string;
@@ -11,7 +11,7 @@ interface Project {
   description: string;
   duration?: string;
   features?: string[];
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 interface ProjectState {
@@ -34,9 +34,10 @@ export const fetchProjects = createAsyncThunk(
     try {
       const response = await getAllProjects();
       return response.data.data;
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const errResponse = error as { response?: { data?: { message?: string } } };
       return rejectWithValue(
-        error.response?.data?.message || "Failed to fetch projects",
+        errResponse.response?.data?.message || "Failed to fetch projects",
       );
     }
   },
@@ -48,9 +49,10 @@ export const fetchHomeProjects = createAsyncThunk(
     try {
       const response = await getHomeData();
       return response.data.data;
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const errResponse = error as { response?: { data?: { message?: string } } };
       return rejectWithValue(
-        error.response?.data?.message || "Failed to fetch home projects",
+        errResponse.response?.data?.message || "Failed to fetch home projects",
       );
     }
   },

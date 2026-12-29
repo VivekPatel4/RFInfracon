@@ -95,7 +95,7 @@ const Button = ({
   // Build custom styles for non-Tailwind properties
   const customStyles: CSSProperties = {
     ...(text_font_family && !text_font_family.startsWith('font-') && { fontFamily: text_font_family }),
-    ...(text_text_align && text_text_align !== 'left' && { textAlign: text_text_align as any }),
+    ...(text_text_align && text_text_align !== 'left' && { textAlign: text_text_align as CSSProperties['textAlign'] }),
     ...(border_border && { border: border_border }),
   }
 

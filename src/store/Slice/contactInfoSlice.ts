@@ -7,6 +7,8 @@ interface ContactInfo {
   phoneNumber: string;
   address: string;
   mapLink?: string;
+  manufacturingAddress?: string;
+  manufacturingMapLink?: string;
   isMobileHeaderInclude?: boolean;
   isFooterInclude?: boolean;
   createdAt?: string;
@@ -32,9 +34,10 @@ export const fetchContactInfo = createAsyncThunk(
     try {
       const response = await GetAllContactInfo();
       return response.data.data;
-    } catch (error: any) {
+    } catch (error: unknown) {
+      const errResponse = error as { response?: { data?: { message?: string } } };
       return rejectWithValue(
-        error.response?.data?.message || "Failed to fetch contact info",
+        errResponse.response?.data?.message || "Failed to fetch contact info",
       );
     }
   },

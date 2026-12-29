@@ -1,16 +1,12 @@
 "use client";
 import React from "react";
-import {
-  ArrowRight,
-  PlayCircle,
-  ChevronLeft,
-  ChevronRight,
-} from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import Image from "next/image";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store/store";
+import { getImages } from "@/utils/utils";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
@@ -24,9 +20,14 @@ const VideoSlide = ({
 }) => {
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const [isVideoLoaded, setIsVideoLoaded] = React.useState(false);
+  const [sourceKey, setSourceKey] = React.useState(`${desktopSrc}-${mobileSrc}`);
+
+  if (sourceKey !== `${desktopSrc}-${mobileSrc}`) {
+    setSourceKey(`${desktopSrc}-${mobileSrc}`);
+    setIsVideoLoaded(false);
+  }
 
   React.useEffect(() => {
-    setIsVideoLoaded(false); // Reset on source change
     if (videoRef.current) {
       videoRef.current.load(); // Force reload to ensure sources are picked up
       const playPromise = videoRef.current.play();
@@ -58,14 +59,14 @@ const VideoSlide = ({
       >
         {mobileSrc && (
           <source
-            src={`${process.env.NEXT_PUBLIC_BASE_URL}${mobileSrc}`}
+            src={getImages(mobileSrc)}
             type="video/mp4"
             media="(max-width: 768px)"
           />
         )}
         {desktopSrc && (
           <source
-            src={`${process.env.NEXT_PUBLIC_BASE_URL}${desktopSrc}`}
+            src={getImages(desktopSrc)}
             type="video/mp4"
           />
         )}
@@ -189,13 +190,13 @@ const HeroSection = () => {
                   ) : (
                     <div className="w-full h-full relative">
                       <ImageSlide
-                        src={`${process.env.NEXT_PUBLIC_BASE_URL}${banner.desktopImage}`}
+                        src={getImages(banner.desktopImage || "")}
                         className="hidden md:block"
                         alt="Hero Banner"
                         priority={index === 0}
                       />
                       <ImageSlide
-                        src={`${process.env.NEXT_PUBLIC_BASE_URL}${banner.mobileImage || banner.desktopImage}`}
+                        src={getImages(banner.mobileImage || banner.desktopImage || "")}
                         className="block md:hidden"
                         alt="Hero Banner"
                         priority={index === 0}

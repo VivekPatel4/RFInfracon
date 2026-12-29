@@ -1,13 +1,15 @@
 import axios from "axios";
+import { cache } from "react";
 
 const axiosInstance = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_BASE_URL,
+    baseURL: process.env.NEXT_PUBLIC_BASE_URL || "https://api.rfinfra.com",
+    timeout: 10000,
     headers: {
         "Content-Type": "application/json",
     },
 });
 
-export const CreateContact = async (data: any) => {
+export const CreateContact = async (data: Record<string, unknown>) => {
     const response = await axiosInstance.post("/api/v1/contact/create-contact", data);
     return response;
 };
@@ -17,14 +19,14 @@ export const GetAllContactInfo = async () => {
     return response;
 };
 
-export const GetSeoByPage = async (page: string) => {
+export const GetSeoByPage = cache(async (page: string) => {
     try {
         const response = await axiosInstance.get(`/api/v1/seo/${page}`);
         return response.data;
-    } catch (error) {
+    } catch {
         return null;
     }
-};
+});
 
 export const getAllBanners = async () => {
     const response = await axiosInstance.get("/api/v1/banner/get-all-banners?isActive=true");
@@ -46,12 +48,17 @@ export const getAllProjects = async () => {
     return response;
 };
 
+export const getProjectById = async (id: string) => {
+    const response = await axiosInstance.get(`/api/v1/project/get-project/${id}`);
+    return response;
+};
+
 export const getHomeData = async () => {
     const response = await axiosInstance.get("/api/v1/project/get-home-data");
     return response;
 };
 
-export const requestQuote = async (data: any) => {
+export const requestQuote = async (data: Record<string, unknown>) => {
     const response = await axiosInstance.post("/api/v1/contact/request-quote", data);
     return response;
 };

@@ -28,7 +28,7 @@ const Achievements: React.FC<AchievementsProps> = ({
 }) => {
     return (
         <section
-            className={`py-16 bg-linear-to-r from-[#8A0109] via-[#BA2028] to-(--primary-background) ${className} overflow-hidden`}
+            className={`py-8 sm:py-12 md:py-16 bg-linear-to-r from-[#8A0109] via-[#BA2028] to-(--primary-background) ${className} overflow-hidden`}
         >
             <div className="container mx-auto px-4 md:px-10 items-center">
                 {(title || subtitle) && (
